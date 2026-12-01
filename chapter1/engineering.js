@@ -1,0 +1,45 @@
+/* Experimental ASAG modular engineering + quality, discrete gameplay units only. */
+(function(root,factory){const a=factory();if(typeof module==="object"&&module.exports)module.exports=a;else root.WildEngineering=a})(globalThis,function(){
+"use strict";
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
+const port=(kind,direction,rating)=>({kind,direction,rating});
+const types={
+ powerTap:{cost:{copper:1},ports:{out:port("electrical","out",4)}},
+ motor:{cost:{motor:1},ports:{power:port("electrical","in",3),shaft:port("mechanical","out",2)}},
+ tank:{cost:{wood:2,clay:1},ports:{out:port("fluid","out",3)}},
+ pump:{cost:{pump:1},ports:{shaft:port("mechanical","in",2),inlet:port("fluid","in",2),outlet:port("fluid","out",2)}},
+ controller:{cost:{controller:1},ports:{out:port("data","out",1)}},
+ irrigator:{cost:{iron:1,fiber:1},ports:{water:port("fluid","in",2),control:port("data","in",1)}}
+};
+const template=[["powerTap","out","motor","power"],["motor","shaft","pump","shaft"],["tank","out","pump","inlet"],["pump","outlet","irrigator","water"],["controller","out","irrigator","control"]];
+const clone=o=>JSON.parse(JSON.stringify(o));
+const total=o=>Object.values(o).reduce((a,b)=>a+b,0);
+const has=(o,n)=>Object.entries(n).every(([k,v])=>(o[k]||0)>=v);
+const spend=(o,n)=>{if(!has(o,n))return false;for(const [k,v] of Object.entries(n))o[k]-=v;return true};
+const installed=(w,id)=>w.buildings.some(b=>b.id===id);
+const local=(s,id)=>!s.prologue&&s.health>0&&s.worlds[s.active].buildings.some(b=>b.id===id&&Math.hypot(s.worlds[s.active].position.x-b.x,s.worlds[s.active].position.z-b.z)<=5);
+function draft(){return {nodes:[],links:[],next:1}}
+function init(){return {draft:draft(),assemblies:[],next:1,batches:[],nextBatch:1}}
+function validateDraft(d){if(!d||!Array.isArray(d.nodes)||!Array.isArray(d.links)||d.nodes.length>12||d.links.length>24||!integer(d.next,1))throw Error("Invalid draft");let ids=new Set();for(const n of d.nodes){if(!n||!integer(n.id,1)||n.id>=d.next||ids.has(n.id)||!own(types,n.type))throw Error("Invalid node");ids.add(n.id)}let occupied=new Set();for(const e of d.links){if(!e||!compatible(d,e)||occupied.has(e.a+":"+e.ap)||occupied.has(e.b+":"+e.bp))throw Error("Invalid connection");occupied.add(e.a+":"+e.ap);occupied.add(e.b+":"+e.bp)}if(cyclic(d))throw Error("Cyclic draft");return d}
+function compatible(d,e){let a=d.nodes.find(n=>n.id===e.a),b=d.nodes.find(n=>n.id===e.b);if(!a||!b||a===b||!own(types[a.type].ports,e.ap)||!own(types[b.type].ports,e.bp))return false;let p=types[a.type].ports[e.ap],q=types[b.type].ports[e.bp];return p.direction==="out"&&q.direction==="in"&&p.kind===q.kind&&p.rating>=q.rating}
+function cyclic(d){let seen=new Set(),active=new Set();function visit(id){if(active.has(id))return true;if(seen.has(id))return false;seen.add(id);active.add(id);for(const e of d.links)if(e.a===id&&visit(e.b))return true;active.delete(id);return false}return d.nodes.some(n=>visit(n.id))}
+function addNode(d,type){if(!own(types,type)||d.nodes.length>=12)return false;d.nodes.push({id:d.next++,type});return true}
+function removeNode(d,id){if(!d.nodes.some(n=>n.id===id))return false;d.nodes=d.nodes.filter(n=>n.id!==id);d.links=d.links.filter(e=>e.a!==id&&e.b!==id);return true}
+function connect(d,a,ap,b,bp){let e={a,ap,b,bp};if(!compatible(d,e)||d.links.some(l=>l.a===a&&l.ap===ap||l.b===b&&l.bp===bp)||d.links.length>=24)return false;d.links.push(e);if(cyclic(d)){d.links.pop();return false}return true}
+function disconnect(d,i){if(!integer(i,0,d.links.length-1))return false;d.links.splice(i,1);return true}
+function example(){let d=draft();for(const t of Object.keys(types))addNode(d,t);let id=t=>d.nodes.find(n=>n.type===t).id;for(const [a,ap,b,bp] of template)if(!connect(d,id(a),ap,id(b),bp))throw Error("Invalid template");return d}
+function plan(s,d=s.worlds[s.active].engineering.draft){validateDraft(d);let bom={};for(const n of d.nodes)for(const [k,v] of Object.entries(types[n.type].cost))bom[k]=(bom[k]||0)+v;let shortages=Object.entries(bom).filter(([k,v])=>(s.inventory[k]||0)<v).map(([k,v])=>k+" "+(v-(s.inventory[k]||0)));let unwired=[];for(const n of d.nodes)for(const [p,v] of Object.entries(types[n.type].ports))if(v.direction==="in"&&!d.links.some(e=>e.b===n.id&&e.bp===p))unwired.push(n.type+"."+p);let w=s.worlds[s.active],shape=d.nodes.length===6&&Object.keys(types).every(t=>d.nodes.filter(n=>n.type===t).length===1)&&d.links.length===5&&template.every(([a,ap,b,bp])=>d.links.some(e=>d.nodes.find(n=>n.id===e.a).type===a&&e.ap===ap&&d.nodes.find(n=>n.id===e.b).type===b&&e.bp===bp));let reasons=[];if(!shape)reasons.push("Only the supported irrigation topology is currently simulated");if(unwired.length)reasons.push("Unwired: "+unwired.join(", "));if(!["factory","generator","automation"].every(t=>installed(w,t)))reasons.push("Install local factory, generator and automation");if(!local(s,"factory"))reasons.push("Approach local factory");if(w.engineering.assemblies.length>=4)reasons.push("Assembly limit reached");return {bom,shortages,reasons,ready:!shortages.length&&!reasons.length}}
+function commission(s){let w=s.worlds[s.active],e=w.engineering,p=plan(s);if(!p.ready||!spend(s.inventory,p.bom))return false;e.assemblies.push({id:e.next++,blueprint:clone(e.draft),wear:0,progress:0,cycles:0,enabled:true});return true}
+function diagnosis(w,a){let d=w.industry;if(!["factory","generator","automation"].every(t=>installed(w,t)))return "Missing infrastructure";if(!a.enabled)return "Paused";if(a.wear>=5)return "Repair required (1 salvage)";if(!has(d.stock,{water:2,seed:1}))return "Needs 2 water + 1 seed";if(d.energy<4)return "Needs 4 stored energy";if(total(d.stock)>160)return "Storage full";return "Ready"}
+function step(w){let e=w.engineering,d=w.industry;for(const a of e.assemblies){if(diagnosis(w,a)!=="Ready")continue;a.progress++;if(a.progress>=6){spend(d.stock,{water:2,seed:1});d.stock.berries=(d.stock.berries||0)+3;d.energy-=4;d.energyUsed+=4;a.progress=0;a.cycles++;a.wear++}}}
+function toggle(s,id){if(!local(s,"factory"))return false;let a=s.worlds[s.active].engineering.assemblies.find(a=>a.id===id);if(!a)return false;a.enabled=!a.enabled;return true}
+function repair(s,id){if(!local(s,"factory"))return false;let w=s.worlds[s.active],a=w.engineering.assemblies.find(a=>a.id===id);if(!a||!a.wear||!spend(w.industry.stock,{salvage:1}))return false;a.wear=0;return true}
+const qualityModes={basic:{need:{glass:1},axes:{homogeneity:36,transparency:42,precision:28}},controlled:{need:{glass:1,coal:1},axes:{homogeneity:72,transparency:77,precision:64}},precision:{need:{glass:1,coal:2,salvage:1},axes:{homogeneity:92,transparency:96,precision:89}}};
+const applications={window:{transparency:40},labVessel:{homogeneity:65,precision:55},opticalDemo:{homogeneity:85,transparency:90,precision:85}};
+function quality(s,mode){let w=s.worlds[s.active],e=w.engineering;if(!own(qualityModes,mode)||!local(s,"workshop")||e.batches.length>=64||mode!=="basic"&&!installed(w,"factory")||mode==="precision"&&!s.built.optics)return false;let m=qualityModes[mode];if(!spend(s.inventory,m.need))return false;e.batches.push({id:e.nextBatch++,mode,axes:clone(m.axes),used:false});return true}
+function suitability(batch,application){if(!batch||batch.used||!own(applications,application))return false;return Object.entries(applications[application]).every(([k,v])=>batch.axes[k]>=v)}
+function useBatch(s,id,application){let e=s.worlds[s.active].engineering,b=e.batches.find(b=>b.id===id);if(!local(s,"workshop")||!suitability(b,application))return false;b.used=true;b.application=application;return true}
+function validate(e){if(!e||!integer(e.next,1)||!integer(e.nextBatch,1)||!Array.isArray(e.assemblies)||e.assemblies.length>4||!Array.isArray(e.batches)||e.batches.length>64)throw Error("Invalid engineering state");validateDraft(e.draft);let ids=new Set();for(const a of e.assemblies){if(!a||!integer(a.id,1)||a.id>=e.next||ids.has(a.id)||!integer(a.wear,0,5)||!integer(a.progress,0,5)||!integer(a.cycles)||typeof a.enabled!=="boolean")throw Error("Invalid assembly");validateDraft(a.blueprint);if(a.blueprint.nodes.length!==6||a.blueprint.links.length!==5||!template.every(([t,p,u,q])=>a.blueprint.links.some(l=>a.blueprint.nodes.find(n=>n.id===l.a).type===t&&l.ap===p&&a.blueprint.nodes.find(n=>n.id===l.b).type===u&&l.bp===q)))throw Error("Unsupported installed topology");ids.add(a.id)}ids.clear();for(const b of e.batches){if(!b||!integer(b.id,1)||b.id>=e.nextBatch||ids.has(b.id)||!own(qualityModes,b.mode)||typeof b.used!=="boolean"||JSON.stringify(b.axes)!==JSON.stringify(qualityModes[b.mode].axes)||b.used&&!own(applications,b.application))throw Error("Invalid quality batch");ids.add(b.id)}return e}
+return {types,qualityModes,applications,init,draft,validate,validateDraft,addNode,removeNode,connect,disconnect,example,plan,commission,diagnosis,step,toggle,repair,quality,suitability,useBatch};
+});

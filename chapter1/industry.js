@@ -3,7 +3,7 @@
 "use strict";
 const CAP=160,ENERGY_CAP=48,MAX_JOBS=8,MAX_WEAR=6;
 const definitions={iron:{input:{ironOre:3,coal:1},output:{iron:1,slag:2},duration:4,energy:3},copper:{input:{copperOre:3,coal:1},output:{copper:1,slag:2},duration:4,energy:3},glass:{input:{sand:3,limestone:1,coal:1},output:{glass:3,slag:1},duration:5,energy:4}};
-const items=["ironOre","copperOre","sand","limestone","coal","salvage","iron","copper","glass","slag"];
+const items=["ironOre","copperOre","sand","limestone","coal","salvage","iron","copper","glass","slag","water","seed","berries"];
 const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const integer=(v,min=0,max=1e9)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
 const total=o=>Object.values(o).reduce((a,b)=>a+b,0);
