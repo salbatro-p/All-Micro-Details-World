@@ -5,3 +5,8 @@
 2026-12-01 | DOC-001 | Future developers must read constitution, science bible, visual atlas and world atlas before edits. Preserve previous docs and gameplay; distinguish design specification and shipped functionality.
 
 2026-12-01 | AM-001 | Owner approved mandatory hybrid asset workflow for every update. GitHub source code/canon/metadata, private Drive versioned binaries, optional rclone pull, hash-verified immutable versions. Full-size original references verified in Drive; resolves ART-001 pending transfer. No automatic permission sharing, paid services or destructive sync. See ASSET_MANAGEMENT.md and DEVELOPER_ONBOARDING.md.
+
+2026-12-01 | WORLD-002 | Owner direction: procedural island Overworld, stream/delta persistence, meaningful changes retained, PC/mobile targets, natural hazards only/no human encounters Chapter I. Preserve existing cast for later chapters. Exact bounds/deformation/seed pending.
+2026-12-01 | ASAG-001 | Owner direction: ASAG book, science/material-based civilization and last gateway page. Record eight-tab Quartz exemplar, data-driven renderer, hybrid knowledge recommended (not confirmed separately), age tiers illustrative.
+2026-12-01 | GATE-001 | Gateway intended as sole potential fictional exception, exact mechanism/return rules pending. Independent chapter worlds and shared player state. No magic in other systems.
+2026-12-01 | DOC-002 | Owner requested full recording of two discussions; substantive Arabic record and English specifications, local SVG schematics and HTML mockup; no claim of verbatim chat UI or exact external reference images. Drive unchanged; no runtime work.

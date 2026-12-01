@@ -34,3 +34,6 @@ Download `game/index.html` and open in a WebGL-capable browser. No server or ext
 - [Archived v0.2](archive/Wildhaven_Frontier_Rising_v02.html)
 
 The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitive-mesh playable experiment, NOT final character art or a production open world. The four cast members are fictional; redesign facial likenesses before any public release and use original/licensed assets only. No multiplayer or production engine migration yet.
+
+## Chapter I and ASAG design v0.5 — owner direction
+[Procedural Overworld](docs/design/CHAPTER_I_OVERWORLD.md) · [ASAG system](docs/design/ASAG_SYSTEM.md) · [Quartz exemplar](docs/design/ASAG_QUARTZ.md) · [Arabic discussion record](docs/design/DISCUSSIONS_AR.md) · [Standalone preview](previews/asag-quartz.html). Chapter I is natural survival and science-driven civilization only, no human encounters. All four cast arcs preserved for later chapters. Open design choices and illustrative targets explicitly labeled. Runtime v0.3 unchanged.

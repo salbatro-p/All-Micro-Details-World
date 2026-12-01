@@ -9,3 +9,6 @@ Executed the committed JavaScript in a JS runtime with stubbed DOM, WebGL, canva
 
 ## Asset system v1.0 — 2026-12-01
 Created 12 categories and reference version folder in private Drive. Uploaded five originals + ZIP; re-downloaded all six and compared exact bytes and SHA-256: 6/6 matched. Direct IDs, sizes and checksums are in assets/registry.json. START_HERE index created and listing confirmed. Python 3 local check validated six registry entries; seven offline unit tests passed (registry selection, traversal rejection, duplicate rejection, verified mock pull/reuse, rejected bad download, local change protection, actual registry). rclone not installed in test environment; live rclone/OAuth and collaborator access are not verified. No game code modified; prior mocked game checks remain historical and real-browser G1 remains outstanding. See ASSET_CHANGELOG.md.
+
+## Design v0.5 recording
+Documentation-only change: two discussions consolidated in docs/design, sample quartz data, original SVG schematics and standalone UI mockup. No gameplay changes or measured procedural/mobile performance. External chat image references described, not copied. Existing runtime and Drive registry untouched. Review links, JSON and mockup syntax; actual browser interaction test not claimed unless separately recorded.

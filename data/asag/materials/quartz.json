@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "design_example_not_runtime",
+  "id": "MIN_QUARTZ",
+  "display_index": "MIN-001",
+  "chapter": 1,
+  "name": {
+    "en": "Quartz",
+    "ar": "الكوارتز",
+    "tr": "Kuvars"
+  },
+  "formula": "SiO2",
+  "category": "oxide_mineral",
+  "state": "crystalline_solid",
+  "abundance": "very_common",
+  "molar_mass_g_mol": 60.08,
+  "density_kg_m3": 2650,
+  "hardness_mohs": 7,
+  "crystal_system": "trigonal_alpha_quartz",
+  "luster": "vitreous",
+  "streak": "white",
+  "cleavage": "poor_rare",
+  "fracture": "conchoidal",
+  "electrical": "insulator_ordinary_conditions",
+  "piezoelectric": true,
+  "transparency": "variable",
+  "composition_mass_fraction": {
+    "Si": 0.4674,
+    "O": 0.5326
+  },
+  "discovery": {
+    "required_age": "stone_age",
+    "requires_observation": true
+  },
+  "geology": {
+    "hosts": [
+      "granite",
+      "hydrothermal_veins",
+      "quartz_rich_sand",
+      "crystal_cavities"
+    ],
+    "exact_coordinates_revealed": false
+  },
+  "varieties": [
+    "rock_crystal",
+    "amethyst",
+    "rose_quartz",
+    "smoky_quartz",
+    "citrine",
+    "milky_quartz"
+  ],
+  "application_branches": [
+    "glass",
+    "crystal_resonators",
+    "silicon_industry"
+  ],
+  "hazards": [
+    "respirable_crystalline_silica_dust"
+  ],
+  "source_urls": [
+    "https://www.cambridge.org/core/journals/mineralogical-magazine/article/mineralogy-and-mineral-chemistry-of-quartz-a-review/68D0E3F05734D0E1B25F6A9A267B12EF",
+    "https://keys.lucidcentral.org/keys/v4/key-to-minerals/key/key_to_minerals/Media/Html/minerals/silicate/quartz.htm",
+    "https://www.osha.gov/silica-crystalline/background-info"
+  ],
+  "media": {
+    "schematic": "assets/reference/design/quartz-sheet.svg",
+    "production_asset_id": null
+  },
+  "notes": "Composition not extraction yield; scientific and gameplay review pending. No actual unlock logic."
+}

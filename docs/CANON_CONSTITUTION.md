@@ -18,3 +18,8 @@ Owner direction (2026-12-01): very large explorable world; original painterly ci
 - [ ] Original art passes palette, silhouette, material, animation and in-game screenshot review.
 - [ ] Region is meaningful and performant; saves/migrations tested.
 - [ ] Implementation status and real test evidence updated; no claim of visual or scientific proof from mocked tests.
+
+## Owner-directed Chapter I revision v0.5 (supersedes conflicting earlier chapter ordering)
+10. Chapter I Overworld: very large procedural island world, natural survival and discovery, real scientific materials and progressive civilization via ASAG. No other human characters, companions or humanoid bosses appear here; preserve named cast for Chapter II or later.
+11. Generate and stream on demand; preserve meaningful modifications as durable deltas, pin generator version. Target PC/mobile with measured adaptive quality. Only active chapter loaded; independent world save namespaces and shared player data.
+12. Final ASAG page provides gateway guide at advanced civilization. The gateway alone is the intended potential fictional exception; exact mechanism awaits owner decision and must never justify magic in other systems. Until settled, rule 1 remains for everything else. See [design record](design/CHAPTER_I_OVERWORLD.md) and [ASAG](design/ASAG_SYSTEM.md). Suggested world bounds, deformation, seed policy, return, fidelity and knowledge mode are explicitly open choices.

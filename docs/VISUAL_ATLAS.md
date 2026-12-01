@@ -16,3 +16,8 @@ Original hand-painted cinematic aesthetic: matte brush-like texture, complementa
 | Sultan | ink robe, crimson sash, silver hair, violet/cobalt | optical emitters, projection surfaces and light scattering |
 ## Visual delivery standard
 Each important character needs original front/side/back turnaround, facial expression sheet, material and equipment callouts, motion/attack frames, concept and actual in-game screenshots. Each biome needs panoramic establishing shot, third-person gameplay view, day/night and weather variant, map, landmark kit, vegetation and material board. Every image caption must specify reference vs concept vs actual engine capture and license/provenance. Store local assets using relative paths; never rely on ephemeral chat UI images. Update this atlas when real assets are available. The world-region graph and power flow diagram are original schematic illustrations, not generated environmental artwork.
+
+## Chapter I / ASAG v0.5 visual design
+![Streaming](../assets/reference/design/chunk-streaming.svg)
+![Quartz](../assets/reference/design/quartz-sheet.svg)
+[Overworld briefs](design/CHAPTER_I_OVERWORLD.md) · [Quartz visual details](design/ASAG_QUARTZ.md) · [Standalone interactive mockup](../previews/asag-quartz.html). Local diagrams are original schematics, not photographs or final engine art. Prior chat external search references not copied; their subject briefs retained.

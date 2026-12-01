@@ -13,3 +13,6 @@ v0.3 preserves v0.2 gathering, wildlife, crafting, building, hunger, day/night, 
 
 ## v0.4 design constraints (not runtime implementation)
 [Science bible](SCIENCE_AND_POWERS.md) supersedes literal phase/time/crystal powers; existing v0.3 encounters are legacy abstractions. Future dash must use continuous swept motion, physical barriers replace force fields, optical illusions respect viewing geometry and Titan effects require ground contact. All powers need energy/heat/failure states and accessible counterplay. [World atlas](WORLD_ATLAS.md) sets the very-large-world vision and scale gates.
+
+## v0.5 direction (supersedes old Chapter I encounters and early Riven unlock)
+[Overworld specification](design/CHAPTER_I_OVERWORLD.md), [ASAG system](design/ASAG_SYSTEM.md), [Quartz data/UX exemplar](design/ASAG_QUARTZ.md). Survival → explore → discover raw materials → learn/test → process → build → automate → gateway. No human NPCs in Chapter I; later cast remains. Data-driven material/recipe graph, seasons/geology, deterministic chunks and deltas, chapter-scoped saves. Existing v0.3 code is historical testbed. No runtime changes yet.

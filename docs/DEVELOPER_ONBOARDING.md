@@ -31,3 +31,6 @@ Current state: playable browser prototype v0.3; canon v0.4; asset system v1.0. N
 
 ## 4. Completion report format
 Task / GitHub branch and commit / Drive changes (new IDs and versions or unchanged) / registry entries / tests with environment and results / visual evidence where relevant / canon or scope decisions / blockers / rollback path. Record durable evidence in the repository, not only a chat. The owner may supply just the repo URL to a future agent; the links and process above are the canonical entry point after authorization.
+
+## Required v0.5 design reads
+Before new gameplay work read [Overworld](design/CHAPTER_I_OVERWORLD.md), [ASAG system](design/ASAG_SYSTEM.md), [Quartz exemplar](design/ASAG_QUARTZ.md), [Arabic discussion record](design/DISCUSSIONS_AR.md). [Interactive design preview](../previews/asag-quartz.html) is standalone HTML, not the game. These supersede conflicting earlier Chapter I encounter order; unanswered options remain pending. Current game remains v0.3. No new large binaries or Drive change.

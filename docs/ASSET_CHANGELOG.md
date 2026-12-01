@@ -9,3 +9,6 @@
 - Rollback: revert the GitHub asset-system commit if necessary; keep Drive assets intact, previous references remain in GitHub. No deletion required.
 
 For future changes append date/task ID, actor, affected asset ID@version, Drive IDs/paths, byte/hash verification, GitHub branch/commit or PR, rights, tests and rollback. Preserve history.
+
+## 2026-12-01 — DOC-002
+GitHub documentation/data/example UI and small original SVG design diagrams only; Drive unchanged — no large asset changes. Registry and existing six original reference files remain unchanged. New diagrams are repository-local illustrations, not production runtime assets. Rollback: revert documentation commit; no cloud file deletion needed.
