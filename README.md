@@ -50,3 +50,6 @@ The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitiv
 
 ## Main protagonist — visual reference v1.0
 [Anfa design and original reference images](docs/design/PROTAGONIST_VISUAL.md) · [Visual atlas](docs/VISUAL_ATLAS.md). Originals and supplemental generated concept sheet are verified in private Drive. No runtime model yet.
+
+## Chapter I technical spike (separate runtime)
+[Run and inspect](chapter1/README.md) · [Evidence and remaining gates](docs/CHAPTER_I_IMPLEMENTATION.md). Experimental partial implementation; legacy v0.3 unchanged. All 39 production gates remain uncertified.

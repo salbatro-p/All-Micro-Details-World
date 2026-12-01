@@ -27,3 +27,6 @@ Reorganized small repository SVG diagrams and direct original-reference navigati
 
 ## 2026-12-02 — protagonist concept registration v1.0
 Added REF_ANFA_FRONT, REF_ANFA_REAR, REF_ANFA_DESIGN_SHEET @v1.0. Private Drive folder 03 - Concept Art/Protagonist/v1.0; all 3 fresh readback hashes/lengths match source exactly; no prior asset removed or replaced. Native WebP/WebP/PNG; generated derivative separate from originals. Registry and visual/narrative/artist docs updated. Private reference only, runtime disallowed; rights and 3D production pending. Rollback: revert registry/docs with review; retain Drive originals.
+
+## 2026-12-02 — Chapter I technical spike
+Code/docs only, no new large assets, Drive and registry unchanged. Original private concept references not shipped. Rollback via Git revert.

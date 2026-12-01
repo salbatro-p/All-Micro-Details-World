@@ -22,3 +22,6 @@ Before broad asset production or multi-island scale, prove the 15 pending World 
 
 ## ASAG v0.8 acceptance gate
 [Approved ASAG](design/ASAG_HYBRID_APPROVED.md): 16 additional pending acceptance cases (39 listed across World Core, PMWS and ASAG; overlap allowed). Recommended sequence: 10–20-entry content/knowledge prototype with Quartz, motor and ideal Ohm/greenhouse fixtures; foundational evidence and graph checks; modular assembly, quality/failure/retest and PMWS ledger integration; nature-only vertical slice 50–100 entries; alpha 300–600; full Chapter I 1000+ as planning estimates, not committed counts. Prove real mobile/PC UI, content loading and persistence before scale. No engine selected, no runtime work.
+
+## Chapter I implementation status
+[Technical spike evidence and blockers](CHAPTER_I_IMPLEMENTATION.md). Separate from v0.3, 60 core checks passed in isolated JS, no production gate certified. Engine selection and actual device tests pending.

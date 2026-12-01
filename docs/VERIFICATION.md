@@ -27,3 +27,6 @@ Six owner choices recorded. 16 ASAG acceptance cases added to 23 existing World 
 
 ## Protagonist references v1.0 (2026-12-02)
 Uploaded two owner images and one generated concept sheet to private Drive and independently downloaded all three. Exact byte comparison and SHA-256: 3/3 matched, sizes 44,418 / 42,812 / 2,088,830 bytes. Image dimensions 1147×1536 / 1024×1536 / 1448×1086. No 3D or game tests, no public rights clearance. Existing runtime and World Core/PMWS/ASAG policies unchanged. See registry and protagonist visual brief.
+
+## Chapter I core spike (2026-12-02)
+60 isolated JavaScript core assertions passed; UI syntax checked. [Scope and limitations](CHAPTER_I_IMPLEMENTATION.md). No actual browser/device test; no full Chapter I claim, production gates remain pending. Drive unchanged.
