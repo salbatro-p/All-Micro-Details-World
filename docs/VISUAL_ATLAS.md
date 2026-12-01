@@ -22,7 +22,9 @@ Each important character needs original front/side/back turnaround, facial expre
 ![Quartz](../assets/reference/design/quartz-sheet.svg)
 [Overworld briefs](design/CHAPTER_I_OVERWORLD.md) · [Quartz visual details](design/ASAG_QUARTZ.md) · [Standalone interactive mockup](../previews/asag-quartz.html). Local diagrams are original schematics, not photographs or final engine art. Prior chat external search references not copied; their subject briefs retained.
 
-## v0.6 World Core schematics
-![Independent clocks](../assets/reference/design/world-clocks.svg)
+## v0.7 World Core schematics
+![PMWS shared clock](../assets/reference/design/world-clocks.svg)
 ![Critical element protection](../assets/reference/design/protected-story-elements.svg)
 [Approved specification](design/WORLD_CORE_APPROVED.md). Original documentation diagrams, not screenshots or final art. No large Drive assets.
+
+[PMWS interactive preview](../previews/pmws.html) — updated clock and factory calculator, not runtime.

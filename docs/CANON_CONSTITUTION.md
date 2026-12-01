@@ -21,12 +21,12 @@ Owner direction (2026-12-01): very large explorable world; original painterly ci
 
 ## Owner-directed Chapter I revision v0.5 (supersedes conflicting earlier chapter ordering)
 10. Chapter I Overworld: very large procedural island world, natural survival and discovery, real scientific materials and progressive civilization via ASAG. No other human characters, companions or humanoid bosses appear here; preserve named cast for Chapter II or later.
-11. Generate and stream on demand; preserve meaningful modifications as durable deltas, pin generator version. Target PC/mobile with measured adaptive quality. Only active chapter loaded; independent world save namespaces and shared player data.
+11. Generate and stream on demand; preserve meaningful modifications as durable deltas, pin generator version. Target PC/mobile with measured adaptive quality. Only active chapter loaded in full detail; others progress compactly under PMWS; independent world save namespaces and shared player data.
 12. Final ASAG page provides gateway guide at advanced civilization. The gateway alone is the intended potential fictional exception; exact mechanism awaits owner decision and must never justify magic in other systems. Until settled, rule 1 remains for everything else. See [design record](design/CHAPTER_I_OVERWORLD.md) and [ASAG](design/ASAG_SYSTEM.md). World bounds, deformation, seed policy, return and fidelity were subsequently approved in v0.6; ASAG knowledge mode remains separate.
 
-## Owner-approved World Core v0.6
+## Owner-approved World Core v0.7
 13. [Nine-decision contract](design/WORLD_CORE_APPROVED.md) is binding: near-unbounded hybrid procedural islands and curated sites, free smooth volumetric edits, different new seeds with essential resource and story solvability guarantees.
 14. Gateway nature remains mysterious until later chapters; return to prior worlds preserves civilization. No explanation by arbitrary magic or false scientific claim. Gateway implementation and lore details remain unresolved.
 15. Real science with compression of long processes; ASAG separates scientific facts and game values. No conservation or prerequisite violations.
-16. Every inactive world is fully suspended and application closure freezes all simulation. Only the active world's own clock advances during play; no wall-clock or cross-world catch-up. This is gameplay scheduling, not diegetic stopped time.
+16. [PMWS](design/PMWS.md) replaces inactive-world freeze: all unlocked worlds advance on shared gameplay time, detailed simulation only near player, compact resource-limited simulation elsewhere. Application closure freezes all time; no wall-clock catch-up. No diegetic time manipulation.
 17. Story sites editable except narrowly protected completion-critical elements and minimum necessary access/support. No destructive bypass or irrecoverable story soft-lock; provide understandable feedback. See World Core acceptance tests. All prior conflicting proposals superseded.

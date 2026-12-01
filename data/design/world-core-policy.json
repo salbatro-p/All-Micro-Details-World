@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "design_version": "0.6",
+  "schema_version": 2,
+  "design_version": "0.7",
   "status": "owner_approved_specification_not_runtime",
   "decisions": {
     "WC_01": "near_unbounded_hybrid_procedural_archipelago",
@@ -9,20 +9,23 @@
     "WC_04": "gateway_nature_unresolved_until_later_chapters",
     "WC_05": "return_with_persistent_civilization",
     "WC_06": "real_science_compressed_long_processes",
-    "WC_07": "inactive_world_all_simulation_frozen",
+    "WC_07": "all_unlocked_worlds_progress_shared_gameplay_clock_compact_simulation",
     "WC_08": "editable_story_sites_minimal_critical_element_protection",
     "WC_09": "application_closed_all_time_frozen"
   },
   "invariants": {
-    "max_advancing_worlds": 1,
     "offline_catchup": false,
-    "inactive_world_catchup": false,
-    "active_world_unloaded_chunks_may_use_world_clock_only": true,
+    "inactive_world_catchup": true,
     "wall_clock_gameplay": false,
     "chapter_one_other_human_characters": false,
     "save_generator_version": true,
     "critical_story_protection": true,
-    "science_reality_separate_from_gameplay": true
+    "science_reality_separate_from_gameplay": true,
+    "max_detailed_resident_worlds": 1,
+    "shared_global_gameplay_clock": true,
+    "inactive_world_catchup_basis": "earned_gameplay_ticks_only",
+    "inactive_world_full_render_or_physics": false,
+    "resource_limited_reconciliation": true
   },
   "pending": [
     "engine",
@@ -33,6 +36,9 @@
     "gateway_transfer_rules",
     "asag_knowledge_mode",
     "process_durations",
-    "hardware_matrix"
+    "hardware_matrix",
+    "locked_world_initialization",
+    "pause_loading_policy",
+    "reconciliation_budget"
   ]
 }

@@ -15,3 +15,6 @@ Documentation-only change: two discussions consolidated in docs/design, sample q
 
 ## v0.6 approval record
 Documentation-only: nine owner choices reconciled in canon, world design, onboarding, narrative, roadmap and policy JSON. No game runtime changes or actual engine/device tests. New 15-item World Core acceptance plan pending. Drive unchanged, registry unchanged; small local SVG schematics only. Verify commit, local links, JSON and preview script syntax on readback; no live browser rendering claimed.
+
+## v0.7 PMWS revision
+WC-07 changed by owner; all other decisions retained. Prior freeze tests superseded by revised World Core and eight PMWS acceptance cases, all pending runtime implementation. No game runtime or Drive registry changes. Standalone preview is illustrative; verify syntax, policy and links, not actual rendering or simulation performance.

@@ -15,3 +15,6 @@ GitHub documentation/data/example UI and small original SVG design diagrams only
 
 ## 2026-12-01 — WC-001 / approved World Core v0.6
 Documentation, policy JSON and two small original local SVG schematics only. Drive unchanged — no asset changes; registry unchanged. No new large binary assets; no permission changes. Rollback by reverting this GitHub commit (requires owner review for canon). No cloud deletions.
+
+## 2026-12-01 — PMWS-001 / v0.7
+Documentation/policy/standalone preview and replacement small SVG only. Drive unchanged — no large asset changes; registry unchanged. Existing original assets preserved. Revert commit only with owner review of canon; no cloud deletion.
