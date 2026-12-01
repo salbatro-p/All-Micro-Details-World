@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "storage": {
+    "provider": "google_drive",
+    "root_folder_id": "1aeASkM2kRZ7rgRZxYmRD-QBYoPH6cp8j",
+    "root_url": "https://drive.google.com/drive/folders/1aeASkM2kRZ7rgRZxYmRD-QBYoPH6cp8j",
+    "remote_alias": "wildhaven",
+    "cache_path": "assets/external",
+    "access": "private; explicit permission required"
+  },
+  "assets": [
+    {
+      "asset_id": "REF_WHITE_MECHANIST",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference"
+      ],
+      "drive_file_id": "1JU7CCA2zXYzLYMqjz2hagQloaZhxLPfe",
+      "drive_url": "https://drive.google.com/file/d/1JU7CCA2zXYzLYMqjz2hagQloaZhxLPfe/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Character References/v1.0/white-mechanist.jpg",
+      "local_path": "03 - Concept Art/Character References/v1.0/white-mechanist.jpg",
+      "size_bytes": 110400,
+      "sha256": "68452633711d655cd2ca9e34ab94963d4e40d8fd32d5d03686d0b929559078c3",
+      "source": "owner-supplied portrait",
+      "rights": "private reference only; public use not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes"
+    },
+    {
+      "asset_id": "REF_STAR_SULTAN",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference"
+      ],
+      "drive_file_id": "18KihWbz-_XPN8t1YUAfpBZgIVECT_B3F",
+      "drive_url": "https://drive.google.com/file/d/18KihWbz-_XPN8t1YUAfpBZgIVECT_B3F/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Character References/v1.0/star-sultan.jpg",
+      "local_path": "03 - Concept Art/Character References/v1.0/star-sultan.jpg",
+      "size_bytes": 98712,
+      "sha256": "a5d9576790b141bf864ab166d28339c5828c8b974b37d6fbcc1532d703bdde7b",
+      "source": "owner-supplied portrait",
+      "rights": "private reference only; public use not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes"
+    },
+    {
+      "asset_id": "REF_RIVEN_SHADE",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference"
+      ],
+      "drive_file_id": "1K5dn8xWGKj2ag5BZbNtZKsF_ureJj99Y",
+      "drive_url": "https://drive.google.com/file/d/1K5dn8xWGKj2ag5BZbNtZKsF_ureJj99Y/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Character References/v1.0/riven-shade.jpg",
+      "local_path": "03 - Concept Art/Character References/v1.0/riven-shade.jpg",
+      "size_bytes": 122716,
+      "sha256": "cb71a7297a9afdd27c7dcb360f51950b3d588d13ad760944ff55d62655af3c8e",
+      "source": "owner-supplied portrait",
+      "rights": "private reference only; public use not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes"
+    },
+    {
+      "asset_id": "REF_TITAN_FORGE",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference"
+      ],
+      "drive_file_id": "1BSiAGb93-yVvYYDA2FB1b0WHIUC5N_JV",
+      "drive_url": "https://drive.google.com/file/d/1BSiAGb93-yVvYYDA2FB1b0WHIUC5N_JV/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Character References/v1.0/titan-forge.jpg",
+      "local_path": "03 - Concept Art/Character References/v1.0/titan-forge.jpg",
+      "size_bytes": 106544,
+      "sha256": "c44223f9abc08cd9902fff392c92009085730f24c2555f58cee5e64d1722c47c",
+      "source": "owner-supplied portrait",
+      "rights": "private reference only; public use not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes"
+    },
+    {
+      "asset_id": "REF_CAST_ENSEMBLE",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference"
+      ],
+      "drive_file_id": "16Glp_RaWVRyUfUxQFmysyqrwd1j7pTio",
+      "drive_url": "https://drive.google.com/file/d/16Glp_RaWVRyUfUxQFmysyqrwd1j7pTio/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Character References/v1.0/ensemble.png",
+      "local_path": "03 - Concept Art/Character References/v1.0/ensemble.png",
+      "size_bytes": 2900507,
+      "sha256": "c36dcaca533bb6557944076aca7810e4f6a056a1d961ac5886497e8396686af8",
+      "source": "AI-generated reference poster",
+      "rights": "private reference only; public use not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes"
+    },
+    {
+      "asset_id": "REF_ORIGINALS_ZIP",
+      "version": "v1.0",
+      "category": "archive",
+      "tags": [
+        "reference"
+      ],
+      "drive_file_id": "1d5Q5_IlFK5oOA9Cs3GOEv2fqFconE0IY",
+      "drive_url": "https://drive.google.com/file/d/1d5Q5_IlFK5oOA9Cs3GOEv2fqFconE0IY/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Character References/v1.0/Wildhaven_Original_Art_References.zip",
+      "local_path": "03 - Concept Art/Character References/v1.0/Wildhaven_Original_Art_References.zip",
+      "size_bytes": 3317472,
+      "sha256": "fa02d3bf9ae168d73f67d5986d9130c9b549a2d5846d28027c78f946d1482665",
+      "source": "archive of the five references",
+      "rights": "private reference only; public use not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes"
+    }
+  ]
+}

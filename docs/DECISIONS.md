@@ -3,3 +3,5 @@
 2026-12-01 | ART-001 | Owner requirement: Arcane-like color and painterly direction. Use original visual identity and persistent local reference images. Thumbnails uploaded; originals pending transfer. Public fictional face redesign mandatory.
 2026-12-01 | WORLD-001 | Owner requirement: very large explorable world. Planning envelope 100–400 km² proposed by assistant, not confirmed final target; scale only after measurable vertical-slice gates.
 2026-12-01 | DOC-001 | Future developers must read constitution, science bible, visual atlas and world atlas before edits. Preserve previous docs and gameplay; distinguish design specification and shipped functionality.
+
+2026-12-01 | AM-001 | Owner approved mandatory hybrid asset workflow for every update. GitHub source code/canon/metadata, private Drive versioned binaries, optional rclone pull, hash-verified immutable versions. Full-size original references verified in Drive; resolves ART-001 pending transfer. No automatic permission sharing, paid services or destructive sync. See ASSET_MANAGEMENT.md and DEVELOPER_ONBOARDING.md.

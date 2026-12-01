@@ -10,4 +10,4 @@ Current shader update: cooler shadows, warmer highlights, procedural surface var
 ## Illustrated canon update
 ![Color language](../assets/reference/palette.svg)
 ![Private cast thumbnails](../assets/reference/cast-reference.webp)
-See [Visual atlas](VISUAL_ATLAS.md) for character shapes and asset requirements. The owner requires consistent Arcane-inspired painterly color and lighting across all world regions. Retain original assets, readable cues and equipment design consistent with [science bible](SCIENCE_AND_POWERS.md). Full-size reference originals still pending upload; thumbnails are not model sheets.
+See [Visual atlas](VISUAL_ATLAS.md) for character shapes and asset requirements. The owner requires consistent Arcane-inspired painterly color and lighting across all world regions. Retain original assets, readable cues and equipment design consistent with [science bible](SCIENCE_AND_POWERS.md). Full-size originals are now byte-verified in private Drive; use the [asset registry](../assets/registry.json) and [asset policy](ASSET_MANAGEMENT.md). Thumbnails and full-size references are not model sheets.

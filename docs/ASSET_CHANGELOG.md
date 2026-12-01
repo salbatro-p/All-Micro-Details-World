@@ -1,0 +1,11 @@
+# Asset transaction log
+
+## 2026-12-01 — AM-001 / Central Asset Management v1.0
+- Owner approved hybrid GitHub/Drive/free-first architecture and mandatory two-system workflow for future updates.
+- Created private project library in Primary account; 12 category folders; Character References/v1.0; reverse START_HERE index.
+- Uploaded six exact original files: four portraits, ensemble PNG, ZIP. Downloaded all six from Drive and compared SHA-256 and bytes with original local files; 6/6 matched. 6,656,351 bytes in these six files (including redundant ZIP); registry records exact per-file count and hashes. No public sharing or collaborator permissions changed.
+- GitHub: add registry, Python pull/verify tool, unit tests, developer onboarding, asset policy, change log, ignore rules, and link/update previous docs. No gameplay code or canon mechanisms changed. Runtime v0.3 and visual/science canon v0.4 remain distinct.
+- Offline test suite 7/7 passed using simulated rclone subprocess. Actual Drive transfers were via connected file tools, not rclone; OAuth/rclone end-to-end is not yet tested. Local verified copies use SHA-256.
+- Rollback: revert the GitHub asset-system commit if necessary; keep Drive assets intact, previous references remain in GitHub. No deletion required.
+
+For future changes append date/task ID, actor, affected asset ID@version, Drive IDs/paths, byte/hash verification, GitHub branch/commit or PR, rights, tests and rollback. Preserve history.

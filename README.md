@@ -3,6 +3,14 @@
 
 An original single-player third-person survival RPG. A former athlete survives a ten-year pandemic alone in his father's underground library, then emerges to rebuild a world reclaimed by nature. The goal is a vast systemic world, readable third-person exploration and a hand-painted cinematic aesthetic, not a clone of any existing game.
 
+## START HERE — developer / AI agent
+- [Complete onboarding](docs/DEVELOPER_ONBOARDING.md) — mandatory first read, permissions, setup, both-system update procedure.
+- [Developer contract](AGENTS.md) — binding rules for every update.
+- [Private Google Drive asset library](https://drive.google.com/drive/folders/1aeASkM2kRZ7rgRZxYmRD-QBYoPH6cp8j) — original and large assets; separate permission required.
+- [Asset management v1.0](docs/ASSET_MANAGEMENT.md) · [Asset registry](assets/registry.json) · [Asset transaction log](docs/ASSET_CHANGELOG.md).
+
+Both systems are linked, not publicly shared or automatically synchronized. Current: 6 verified original files in Drive, preview images in GitHub; playable game v0.3, canon v0.4. See onboarding for selective downloads and safe updates.
+
 ## Run
 Download `game/index.html` and open in a WebGL-capable browser. No server or external dependencies for this prototype. WASD / touch joystick, drag to orbit, Shift sprint, Space jump, E gather/interact, F defend, C craft, B campfire, R berries, V camera, Q dash after Riven. Browser-local save; existing v0.2 save key retained for migration. Reset is explicit.
 
