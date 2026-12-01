@@ -1,0 +1,18 @@
+# Illustrated visual atlas
+## Character references — private concept only
+![Four supplied character reference thumbnails, left to right Mechanist, Sultan, Riven, Titan](../assets/reference/cast-reference.webp)
+
+![Generated ensemble poster thumbnail](../assets/reference/ensemble-reference.webp)
+
+These are compressed thumbnails of the actual four owner-supplied portraits and the generated ensemble from the conversation, not final models. Cast contact sheet 192×96, ensemble 96×128. Full-resolution files have not been transferred into GitHub by this connector; the owner has a separate archive with exact originals. Do not mistake previews for production references. Place originals at the paths in [manifest](../assets/reference/README.md) and replace these previews with high-resolution licensed assets when available. Redesign fictional faces before public use; no real-person identity or permission implied.
+## Permanent palette and composition
+![Color board](../assets/reference/palette.svg)
+Original hand-painted cinematic aesthetic: matte brush-like texture, complementary warm/cool light, saturated accents against controlled dark neutrals, facial expressiveness and silhouettes. Arcane is the aesthetic reference, not an asset library; Palworld is a camera/readability reference, not a map or interface to copy.
+| Character | Visual signature | Physical explanation |
+|---|---|---|
+| Riven | dark jacket, scarf, goggles, teal/amber streak | mobility rig, changing optical textile, motion cue |
+| Titan | pale work shirt, violet accents, articulated frame | load path, stress indicators, localized dust |
+| Mechanist | white/ivory, brass rings, teal accents | clock-synchronized machinery and physical shields |
+| Sultan | ink robe, crimson sash, silver hair, violet/cobalt | optical emitters, projection surfaces and light scattering |
+## Visual delivery standard
+Each important character needs original front/side/back turnaround, facial expression sheet, material and equipment callouts, motion/attack frames, concept and actual in-game screenshots. Each biome needs panoramic establishing shot, third-person gameplay view, day/night and weather variant, map, landmark kit, vegetation and material board. Every image caption must specify reference vs concept vs actual engine capture and license/provenance. Store local assets using relative paths; never rely on ephemeral chat UI images. Update this atlas when real assets are available. The world-region graph and power flow diagram are original schematic illustrations, not generated environmental artwork.

@@ -1,0 +1,5 @@
+# Decision log
+2026-12-01 | SCI-001 | Owner requirement: plausible future science, no arbitrary magic. Adopt binding canon and evidence labels; retcon phase movement, time fields and crystal energy into physical mobility, synchronized machinery and powered load-bearing exoskeleton. Existing game remains v0.3 legacy abstraction until implementation/test gate. 
+2026-12-01 | ART-001 | Owner requirement: Arcane-like color and painterly direction. Use original visual identity and persistent local reference images. Thumbnails uploaded; originals pending transfer. Public fictional face redesign mandatory.
+2026-12-01 | WORLD-001 | Owner requirement: very large explorable world. Planning envelope 100–400 km² proposed by assistant, not confirmed final target; scale only after measurable vertical-slice gates.
+2026-12-01 | DOC-001 | Future developers must read constitution, science bible, visual atlas and world atlas before edits. Preserve previous docs and gameplay; distinguish design specification and shipped functionality.

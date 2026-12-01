@@ -1,0 +1,5 @@
+# Private art reference inventory
+- cast-reference.webp — actual owner image contact sheet, 192×96, reduced quality. Left to right: White Mechanist (1000090118.jpg), Star Sultan (1000090113.jpg), Riven Shade (1000090103.jpg), Titan Forge (1000090102.jpg).
+- ensemble-reference.webp — thumbnail of generated wildhaven_allies_and_foes.png, 96×128.
+- palette.svg, world-regions.svg, power-pipeline.svg — original schematic illustrations for project docs.
+- Full-size original files not uploaded here yet: originals/white-mechanist.jpg, originals/star-sultan.jpg, originals/riven-shade.jpg, originals/titan-forge.jpg, originals/ensemble.png. Separate exact-byte ZIP supplied in chat; extract in repository root and commit. Do not claim originals present until verified. Source images are user-supplied, rights unknown; private reference only. Ensemble generated in earlier chat, reference only; contains likeness-inspired designs. Public release requires original fictional designs and clearance. No production rigs/textures supplied.

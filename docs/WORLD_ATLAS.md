@@ -1,0 +1,20 @@
+# World atlas — expansive open world target
+![Conceptual region graph, not a geographic map](../assets/reference/world-regions.svg)
+The owner requires a very large explorable world. Proposed long-term planning envelope: 100–400 km² of meaningful explorable terrain across connected regions, subject to measured content density, budget, streaming and playtests; not promised or implemented. Begin with 200 m art slice, then 1 km² traversal/streaming pilot, then 10–25 km² regional alpha, then expand in gated increments. Distances, area and counts are proposals, not claims of current content. Preserve the joy of discovery rather than empty land.
+## Region identities
+| Region | Palette / landmarks | Ecology and gameplay |
+|---|---|---|
+| Green Valley | moss/amber; hatch, library, lake | first camp, deer, wolves, water and weather |
+| Lantern Ruins | teal/amber; viaduct, tunnels, relay | Riven, navigation, cover and rescue |
+| Broken Quarry | slate/violet; terraces, rails, mineral seams | Titan, material science, rockfall, repair |
+| Clockwork City | ink/ivory/brass; power hubs and bridges | Mechanist, automation, citizens, resource networks |
+| False Sky Observatory | cobalt/violet/crimson; dome, mirrors | Sultan, optics, perception and memories |
+| Coast & delta | turquoise/copper; drowned port, estuary | tides, wetlands, water transport, birds |
+| Highland & snow | cold blue/ivory; passes, hydro stations | temperature, altitude, traversal, regional predators |
+| Savanna & drylands | ochre/teal; grassland, reservoirs | water scarcity, seasonal migration, region-specific predators |
+| Dense forest | emerald/indigo; canopy and research station | ecology, shelter, biodiversity, navigation |
+| Reclaimed metropolis | moss/steel/gold; transit, rooftops | late reconstruction, settlements and logistics |
+## World systems and streaming
+Persistent stable region/chunk IDs; layered terrain, navigation and object streaming; world-origin precision strategy; deterministic seed with authored landmarks and authored quest triggers; distant wildlife approximation; finite resource networks and regional climate, season and water cycles; no arbitrary mixing of species. Regions connect by roads, trails, rivers and transit routes. No large invisible walls except explicit safety boundaries. Discovery through horizon silhouettes, local clues, sound, maps and paths. 
+## Expansion gates
+200 m: target art, one predator, one NPC, meaningful camp loop. 1 km²: streaming without visible stalls/holes, saved state continuity, camera/collision, landmark navigation and real device profiling. Regional alpha: multiple biomes with distinct ecology, quest and hazards, traversal time/density measured by playtest. Further increments: verify memory/frame-time p95, loading, save size, pathing, repeatable generation, no orphan quests; measure meaningful encounters per traversal interval rather than filling map with repetitive markers. Track actual playable km² separately from planned area. No scale expansion before the previous quality gate passes.

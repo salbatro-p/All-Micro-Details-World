@@ -6,6 +6,15 @@ An original single-player third-person survival RPG. A former athlete survives a
 ## Run
 Download `game/index.html` and open in a WebGL-capable browser. No server or external dependencies for this prototype. WASD / touch joystick, drag to orbit, Shift sprint, Space jump, E gather/interact, F defend, C craft, B campfire, R berries, V camera, Q dash after Riven. Browser-local save; existing v0.2 save key retained for migration. Reset is explicit.
 
+## Visual and scientific canon (v0.4 design update; game remains v0.3)
+![Cast reference thumbnails](assets/reference/cast-reference.webp)
+
+- [Binding creative constitution](docs/CANON_CONSTITUTION.md)
+- [Scientific powers bible](docs/SCIENCE_AND_POWERS.md)
+- [Illustrated visual atlas](docs/VISUAL_ATLAS.md)
+- [Expansive world atlas](docs/WORLD_ATLAS.md)
+- [Decision log](docs/DECISIONS.md)
+
 ## Source of truth
 - [Narrative bible](docs/NARRATIVE.md) — full premise, cast, arcs and endings (spoilers).
 - [Game design](docs/GAME_DESIGN.md) — mechanics, progression and systemic world.
