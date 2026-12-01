@@ -21,3 +21,6 @@ Documentation/policy/standalone preview and replacement small SVG only. Drive un
 
 ## 2026-12-01 — ASAG-002 / v0.8
 Small GitHub documentation, policy/fixtures, local SVG schematics and HTML preview only. Drive unchanged — no large asset changes; registry unchanged. Existing six original references preserved. No permission changes or paid services. Rollback by reverting reviewed design commit; no cloud deletion.
+
+## 2026-12-01 — documentation QA v0.8.1
+Reorganized small repository SVG diagrams and direct original-reference navigation. Original Drive files, registry and permissions unchanged; no new large binaries. Historical image previews retained, clearly marked as too small for detail. Rollback by reverting documentation commit.

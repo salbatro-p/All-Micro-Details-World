@@ -4,7 +4,17 @@
 
 ![Generated ensemble poster thumbnail](../assets/reference/ensemble-reference.webp)
 
-These are compressed thumbnails of the four owner-supplied portraits and the generated ensemble, not final models. The full-size original portraits, ensemble PNG and ZIP are now stored and byte-verified in the [private Drive reference folder](https://drive.google.com/drive/folders/1pFO4ZZpPE0JW657E7zRmsBOPgUsluZp6). Get individual links, hashes and immutable versions from the [asset registry](../assets/registry.json) and follow [asset management](ASSET_MANAGEMENT.md). Keep full-size binaries out of GitHub; do not mistake previews or original references for production assets. Redesign fictional faces before public use; no real-person identity or permission implied.
+These extremely small previews (192×96 and 96×128) are navigation aids only, not suitable for detail review. Open the original links below.
+
+| Original private reference | Resolution | Link |
+|---|---:|---|
+| White Mechanist | 768×1536 | [Original](https://drive.google.com/file/d/1JU7CCA2zXYzLYMqjz2hagQloaZhxLPfe/view?usp=drivesdk) |
+| Star Sultan | 768×1536 | [Original](https://drive.google.com/file/d/18KihWbz-_XPN8t1YUAfpBZgIVECT_B3F/view?usp=drivesdk) |
+| Riven Shade | 768×1536 | [Original](https://drive.google.com/file/d/1K5dn8xWGKj2ag5BZbNtZKsF_ureJj99Y/view?usp=drivesdk) |
+| Titan Forge | 768×1536 | [Original](https://drive.google.com/file/d/1BSiAGb93-yVvYYDA2FB1b0WHIUC5N_JV/view?usp=drivesdk) |
+| Ensemble poster | 1086×1448 | [Original](https://drive.google.com/file/d/16Glp_RaWVRyUfUxQFmysyqrwd1j7pTio/view?usp=drivesdk) |
+
+The original references contain stylized likenesses and some reference branding/text. Private only; no public production clearance. These are compressed thumbnails of the four owner-supplied portraits and the generated ensemble, not final models. The full-size original portraits, ensemble PNG and ZIP are now stored and byte-verified in the [private Drive reference folder](https://drive.google.com/drive/folders/1pFO4ZZpPE0JW657E7zRmsBOPgUsluZp6). Get individual links, hashes and immutable versions from the [asset registry](../assets/registry.json) and follow [asset management](ASSET_MANAGEMENT.md). Keep full-size binaries out of GitHub; do not mistake previews or original references for production assets. Redesign fictional faces before public use; no real-person identity or permission implied.
 ## Permanent palette and composition
 ![Color board](../assets/reference/palette.svg)
 Original hand-painted cinematic aesthetic: matte brush-like texture, complementary warm/cool light, saturated accents against controlled dark neutrals, facial expressiveness and silhouettes. Arcane is the aesthetic reference, not an asset library; Palworld is a camera/readability reference, not a map or interface to copy.
@@ -33,3 +43,8 @@ Each important character needs original front/side/back turnaround, facial expre
 ![Knowledge states](../assets/reference/design/asag-knowledge.svg)
 ![Engineering dependencies](../assets/reference/design/asag-engineering.svg)
 [Interactive preview](../previews/asag-hybrid.html) and [art briefs](design/ASAG_HYBRID_APPROVED.md): book/index, motor depths, five labs, Ohm circuit, greenhouse BOM, quality comparison and diagnosis. Original small schematics, not screenshots or final 3D models. External reference imagery described, not copied. Production assets require registry/rights/Drive workflow.
+
+## Current Chapter I composition
+![Procedural archipelago](../assets/reference/design/overworld-archipelago.svg)
+![PMWS transition](../assets/reference/design/chapter-gateway.svg)
+Older region network is historical; no named cast in Chapter I. All diagrams are scalable schematic design aids, not engine captures. See [quality audit](DESIGN_QA.md).

@@ -63,3 +63,6 @@ See [data/asag/materials/quartz.json](../../data/asag/materials/quartz.json). Pr
 
 ## v0.8 Hybrid application
 [Approved Hybrid](ASAG_HYBRID_APPROVED.md) governs this exemplar. Index visible from start, progressive detail and applications. Maintain separate knowledge/evidence for identification, glass processing, piezoelectricity and silicon applications. Foundational experiments required only once per reviewed gate, automate compatible tasks after mastery. Quality and diagnostics application-specific. Existing Quartz values and preview preserved; exact unlock predicates and grade thresholds pending.
+
+## QA source check v0.8.1
+Quartz review and phase/density distinction rechecked: https://www.cambridge.org/core/journals/mineralogical-magazine/article/mineralogy-and-mineral-chemistry-of-quartz-a-review/68D0E3F05734D0E1B25F6A9A267B12EF ; review of properties and applications: https://www.sciencedirect.com/science/article/pii/S0892687522002102 ; silica dust hazard: https://www.osha.gov/silica-crystalline/background-info . Ordinary alpha-quartz: trigonal, ~2.65 g/cm³, Mohs 7, SiO₂; composition percentages rounded. No claim of full scientific validation of all future inventions. The branch diagram now explicitly distinguishes independent applications.

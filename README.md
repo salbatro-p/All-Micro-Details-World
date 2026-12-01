@@ -4,21 +4,25 @@
 An original single-player third-person survival RPG. A former athlete survives a ten-year pandemic alone in his father's underground library, then emerges to rebuild a world reclaimed by nature. The goal is a vast systemic world, readable third-person exploration and a hand-painted cinematic aesthetic, not a clone of any existing game.
 
 ## START HERE — developer / AI agent
+- [Current design index and precedence](docs/DESIGN_INDEX.md) — authoritative v0.8 decisions, historical vs current rules. [Clarity audit](docs/DESIGN_QA.md).
 - [Complete onboarding](docs/DEVELOPER_ONBOARDING.md) — mandatory first read, permissions, setup, both-system update procedure.
 - [Developer contract](AGENTS.md) — binding rules for every update.
 - [Private Google Drive asset library](https://drive.google.com/drive/folders/1aeASkM2kRZ7rgRZxYmRD-QBYoPH6cp8j) — original and large assets; separate permission required.
 - [Asset management v1.0](docs/ASSET_MANAGEMENT.md) · [Asset registry](assets/registry.json) · [Asset transaction log](docs/ASSET_CHANGELOG.md).
 
-Both systems are linked, not publicly shared or automatically synchronized. Current: 6 verified original files in Drive, preview images in GitHub; playable game v0.3, canon v0.4. See onboarding for selective downloads and safe updates.
+Both systems are linked, not publicly shared or automatically synchronized. Current: 6 verified original files in Drive, preview images in GitHub; playable experimental game v0.3; current approved design v0.8 (visual/science foundation v0.4). See onboarding for selective downloads and safe updates.
 
 ## Owner-approved Chapter I World Core v0.7
 [Binding nine-decision specification](docs/design/WORLD_CORE_APPROVED.md) · [Arabic approval](docs/design/WORLD_CORE_APPROVED_AR.md) · [Machine-readable policy](data/design/world-core-policy.json). This supersedes conflicting v0.5 proposals; runtime remains v0.3. WC-07 revised to [PMWS](docs/design/PMWS.md): all unlocked worlds progress during gameplay; one detailed world; closure freezes all time. [Interactive preview](previews/pmws.html). Other eight choices unchanged; engineering parameters pending.
 
-## Run
+## Run the legacy prototype (not the approved Chapter I)
+The legacy demo contains early encounters and power abstractions that are not part of production Chapter I. Do not use them as current canon.
 Download `game/index.html` and open in a WebGL-capable browser. No server or external dependencies for this prototype. WASD / touch joystick, drag to orbit, Shift sprint, Space jump, E gather/interact, F defend, C craft, B campfire, R berries, V camera, Q dash after Riven. Browser-local save; existing v0.2 save key retained for migration. Reset is explicit.
 
 ## Visual and scientific canon (v0.4 design update; game remains v0.3)
-![Cast reference thumbnails](assets/reference/cast-reference.webp)
+[![Low-resolution cast index only; open the visual atlas for full-resolution originals](assets/reference/cast-reference.webp)](docs/VISUAL_ATLAS.md)
+
+[Full-resolution private character references and visual review](docs/VISUAL_ATLAS.md) — thumbnails are navigation aids only.
 
 - [Binding creative constitution](docs/CANON_CONSTITUTION.md)
 - [Scientific powers bible](docs/SCIENCE_AND_POWERS.md)

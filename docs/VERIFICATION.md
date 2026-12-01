@@ -21,3 +21,6 @@ WC-07 changed by owner; all other decisions retained. Prior freeze tests superse
 
 ## v0.8 ASAG Hybrid design approval
 Six owner choices recorded. 16 ASAG acceptance cases added to 23 existing World Core/PMWS cases, all runtime cases pending. Existing game/archive and asset registry unchanged. Preview examples are illustrative, not production ASAG; no browser/device/performance or scientific source review claimed. Verify readback policy, fixtures, relative links, JS syntax and mocked example interactions before publishing; record actual evidence separately.
+
+## v0.8.1 documentation clarity audit
+[Findings, fixes, checked scope and limitations](DESIGN_QA.md). 27 original Markdown files' relative links checked; two actual small WebP previews inspected and six retained local Drive originals rehashed. Targeted scientific source verification for Quartz and ideal Ohm/motor equations. No current remote byte re-download, real browser/device visual validation or production engine testing in this audit. 39 future acceptance tests remain pending. Runtime and asset registry unchanged.

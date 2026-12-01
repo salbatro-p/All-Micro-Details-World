@@ -58,3 +58,8 @@ Planning targets (not mandatory counts): prototype 10–20 entries; vertical sli
 | ASAG-T15 | Real Android/PC lazy-loading, frame/memory budgets, touch/accessibility and stress with large catalog |
 | ASAG-T16 | Gateway prerequisites and story protection remain completable across seeds, no human NPC in Chapter I |
 All pending runtime acceptance tests; retain 23 World Core/PMWS tests (39 listed cases total, overlapping coverage allowed). Prototype preview checks separate. Exact engine, database, unlock thresholds, mandatory experiment list, grades, numerical balances, failure severity, port simulation fidelity and content counts need testing/review. 
+
+## Scientific source check (v0.8.1 QA)
+- Ohm's law and applicability to ohmic components: https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law
+- Electric power and resistive-load equations: https://openstax.org/books/university-physics-volume-2/pages/9-5-electrical-energy-and-power
+- Rotational mechanical power: https://openstax.org/books/university-physics-volume-1/pages/10-8-work-and-power-for-rotational-motion (dot product; scalar torque × angular speed when aligned). These sources support the ideal examples, not the gameplay power/failure or production ratings. Production scientific review remains pending.
