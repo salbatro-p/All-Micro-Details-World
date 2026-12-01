@@ -25,3 +25,6 @@ Before broad asset production or multi-island scale, prove the 15 pending World 
 
 ## Chapter I implementation status
 [Technical spike evidence and blockers](CHAPTER_I_IMPLEMENTATION.md). Separate from v0.3, 60 core checks passed in isolated JS, no production gate certified. Engine selection and actual device tests pending.
+
+## Spike 0.2 update
+[Current acceptance matrix](CHAPTER_I_ACCEPTANCE.md): 39 gates, all partial or pending; no production gate certified. Industry, ASAG, save checkpoint and separate smooth-volume testbed added. Next release blocker is production engine/device feasibility and live terrain integration, not reducing the approved scope.

@@ -32,3 +32,6 @@ Uploaded two owner images and one generated concept sheet to private Drive and i
 60 isolated JavaScript core assertions passed; UI syntax checked. [Scope and limitations](CHAPTER_I_IMPLEMENTATION.md). No actual browser/device test; no full Chapter I claim, production gates remain pending. Drive unchanged.
 
 Follow-up: six seed scripted routes failed initially (iron bottleneck), corrected starter quantities and passed 1266 route assertions; 60 core regression assertions and wildlife/cooking fixture passed. No real browser. See implementation review.
+
+## Chapter I spike 0.2
+1,390 counted assertions in isolated JavaScript (60 core, 1,266 six scripted routes, 27 industry, 22 ASAG/checkpoint, 15 volume), plus wildlife/cooking fixture. UI script syntax and mocked DOM/Canvas interactions; no actual device/browser/performance claims. See [all 39 gates](CHAPTER_I_ACCEPTANCE.md). Original runtime, canon and Drive registry preserved.

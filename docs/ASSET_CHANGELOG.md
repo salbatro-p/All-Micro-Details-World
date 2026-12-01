@@ -30,3 +30,6 @@ Added REF_ANFA_FRONT, REF_ANFA_REAR, REF_ANFA_DESIGN_SHEET @v1.0. Private Drive 
 
 ## 2026-12-02 — Chapter I technical spike
 Code/docs only, no new large assets, Drive and registry unchanged. Original private concept references not shipped. Rollback via Git revert.
+
+## 2026-12-02 — Chapter I spike 0.2
+Code and documentation only. New JS modules and browser terrain laboratory use original procedural geometry. No large binary, no Drive upload or permission change; registry unchanged. Rollback: revert spike 0.2 commits or use prior commit; preserve user saves and original asset references.

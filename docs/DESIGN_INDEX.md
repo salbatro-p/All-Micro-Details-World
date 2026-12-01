@@ -16,3 +16,6 @@ No owner-approved design change. Current design = v0.8; v0.8.1 is only the docum
 ## Non-negotiable current summary
 Near-unbounded hybrid archipelago, smooth free terrain edits with narrow critical protections, distinct seeds with guaranteed essentials/story reachability, nature-only Chapter I, mysterious gateway and return, real science with time compression, all unlocked worlds progress during gameplay with one detailed resident world and no wall-clock progression, ASAG theoretical index and progressive detail, foundational experiments only and automation after mastery, modular engineering, multi-property quality, logical repairable failure, Smart Blueprints. No human NPC encounters in Chapter I. Exact later chapter mapping, engine, game balance, thresholds, portability/performance and final gateway explanation pending. 
 The v0.3 browser testbed and historical discussion archive do not override the approved design. 15 World Core + 8 PMWS + 16 ASAG acceptance cases are future runtime tests, not completed.
+
+## Implementation progress (not canon changes)
+[Chapter I spike history](CHAPTER_I_IMPLEMENTATION.md) · [39-gate audit](CHAPTER_I_ACCEPTANCE.md) · [client](../chapter1/README.md). Approved design remains v0.8; experimental client 0.2 does not replace any requirement. Legacy runtime v0.3 remains archived separately.
