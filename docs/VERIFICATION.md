@@ -30,3 +30,5 @@ Uploaded two owner images and one generated concept sheet to private Drive and i
 
 ## Chapter I core spike (2026-12-02)
 60 isolated JavaScript core assertions passed; UI syntax checked. [Scope and limitations](CHAPTER_I_IMPLEMENTATION.md). No actual browser/device test; no full Chapter I claim, production gates remain pending. Drive unchanged.
+
+Follow-up: six seed scripted routes failed initially (iron bottleneck), corrected starter quantities and passed 1266 route assertions; 60 core regression assertions and wildlife/cooking fixture passed. No real browser. See implementation review.
