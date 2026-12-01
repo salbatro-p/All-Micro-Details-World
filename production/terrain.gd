@@ -173,6 +173,8 @@ func mesh_vertices(k:Vector2i) -> PackedVector3Array:
 	return out
 
 func edit(p:Vector3, radius:float, fill:bool, stock:int) -> Dictionary:
+	if not p.is_finite() or not is_finite(radius) or radius<=0.0 or radius>4.0 or stock<0 or absf(p.x)>999900.0 or absf(p.z)>999900.0:
+		return {"ok":false,"reason":"Invalid edit request"}
 	var updates: Dictionary={}
 	var removed: int=0
 	var added: int=0

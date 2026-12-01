@@ -2,8 +2,8 @@ extends Node3D
 const Terrain=preload("res://terrain.gd")
 const Player=preload("res://player.gd")
 const SAVE="user://native_candidate_v1.json"
-var terrain: Node3D
-var player: CharacterBody3D
+var terrain
+var player
 var seed_value: int=42
 var stone: int=0
 var tick: int=0
@@ -17,7 +17,7 @@ var desired_position:=Vector3.ZERO
 var resumed:bool=false
 
 func _ready() -> void:
-	seed_value=randi()
+	seed_value=int(randi() & 0x7fffffff)
 	terrain=Terrain.new()
 	add_child(terrain)
 	terrain.configure(seed_value)
@@ -124,7 +124,7 @@ func _process(dt:float) -> void:
 		fraction-=1.0
 		tick+=1
 		refresh()
-	if player.position.y<Terrain.LOW-8:
+	if player.position.y<Terrain.LOW-8 or absf(player.position.x)>999900.0 or absf(player.position.z)>999900.0:
 		player.position=Vector3(0,terrain.ground(0,0)+2,0)
 		player.velocity=Vector3.ZERO
 
@@ -141,9 +141,9 @@ func _unhandled_input(event:InputEvent) -> void:
 func brush(fill:bool) -> void:
 	if paused: return
 	var cam:Camera3D=player.camera
-	var from:Vector3=cam.global_position
-	var to:Vector3=from-cam.global_basis.z*16
-	var query:=PhysicsRayQueryParameters3D.create(from,to)
+	var origin:Vector3=cam.global_position
+	var target:Vector3=origin-cam.global_basis.z*16
+	var query:=PhysicsRayQueryParameters3D.create(origin,target)
 	query.exclude=[player.get_rid()]
 	var hit:=get_world_3d().direct_space_state.intersect_ray(query)
 	if hit.is_empty() or player.position.distance_to(hit.position)>7.0:
