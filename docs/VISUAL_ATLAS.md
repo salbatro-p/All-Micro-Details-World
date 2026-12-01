@@ -1,5 +1,14 @@
 # Illustrated visual atlas
-## Character references — private concept only
+## Main playable protagonist — owner reference v1.0
+[Detailed protagonist visual brief](design/PROTAGONIST_VISUAL.md) · [Private original folder](https://drive.google.com/drive/folders/1SL5JWop7A63JpCISMQBC5zF9uvhku6YI).
+| Asset/version | Resolution | File |
+|---|---:|---|
+| REF_ANFA_FRONT@v1.0 | 1147 × 1536 | [Original](https://drive.google.com/file/d/19PQUN8DsU08bxUiZq2EJkZFkyTy0Bfq-/view?usp=drivesdk) |
+| REF_ANFA_REAR@v1.0 | 1024 × 1536 | [Original](https://drive.google.com/file/d/1TJ-O4r0Gm9icwdCBZrVIzOKC_HjGqAij/view?usp=drivesdk) |
+| REF_ANFA_DESIGN_SHEET@v1.0 | 1448 × 1086 | [Original](https://drive.google.com/file/d/1g4WT3pZrA5BwMmTBh_CPc79CBD__f8xf/view?usp=drivesdk) |
+Owner references control the design; generated sheet is a supplemental concept, not a measured turnaround or runtime model. All three byte-verified by fresh Drive readback.
+
+## Four later-chapter character references — private concept only
 ![Four supplied character reference thumbnails, left to right Mechanist, Sultan, Riven, Titan](../assets/reference/cast-reference.webp)
 
 ![Generated ensemble poster thumbnail](../assets/reference/ensemble-reference.webp)

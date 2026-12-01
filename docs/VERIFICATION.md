@@ -24,3 +24,6 @@ Six owner choices recorded. 16 ASAG acceptance cases added to 23 existing World 
 
 ## v0.8.1 documentation clarity audit
 [Findings, fixes, checked scope and limitations](DESIGN_QA.md). 27 original Markdown files' relative links checked; two actual small WebP previews inspected and six retained local Drive originals rehashed. Targeted scientific source verification for Quartz and ideal Ohm/motor equations. No current remote byte re-download, real browser/device visual validation or production engine testing in this audit. 39 future acceptance tests remain pending. Runtime and asset registry unchanged.
+
+## Protagonist references v1.0 (2026-12-02)
+Uploaded two owner images and one generated concept sheet to private Drive and independently downloaded all three. Exact byte comparison and SHA-256: 3/3 matched, sizes 44,418 / 42,812 / 2,088,830 bytes. Image dimensions 1147×1536 / 1024×1536 / 1448×1086. No 3D or game tests, no public rights clearance. Existing runtime and World Core/PMWS/ASAG policies unchanged. See registry and protagonist visual brief.

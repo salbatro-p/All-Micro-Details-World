@@ -17,3 +17,6 @@ See [Overworld](design/CHAPTER_I_OVERWORLD.md) and [ASAG Quartz](design/ASAG_QUA
 
 ## ASAG Hybrid art brief v0.8
 Dark ink/gold scientific book, material illustrations, scientific instruments, exploded assemblies, field/chemical/mechanical/electrical/advanced labs, modular assembly and factory/greenhouse diagrams, quality and fault interfaces. Three information depths and clear noncolor status cues. [Specification](design/ASAG_HYBRID_APPROVED.md) and [prototype preview](../previews/asag-hybrid.html); no production art claim.
+
+## Protagonist visual reference v1.0 (2026-12-02)
+[Visual specification and originals](design/PROTAGONIST_VISUAL.md). Owner reference controls Anfa's look: ivory quilted jacket, teal shirt and backpack, charcoal trousers, trail shoes, dark hair and trimmed beard. Supplementary generated sheet supports turnaround planning only. Future rigged mesh, neutral poses, material review, rights/branding review and mobile/PC import tests pending. No runtime change.

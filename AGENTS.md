@@ -24,3 +24,6 @@ Read [approved ASAG](docs/design/ASAG_HYBRID_APPROVED.md), [Arabic](docs/design/
 
 ## QA reading order (v0.8.1 documentation audit)
 Start with [current design index](docs/DESIGN_INDEX.md), not historical option screens or early prototype behavior. Any production Chapter I gate that requires human NPCs is superseded. Open original private image links in [Visual Atlas](docs/VISUAL_ATLAS.md) rather than using thumbnails for detailed art work. Read [QA findings](docs/DESIGN_QA.md). No new owner decision or runtime implementation is introduced by this audit.
+
+## Protagonist visual reference (v1.0)
+Read [owner protagonist references](docs/design/PROTAGONIST_VISUAL.md) before character art or model work. The two original views take precedence over the supplemental generated sheet. Preserve private asset versions and record every project modification via the established GitHub/Drive workflow. No age, branding, rights or runtime clearance inferred from generated concept art. No changes to approved world/science/story systems.

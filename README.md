@@ -47,3 +47,6 @@ The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitiv
 
 ## ASAG Hybrid v0.8 — owner approved
 [Full specification](docs/design/ASAG_HYBRID_APPROVED.md) · [Arabic](docs/design/ASAG_HYBRID_AR.md) · [Policy](data/design/asag-policy.json) · [Interactive preview](previews/asag-hybrid.html). Six ASAG decisions approved, 16 additional pending acceptance cases. Current playable game v0.3 unchanged; World Core/PMWS remain binding.
+
+## Main protagonist — visual reference v1.0
+[Anfa design and original reference images](docs/design/PROTAGONIST_VISUAL.md) · [Visual atlas](docs/VISUAL_ATLAS.md). Originals and supplemental generated concept sheet are verified in private Drive. No runtime model yet.

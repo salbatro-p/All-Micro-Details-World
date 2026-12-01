@@ -8,6 +8,7 @@ No owner-approved design change. Current design = v0.8; v0.8.1 is only the docum
 | Six ASAG decisions | [ASAG Hybrid](design/ASAG_HYBRID_APPROVED.md) / [Arabic](design/ASAG_HYBRID_AR.md) |
 | Chapter I and materials | [Overworld](design/CHAPTER_I_OVERWORLD.md), [Quartz](design/ASAG_QUARTZ.md) |
 | Story and power | [Narrative](NARRATIVE.md), [Scientific powers](SCIENCE_AND_POWERS.md) |
+| Protagonist visual identity | [Owner references and design sheet](design/PROTAGONIST_VISUAL.md) |
 | Art | [Visual atlas and originals](VISUAL_ATLAS.md), [Art direction](ART_DIRECTION.md) |
 | Implementation | [Roadmap](ROADMAP.md), [Developer onboarding](DEVELOPER_ONBOARDING.md), [AGENTS](../AGENTS.md) |
 | Assets | [Asset policy](ASSET_MANAGEMENT.md), [Registry](../assets/registry.json) |

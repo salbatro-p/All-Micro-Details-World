@@ -121,6 +121,82 @@
       "rights": "private reference only; public use not cleared",
       "runtime_allowed": false,
       "status": "verified_original_bytes"
+    },
+    {
+      "asset_id": "REF_ANFA_FRONT",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference",
+        "protagonist"
+      ],
+      "drive_file_id": "19PQUN8DsU08bxUiZq2EJkZFkyTy0Bfq-",
+      "drive_url": "https://drive.google.com/file/d/19PQUN8DsU08bxUiZq2EJkZFkyTy0Bfq-/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Protagonist/v1.0/anfa-front.webp",
+      "local_path": "03 - Concept Art/Protagonist/v1.0/anfa-front.webp",
+      "size_bytes": 44418,
+      "sha256": "31f8995a93854bbe10c5fe997450a13f4046db9b68a828d99767b727db99b173",
+      "source": "owner-supplied protagonist front reference",
+      "rights": "private reference only; public likeness/branding rights not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes",
+      "dimensions_px": {
+        "width": 1147,
+        "height": 1536
+      }
+    },
+    {
+      "asset_id": "REF_ANFA_REAR",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference",
+        "protagonist"
+      ],
+      "drive_file_id": "1TJ-O4r0Gm9icwdCBZrVIzOKC_HjGqAij",
+      "drive_url": "https://drive.google.com/file/d/1TJ-O4r0Gm9icwdCBZrVIzOKC_HjGqAij/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Protagonist/v1.0/anfa-rear-three-quarter.webp",
+      "local_path": "03 - Concept Art/Protagonist/v1.0/anfa-rear-three-quarter.webp",
+      "size_bytes": 42812,
+      "sha256": "e15b7cc5a1740d494bbe665fea6a4c4d221b40a789b516fbb2409ab35e4618e8",
+      "source": "owner-supplied protagonist rear three-quarter reference",
+      "rights": "private reference only; public likeness/branding rights not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes",
+      "dimensions_px": {
+        "width": 1024,
+        "height": 1536
+      }
+    },
+    {
+      "asset_id": "REF_ANFA_DESIGN_SHEET",
+      "version": "v1.0",
+      "category": "concept",
+      "tags": [
+        "characters",
+        "reference",
+        "protagonist"
+      ],
+      "drive_file_id": "1g4WT3pZrA5BwMmTBh_CPc79CBD__f8xf",
+      "drive_url": "https://drive.google.com/file/d/1g4WT3pZrA5BwMmTBh_CPc79CBD__f8xf/view?usp=drivesdk",
+      "remote_path": "03 - Concept Art/Protagonist/v1.0/anfa-design-sheet.png",
+      "local_path": "03 - Concept Art/Protagonist/v1.0/anfa-design-sheet.png",
+      "size_bytes": 2088830,
+      "sha256": "34b81d52902cc1599b09a045eb666b14b16055c80470335b00bd79eed2e6dc99",
+      "source": "AI-generated concept sheet derived from two owner references",
+      "rights": "private reference only; public likeness/branding rights not cleared",
+      "runtime_allowed": false,
+      "status": "verified_original_bytes",
+      "dimensions_px": {
+        "width": 1448,
+        "height": 1086
+      },
+      "dependencies": [
+        "REF_ANFA_FRONT@v1.0",
+        "REF_ANFA_REAR@v1.0"
+      ]
     }
   ]
 }
