@@ -28,3 +28,6 @@ Before broad asset production or multi-island scale, prove the 15 pending World 
 
 ## Spike 0.2 update
 [Current acceptance matrix](CHAPTER_I_ACCEPTANCE.md): 39 gates, all partial or pending; no production gate certified. Industry, ASAG, save checkpoint and separate smooth-volume testbed added. Next release blocker is production engine/device feasibility and live terrain integration, not reducing the approved scope.
+
+## Spike 0.3 status
+[Acceptance audit](CHAPTER_I_ACCEPTANCE.md): 35 partial, 4 pending, 0 certified. Production engine/device feasibility, art pipeline, live cave traversal and collision, full content and scientific validation remain blockers. Do not reduce approved scope.

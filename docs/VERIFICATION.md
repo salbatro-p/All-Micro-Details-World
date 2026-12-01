@@ -35,3 +35,6 @@ Follow-up: six seed scripted routes failed initially (iron bottleneck), correcte
 
 ## Chapter I spike 0.2
 1,390 counted assertions in isolated JavaScript (60 core, 1,266 six scripted routes, 27 industry, 22 ASAG/checkpoint, 15 volume), plus wildlife/cooking fixture. UI script syntax and mocked DOM/Canvas interactions; no actual device/browser/performance claims. See [all 39 gates](CHAPTER_I_ACCEPTANCE.md). Original runtime, canon and Drive registry preserved.
+
+## Spike 0.3
+1458 isolated JS assertions across 8 suites, additional wildlife fixture and mocked UI interactions passed. Mesh source mismatch and target marker fixed; foundation guard added. 35 partial, 4 pending, 0 certified production gates. No actual browser, PC/Android build or visual/performance QA.

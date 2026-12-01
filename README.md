@@ -56,3 +56,6 @@ The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitiv
 
 ### Current Chapter I spike 0.2
 [Experimental client](chapter1/README.md) · [Separate volumetric terrain lab](chapter1/terrain-lab.html) · [39-gate acceptance audit](docs/CHAPTER_I_ACCEPTANCE.md). Industry, ASAG sample catalog and recoverable checkpoint implementation added. Not the completed Chapter I; no production gates certified.
+
+### Chapter I spike 0.3
+[Client and controls](chapter1/README.md) · [Acceptance audit](docs/CHAPTER_I_ACCEPTANCE.md). Modular irrigation, glass quality, live underground edits and renewable resource lifecycle implemented experimentally. Not full Chapter I.

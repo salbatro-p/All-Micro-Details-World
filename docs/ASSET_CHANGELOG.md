@@ -33,3 +33,6 @@ Code/docs only, no new large assets, Drive and registry unchanged. Original priv
 
 ## 2026-12-02 — Chapter I spike 0.2
 Code and documentation only. New JS modules and browser terrain laboratory use original procedural geometry. No large binary, no Drive upload or permission change; registry unchanged. Rollback: revert spike 0.2 commits or use prior commit; preserve user saves and original asset references.
+
+## 2026-12-02 — Chapter I spike 0.3
+Code/docs only. No large binaries; private Drive and asset registry unchanged. Rollback via non-destructive Git revert, preserving prior saves and original references.
