@@ -36,3 +36,6 @@ Code and documentation only. New JS modules and browser terrain laboratory use o
 
 ## 2026-12-02 — Chapter I spike 0.3
 Code/docs only. No large binaries; private Drive and asset registry unchanged. Rollback via non-destructive Git revert, preserving prior saves and original references.
+
+## 2026-12-02 — Native engine foundation candidate
+Code/docs only, no large binary or private art packaged; Drive and registry unchanged. Separate branch, preserve main and saves.

@@ -38,3 +38,6 @@ Follow-up: six seed scripted routes failed initially (iron bottleneck), correcte
 
 ## Spike 0.3
 1458 isolated JS assertions across 8 suites, additional wildlife fixture and mocked UI interactions passed. Mesh source mismatch and target marker fixed; foundation guard added. 35 partial, 4 pending, 0 certified production gates. No actual browser, PC/Android build or visual/performance QA.
+
+## Native foundation candidate
+Godot 4 project and terrain test authored; engine absent and download DNS failed. No native run, build, screenshots or tests passed claimed. [Evidence](NATIVE_ENGINE_FOUNDATION.md).

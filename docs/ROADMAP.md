@@ -31,3 +31,6 @@ Before broad asset production or multi-island scale, prove the 15 pending World 
 
 ## Spike 0.3 status
 [Acceptance audit](CHAPTER_I_ACCEPTANCE.md): 35 partial, 4 pending, 0 certified. Production engine/device feasibility, art pipeline, live cave traversal and collision, full content and scientific validation remain blockers. Do not reduce approved scope.
+
+## Native Godot candidate
+[Foundation](NATIVE_ENGINE_FOUNDATION.md) created. Compile and actual terrain/collision/camera smoke first; compare renderer and optimized terrain performance; port tested JS gameplay modules without changing approved requirements. No production gates certified.
