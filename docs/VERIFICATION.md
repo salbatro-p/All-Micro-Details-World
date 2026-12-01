@@ -12,3 +12,6 @@ Created 12 categories and reference version folder in private Drive. Uploaded fi
 
 ## Design v0.5 recording
 Documentation-only change: two discussions consolidated in docs/design, sample quartz data, original SVG schematics and standalone UI mockup. No gameplay changes or measured procedural/mobile performance. External chat image references described, not copied. Existing runtime and Drive registry untouched. Review links, JSON and mockup syntax; actual browser interaction test not claimed unless separately recorded.
+
+## v0.6 approval record
+Documentation-only: nine owner choices reconciled in canon, world design, onboarding, narrative, roadmap and policy JSON. No game runtime changes or actual engine/device tests. New 15-item World Core acceptance plan pending. Drive unchanged, registry unchanged; small local SVG schematics only. Verify commit, local links, JSON and preview script syntax on readback; no live browser rendering claimed.

@@ -28,3 +28,6 @@ Do not introduce the four at the opening. Hint via distinct landmarks, audio and
 
 ## Chapter ordering revision v0.5 (authoritative for Chapter I)
 The previous chapter outline above remains historical story planning, not current encounter order. Prologue/father/ten-year isolation unchanged. Chapter I is a complete Overworld natural survival, resource exploration and ASAG civilization arc with no human NPC encounters, culminating in gateway. All Riven, Titan, Mechanist and Sultan stories preserved for Chapter II or later, exact mapping pending. No premature encounters in new Chapter I implementation. [Full design](design/CHAPTER_I_OVERWORLD.md).
+
+## v0.6 gateway and chapter continuity
+Gateway nature remains deliberately unresolved until later chapters. Father's incomplete diagrams are a proposed hook, not established new lore. Chapter I remains human-NPC-free, return to prior chapters preserves civilization exactly. Clock suspension is a gameplay convention, not diegetic time manipulation. Critical story elements narrowly protected; other site terrain editable. See [World Core](design/WORLD_CORE_APPROVED.md).

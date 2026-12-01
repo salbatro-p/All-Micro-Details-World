@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "design_version": "0.6",
+  "status": "owner_approved_specification_not_runtime",
+  "decisions": {
+    "WC_01": "near_unbounded_hybrid_procedural_archipelago",
+    "WC_02": "smooth_volumetric_free_edits_with_critical_protection",
+    "WC_03": "random_new_seed_with_guaranteed_progression_resources_and_landmarks",
+    "WC_04": "gateway_nature_unresolved_until_later_chapters",
+    "WC_05": "return_with_persistent_civilization",
+    "WC_06": "real_science_compressed_long_processes",
+    "WC_07": "inactive_world_all_simulation_frozen",
+    "WC_08": "editable_story_sites_minimal_critical_element_protection",
+    "WC_09": "application_closed_all_time_frozen"
+  },
+  "invariants": {
+    "max_advancing_worlds": 1,
+    "offline_catchup": false,
+    "inactive_world_catchup": false,
+    "active_world_unloaded_chunks_may_use_world_clock_only": true,
+    "wall_clock_gameplay": false,
+    "chapter_one_other_human_characters": false,
+    "save_generator_version": true,
+    "critical_story_protection": true,
+    "science_reality_separate_from_gameplay": true
+  },
+  "pending": [
+    "engine",
+    "terrain_algorithm",
+    "chunk_sizes",
+    "world_bounds_technical_limit",
+    "gateway_explanation",
+    "gateway_transfer_rules",
+    "asag_knowledge_mode",
+    "process_durations",
+    "hardware_matrix"
+  ]
+}

@@ -34,3 +34,6 @@ Task / GitHub branch and commit / Drive changes (new IDs and versions or unchang
 
 ## Required v0.5 design reads
 Before new gameplay work read [Overworld](design/CHAPTER_I_OVERWORLD.md), [ASAG system](design/ASAG_SYSTEM.md), [Quartz exemplar](design/ASAG_QUARTZ.md), [Arabic discussion record](design/DISCUSSIONS_AR.md). [Interactive design preview](../previews/asag-quartz.html) is standalone HTML, not the game. These supersede conflicting earlier Chapter I encounter order; unanswered options remain pending. Current game remains v0.3. No new large binaries or Drive change.
+
+## Binding v0.6 World Core
+Read [approved contract](design/WORLD_CORE_APPROVED.md), [Arabic approval](design/WORLD_CORE_APPROVED_AR.md), [policy JSON](../data/design/world-core-policy.json). These nine decisions are approved, not optional. Previous v0.5 choice screens historical; engineering details pending. No new runtime or Drive assets in this update.

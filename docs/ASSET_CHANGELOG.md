@@ -12,3 +12,6 @@ For future changes append date/task ID, actor, affected asset ID@version, Drive 
 
 ## 2026-12-01 — DOC-002
 GitHub documentation/data/example UI and small original SVG design diagrams only; Drive unchanged — no large asset changes. Registry and existing six original reference files remain unchanged. New diagrams are repository-local illustrations, not production runtime assets. Rollback: revert documentation commit; no cloud file deletion needed.
+
+## 2026-12-01 — WC-001 / approved World Core v0.6
+Documentation, policy JSON and two small original local SVG schematics only. Drive unchanged — no asset changes; registry unchanged. No new large binary assets; no permission changes. Rollback by reverting this GitHub commit (requires owner review for canon). No cloud deletions.

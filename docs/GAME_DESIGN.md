@@ -16,3 +16,6 @@ v0.3 preserves v0.2 gathering, wildlife, crafting, building, hunger, day/night, 
 
 ## v0.5 direction (supersedes old Chapter I encounters and early Riven unlock)
 [Overworld specification](design/CHAPTER_I_OVERWORLD.md), [ASAG system](design/ASAG_SYSTEM.md), [Quartz data/UX exemplar](design/ASAG_QUARTZ.md). Survival → explore → discover raw materials → learn/test → process → build → automate → gateway. No human NPCs in Chapter I; later cast remains. Data-driven material/recipe graph, seasons/geology, deterministic chunks and deltas, chapter-scoped saves. Existing v0.3 code is historical testbed. No runtime changes yet.
+
+## Owner-approved World Core v0.6 (2026-12-01)
+The [nine-decision contract](design/WORLD_CORE_APPROVED.md) supersedes conflicting v0.5 proposals. Near-unbounded hybrid archipelago; smooth volumetric free edits; distinct new seeds with guaranteed essentials/landmarks; mysterious gateway; persistent return; real science with compressed long processes; inactive worlds completely frozen; narrowly protected critical story elements; all time frozen on application closure. Active-world distant chunks may use only that world's clock. No wall-clock catch-up. [Arabic approval](design/WORLD_CORE_APPROVED_AR.md). Runtime v0.3 unchanged.

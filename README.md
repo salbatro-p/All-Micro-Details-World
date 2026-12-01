@@ -11,6 +11,9 @@ An original single-player third-person survival RPG. A former athlete survives a
 
 Both systems are linked, not publicly shared or automatically synchronized. Current: 6 verified original files in Drive, preview images in GitHub; playable game v0.3, canon v0.4. See onboarding for selective downloads and safe updates.
 
+## Owner-approved Chapter I World Core v0.6
+[Binding nine-decision specification](docs/design/WORLD_CORE_APPROVED.md) · [Arabic approval](docs/design/WORLD_CORE_APPROVED_AR.md) · [Machine-readable policy](data/design/world-core-policy.json). This supersedes conflicting v0.5 proposals; runtime remains v0.3. All nine choices approved; engineering parameters remain pending.
+
 ## Run
 Download `game/index.html` and open in a WebGL-capable browser. No server or external dependencies for this prototype. WASD / touch joystick, drag to orbit, Shift sprint, Space jump, E gather/interact, F defend, C craft, B campfire, R berries, V camera, Q dash after Riven. Browser-local save; existing v0.2 save key retained for migration. Reset is explicit.
 
