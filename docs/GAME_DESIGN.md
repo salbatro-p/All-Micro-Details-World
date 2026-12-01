@@ -19,3 +19,6 @@ v0.3 preserves v0.2 gathering, wildlife, crafting, building, hunger, day/night, 
 
 ## Owner-approved World Core v0.7 (2026-12-01)
 The [nine-decision contract](design/WORLD_CORE_APPROVED.md) supersedes conflicting v0.5 proposals. Near-unbounded hybrid archipelago; smooth volumetric free edits; distinct new seeds with guaranteed essentials/landmarks; mysterious gateway; persistent return; real science with compressed long processes; all unlocked worlds progress during gameplay under PMWS; narrowly protected critical story elements; all time frozen on application closure. Only the occupied world is loaded in detail; distant chunks and other worlds use compact shared-clock simulation. See [PMWS](design/PMWS.md). No wall-clock catch-up. [Arabic approval](design/WORLD_CORE_APPROVED_AR.md). Runtime v0.3 unchanged.
+
+## ASAG Hybrid v0.8 — binding
+[Approved specification](design/ASAG_HYBRID_APPROVED.md): theory index, foundational evidence gates, free modular engineering, multidimensional quality, logical diagnostic repair, Smart Blueprints and future factory/energy planning. No XP-only or mandatory written exams. Manual discoveries require player; automated mastered processes follow PMWS. Six decisions approved; 16 ASAG tests pending. Preserve all nine World Core choices.

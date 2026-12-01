@@ -37,3 +37,6 @@ Before new gameplay work read [Overworld](design/CHAPTER_I_OVERWORLD.md), [ASAG 
 
 ## Binding v0.7 World Core
 Read [approved contract](design/WORLD_CORE_APPROVED.md), [Arabic approval](design/WORLD_CORE_APPROVED_AR.md), [policy JSON](../data/design/world-core-policy.json). These nine decisions are approved, not optional. WC-07 updated to [PMWS](design/PMWS.md), with shared clock and compact simulation of other unlocked worlds; app closure stops time. Read PMWS before implementing world/time/save/automation. Previous v0.5 choice screens historical; engineering details pending. No new runtime or Drive assets in this update.
+
+## Binding ASAG v0.8
+Read [ASAG Hybrid](design/ASAG_HYBRID_APPROVED.md), [Arabic record](design/ASAG_HYBRID_AR.md), [policy](../data/design/asag-policy.json), [examples](../data/asag/examples/hybrid-examples.json) and [preview](../previews/asag-hybrid.html). Six owner-approved choices supersede old open knowledge-mode options. Follow PMWS, independent evidence, scientific facts vs game values and asset policy. 16 pending ASAG tests. No game runtime changes.

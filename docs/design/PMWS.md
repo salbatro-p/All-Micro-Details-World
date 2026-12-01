@@ -32,3 +32,6 @@ Gateway transaction: checkpoint global tick/source edits/player → unload sourc
 - PMWS-T07 many settlements/worlds and long gameplay absence, bounded CPU/RAM/IO, no full-world iteration, no skipped events; real device sustained profiling.
 - PMWS-T08 locked-world initialization prevents unintended retroactive rewards; exact initialization policy pending.
 Retain 15 World Core tests, revise T08/09/10/13/14/15; eight PMWS tests added. All 23 are design acceptance cases, not executed. Exact models, tick rate, scheduler budgets, hardware, engine, pause and locked-world policies pending. Preserve scientific canon, ASAG, smooth terrain, story protection, chapter return, asset management.
+
+## ASAG v0.8 integration
+[ASAG Hybrid](ASAG_HYBRID_APPROVED.md) is approved: manual discovery/reading and foundational player actions never auto-complete; eligible automated tests after mastery may advance on shared earned gameplay ticks, subject to equipment, calibration, quality, power, samples, storage and maintenance. Commit resource use, job output and evidence with cursor/idempotent ID. Logical faults produce diagnostic report and repair/retest route; stop jobs without prerequisites. Modular systems need validated coarse simulation before unattended operation. Closure freezes all. See ASAG-T12, PMWS-T03/05/06.

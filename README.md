@@ -40,3 +40,6 @@ The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitiv
 
 ## Chapter I and ASAG design v0.5 — owner direction
 [Procedural Overworld](docs/design/CHAPTER_I_OVERWORLD.md) · [ASAG system](docs/design/ASAG_SYSTEM.md) · [Quartz exemplar](docs/design/ASAG_QUARTZ.md) · [Arabic discussion record](docs/design/DISCUSSIONS_AR.md) · [Standalone preview](previews/asag-quartz.html). Chapter I is natural survival and science-driven civilization only, no human encounters. All four cast arcs preserved for later chapters. Open design choices and illustrative targets explicitly labeled. Runtime v0.3 unchanged.
+
+## ASAG Hybrid v0.8 — owner approved
+[Full specification](docs/design/ASAG_HYBRID_APPROVED.md) · [Arabic](docs/design/ASAG_HYBRID_AR.md) · [Policy](data/design/asag-policy.json) · [Interactive preview](previews/asag-hybrid.html). Six ASAG decisions approved, 16 additional pending acceptance cases. Current playable game v0.3 unchanged; World Core/PMWS remain binding.

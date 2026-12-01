@@ -77,3 +77,6 @@ Legacy browser G1 remains outstanding; new engine spike first demonstrate determ
 - Godot threaded resource loading: https://docs.godotengine.org/en/stable/tutorials/io/background_loading.html
 - Unreal World Partition reference: https://dev.epicgames.com/documentation/en-us/unreal-engine/world-partition-in-unreal-engine
 - Visual reference brief: archipelago, tropical waterfalls, volcano, snow/fjords; seasonal spring/summer/autumn/winter forest; predators/storm/camp; farms/fishing/cattle/preservation; nine age workshops; glowing scientific gateway. Preserve these as art requests in visual atlas, not actual game screenshots or licensed assets.
+
+## Approved ASAG Hybrid v0.8
+The [six-decision ASAG contract](ASAG_HYBRID_APPROVED.md) governs civilization: theoretical index initially visible; progressive details and applications, foundational experiments, free modular engineering, quality and repair, Smart Blueprints. Maintain PMWS, scientific compression and seed solvability. Gateway remains final page. No implementation claim.

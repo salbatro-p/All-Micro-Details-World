@@ -14,3 +14,6 @@ See [Visual atlas](VISUAL_ATLAS.md) for character shapes and asset requirements.
 
 ## v0.5 art briefs
 See [Overworld](design/CHAPTER_I_OVERWORLD.md) and [ASAG Quartz](design/ASAG_QUARTZ.md) for islands, season variants, survival/civilization age and mineral illustration briefs. Small local SVGs in assets/reference/design are schematic UI/design aids, not final art. Future production imagery and 3D assets follow approved Drive registry. Keep original painterly palette.
+
+## ASAG Hybrid art brief v0.8
+Dark ink/gold scientific book, material illustrations, scientific instruments, exploded assemblies, field/chemical/mechanical/electrical/advanced labs, modular assembly and factory/greenhouse diagrams, quality and fault interfaces. Three information depths and clear noncolor status cues. [Specification](design/ASAG_HYBRID_APPROVED.md) and [prototype preview](../previews/asag-hybrid.html); no production art claim.

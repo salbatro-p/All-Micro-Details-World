@@ -28,3 +28,8 @@ Each important character needs original front/side/back turnaround, facial expre
 [Approved specification](design/WORLD_CORE_APPROVED.md). Original documentation diagrams, not screenshots or final art. No large Drive assets.
 
 [PMWS interactive preview](../previews/pmws.html) — updated clock and factory calculator, not runtime.
+
+## ASAG Hybrid v0.8
+![Knowledge states](../assets/reference/design/asag-knowledge.svg)
+![Engineering dependencies](../assets/reference/design/asag-engineering.svg)
+[Interactive preview](../previews/asag-hybrid.html) and [art briefs](design/ASAG_HYBRID_APPROVED.md): book/index, motor depths, five labs, Ohm circuit, greenhouse BOM, quality comparison and diagnosis. Original small schematics, not screenshots or final 3D models. External reference imagery described, not copied. Production assets require registry/rights/Drive workflow.

@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "status": "illustrative_design_not_runtime",
+  "ohm": {
+    "voltage_V": {
+      "min": 1,
+      "max": 24,
+      "default": 12
+    },
+    "resistance_ohm": {
+      "min": 50,
+      "max": 1000,
+      "step": 50,
+      "default": 100
+    },
+    "default_current_mA": 120,
+    "default_power_W": 1.44,
+    "assumption": "ideal fixed ohmic resistor"
+  },
+  "greenhouse": {
+    "items": [
+      [
+        "pipes",
+        8,
+        12
+      ],
+      [
+        "wires",
+        20,
+        20
+      ],
+      [
+        "mechanical_parts",
+        4,
+        6
+      ],
+      [
+        "pump",
+        1,
+        1
+      ],
+      [
+        "sensors",
+        0,
+        2
+      ],
+      [
+        "controller",
+        0,
+        1
+      ]
+    ],
+    "fields": [
+      "id",
+      "available",
+      "required"
+    ],
+    "initial_satisfied": 2,
+    "installation_ready": false
+  },
+  "glass": {
+    "axes": [
+      "homogeneity",
+      "transparency",
+      "precision"
+    ],
+    "ratings": {
+      "primitive": [
+        36,
+        42,
+        28
+      ],
+      "industrial": [
+        72,
+        77,
+        64
+      ],
+      "optical": [
+        92,
+        96,
+        89
+      ]
+    },
+    "units": "illustrative game scores 0-100, not measurements"
+  },
+  "motor": {
+    "parts": [
+      "stator",
+      "rotor",
+      "windings",
+      "bearings",
+      "insulation"
+    ],
+    "power": "torque * angular_velocity",
+    "efficiency": "output_power / input_power"
+  },
+  "illustrative_dependencies": [
+    [
+      "copper",
+      "motor"
+    ],
+    [
+      "iron",
+      "motor"
+    ],
+    [
+      "insulation",
+      "motor"
+    ],
+    [
+      "workshop",
+      "motor"
+    ],
+    [
+      "motor",
+      "electric_pump"
+    ],
+    [
+      "pump_parts",
+      "electric_pump"
+    ],
+    [
+      "power_supply",
+      "electric_pump"
+    ],
+    [
+      "electric_pump",
+      "automated_irrigation"
+    ],
+    [
+      "water_sensor",
+      "automated_irrigation"
+    ],
+    [
+      "controller",
+      "automated_irrigation"
+    ]
+  ],
+  "planning_counts": [
+    "10-20",
+    "50-100",
+    "300-600",
+    "1000+"
+  ]
+}

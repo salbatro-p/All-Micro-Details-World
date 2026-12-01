@@ -60,3 +60,6 @@ See [data/asag/materials/quartz.json](../../data/asag/materials/quartz.json). Pr
 - Pilkington raw materials: https://www.pilkington.com/en-gb/united-kingdom/knowledge-hub-selection/architectural-and-technical-glass-knowledge-hub/learn-about-glass-technology/the-float-process/raw-materials
 - OSHA crystalline silica: https://www.osha.gov/silica-crystalline/background-info
 - Additional review needed before production on quartz oscillator frequency, piezo coefficient/geometry, industrial silicon route, phase conditions, localization. Chat did not provide durable original URLs for every cited detail; do not falsely claim all sources rechecked.
+
+## v0.8 Hybrid application
+[Approved Hybrid](ASAG_HYBRID_APPROVED.md) governs this exemplar. Index visible from start, progressive detail and applications. Maintain separate knowledge/evidence for identification, glass processing, piezoelectricity and silicon applications. Foundational experiments required only once per reviewed gate, automate compatible tasks after mastery. Quality and diagnostics application-specific. Existing Quartz values and preview preserved; exact unlock predicates and grade thresholds pending.

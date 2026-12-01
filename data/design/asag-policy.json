@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "design_version": "0.8",
+  "status": "owner_approved_design_not_runtime",
+  "decisions": {
+    "ASAG-01": "initial_theory_index_progressive_details_applications",
+    "ASAG-02": "foundational_experiments_only_mandatory_automation_after_mastery",
+    "ASAG-03": "progressively_expanding_free_modular_engineering",
+    "ASAG-04": "application_specific_multi_property_quality",
+    "ASAG-05": "logical_diagnosable_repairable_failure",
+    "ASAG-06": "smart_blueprints_future_factory_energy_production_planning"
+  },
+  "knowledge_states": [
+    "theoretical",
+    "discovered",
+    "identified",
+    "verified",
+    "applied",
+    "mastered"
+  ],
+  "state_scope": "property_process_application",
+  "sections": [
+    "materials",
+    "physics",
+    "chemistry",
+    "mechanics",
+    "electronics",
+    "biology",
+    "agriculture",
+    "architecture",
+    "energy",
+    "manufacturing",
+    "automation",
+    "unknown_science"
+  ],
+  "display_depths": [
+    "quick",
+    "engineering",
+    "scientific"
+  ],
+  "labs": [
+    "field",
+    "chemical",
+    "mechanical",
+    "electrical",
+    "advanced"
+  ],
+  "invariants": {
+    "xp_only_unlock": false,
+    "mandatory_written_exams": false,
+    "repeat_foundational_experiment_after_mastery": false,
+    "manual_discovery_auto_complete": false,
+    "automated_jobs_follow_pmws": true,
+    "wall_clock_progress": false,
+    "scientific_reality_separate_from_gameplay": true,
+    "quality_single_universal_score": false
+  },
+  "pending": [
+    "engine",
+    "database",
+    "exact_unlock_predicates",
+    "foundational_experiment_catalog",
+    "quality_thresholds",
+    "failure_damage_rules",
+    "port_model_fidelity",
+    "balance_values",
+    "content_counts"
+  ]
+}

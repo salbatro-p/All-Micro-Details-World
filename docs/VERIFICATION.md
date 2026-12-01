@@ -18,3 +18,6 @@ Documentation-only: nine owner choices reconciled in canon, world design, onboar
 
 ## v0.7 PMWS revision
 WC-07 changed by owner; all other decisions retained. Prior freeze tests superseded by revised World Core and eight PMWS acceptance cases, all pending runtime implementation. No game runtime or Drive registry changes. Standalone preview is illustrative; verify syntax, policy and links, not actual rendering or simulation performance.
+
+## v0.8 ASAG Hybrid design approval
+Six owner choices recorded. 16 ASAG acceptance cases added to 23 existing World Core/PMWS cases, all runtime cases pending. Existing game/archive and asset registry unchanged. Preview examples are illustrative, not production ASAG; no browser/device/performance or scientific source review claimed. Verify readback policy, fixtures, relative links, JS syntax and mocked example interactions before publishing; record actual evidence separately.

@@ -18,3 +18,6 @@ Documentation, policy JSON and two small original local SVG schematics only. Dri
 
 ## 2026-12-01 — PMWS-001 / v0.7
 Documentation/policy/standalone preview and replacement small SVG only. Drive unchanged — no large asset changes; registry unchanged. Existing original assets preserved. Revert commit only with owner review of canon; no cloud deletion.
+
+## 2026-12-01 — ASAG-002 / v0.8
+Small GitHub documentation, policy/fixtures, local SVG schematics and HTML preview only. Drive unchanged — no large asset changes; registry unchanged. Existing six original references preserved. No permission changes or paid services. Rollback by reverting reviewed design commit; no cloud deletion.

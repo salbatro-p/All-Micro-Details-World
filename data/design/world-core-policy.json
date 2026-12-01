@@ -34,11 +34,11 @@
     "world_bounds_technical_limit",
     "gateway_explanation",
     "gateway_transfer_rules",
-    "asag_knowledge_mode",
     "process_durations",
     "hardware_matrix",
     "locked_world_initialization",
     "pause_loading_policy",
     "reconciliation_budget"
-  ]
+  ],
+  "related_asag_policy": "data/design/asag-policy.json"
 }
