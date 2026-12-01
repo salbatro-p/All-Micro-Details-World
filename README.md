@@ -1,1 +1,19 @@
-# All-Micro-Details-World
+# All-Micro-Details-World | WILDHAVEN
+**Ashes of Tomorrow — v0.3 experimental browser prototype**
+
+An original single-player third-person survival RPG. A former athlete survives a ten-year pandemic alone in his father's underground library, then emerges to rebuild a world reclaimed by nature. The goal is a vast systemic world, readable third-person exploration and a hand-painted cinematic aesthetic, not a clone of any existing game.
+
+## Run
+Download `game/index.html` and open in a WebGL-capable browser. No server or external dependencies for this prototype. WASD / touch joystick, drag to orbit, Shift sprint, Space jump, E gather/interact, F defend, C craft, B campfire, R berries, V camera, Q dash after Riven. Browser-local save; existing v0.2 save key retained for migration. Reset is explicit.
+
+## Source of truth
+- [Narrative bible](docs/NARRATIVE.md) — full premise, cast, arcs and endings (spoilers).
+- [Game design](docs/GAME_DESIGN.md) — mechanics, progression and systemic world.
+- [Art direction](docs/ART_DIRECTION.md) — target look, asset pipeline and quality gates.
+- [Architecture and roadmap](docs/ROADMAP.md) — engineering and release gates.
+- [Arabic overview](docs/AR.md)
+- [Developer contract](AGENTS.md)
+- [Verification](docs/VERIFICATION.md)
+- [Archived v0.2](archive/Wildhaven_Frontier_Rising_v02.html)
+
+The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitive-mesh playable experiment, NOT final character art or a production open world. The four cast members are fictional; redesign facial likenesses before any public release and use original/licensed assets only. No multiplayer or production engine migration yet.
