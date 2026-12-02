@@ -1,0 +1,116 @@
+extends Node3D
+## Bounded specific props. Dynamic state stored independently of terrain and resources.
+const Art = preload("res://presentation/art.gd")
+const SPECS := [
+	["trail_crate",Vector2(3.2,1.8),6.0,Vector3(0.67,0.56,0.49)],
+	["drift_stone",Vector2(6.8,4.2),19.0,Vector3(0.59,0.42,0.58)],
+]
+var items: Dictionary = {}
+var rests: Dictionary = {}
+var paused := false
+
+func place(game: Node3D,saved: Dictionary) -> void:
+	name = "LooseFieldObjects"
+	for spec in SPECS:
+		var id: String = spec[0]
+		var coords: Vector2 = spec[1]
+		var size_of_prop: Vector3 = spec[3]
+		var object := RigidBody3D.new()
+		object.name = id
+		object.mass = spec[2]
+		object.linear_damp = 0.46
+		object.angular_damp = 1.8
+		object.continuous_cd = true
+		object.collision_layer = 4
+		object.collision_mask = 5
+		var surface := PhysicsMaterial.new()
+		surface.friction = 0.32 if id=="trail_crate" else 0.79
+		surface.bounce = 0.06 if id=="trail_crate" else 0.10
+		object.physics_material_override = surface
+		var shape := CollisionShape3D.new()
+		if id=="trail_crate":
+			var box := BoxShape3D.new()
+			box.size = size_of_prop
+			shape.shape = box
+		else:
+			var rough_shape := SphereShape3D.new()
+			rough_shape.radius = 0.25
+			shape.shape = rough_shape
+		object.add_child(shape)
+		var home := Vector3(coords.x, game.ground(coords.x,coords.y)+size_of_prop.y*0.5+0.12,coords.y)
+		add_child(object)
+		object.position = home
+		rests[id] = home
+		items[id] = object
+		if id == "trail_crate":
+			Art.box(object,Vector3.ZERO,size_of_prop,"#765940")
+			for offset in [-0.25,0.25]:
+				Art.box(object,Vector3(offset,0,0),Vector3(0.075,size_of_prop.y+0.017,size_of_prop.z+0.021),"#a1875a")
+			Art.box(object,Vector3(0,0,size_of_prop.z*0.511),Vector3(0.57,0.033,0.011),"#463e38")
+		else:
+			Art.sphere(object,Vector3.ZERO,size_of_prop*1.17,"#647273",true)
+		if saved.has(id):
+			var parts: Array = saved[id]
+			object.position = from_set(parts,0)
+			object.rotation = from_set(parts,3)
+			object.linear_velocity = from_set(parts,6)
+			object.angular_velocity = from_set(parts,9)
+
+func freeze_state(freeze: bool) -> void:
+	if paused == freeze:
+		return
+	paused = freeze
+	for object in items.values():
+		# Disabled integration must not destroy momentum across a modal.
+		var linear:Vector3 = object.linear_velocity
+		var angular:Vector3 = object.angular_velocity
+		if freeze:
+			object.set_meta("paused_v",linear)
+			object.set_meta("paused_w",angular)
+		object.freeze = freeze
+		if not freeze:
+			object.linear_velocity = object.get_meta("paused_v",Vector3.ZERO)
+			object.angular_velocity = object.get_meta("paused_w",Vector3.ZERO)
+			if object.linear_velocity.length_squared()+object.angular_velocity.length_squared()>0.002:
+				object.sleeping = false
+
+func observe() -> Dictionary:
+	var result := {}
+	for key in items:
+		var object: RigidBody3D = items[key]
+		var v:Vector3 = object.get_meta("paused_v",Vector3.ZERO) if paused else object.linear_velocity
+		var w:Vector3 = object.get_meta("paused_w",Vector3.ZERO) if paused else object.angular_velocity
+		if object.position.distance_to(rests[key]) > 80.0:
+			continue
+		result[key] = flat(object.position)+flat(object.rotation)+flat(v.limit_length(45.0))+flat(w.limit_length(50.0))
+	return result
+
+func recover_outside() -> void:
+	for key in items:
+		var object: RigidBody3D = items[key]
+		if object.position.y < -7.0 or object.position.distance_to(rests[key]) > 75.0:
+			object.position = rests[key]
+			object.rotation = Vector3.ZERO
+			object.linear_velocity = Vector3.ZERO
+			object.angular_velocity = Vector3.ZERO
+
+static func flat(v: Vector3) -> Array:
+	return [v.x,v.y,v.z]
+
+static func from_set(numbers: Array,i: int) -> Vector3:
+	return Vector3(float(numbers[i]),float(numbers[i+1]),float(numbers[i+2]))
+
+static func transfer(player: CharacterBody3D, intent: Vector3, delta: float) -> void:
+	var once := {}
+	for i in range(player.get_slide_collision_count()):
+		var hit := player.get_slide_collision(i)
+		var body := hit.get_collider() as RigidBody3D
+		if body == null or body.freeze or body.collision_layer != 4 or once.has(body):
+			continue
+		var direction := -hit.get_normal().slide(Vector3.UP).normalized()
+		var relative := (intent-body.linear_velocity).dot(direction)
+		if relative <= 0.2:
+			continue
+		var force := minf(74.0,relative*17.0)
+		body.apply_central_impulse(direction*force*delta)
+		once[body] = true

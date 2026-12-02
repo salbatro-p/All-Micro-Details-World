@@ -51,3 +51,6 @@ Original source-generated materials, meshes and audio. Three small Windows viewp
 
 ## First Light v05 — presentation and evidence
 Source-generated arch and Quartz card, plus six small game viewport evidence images in GitHub. No Drive changes or runtime asset rights changes.
+
+## First Light v06 — mechanics
+Source and verification only. Two original source-built rigid-body props; no contributed artwork or external binaries. Drive and the registry are unchanged.

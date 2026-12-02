@@ -24,3 +24,6 @@ godot --headless --path . --script res://tests/chapter_test.gd -- --qa-fresh
 
 ## First Light v05 controls
 Start via **New expedition** or recover a checkpoint via **Load expedition**. **Esc** pauses, **I** opens the field kit, **J** opens ASAG, **M** mutes. Use the title's Controls screen for gamepad basics. [In-engine screenshots and scope](../../docs/FIRST_LIGHT_PLAYER_EXPERIENCE.md).
+
+## First Light v06 physics
+Tap or hold **Space/A** for different jump heights. Push the small trail crate by walking against it. [Physics mechanics, measurable fixtures and limits](../../docs/FIRST_LIGHT_PHYSICS.md).

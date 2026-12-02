@@ -19,6 +19,8 @@ var last_notice := ""
 var finish_card: PanelContainer
 var action_label: Label
 var action_panel: PanelContainer
+var impact_text: Label
+var impact_tween: Tween
 var base_scale := 1.0
 var applied_scale := 0.0
 
@@ -109,8 +111,22 @@ func _ready() -> void:
 	action_label = label(action_panel,"",16,Look.PAPER)
 	action_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	action_panel.hide()
+	var damage := panel(self,Vector4(-160,119,160,157),Vector4(0.5,0.5,0.5,0.5))
+	damage.add_theme_stylebox_override("panel",Look.panel(Color(0.10,0.065,0.065,0.91),Color("#bc756a"),5,7))
+	impact_text = label(damage,"",16,Look.WARM)
+	impact_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	damage.hide()
 	resized.connect(reflow)
 	reflow()
+
+func impact_feedback(value: String) -> void:
+	if impact_tween != null and impact_tween.is_valid():
+		impact_tween.kill()
+	impact_text.text = value
+	impact_text.get_parent().show()
+	impact_tween = create_tween()
+	impact_tween.tween_interval(1.65)
+	impact_tween.tween_callback(impact_text.get_parent().hide)
 
 func reflow() -> void:
 	var tight := size.x < 900.0

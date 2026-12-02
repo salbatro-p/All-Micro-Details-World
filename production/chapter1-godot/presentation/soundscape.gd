@@ -7,6 +7,7 @@ var wind: AudioStreamWAV
 var room: AudioStreamWAV
 var earth: AudioStreamWAV
 var concrete: AudioStreamWAV
+var impact: AudioStreamPlayer
 var sheltered := false
 var muted := false
 var step_accum := 0.0
@@ -24,6 +25,8 @@ func _ready() -> void:
 	step = AudioStreamPlayer.new()
 	step.volume_db = -11.5
 	add_child(step)
+	impact = AudioStreamPlayer.new()
+	add_child(impact)
 	set_room(false)
 
 static func pcm(samples: PackedFloat32Array, repeat: bool) -> AudioStreamWAV:
@@ -91,11 +94,20 @@ func leg_step(delta: float, moving: bool, grounded: bool, running: bool) -> void
 		step.pitch_scale = 0.98 + randf_range(-0.07,0.075)
 		step.play()
 
+func land(speed: float) -> void:
+	if not is_instance_valid(impact) or muted or (is_instance_valid(bed) and bed.volume_db < -60.0):
+		return
+	impact.stream = concrete if sheltered else earth
+	impact.pitch_scale = clampf(1.05 - speed*0.039,0.54,0.98)
+	impact.volume_db = step.volume_db + clampf(speed-4.0,-7.0,5.0)
+	impact.play()
+
 func toggle() -> void:
 	muted = not muted
 	if is_instance_valid(bed):
 		if muted:
 			bed.stop()
 			step.stop()
+			impact.stop()
 		else:
 			bed.play()

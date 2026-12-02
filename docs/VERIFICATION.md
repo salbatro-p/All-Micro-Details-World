@@ -53,3 +53,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ## First Light v05 — player experience
 139/139 final Windows Godot checks plus six real renderer captures; see [player experience review](FIRST_LIGHT_PLAYER_EXPERIENCE.md) for inputs verified and remaining gates.
+
+## First Light v06 — native gameplay physics
+139/139 chapter checks and 25/25 measured physics checks on Linux and Windows. [Fixtures, numbers, and open scope](FIRST_LIGHT_PHYSICS.md).

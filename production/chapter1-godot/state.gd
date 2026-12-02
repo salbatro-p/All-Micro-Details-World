@@ -2,7 +2,7 @@ extends RefCounted
 ## Stable IDs and integer earned ticks. Quantities in this edition are game units.
 const Dependency = preload("res://dependency.gd")
 const Industry = preload("res://industry.gd")
-const BUILD := 4
+const BUILD := 5
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
 const ITEMS := ["wood", "stone", "fiber", "quartz", "berries", "water", "glass", "ceramic"]
@@ -41,7 +41,7 @@ func new_world(at_tick: int) -> Dictionary:
 	return {"cursor": at_tick, "removed": {}, "terrain": {}, "volume": {}, "buildings": {},
 		"factory": Industry.new_state(at_tick),
 		"farm": {"water": 0, "seeds": 0, "harvest": 0},
-		"position": [0.0, 0.0, 0.0]}
+		"position": [0.0, 0.0, 0.0], "physics": {}}
 
 func world() -> Dictionary:
 	return worlds[occupied]
@@ -281,7 +281,7 @@ func natural(v: Variant, maximum: int) -> bool:
 func restore(d: Variant) -> bool:
 	if not d is Dictionary or not natural(d.get("version"),BUILD) or int(d.version) < 1 or not natural(d.get("seed"), 2147483647) or not natural(d.get("tick"), MAX_SAFE_TICK):
 		return false
-	if int(d.version) == BUILD and not d.get("intro_complete") is bool:
+	if int(d.version) >= 4 and not d.get("intro_complete") is bool:
 		return false
 	if not d.get("bag") is Dictionary or not d.get("knowledge") is Dictionary or not d.get("worlds") is Dictionary:
 		return false
@@ -342,6 +342,20 @@ func restore(d: Variant) -> bool:
 		for field in ["seeds", "water", "harvest"]:
 			if not natural(w.farm.get(field), 1000000):
 				return false
+		var prop_data: Variant = w.get("physics",{})
+		if not prop_data is Dictionary or prop_data.size() > 2:
+			return false
+		for prop_id in prop_data:
+			if prop_id not in ["trail_crate","drift_stone"]:
+				return false
+			var values: Variant = prop_data[prop_id]
+			if not values is Array or values.size() != 12:
+				return false
+			for j in range(values.size()):
+				var v: Variant = values[j]
+				var lim := 88.0 if j < 3 else (TAU+0.1 if j < 6 else 55.0)
+				if not (v is float or v is int) or not is_finite(float(v)) or absf(float(v)) > lim:
+					return false
 		if not w.get("position") is Array or w.position.size() != 3:
 			return false
 		for val in w.position:
@@ -356,6 +370,8 @@ func restore(d: Variant) -> bool:
 	for key in worlds:
 		if not worlds[key].has("volume"):
 			worlds[key].volume = {}
+		if not worlds[key].has("physics"):
+			worlds[key].physics = {}
 		if not worlds[key].has("factory"):
 			worlds[key].factory = Industry.new_state(tick)
 	food = int(d.food)

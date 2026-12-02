@@ -1,5 +1,7 @@
 extends Node3D
 
+const Motion = preload("res://physics/player_motion.gd")
+const Props = preload("res://physics/loose_props.gd")
 const Bindings = preload("res://presentation/input_bindings.gd")
 const Prefs = preload("res://presentation/preferences.gd")
 const FirstShore = preload("res://presentation/first_shore.gd")
@@ -28,6 +30,8 @@ var state := State.new()
 var save_store := Checkpoint.new()
 var scene_world: Node3D
 var player: CharacterBody3D
+var motion := Motion.new()
+var loose_props: Node3D
 var avatar: Node3D
 var yaw: Node3D
 var pitch: Node3D
@@ -121,7 +125,9 @@ func create_lighting() -> void:
 func create_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Anfa"
-	player.floor_snap_length = 0.5
+	player.collision_layer = 2
+	player.collision_mask = 5
+	motion.configure(player)
 	add_child(player)
 	var capsule := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
@@ -140,7 +146,11 @@ func create_player() -> void:
 	yaw.add_child(pitch)
 	boom = SpringArm3D.new()
 	boom.spring_length = 5.3
-	boom.margin = 0.2
+	boom.margin = 0.13
+	boom.collision_mask = 5
+	var camera_probe := SphereShape3D.new()
+	camera_probe.radius = 0.16
+	boom.shape = camera_probe
 	boom.add_excluded_object(player.get_rid())
 	pitch.add_child(boom)
 	camera = Camera3D.new()
@@ -163,6 +173,8 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	loose_props = null
+	motion.reset()
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
 		scene_world.queue_free()
@@ -206,6 +218,8 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	loose_props = null
+	motion.reset()
 	inside_shelter = false
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
 	boom.spring_length = 5.6
@@ -235,6 +249,11 @@ func load_world() -> void:
 	refresh_window()
 	create_chunk(center_chunk)
 	wanted.erase(center_chunk)
+	if state.occupied == "overworld":
+		loose_props = Props.new()
+		scene_world.add_child(loose_props)
+		loose_props.place(self,state.world().physics)
+		synchronize_prop_pause()
 	refresh_shore()
 	build_markers()
 	wildlife = Node3D.new()
@@ -422,6 +441,13 @@ func create_ui() -> void:
 	shell.command.connect(route_menu)
 	shell.preference.connect(update_preference)
 	shell.profile_selected.connect(choose_profile)
+	shell.visibility_changed.connect(synchronize_prop_pause)
+	asag.visibility_changed.connect(synchronize_prop_pause)
+
+func synchronize_prop_pause() -> void:
+	if is_instance_valid(loose_props) and is_instance_valid(shell):
+		var too_far := Vector2(player.position.x-5.0,player.position.z-3.0).length()>24.0
+		loose_props.freeze_state(shell.visible or asag.visible or lock_input or too_far)
 
 func apply_settings() -> void:
 	mouse_sensitivity = 0.003 * prefs.values.look_speed
@@ -589,22 +615,33 @@ func _physics_process(delta: float) -> void:
 		yaw.rotate_y(-look.x*delta*2.8*prefs.values.look_speed)
 		pitch.rotation.x = clampf(pitch.rotation.x-look.y*delta*2.4*prefs.values.look_speed*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
 	var heading := yaw.global_basis * Vector3(m.x,0,m.y)
-	var speed := 6.3 if Input.is_action_pressed("wild_sprint") else 4.3
-	player.velocity.x = heading.x * speed
-	player.velocity.z = heading.z * speed
+	var sprinting := Input.is_action_pressed("wild_sprint") and not inside_shelter
+	var move_aim := Vector2(heading.x,heading.z)
 	if heading.length_squared() > 0.1:
-		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z), minf(delta*12.0,1.0))
-	if not player.is_on_floor():
-		player.velocity.y -= 18.0 * delta
-	player.move_and_slide()
-	avatar.animate(delta,m.length(),player.is_on_floor())
-	soundscape.leg_step(delta,m.length_squared()>0.01,player.is_on_floor(),speed>5.0)
+		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z),minf(delta*12.0,1.0))
+	motion.simulate(player,move_aim,sprinting,Input.is_action_pressed("wild_jump"),delta)
+	if is_instance_valid(loose_props):
+		synchronize_prop_pause()
+		Props.transfer(player,heading*(Motion.RUN if sprinting else Motion.WALK),delta)
+		if not loose_props.paused:
+			loose_props.recover_outside()
+	var actual := player.get_real_velocity()
+	var feet_speed := Vector2(actual.x,actual.z).length()
+	avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor())
+	soundscape.leg_step(delta,feet_speed>0.36,player.is_on_floor(),feet_speed>5.0)
+	if motion.last_landing_speed > 2.6:
+		var harm := Motion.impact_damage(motion.last_landing_speed)
+		soundscape.land(motion.last_landing_speed)
+		if harm > 0:
+			state.health = maxi(1,state.health-harm)
+			hud.impact_feedback("Hard landing  −%d health" % harm)
 	if inside_shelter:
 		_refresh_ui()
 		return
 	if player.position.y < SEA - 2.0 or absf(player.position.x) > State.MAX_COORD - 100 or absf(player.position.z) > State.MAX_COORD - 100:
 		player.position = Vector3(0,ground(0,0)+0.2,0)
 		player.velocity = Vector3.ZERO
+		motion.reset()
 		set_message("Returned to safe ground. Sea traversal is not implemented.")
 	refresh_window()
 	task_elapsed += delta
@@ -626,6 +663,8 @@ func _physics_process(delta: float) -> void:
 func store_position() -> void:
 	if not inside_shelter:
 		state.world().position = [player.position.x,player.position.y,player.position.z]
+		if is_instance_valid(loose_props):
+			state.world().physics = loose_props.observe()
 
 func request_save() -> bool:
 	store_position()
@@ -696,6 +735,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	handle_key(key)
 
 func handle_key(key: int) -> void:
+	if key == KEY_SPACE and not shell.visible and not asag.visible:
+		motion.request_jump()
+		return
 	if key == KEY_I and not asag.visible and not shell.visible:
 		show_shell("kit")
 		return
@@ -719,9 +761,6 @@ func handle_key(key: int) -> void:
 			intro_interact()
 		return
 	match key:
-		KEY_SPACE:
-			if player.is_on_floor():
-				player.velocity.y = 6.0
 		KEY_E:
 			var i := near_resource()
 			if i >= 0:
