@@ -45,3 +45,6 @@ Source, QA and export preset only. PCK generated in ignored build directory, not
 
 ## 2026-12-02 — native prologue and ASAG
 Added two small, in-engine Windows screenshots as GitHub verification evidence, not production assets. The existing private Drive, permission settings and registry remain unchanged; no large files were added or overwritten.
+
+## First Light v04 — visual presentation
+Original source-generated materials, meshes and audio. Three small Windows viewport JPEGs in private GitHub only; no large files, Drive permission changes or registry updates.

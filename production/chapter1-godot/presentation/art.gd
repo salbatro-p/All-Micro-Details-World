@@ -1,0 +1,73 @@
+extends RefCounted
+## Original procedural geometry, shaders and palettes. Art-only; no gameplay state.
+const Paint = preload("res://presentation/painterly.gdshader")
+const Water = preload("res://presentation/water.gdshader")
+static var materials: Dictionary = {}
+static var meshes: Dictionary = {}
+
+static func surface(color: Color, size: float = 6.0, wear: float = 0.28, metal: float = 0.0) -> ShaderMaterial:
+	var key := "%s/%f/%f/%f" % [color.to_html(),size,wear,metal]
+	if not materials.has(key):
+		var mat := ShaderMaterial.new()
+		mat.shader = Paint
+		mat.set_shader_parameter("tint",color)
+		mat.set_shader_parameter("brush_scale",size)
+		mat.set_shader_parameter("worn",wear)
+		mat.set_shader_parameter("metal",metal)
+		materials[key] = mat
+	return materials[key]
+
+static func start_material(terrain: bool) -> ShaderMaterial:
+	var mat := ShaderMaterial.new()
+	mat.shader = Paint if terrain else Water
+	if terrain:
+		mat.set_shader_parameter("vertex_palette",true)
+		mat.set_shader_parameter("brush_scale",2.1)
+		mat.set_shader_parameter("worn",0.37)
+	return mat
+
+static func attach(parent: Node3D, shape: Mesh, at: Vector3, size: Vector3, material: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.mesh = shape
+	part.material_override = material
+	part.position = at
+	part.scale = size
+	parent.add_child(part)
+	return part
+
+static func box(parent: Node3D, at: Vector3, size: Vector3, tint: String, metal: float = 0.0) -> MeshInstance3D:
+	if not meshes.has("box"):
+		meshes.box = BoxMesh.new()
+	return attach(parent,meshes.box,at,size,surface(Color(tint),6.0,0.32,metal))
+
+static func sphere(parent: Node3D, at: Vector3, size: Vector3, tint: String, faceted: bool = false) -> MeshInstance3D:
+	var key := "stone" if faceted else "sphere"
+	if not meshes.has(key):
+		var mesh := SphereMesh.new()
+		mesh.radial_segments = 8 if faceted else 18
+		mesh.rings = 4 if faceted else 9
+		meshes[key] = mesh
+	return attach(parent,meshes[key],at,size,surface(Color(tint)))
+
+static func tube(parent: Node3D, a: Vector3, b: Vector3, radius: float, tint: String, metal: float = 0.2) -> MeshInstance3D:
+	if not meshes.has("tube"):
+		var mesh := CylinderMesh.new()
+		mesh.top_radius = 0.5
+		mesh.bottom_radius = 0.5
+		mesh.height = 1.0
+		mesh.radial_segments = 12
+		mesh.rings = 1
+		meshes.tube = mesh
+	var offset := b-a
+	var node := attach(parent,meshes.tube,(a+b)*0.5,Vector3.ONE,surface(Color(tint),7.0,0.24,metal))
+	node.basis = Basis(Quaternion(Vector3.UP,offset.normalized())).scaled_local(Vector3(radius*2,offset.length(),radius*2))
+	return node
+
+static func emissive(parent: Node3D, at: Vector3, size: Vector3, tint: Color) -> void:
+	var node := box(parent,at,size,tint.to_html())
+	var light := StandardMaterial3D.new()
+	light.albedo_color = tint
+	light.emission_enabled = true
+	light.emission = tint
+	light.emission_energy_multiplier = 1.5
+	node.material_override = light

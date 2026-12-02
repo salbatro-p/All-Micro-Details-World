@@ -1,5 +1,10 @@
 extends Node3D
 
+const Art = preload("res://presentation/art.gd")
+const Anfa = preload("res://presentation/anfa.gd")
+const Grove = preload("res://presentation/grove.gd")
+const Soundscape = preload("res://presentation/soundscape.gd")
+const FieldHud = preload("res://presentation/hud.gd")
 const State = preload("res://state.gd")
 const Checkpoint = preload("res://checkpoint.gd")
 const Prologue = preload("res://prologue.gd")
@@ -26,8 +31,8 @@ var boom: SpringArm3D
 var chunks: Dictionary = {}
 var wanted: Array[Vector2i] = []
 var center_chunk := Vector2i(999,999)
-var hud: Label
-var notice: Label
+var hud: Control
+var soundscape := Soundscape.new()
 var asag: PanelContainer
 var wildlife: Node3D
 var task_elapsed := 0.0
@@ -36,7 +41,8 @@ var mouse_sensitivity := 0.003
 var message := ""
 var lock_input := false
 var local_markers: Node3D
-var terrain_material := StandardMaterial3D.new()
+var terrain_material := Art.start_material(true)
+var world_environment: Environment
 var ocean: MeshInstance3D
 var is_test := false
 var depth_adjust := 0
@@ -50,9 +56,8 @@ func _ready() -> void:
 	if not is_test:
 		save_store.load_data(state)
 	get_tree().auto_accept_quit = false
-	terrain_material.vertex_color_use_as_albedo = true
-	terrain_material.roughness = 1.0
 	create_lighting()
+	add_child(soundscape)
 	create_player()
 	create_ui()
 	if not is_test and not state.intro_complete:
@@ -68,26 +73,27 @@ func _ready() -> void:
 func create_lighting() -> void:
 	var env := WorldEnvironment.new()
 	var values := Environment.new()
+	world_environment = values
 	var sky := Sky.new()
 	var sky_material := ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color("#375a70")
-	sky_material.sky_horizon_color = Color("#d1a675")
-	sky_material.ground_horizon_color = Color("#a5a381")
+	sky_material.sky_top_color = Color("#234455")
+	sky_material.sky_horizon_color = Color("#95b1ac")
+	sky_material.ground_horizon_color = Color("#394b56")
 	sky.sky_material = sky_material
 	values.background_mode = Environment.BG_SKY
 	values.sky = sky
 	values.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	values.ambient_light_color = Color("#acb9ca")
-	values.ambient_light_energy = 0.75
+	values.ambient_light_energy = 0.57
 	values.fog_enabled = true
-	values.fog_light_color = Color("#c0a484")
-	values.fog_density = 0.0035
+	values.fog_light_color = Color("#829ca1")
+	values.fog_density = 0.007
 	env.environment = values
 	add_child(env)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-34, -34, 0)
+	sun.rotation_degrees = Vector3(-27, -48, 0)
 	sun.light_color = Color("#ffd19d")
-	sun.light_energy = 1.2
+	sun.light_energy = 1.65
 	sun.shadow_enabled = true
 	add_child(sun)
 
@@ -103,17 +109,10 @@ func create_player() -> void:
 	capsule.shape = shape
 	capsule.position.y = 0.9
 	player.add_child(capsule)
-	avatar = Node3D.new()
+	avatar = Anfa.new()
 	player.add_child(avatar)
-	block(avatar, Vector3(0,0.97,0), Vector3(0.61,0.68,0.32), Color("#ddd7c3"))
-	block(avatar, Vector3(0,1.47,0), Vector3(0.31,0.35,0.28), Color("#9c6746"))
-	block(avatar, Vector3(0,1.64,0), Vector3(0.34,0.14,0.31), Color("#26222b"))
-	block(avatar, Vector3(0,1.02,0.24), Vector3(0.47,0.55,0.24), Color("#265e60"))
-	for side in [-1, 1]:
-		block(avatar, Vector3(side * 0.15,0.38,0), Vector3(0.21,0.65,0.25), Color("#25262c"))
-		block(avatar, Vector3(side * 0.15,0.075,-0.04), Vector3(0.23,0.15,0.36), Color("#31383b"))
 	yaw = Node3D.new()
-	yaw.position.y = 1.4
+	yaw.position = Vector3(0.36,1.46,0)
 	player.add_child(yaw)
 	pitch = Node3D.new()
 	pitch.rotation.x = -0.27
@@ -124,7 +123,7 @@ func create_player() -> void:
 	boom.add_excluded_object(player.get_rid())
 	pitch.add_child(boom)
 	var camera := Camera3D.new()
-	camera.fov = 68
+	camera.fov = 59
 	camera.far = 250.0
 	boom.add_child(camera)
 	camera.make_current()
@@ -150,13 +149,19 @@ func start_intro() -> void:
 	wanted.clear()
 	inside_shelter = true
 	read_shelf = false
+	yaw.rotation.y = 0.18
+	pitch.rotation.x = -0.19
+	boom.spring_length = 3.22
+	soundscape.set_room(true)
+	world_environment.ambient_light_energy = 0.13
+	world_environment.fog_density = 0.001
 	scene_world = Node3D.new()
 	scene_world.name = "FathersLibrary"
 	add_child(scene_world)
 	Prologue.build(self,scene_world)
 	player.position = Prologue.SPAWN
 	player.velocity = Vector3.ZERO
-	set_message("Ten years underground. Inspect your father's books with E.")
+	set_message("Ten years underground. [E] Inspect your father's books.")
 	_refresh_ui()
 
 func intro_interact() -> void:
@@ -170,6 +175,8 @@ func intro_interact() -> void:
 			return
 		inside_shelter = false
 		state.intro_complete = true
+		yaw.rotation.y = -0.46
+		pitch.rotation.x = -0.19
 		load_world()
 		set_message("Chapter I • First light. Gather nearby wood, stone and fiber.")
 	else:
@@ -177,6 +184,10 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	boom.spring_length = 5.6
+	soundscape.set_room(false)
+	world_environment.ambient_light_energy = 0.59
+	world_environment.fog_density = 0.007
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
 		scene_world.queue_free()
@@ -196,8 +207,7 @@ func load_world() -> void:
 	player.position = where
 	player.velocity = Vector3.ZERO
 	ocean = block(scene_world, Vector3(where.x,SEA - 0.15,where.z), Vector3(130,0.3,130), Color("#31556a"))
-	var mat := ocean.material_override as StandardMaterial3D
-	mat.roughness = 0.26
+	ocean.material_override = Art.start_material(false)
 	refresh_window()
 	create_chunk(center_chunk)
 	wanted.erase(center_chunk)
@@ -259,9 +269,9 @@ func create_chunk(id: Vector2i) -> void:
 			var d := terrain_point(x+1,z+1)
 			for pos in [a,b,c,b,d,c]:
 				var height: float = pos.y
-				var color := Color("#556c50").lerp(Color("#79865b"), clampf((height - 1.0) / 7.0, 0, 1))
+				var color := Color("#2f554c").lerp(Color("#728964"), clampf((height - 1.0) / 7.0, 0, 1))
 				if height < 1.1:
-					color = Color("#a3926e").lerp(color, clampf(height - 0.1, 0, 1))
+					color = Color("#9c9174").lerp(color, clampf(height - 0.1, 0, 1))
 				st.set_color(color.darkened(0.045 * (1.0 + sin(pos.x * 0.56 + pos.z * 0.71))))
 				var px := int(pos.x)
 				var pz := int(pos.z)
@@ -279,6 +289,7 @@ func install_surface(id: Vector2i, mesh: ArrayMesh) -> void:
 	surface.material_override = terrain_material
 	scene_world.add_child(surface)
 	surface.create_trimesh_collision()
+	Grove.visual_for(self,surface,id,CHUNK)
 	chunks[id] = surface
 
 func render_edits(x: int, z: int) -> void:
@@ -308,8 +319,8 @@ func build_markers() -> void:
 		block(local_markers, shelter + Vector3(0,0.47,0), Vector3(1.3,0.07,0.95), Color("#353b39"))
 	var gate := Vector3(GATE.x, ground(GATE.x,GATE.y), GATE.y)
 	for side in [-1,1]:
-		block(local_markers, gate + Vector3(side * 0.97,1.3,0), Vector3(0.6,2.6,0.57), Color("#4a524b"))
-	block(local_markers, gate + Vector3(0,2.55,0), Vector3(2.55,0.44,0.57), Color("#4a524b"))
+		block(local_markers, gate + Vector3(side * 0.97,1.3,0), Vector3(0.6,2.6,0.57), Color("#495a55"))
+	block(local_markers, gate + Vector3(0,2.55,0), Vector3(2.55,0.44,0.57), Color("#495a55"))
 	var origin := Vector3(2,ground(2,1),1)
 	if state.world().buildings.has("camp"):
 		block(local_markers, origin + Vector3(0,0.24,0), Vector3(0.72,0.48,0.72), Color("#be6949"))
@@ -325,15 +336,25 @@ func build_markers() -> void:
 		var p := Vector3(entry[0], ground(entry[0],entry[1]), entry[1])
 		match entry[2]:
 			"wood":
-				block(local_markers,p+Vector3(0,0.87,0),Vector3(0.27,1.74,0.28),Color("#6d5740"))
-				block(local_markers,p+Vector3(0,1.72,0),Vector3(1.18,1.12,1.24),Color("#354e43")).rotation.y = float(i)
+				Art.tube(local_markers,p,p+Vector3(0.20,2.25,0.20),0.125,"#685543",0.02)
+				Art.tube(local_markers,p+Vector3(0.15,1.5,0.1),p+Vector3(-0.46,2.27,0.20),0.064,"#685543",0.02)
+				Art.tube(local_markers,p+Vector3(0.14,1.38,0.02),p+Vector3(0.64,2.14,-0.37),0.066,"#685543",0.02)
+				for lobe in range(4):
+					var angle := float(i)*0.8 + lobe*TAU/4.0
+					var offset := Vector3(cos(angle)*0.57,2.1+(lobe%3)*0.26,sin(angle)*0.62)
+					if int(entry[0]) == -3 and int(entry[1]) == 3:
+						offset.y += 0.9
+					Art.sphere(local_markers,p+offset,Vector3(1.38,1.15,1.26),["#426c54","#51745c","#315848","#547557"][lobe],true)
+				Art.sphere(local_markers,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true)
 			"stone":
-				block(local_markers,p+Vector3(0,0.24,0),Vector3(0.65,0.47,0.52),Color("#6d716a")).rotation.y = float(i)
+				Art.sphere(local_markers,p+Vector3(0,0.22,0),Vector3(0.74,0.53,0.60),"#797b71",true).rotation.z = float(i)
 			"quartz":
-				block(local_markers,p+Vector3(0,0.38,0),Vector3(0.42,0.73,0.42),Color("#cde0d8")).rotation.z = 0.28
+				for crystal in range(3):
+					var offset := Vector3((crystal-1)*0.14,0.26+(crystal%2)*0.15,(crystal%2)*0.07)
+					Art.sphere(local_markers,p+offset,Vector3(0.23,0.59,0.23),"#aacdc4",true).rotation.z = (crystal-1)*0.30
 			_:
 				var color := Color("#a35667") if entry[2] == "berries" else (Color("#567a9e") if entry[2] == "water" else Color("#898c5d"))
-				block(local_markers,p+Vector3(0,0.22,0),Vector3(0.53,0.42,0.5),color)
+				Art.sphere(local_markers,p+Vector3(0,0.20,0),Vector3(0.53,0.34,0.47),color.to_html(),true)
 
 func near_resource() -> int:
 	var best := 2.25
@@ -351,45 +372,26 @@ func near_resource() -> int:
 func create_ui() -> void:
 	var screen := CanvasLayer.new()
 	add_child(screen)
-	var backdrop := ColorRect.new()
-	backdrop.color = Color(0.06,0.09,0.12,0.82)
-	backdrop.position = Vector2(14,14)
-	backdrop.size = Vector2(800,129)
-	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen.add_child(backdrop)
-	hud = Label.new()
-	hud.position = Vector2(26,21)
-	hud.add_theme_font_size_override("font_size", 17)
+	hud = FieldHud.new()
 	screen.add_child(hud)
-	notice = Label.new()
-	notice.position = Vector2(26,120)
-	notice.add_theme_color_override("font_color", Color("#f2c981"))
-	screen.add_child(notice)
 	asag = Notebook.new()
-	asag.position = Vector2(24,154)
+	asag.position = Vector2(43,48)
 	asag.visible = false
 	screen.add_child(asag)
 	asag.configure(state)
 	asag.observe_optics.connect(func() -> void: handle_key(KEY_T))
+	asag.visibility_changed.connect(_refresh_ui)
 
 func set_message(value: String) -> void:
 	message = value
-	if is_instance_valid(notice):
-		notice.text = value
+	if is_instance_valid(hud):
+		_refresh_ui()
 
 func _refresh_ui() -> void:
-	if inside_shelter:
-		hud.text = "WILDHAVEN  /  BEFORE FIRST LIGHT\nThe library and the last hatch\nWASD move • E inspect / open • J ASAG • Esc mouse"
-		return
-	var items: PackedStringArray = []
-	for item in State.ITEMS:
-		if state.count(item) > 0:
-			items.append("%s × %d" % [item,state.count(item)])
-	var nearby := near_resource()
-	var hint := " | E gather " + str(STARTER[nearby][2]) if nearby >= 0 else ""
-	hud.text = "WILDHAVEN  /  CHAPTER I     •     %s     •     Tick %d\nFood %d    Water %d    Health %d   |   %s%s\nWASD move • E gather • 1–6 craft • H drink • R eat • P plant • J ASAG • G gateway\nShift sprint • Space jump • X excavate • C refill • Q/Z depth • F5 save • Esc mouse" % [
-		state.occupied.capitalize(),state.tick,state.food,state.water,state.health,
-		" / ".join(items) if not items.is_empty() else "Empty pack",hint]
+	var nearby := near_resource() if not inside_shelter else -1
+	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
+	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible)
+
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
@@ -408,6 +410,8 @@ func _physics_process(delta: float) -> void:
 	if not player.is_on_floor():
 		player.velocity.y -= 18.0 * delta
 	player.move_and_slide()
+	avatar.animate(delta,m.length(),player.is_on_floor())
+	soundscape.leg_step(delta,m.length_squared()>0.01,player.is_on_floor(),speed>5.0)
 	if inside_shelter:
 		return
 	if player.position.y < SEA - 2.0 or absf(player.position.x) > State.MAX_COORD - 100 or absf(player.position.z) > State.MAX_COORD - 100:
@@ -475,6 +479,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	handle_key(key)
 
 func handle_key(key: int) -> void:
+	if key == KEY_M:
+		soundscape.toggle()
+		return
 	if key == KEY_ESCAPE:
 		if asag.visible:
 			asag.hide()

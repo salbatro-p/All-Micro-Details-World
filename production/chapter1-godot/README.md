@@ -18,3 +18,6 @@ godot --headless --path . --script res://tests/chapter_test.gd -- --qa-fresh
 ```
 
 [Gate review and engine decision](../../docs/GODOT_CHAPTER_I_ACCEPTANCE.md). [Binding design](../../docs/DESIGN_INDEX.md). [Private asset workflow](../../docs/ASSET_MANAGEMENT.md).
+
+## First Light v04
+[Visual notes and real Windows screenshots](../../docs/FIRST_LIGHT_VISUAL_PASS.md). Press **M** to mute audio. Presentation updates retain the existing save format and gameplay systems. Not a finished chapter.

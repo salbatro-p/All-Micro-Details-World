@@ -1,6 +1,7 @@
 extends SceneTree
 const Book = preload("res://asag.gd")
 const D = preload("res://dependency.gd")
+const Sound = preload("res://presentation/soundscape.gd")
 const S = preload("res://state.gd")
 const I = preload("res://industry.gd")
 const Save = preload("res://checkpoint.gd")
@@ -38,6 +39,8 @@ func run() -> void:
 	check(is_equal_approx(composition.silicon,46.74) and is_equal_approx(composition.oxygen,53.26),"quartz composition fixture")
 	var motor := Book.motor(2,30,80)
 	check(motor.output_w == 60.0 and motor.efficiency == 0.75 and Book.motor(2,30,10).is_empty(),"motor power and efficiency fixture")
+	var audio := Sound.foot(true)
+	check(audio.data.size() == 2400 and audio.mix_rate == 8000 and audio.loop_mode == AudioStreamWAV.LOOP_DISABLED, "bounded native footstep PCM")
 	var a := S.new()
 	var b := S.new()
 	a.start(54321)
@@ -140,6 +143,10 @@ func run() -> void:
 	check(game.player is CharacterBody3D and game.player.is_on_floor(), "actual engine physics floor collision")
 	check(game.chunks.size() == 25, "bounded streamed chunks")
 	check(game.get_viewport().get_camera_3d() is Camera3D, "third person camera active")
+	check(game.avatar.arms.size() == 2 and game.avatar.legs.size() == 2, "articulated avatar has both paired joints")
+	game.avatar.animate(0.2,1.0,true)
+	check(game.avatar.locomotion > 0.0 and game.avatar.arms[0].rotation.x != game.avatar.arms[1].rotation.x, "procedural walk counter-swings paired joints")
+	check(game.hud.visible and game.hud.meters.size() == 3, "separate mission HUD and survival meters")
 	check(game.state.bag.is_empty(), "empty starter inventory")
 	for i in [0,1,2,3,4,5,6,7,8]:
 		var e: Array = game.STARTER[i]
@@ -152,6 +159,7 @@ func run() -> void:
 	game.handle_key(KEY_J)
 	game.asag.search.text = "Quartz"
 	game.asag.refresh_index()
+	check(not game.hud.visible, "notebook suppresses HUD overlap")
 	check(game.asag.entries.item_count > 0 and game.asag.body.text.contains("SiO₂"),"scene journal search builds a real data page")
 	game.asag.volts.value = 10
 	check(game.asag.lab.text.contains("100.0 mA"),"numeric spinbox recalculates ideal result")
@@ -212,6 +220,9 @@ func run() -> void:
 		await physics_frame
 	check(intro.inside_shelter and intro.player.is_on_floor(),"local 3D opening room and collision")
 	check(intro.state.tick == 0,"shelter passage grants no simulation time")
+	intro.handle_key(KEY_J)
+	intro.asag.hide()
+	check(intro.hud.visible,"closing notebook restores HUD in shelter")
 	intro.player.position = Vector3(2.65,-15.0,-2.4)
 	intro.handle_key(KEY_E)
 	check(intro.inside_shelter and not intro.state.intro_complete,"cannot leave before story beat")

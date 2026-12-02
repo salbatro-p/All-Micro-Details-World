@@ -1,0 +1,101 @@
+extends Node
+## Amplitudes are normalized and intentionally quiet. No downloaded or generated binary audio.
+const SAMPLE_RATE := 8000
+var bed: AudioStreamPlayer
+var step: AudioStreamPlayer
+var wind: AudioStreamWAV
+var room: AudioStreamWAV
+var earth: AudioStreamWAV
+var concrete: AudioStreamWAV
+var sheltered := false
+var muted := false
+var step_accum := 0.0
+
+func _ready() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	wind = ambiance(false)
+	room = ambiance(true)
+	earth = foot(false)
+	concrete = foot(true)
+	bed = AudioStreamPlayer.new()
+	bed.volume_db = -11.0
+	add_child(bed)
+	step = AudioStreamPlayer.new()
+	step.volume_db = -11.5
+	add_child(step)
+	set_room(false)
+
+static func pcm(samples: PackedFloat32Array, repeat: bool) -> AudioStreamWAV:
+	var buffer := PackedByteArray()
+	buffer.resize(samples.size()*2)
+	for i in range(samples.size()):
+		buffer.encode_s16(i*2,roundi(clampf(samples[i],-0.98,0.98)*32767.0))
+	var result := AudioStreamWAV.new()
+	result.format = AudioStreamWAV.FORMAT_16_BITS
+	result.mix_rate = SAMPLE_RATE
+	result.data = buffer
+	if repeat:
+		result.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		result.loop_begin = 0
+		result.loop_end = samples.size()
+	return result
+
+static func ambiance(inside: bool) -> AudioStreamWAV:
+	var data := PackedFloat32Array()
+	data.resize(SAMPLE_RATE*8)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 8249 if inside else 6849
+	var air := 0.0
+	for i in range(data.size()):
+		var t := float(i) / SAMPLE_RATE
+		air = lerpf(air,rng.randf_range(-1.0,1.0),0.045)
+		var window := pow(sin(PI*t/8.0),2.0)
+		var carrier := sin(TAU*48*t)*0.06+sin(TAU*60*t)*0.04 if inside else sin(TAU*28*t)*0.013
+		data[i] = carrier + air * window * (0.12 if inside else (0.38+sin(TAU*t/4)*0.10))
+	return pcm(data,true)
+
+static func foot(inside: bool) -> AudioStreamWAV:
+	var data := PackedFloat32Array()
+	data.resize(SAMPLE_RATE*0.15)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 54858 if inside else 27241
+	var previous := 0.0
+	for i in range(data.size()):
+		var t := float(i)/SAMPLE_RATE
+		previous = lerpf(previous,rng.randf_range(-1.0,1.0),0.31)
+		var envelope := minf(t*175.0,1.0) * exp(-t*(30.0 if inside else 21.0))
+		data[i] = envelope*(sin(TAU*(90.0 if inside else 55.0)*t)*0.29 + previous*(0.29 if inside else 0.39))
+	return pcm(data,false)
+
+func set_room(inside: bool) -> void:
+	sheltered = inside
+	step_accum = 0.0
+	if not is_instance_valid(bed):
+		return
+	bed.stream = room if inside else wind
+	if not muted:
+		bed.play()
+
+func leg_step(delta: float, moving: bool, grounded: bool, running: bool) -> void:
+	if not moving or not grounded:
+		step_accum = 0.0
+		return
+	if not is_instance_valid(step) or muted:
+		return
+	step_accum += delta
+	var period := 0.36 if running else 0.48
+	if step_accum >= period:
+		step_accum = fmod(step_accum,period)
+		step.stream = concrete if sheltered else earth
+		step.pitch_scale = 0.98 + randf_range(-0.07,0.075)
+		step.play()
+
+func toggle() -> void:
+	muted = not muted
+	if is_instance_valid(bed):
+		if muted:
+			bed.stop()
+			step.stop()
+		else:
+			bed.play()

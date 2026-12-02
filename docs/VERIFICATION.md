@@ -47,3 +47,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ## Native Godot: opening, ASAG and final HUD verification
 115 checks passed on Linux; 115/115 on Windows after final HUD fix. Real Quadro P1000 viewport inspected for both scenes. Metadata and 39-gate status in the native review. No final art or public release. Midpoint archive and private Drive preserved.
+
+## First Light v04 — presentation regression
+121/121 checks on Windows; final Quadro P1000 renderer captures reviewed after silhouette/framing revision. See [art pass, evidence and limits](FIRST_LIGHT_VISUAL_PASS.md). No full Chapter I or AAA sign-off.

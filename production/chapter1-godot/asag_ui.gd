@@ -18,6 +18,7 @@ var selected := "MIN_QUARTZ"
 func button(parent: Control,text: String) -> Button:
 	var item := Button.new()
 	item.text = text
+	item.custom_minimum_size.y = 32.0
 	parent.add_child(item)
 	return item
 
@@ -35,29 +36,35 @@ func number(row: Control,label_text: String,min_value: float,max_value: float,st
 
 func configure(state: RefCounted) -> void:
 	game_state = state
-	custom_minimum_size = Vector2(875,478)
+	custom_minimum_size = Vector2(970,540)
 	var color := StyleBoxFlat.new()
-	color.bg_color = Color("#141d2b")
+	color.bg_color = Color("#101c26")
 	color.border_color = Color("#d5aa65")
 	color.set_border_width_all(1)
-	color.set_corner_radius_all(9)
-	color.content_margin_left = 18
-	color.content_margin_right = 18
-	color.content_margin_top = 12
+	color.set_corner_radius_all(5)
+	color.content_margin_left = 24
+	color.content_margin_right = 24
+	color.content_margin_top = 20
 	color.content_margin_bottom = 14
 	add_theme_stylebox_override("panel",color)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation",8)
+	column.add_theme_constant_override("separation",12)
 	add_child(column)
 	var header := HBoxContainer.new()
 	column.add_child(header)
 	var title := Label.new()
-	title.text = "ASAG  /  ANFA'S FIELD NOTEBOOK"
-	title.add_theme_font_size_override("font_size",25)
+	title.text = "◆   ANFA’S FIELD NOTEBOOK"
+	title.add_theme_font_size_override("font_size",29)
 	title.add_theme_color_override("font_color",Color("#f1cf90"))
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	button(header,"Close [Esc]").pressed.connect(hide)
+	var subtitle := Label.new()
+	subtitle.text = "ASAG   /   ALL SCIENCE & ARCHITECTURE GUIDE"
+	subtitle.add_theme_color_override("font_color",Color("#94aaa9"))
+	subtitle.add_theme_font_size_override("font_size",14)
+	column.add_child(subtitle)
+	column.add_child(HSeparator.new())
 	var filters := HBoxContainer.new()
 	column.add_child(filters)
 	search = LineEdit.new()
@@ -73,8 +80,10 @@ func configure(state: RefCounted) -> void:
 	main.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(main)
 	entries = ItemList.new()
-	entries.custom_minimum_size = Vector2(244,274)
+	entries.custom_minimum_size = Vector2(285,300)
+	entries.add_theme_constant_override("v_separation",7)
 	main.add_child(entries)
+	main.add_theme_constant_override("separation",22)
 	var right := VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	main.add_child(right)
@@ -95,9 +104,14 @@ func configure(state: RefCounted) -> void:
 	body = Label.new()
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_font_size_override("font_size",19)
+	body.add_theme_constant_override("line_spacing",5)
+	body.add_theme_color_override("font_color",Color("#e8ebdf"))
 	body.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	scroll.add_child(body)
+	column.add_child(HSeparator.new())
 	var controls := HBoxContainer.new()
+	controls.add_theme_constant_override("separation",9)
 	column.add_child(controls)
 	volts = number(controls,"V",1,24,1,12)
 	resistance = number(controls,"Ω",50,1000,50,100)
@@ -105,6 +119,7 @@ func configure(state: RefCounted) -> void:
 	button(controls,"Run field optics [T]").pressed.connect(func() -> void: observe_optics.emit())
 	lab = Label.new()
 	lab.add_theme_color_override("font_color",Color("#f1cf90"))
+	lab.add_theme_font_size_override("font_size",15)
 	column.add_child(lab)
 	search.text_changed.connect(func(_v: String) -> void: refresh_index())
 	categories.item_selected.connect(func(_i: int) -> void: refresh_index())
