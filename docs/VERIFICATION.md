@@ -44,3 +44,6 @@ Godot 4 project and terrain test authored; engine absent and download DNS failed
 
 ## Native 0.2 source
 Data port, native survival/gather/craft/farm UI, animation blockout, and headless gameplay tests authored. No engine execution, screenshots, native test passes or exports claimed. Existing JS and canon unchanged. See native foundation record.
+
+### Native 0.2 source readback review
+49 isolated JavaScript assertions passed against the committed data and tree: recipe/age parity with spike, 17 entries across 12 categories, unique recipes, valid positive integer inputs and recipe dependencies, abstract resource-ledger reachability of all 15 non-gateway blueprints, nonnegative stock, res:// file references, and preservation of unrelated repository files. This is NOT GDScript compilation, a native playthrough or a graphical/physics test. Both native test scripts and Windows smoke helper remain to be executed on a real Godot installation. All 39 production gates remain uncertified. Branch update/readback verified; main and private Drive assets unchanged.
