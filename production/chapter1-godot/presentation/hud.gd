@@ -11,6 +11,7 @@ var interaction: Label
 var notice: Label
 var survey_line: Label
 var wildlife_line: Label
+var build_line: Label
 var mission_box: PanelContainer
 var kit_panel: PanelContainer
 var inventory: Label
@@ -95,6 +96,9 @@ func _ready() -> void:
 	wildlife_line=label(stack,"",13,Look.WARM)
 	wildlife_line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	wildlife_line.hide()
+	build_line=label(stack,"",13,Look.MINT)
+	build_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	build_line.hide()
 	var nav := panel(self,Vector4(-124,29,124,63),Vector4(0.5,0,0.5,0))
 	nav.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.74),Color("#4e5b57"),7))
 	compass = label(nav,"W    ·    N    ·    E",14,GOLD)
@@ -161,6 +165,11 @@ func set_survey_line(value: String) -> void:
 	survey_line.text = value
 	survey_line.visible = not value.is_empty()
 
+func set_build_line(value: String) -> void:
+	if build_line.text!=value:
+		build_line.text=value
+	build_line.visible=not value.is_empty()
+
 func set_wildlife_line(value: String) -> void:
 	if wildlife_line.text!=value:
 		wildlife_line.text=value
@@ -205,7 +214,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		interaction.add_theme_font_size_override("font_size",roundi(15*base_scale))
 		action_label.add_theme_font_size_override("font_size",roundi(16*base_scale))
 		inventory.add_theme_font_size_override("font_size",roundi(14*base_scale))
-		for hint_label: Label in [notice,survey_line,wildlife_line,breath_hint,controls]:
+		for hint_label: Label in [notice,survey_line,wildlife_line,build_line,breath_hint,controls]:
 			hint_label.add_theme_font_size_override("font_size",roundi(13*base_scale))
 		for stat_label in status_labels:
 			stat_label.add_theme_font_size_override("font_size",roundi(12*base_scale))
@@ -213,8 +222,8 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	action_label.text = ("X    " if pad else "E    ") + local_action if not local_action.begins_with("Gateway") else local_action
 	chapter.text = " /  PROLOGUE" if interior else " /  CHAPTER I"
 	var next := next_step(state,interior,studied,pad)
-	objective.text = next[0]
-	interaction.text = next[1]
+	objective.text = "Field construction" if build_line.visible else next[0]
+	interaction.text = "Choose a piece and check its footprint." if build_line.visible else next[1]
 	notice.text = event_text
 	notice.visible = not interior and not event_text.is_empty()
 	screen_status.get_parent().visible = not interior

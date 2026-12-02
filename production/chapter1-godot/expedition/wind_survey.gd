@@ -153,7 +153,7 @@ func prompt(feet: Vector3) -> String:
 func interact(feet: Vector3) -> String:
 	var action := target_action(feet)
 	if action=="brief":
-		return "Teal: longer sheltered ridge. Amber: watch the flag and cross in a lull, or rig a handline."
+		return "Teal: sheltered ridge. Amber: cross in a lull, rig a handline, or build a screen upwind."
 	if action=="status":
 		return "Handline is secure. Follow the amber posts to the glass gauge."
 	if action=="bearing":
@@ -185,6 +185,16 @@ static func phase(time: float) -> int:
 func in_cut(feet: Vector3) -> bool:
 	return feet.x<-16 and feet.x>-26.0 and absf(feet.z+8.0)<2.35 and absf(feet.y-point(Vector2(feet.x,feet.z)).y)<1.55
 
+func screen_cover(feet: Vector3) -> bool:
+	var upwind:=Vector3(-1.35,0.0,1.65).normalized()*2.25
+	for height in [0.58,1.02]:
+		var from: Vector3=feet+Vector3.UP*float(height)
+		var q:=PhysicsRayQueryParameters3D.create(from,from+upwind,1)
+		var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+		if hit.is_empty() or hit.collider.get_meta("construction_kind","")!="wall":
+			return false
+	return true
+
 func wind_force(feet: Vector3,time: float,dt: float) -> Vector2:
 	var d := Store.record(game.state)
 	var stage := phase(time)
@@ -192,6 +202,9 @@ func wind_force(feet: Vector3,time: float,dt: float) -> Vector2:
 	if hazard_grace>0.0 or not in_cut(feet) or stage!=2:
 		exposed_for=0.0
 		return Vector2.ZERO
+	if screen_cover(feet):
+		exposed_for=0.0
+		return Vector2(0.15,-0.12)
 	if d.line:
 		exposed_for=0.0
 		return Vector2(0.30,-0.25)

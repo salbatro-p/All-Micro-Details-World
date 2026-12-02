@@ -5,6 +5,7 @@ const Industry = preload("res://industry.gd")
 const FieldLedger = preload("res://expedition/survey_ledger.gd")
 const TrackLedger = preload("res://wildlife/track_ledger.gd")
 const Works = preload("res://settlement/works_ledger.gd")
+const Build = preload("res://construction/build_ledger.gd")
 const BUILD := 6
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
@@ -148,7 +149,7 @@ func edit(x: int, z: int, fill: bool) -> bool:
 		for oz in range(-1, 2):
 			var px := x + ox
 			var pz := z + oz
-			if Vector2(px, pz).length() < 7.0 or Vector2(px - 18, pz - 10).length() < 5.0 or survey_protected(Vector2(px,pz)):
+			if Vector2(px, pz).length() < 7.0 or Vector2(px - 18, pz - 10).length() < 5.0 or terrain_build_protected(Vector2(px,pz)):
 				return false
 			var k := coord_id(px, pz)
 			var d := (1.0 if ox == 0 and oz == 0 else 0.5) * (1 if fill else -1)
@@ -192,6 +193,9 @@ func volume_chunks() -> Dictionary:
 func survey_protected(at: Vector2) -> bool:
 	return occupied=="overworld" and (FieldLedger.protected_foot(at,world().get("field_survey",{}).get("line",false)) or Works.supports(at))
 
+func terrain_build_protected(at: Vector2) -> bool:
+	return survey_protected(at) or Build.protected_ground(world().get("construction",{}),at)
+
 func carve(center: Vector3i, fill: bool) -> int:
 	if not world().buildings.has("axe") or center.y < 0 or center.y > 12:
 		return 0
@@ -206,7 +210,7 @@ func carve(center: Vector3i, fill: bool) -> int:
 				if delta.length_squared() > 4:
 					continue
 				var p := center + delta
-				if Vector2(p.x,p.z).length() < 7.0 or Vector2(p.x-18,p.z-10).length() < 5.0 or survey_protected(Vector2(p.x,p.z)):
+				if Vector2(p.x,p.z).length() < 7.0 or Vector2(p.x-18,p.z-10).length() < 5.0 or terrain_build_protected(Vector2(p.x,p.z)):
 					return 0
 				var key := voxel_id(p)
 				var surface := height(p.x,p.z,occupied)
@@ -338,6 +342,8 @@ func restore(d: Variant) -> bool:
 		for field in ["removed", "terrain", "buildings", "farm"]:
 			if not w.get(field) is Dictionary:
 				return false
+		if w.has("construction") and (key!="overworld" or not w.buildings.has("bench") or not Build.valid(w.construction)):
+			return false
 		if w.has("island_works") and (key!="overworld" or not Works.valid(w.island_works,int(d.tick)) or (w.island_works.filed and not w.get("buildings",{}).has("beacon")) or (w.island_works.intake and not w.get("field_survey",{}).get("returned",false))):
 			return false
 		if w.removed.size() > 100000 or w.terrain.size() > 8192:

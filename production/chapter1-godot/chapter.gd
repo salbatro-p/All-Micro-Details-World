@@ -24,6 +24,9 @@ const Animal = preload("res://wildlife/woodland_animal.gd")
 const TrackLog = preload("res://wildlife/track_ledger.gd")
 const Works = preload("res://settlement/works_ledger.gd")
 const WorksView = preload("res://settlement/works_view.gd")
+const FieldBuilder = preload("res://construction/field_builder.gd")
+const BuildData = preload("res://construction/build_ledger.gd")
+var builder: Node3D
 var works_view: Node3D
 var fauna: Array[CharacterBody3D] = []
 var quiet := false
@@ -188,6 +191,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	builder=null
 	works_view=null
 	fauna.clear()
 	quiet=false
@@ -240,6 +244,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	builder=null
 	works_view=null
 	fauna.clear()
 	quiet=false
@@ -300,6 +305,9 @@ func load_world() -> void:
 		works_view=WorksView.new()
 		scene_world.add_child(works_view)
 		works_view.setup(self)
+		builder=FieldBuilder.new()
+		scene_world.add_child(builder)
+		builder.setup(self)
 	if state.occupied=="overworld":
 		for species in [true,false]:
 			var creature := Animal.new()
@@ -387,6 +395,9 @@ func install_surface(id: Vector2i, mesh: ArrayMesh) -> void:
 	surface.material_override = terrain_material
 	scene_world.add_child(surface)
 	surface.create_trimesh_collision()
+	for child in surface.get_children():
+		if child is StaticBody3D:
+			child.collision_layer |= 32
 	Grove.visual_for(self,surface,id,CHUNK)
 	chunks[id] = surface
 
@@ -592,6 +603,8 @@ func show_shell(page: String) -> void:
 		shell.button("back-kit","Back to Field Kit","↩")
 		shell.restore_focus.call_deferred()
 	if page == "kit":
+		if is_instance_valid(builder) and state.world().buildings.has("bench"):
+			shell.button("build-mode","Field construction","▧")
 		for recipe in State.RECIPES:
 			if state.world().buildings.has(recipe):
 				continue
@@ -679,6 +692,11 @@ func route_menu(action: String) -> void:
 		"back-kit": show_shell("kit")
 		"works-ops": show_shell("works-ops")
 		"works-page": show_shell("works")
+		"build-mode":
+			if is_instance_valid(builder):
+				if not builder.active:
+					set_message(builder.toggle())
+				resume_game()
 		"settings","controls":
 			shell.return_page = "pause" if expedition_started else "title"
 			show_shell(action)
@@ -763,8 +781,15 @@ func _refresh_ui() -> void:
 		local_action="File the foundation trial"
 	elif near_gateway():
 		local_action = ("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
+	var build_hint := ""
+	if is_instance_valid(builder) and builder.active:
+		var part: String=BuildData.NAME[BuildData.PIECES[builder.selected]]
+		local_action = "Place "+part if builder.hint()=="" else ""
+		var keys := "X Place · LB Turn · D-pad tools · B Exit" if using_pad else "E Place · R Turn · Q Height · 1–3 Type · X Reclaim"
+		build_hint="BUILD | %s · %.1fm lift\n%s" % [part,builder.offset*0.5,keys if builder.hint()=="" else builder.hint()]
+	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
-	hud.set_survey_line(field_survey.objective(player.position) if is_instance_valid(field_survey) else "")
+	hud.set_survey_line(field_survey.objective(player.position) if build_hint.is_empty() and is_instance_valid(field_survey) else "")
 	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad)
 
 func nearest_observable() -> CharacterBody3D:
@@ -808,6 +833,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if not wanted.is_empty():
 		create_chunk(wanted.pop_front())
+	if is_instance_valid(builder):
+		builder.tick(delta)
 	if asag.visible or shell.visible or lock_input:
 		return
 	var m := Input.get_vector("wild_left","wild_right","wild_forward","wild_back")
@@ -840,6 +867,7 @@ func _physics_process(delta: float) -> void:
 	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
 		soundscape.land(motion.last_landing_speed)
+		avatar.absorb_impact(motion.last_landing_speed)
 		if harm > 0:
 			state.health = maxi(0,state.health-harm)
 			hud.impact_feedback("Hard landing  −%d health" % harm)
@@ -1037,6 +1065,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	handle_key(key)
 
 func handle_key(key: int) -> void:
+	if is_instance_valid(builder) and not shell.visible and not asag.visible:
+		if key==KEY_B:
+			set_message(builder.toggle())
+			return
+		if builder.active and (key in [KEY_E,KEY_R,KEY_Q,KEY_1,KEY_2,KEY_3,KEY_X,KEY_C,KEY_G] or (using_pad and key in [KEY_F5,KEY_M])):
+			var result: String=builder.input(key,using_pad)
+			if result.ends_with(" built."):
+				avatar.place_gesture()
+			if not result.is_empty():
+				set_message(result)
+			return
 	if key == KEY_SPACE and not shell.visible and not asag.visible:
 		motion.request_jump()
 		return

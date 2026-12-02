@@ -72,3 +72,6 @@ Original source-native wildlife art/audio and two small original GPU evidence im
 
 ### Foundation Works v12
 Original procedural source, QA and three small actual Windows viewport captures in the private repo. Drive and registry unchanged; no large binary or public access change.
+
+### Field Builder v13
+Source-native models/animation, QA code and three small Windows viewport captures in private GitHub. Drive unchanged; asset registry unchanged.

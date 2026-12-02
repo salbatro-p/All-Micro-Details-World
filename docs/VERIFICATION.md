@@ -74,3 +74,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ### Foundation Works v12
 371 native Windows checks, two-process checkpoint fallback, real GPU evidence, and separate pack boot. [Scope and independent review](FOUNDATION_WORKS_V12_REVIEW.md). No production gate certified.
+
+### Field Builder v13
+405 Windows native checks, actual GPU captures/footwork sample, and independently booted pack. [Comprehensive scoped review](FIELD_BUILDER_V13_REVIEW.md). No Chapter I release gate was promoted.
