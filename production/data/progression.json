@@ -1,0 +1,545 @@
+{
+  "ages": [
+    "Primitive Survival",
+    "Agriculture",
+    "Metallurgy",
+    "Mechanics",
+    "Industry",
+    "Electricity",
+    "Automation",
+    "Advanced Science",
+    "Gateway"
+  ],
+  "recipes": [
+    {
+      "id": "camp",
+      "age": 0,
+      "need": {
+        "wood": 3,
+        "stone": 3
+      },
+      "out": {
+        "camp": 1
+      },
+      "requires": [],
+      "evidence": null
+    },
+    {
+      "id": "axe",
+      "age": 0,
+      "need": {
+        "wood": 2,
+        "stone": 3,
+        "fiber": 1
+      },
+      "out": {
+        "axe": 1
+      },
+      "requires": [],
+      "evidence": null
+    },
+    {
+      "id": "farm",
+      "age": 1,
+      "need": {
+        "wood": 4,
+        "clay": 2,
+        "seed": 1
+      },
+      "out": {
+        "farm": 1
+      },
+      "requires": [
+        "camp",
+        "axe"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "kiln",
+      "age": 2,
+      "need": {
+        "clay": 4,
+        "stone": 4
+      },
+      "out": {
+        "kiln": 1
+      },
+      "requires": [
+        "farm"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "iron",
+      "age": 2,
+      "need": {
+        "ironOre": 3,
+        "coal": 1
+      },
+      "out": {
+        "iron": 1,
+        "slag": 2
+      },
+      "requires": [
+        "kiln"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "copper",
+      "age": 2,
+      "need": {
+        "copperOre": 3,
+        "coal": 1
+      },
+      "out": {
+        "copper": 1,
+        "slag": 2
+      },
+      "requires": [
+        "kiln"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "workshop",
+      "age": 3,
+      "need": {
+        "iron": 2,
+        "wood": 4
+      },
+      "out": {
+        "workshop": 1
+      },
+      "requires": [
+        "iron"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "pump",
+      "age": 3,
+      "need": {
+        "iron": 1,
+        "wood": 2
+      },
+      "out": {
+        "pump": 1
+      },
+      "requires": [
+        "workshop"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "factory",
+      "age": 4,
+      "need": {
+        "iron": 2,
+        "stone": 4,
+        "salvage": 2
+      },
+      "out": {
+        "factory": 1
+      },
+      "requires": [
+        "pump"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "generator",
+      "age": 5,
+      "need": {
+        "iron": 1,
+        "copper": 2,
+        "salvage": 2
+      },
+      "out": {
+        "generator": 1
+      },
+      "requires": [
+        "factory",
+        "copper"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "motor",
+      "age": 5,
+      "need": {
+        "copper": 1,
+        "iron": 1,
+        "fiber": 2
+      },
+      "out": {
+        "motor": 1
+      },
+      "requires": [
+        "generator"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "controller",
+      "age": 6,
+      "need": {
+        "salvage": 3,
+        "copper": 1
+      },
+      "out": {
+        "controller": 1
+      },
+      "requires": [
+        "motor"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "automation",
+      "age": 6,
+      "need": {
+        "motor": 1,
+        "controller": 1,
+        "iron": 1
+      },
+      "out": {
+        "automation": 1
+      },
+      "requires": [
+        "controller"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "glass",
+      "age": 7,
+      "need": {
+        "sand": 3,
+        "limestone": 1,
+        "coal": 1
+      },
+      "out": {
+        "glass": 3,
+        "slag": 1
+      },
+      "requires": [
+        "kiln"
+      ],
+      "evidence": "quartz.glass"
+    },
+    {
+      "id": "optics",
+      "age": 7,
+      "need": {
+        "glass": 2,
+        "quartz": 2,
+        "salvage": 2
+      },
+      "out": {
+        "optics": 1
+      },
+      "requires": [
+        "automation",
+        "glass"
+      ],
+      "evidence": null
+    },
+    {
+      "id": "gateway",
+      "age": 8,
+      "need": {
+        "iron": 3,
+        "copper": 2,
+        "quartz": 3,
+        "salvage": 4
+      },
+      "out": {
+        "gateway": 1
+      },
+      "requires": [
+        "camp",
+        "axe",
+        "farm",
+        "kiln",
+        "iron",
+        "copper",
+        "workshop",
+        "pump",
+        "factory",
+        "generator",
+        "motor",
+        "controller",
+        "automation",
+        "optics"
+      ],
+      "evidence": null
+    }
+  ],
+  "categories": [
+    "Materials",
+    "Physics",
+    "Chemistry",
+    "Mechanics",
+    "Electronics",
+    "Biology",
+    "Agriculture",
+    "Architecture",
+    "Energy",
+    "Manufacturing",
+    "Automation",
+    "Unknown Science"
+  ],
+  "tabs": [
+    "Overview",
+    "Geology / origin",
+    "Identification",
+    "Properties",
+    "Extraction",
+    "Processing",
+    "Inventions",
+    "Discoveries"
+  ],
+  "depths": [
+    "Quick",
+    "Engineering",
+    "Scientific"
+  ],
+  "catalog": [
+    {
+      "id": "MIN_QUARTZ",
+      "category": "Materials",
+      "name": "Quartz · SiO₂",
+      "summary": "A common crystalline silica mineral. Identify a sample, then explore distinct applications.",
+      "gate": null,
+      "links": [
+        "glass",
+        "optics"
+      ],
+      "eng": "Silica feedstock, controlled-quality crystals and purified silicon have separate processing routes.",
+      "sci": "Alpha-quartz: trigonal, Mohs 7, approximately 2650 kg/m³; piezoelectric response depends on orientation.",
+      "ref": "GitHub docs/design/ASAG_QUARTZ.md"
+    },
+    {
+      "id": "wood",
+      "category": "Materials",
+      "name": "Wood",
+      "summary": "Biological structural and fuel resource.",
+      "gate": null,
+      "links": [
+        "camp",
+        "axe",
+        "workshop"
+      ],
+      "eng": "Grain direction, moisture and joints affect suitability.",
+      "sci": "Cellulose-rich biological composite; material properties vary by species and moisture.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    },
+    {
+      "id": "ironOre",
+      "category": "Materials",
+      "name": "Iron ore",
+      "summary": "Iron-bearing rock, distinct from refined iron.",
+      "gate": null,
+      "links": [
+        "kiln",
+        "iron"
+      ],
+      "eng": "Ore, refining equipment and energy precede metal products.",
+      "sci": "Ore grade is not elemental purity; slag and losses must be accounted for.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    },
+    {
+      "id": "motion",
+      "category": "Physics",
+      "name": "Motion and work",
+      "summary": "Mechanical systems transfer energy through force and displacement.",
+      "gate": null,
+      "links": [
+        "pump",
+        "motor"
+      ],
+      "eng": "Rotating shafts transmit torque and speed.",
+      "sci": "For aligned torque and angular velocity, mechanical power P = τω.",
+      "ref": "GitHub docs/design/ASAG_HYBRID_APPROVED.md"
+    },
+    {
+      "id": "heat",
+      "category": "Physics",
+      "name": "Heat transfer",
+      "summary": "Energy moves through thermal processes.",
+      "gate": null,
+      "links": [
+        "kiln",
+        "factory"
+      ],
+      "eng": "Insulation and controlled temperature matter.",
+      "sci": "Game processing durations are compressed; they do not remove energy requirements.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    },
+    {
+      "id": "glass",
+      "category": "Chemistry",
+      "name": "Glass processing",
+      "summary": "Silica-rich feedstock requires appropriate constituents and processing.",
+      "gate": "kiln",
+      "links": [
+        "glass",
+        "optics"
+      ],
+      "eng": "Preparation, forming, controlled cooling and inspection are distinct stages.",
+      "sci": "Ordinary glass is not automatically optical-grade. The spike recipe is an abstract gameplay unit, not a complete real composition.",
+      "ref": "GitHub docs/design/ASAG_QUARTZ.md"
+    },
+    {
+      "id": "iron",
+      "category": "Chemistry",
+      "name": "Ore transformation",
+      "summary": "Metal extraction and material recovery are distinct from raw ore collection.",
+      "gate": "kiln",
+      "links": [
+        "iron",
+        "copper"
+      ],
+      "eng": "Use compatible processing equipment, energy and material inputs.",
+      "sci": "The game records byproducts in abstract units; it does not establish a real chemical yield.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    },
+    {
+      "id": "pump",
+      "category": "Mechanics",
+      "name": "Mechanical pump",
+      "summary": "Transfer liquid using mechanical work.",
+      "gate": "workshop",
+      "links": [
+        "pump",
+        "factory"
+      ],
+      "eng": "Requires a drive, fluid path, compatible fittings and support.",
+      "sci": "Actual flow, pressure and efficiency depend on pump type and system resistance.",
+      "ref": "GitHub docs/design/ASAG_HYBRID_APPROVED.md"
+    },
+    {
+      "id": "motor",
+      "category": "Electronics",
+      "name": "Electric motor",
+      "summary": "Electrical-to-mechanical energy conversion.",
+      "gate": "generator",
+      "links": [
+        "motor",
+        "automation"
+      ],
+      "eng": "Stator, rotor, windings, bearings and insulation are common components; exact designs differ.",
+      "sci": "P_mech = τω for aligned vectors; η = P_out/P_in for nonzero input.",
+      "ref": "GitHub docs/design/ASAG_HYBRID_APPROVED.md"
+    },
+    {
+      "id": "ohm",
+      "category": "Electronics",
+      "name": "Ohmic resistor",
+      "summary": "Current depends on voltage and resistance in the ideal model.",
+      "gate": "generator",
+      "links": [
+        "motor",
+        "controller"
+      ],
+      "eng": "Laboratory model uses a voltage source, fixed resistor and ammeter.",
+      "sci": "I = V/R; P = V²/R for a fixed ohmic resistor. Component heating and ratings are not modeled.",
+      "ref": "https://openstax.org/books/university-physics-volume-2/pages/9-4-ohms-law"
+    },
+    {
+      "id": "ecology",
+      "category": "Biology",
+      "name": "Ecology",
+      "summary": "Wild populations depend on habitats and resources.",
+      "gate": null,
+      "links": [],
+      "eng": "Local wildlife behavior is a simple prototype; regional populations are not yet simulated.",
+      "sci": "Predator-prey and carrying capacity are design concepts, not calibrated ecology.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    },
+    {
+      "id": "farm",
+      "category": "Agriculture",
+      "name": "Crop growth",
+      "summary": "Crops need seed, water and suitable conditions.",
+      "gate": null,
+      "links": [
+        "farm",
+        "pump"
+      ],
+      "eng": "Spike farms consume seeds and water, produce berries in compressed cycles.",
+      "sci": "The cycle is a gameplay abstraction, not an agricultural yield or real growth duration.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    },
+    {
+      "id": "camp",
+      "category": "Architecture",
+      "name": "Shelter and camp",
+      "summary": "A safe place for survival and preparation.",
+      "gate": null,
+      "links": [
+        "camp"
+      ],
+      "eng": "Support, weather exposure and construction materials matter.",
+      "sci": "Structural analysis and weather protection remain unmodeled in the spike.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    },
+    {
+      "id": "generator",
+      "category": "Energy",
+      "name": "Generator and storage",
+      "summary": "Energy conversion requires a source.",
+      "gate": "factory",
+      "links": [
+        "generator",
+        "motor"
+      ],
+      "eng": "A local generator converts abstract fuel units to limited stored energy.",
+      "sci": "Conservation is represented by a discrete game ledger, not measured fuel energy density.",
+      "ref": "GitHub docs/design/ASAG_HYBRID_APPROVED.md"
+    },
+    {
+      "id": "factory",
+      "category": "Manufacturing",
+      "name": "Factory and processing",
+      "summary": "Transform stock into products with equipment and energy.",
+      "gate": "pump",
+      "links": [
+        "factory",
+        "generator"
+      ],
+      "eng": "Authorized jobs consume inputs and energy and stop on shortage or wear.",
+      "sci": "Storage capacity and shared stock constrain production. Game quantities are illustrative.",
+      "ref": "GitHub docs/design/ASAG_HYBRID_APPROVED.md"
+    },
+    {
+      "id": "automation",
+      "category": "Automation",
+      "name": "Automated production",
+      "summary": "Repeat mastered processes with equipment and a supply chain.",
+      "gate": "controller",
+      "links": [
+        "automation",
+        "optics"
+      ],
+      "eng": "A local installed automation module authorizes supported industrial jobs.",
+      "sci": "Manual observations are never earned from background production alone.",
+      "ref": "GitHub docs/design/ASAG_HYBRID_APPROVED.md"
+    },
+    {
+      "id": "gateway",
+      "category": "Unknown Science",
+      "name": "The last page",
+      "summary": "A sealed index entry for the final Chapter I project.",
+      "gate": "optics",
+      "links": [
+        "gateway"
+      ],
+      "eng": "Details are unlocked only after the actual gateway prerequisites.",
+      "sci": "Its nature is unresolved. No physical mechanism is asserted.",
+      "ref": "GitHub docs/design/CHAPTER_I_OVERWORLD.md"
+    }
+  ]
+}

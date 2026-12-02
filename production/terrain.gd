@@ -37,7 +37,8 @@ func baseline(p: Vector3i) -> float:
 	return clampf(ground(p.x,p.z)-p.y,-8.0,8.0)
 
 func density(p: Vector3i) -> float:
-	return float(deltas.get(p,baseline(p)))
+	if deltas.has(p): return float(deltas[p])
+	return baseline(p)
 
 func cell_at(p: Vector3) -> Vector2i:
 	return Vector2i(floori(p.x/N),floori(p.z/N))
@@ -119,10 +120,11 @@ func mesh_vertices(k:Vector2i) -> PackedVector3Array:
 	var ox: int=k.x*N
 	var oz: int=k.y*N
 	for x in range(ox,ox+N+1):
-		for y in range(LOW,HIGH+1):
-			for z in range(oz,oz+N+1):
+		for z in range(oz,oz+N+1):
+			var h:float=ground(x,z)
+			for y in range(LOW,HIGH+1):
 				var p := Vector3i(x,y,z)
-				cache[p]=density(p)
+				cache[p]=float(deltas[p]) if deltas.has(p) else clampf(h-y,-8.0,8.0)
 	for x in range(ox,ox+N):
 		for y in range(LOW,HIGH):
 			for z in range(oz,oz+N):

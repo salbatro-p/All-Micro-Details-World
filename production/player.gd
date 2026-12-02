@@ -4,6 +4,8 @@ var spring := SpringArm3D.new()
 var camera := Camera3D.new()
 var avatar := Node3D.new()
 var pitch:float=-0.35
+var limbs:Array[Node3D]=[]
+var gait:float=0.0
 var speed:float=5.5
 var touch_axis:=Vector2.ZERO
 var jumping:bool=false
@@ -19,8 +21,10 @@ func _ready() -> void:
 	part(Vector3(0,0.15,0),Vector3(.64,.78,.42),Color("#e5e1d6"))
 	part(Vector3(0,.77,0),Vector3(.36,.35,.34),Color("#b88162"))
 	part(Vector3(0,.97,0),Vector3(.39,.13,.36),Color("#302c2d"))
-	part(Vector3(-.17,-.51,0),Vector3(.26,.62,.27),Color("#303540"))
-	part(Vector3(.17,-.51,0),Vector3(.26,.62,.27),Color("#303540"))
+	limb(Vector3(-.17,-.24,0),Vector3(.26,.62,.27),Color("#303540"))
+	limb(Vector3(.17,-.24,0),Vector3(.26,.62,.27),Color("#303540"))
+	limb(Vector3(-.42,.43,0),Vector3(.23,.66,.28),Color("#ddd9ce"))
+	limb(Vector3(.42,.43,0),Vector3(.23,.66,.28),Color("#ddd9ce"))
 	part(Vector3(0,.12,.34),Vector3(.49,.63,.25),Color("#477e70"))
 	rig.position.y=0.65
 	add_child(rig)
@@ -44,6 +48,21 @@ func part(p:Vector3,size:Vector3,c:Color) -> void:
 	m.material_override=mat
 	m.position=p
 	avatar.add_child(m)
+
+func limb(p:Vector3,size:Vector3,c:Color) -> void:
+	var pivot:=Node3D.new()
+	pivot.position=p
+	avatar.add_child(pivot)
+	var m:=MeshInstance3D.new()
+	var b:=BoxMesh.new()
+	b.size=size
+	m.mesh=b
+	var mat:=StandardMaterial3D.new()
+	mat.albedo_color=c
+	m.material_override=mat
+	m.position.y=-size.y/2
+	pivot.add_child(m)
+	limbs.append(pivot)
 
 func orbit(delta:Vector2) -> void:
 	rig.rotate_y(-delta.x*.004)
@@ -69,3 +88,7 @@ func _physics_process(dt:float) -> void:
 	elif Input.is_physical_key_pressed(KEY_SPACE) or jumping: velocity.y=6.0
 	jumping=false
 	move_and_slide()
+	gait+=dt*8.0*axis.length()
+	for i in range(limbs.size()):
+		var target:float=sin(gait)*.45*(1.0 if i in [0,3] else -1.0) if axis.length()>.1 and is_on_floor() else 0.0
+		limbs[i].rotation.x=lerpf(limbs[i].rotation.x,target,minf(1,dt*12))
