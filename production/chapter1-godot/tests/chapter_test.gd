@@ -1,5 +1,6 @@
 extends SceneTree
 const S = preload("res://state.gd")
+const I = preload("res://industry.gd")
 const Save = preload("res://checkpoint.gd")
 var failures := 0
 var checks := 0
@@ -14,6 +15,17 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
+	check(I.produced(10,80,120,100) == 40, "reference factory: energy limits output to 40")
+	check(I.produced(10,80,0,100) == 0 and I.produced(10,0,120,100) == 0 and I.produced(10,80,120,0) == 0, "no energy, material or storage means no production")
+	var batch := I.new_state(0)
+	batch.merge({"ore":80,"energy":120,"enabled":true},true)
+	var single := batch.duplicate(true)
+	I.advance(batch,100)
+	for tick in range(1,101):
+		I.advance(single,tick)
+	check(batch == single and batch.ore == 40 and batch.energy == 0, "batch equals per-tick reference and conserves stock")
+	I.advance(batch,100)
+	check(batch == single, "same cursor cannot duplicate factory output")
 	var a := S.new()
 	var b := S.new()
 	a.start(54321)
@@ -44,23 +56,41 @@ func run() -> void:
 	check(a.experiment_optics() and not a.experiment_optics(), "manual optics, not repeatable reward")
 	check(a.craft("beacon"), "beacon")
 	check(a.plant(), "bounded farm")
+	check(a.craft("kiln"), "native kiln craft")
+	check(a.industry_action("feed") and a.industry_action("charge") and a.industry_action("authorize"), "finite stock and explicit production authority")
 	check(a.cross() and a.world().cursor == a.tick, "world unlocked at current tick")
 	check(a.worlds.overworld.farm.harvest == 0, "no spontaneous yield")
 	a.advance(80)
+	check(a.worlds.overworld.factory.ready == 5 and a.worlds.overworld.factory.ore == 0 and a.worlds.overworld.factory.energy == 0,"native factory advances offscreen only with stock")
 	check(a.worlds.overworld.farm.harvest == 2 and a.worlds.overworld.farm.water == 0, "inactive world grows only valid crop")
 	check(a.worlds.overworld.cursor == a.tick and a.world().cursor == a.tick, "shared earned clock")
 	check(a.cross() and a.height(20,-10,"overworld") == a.baseline(20,-10,"overworld")-1.0, "return with terrain delta")
+	check(a.industry_action("unload") and a.count("ceramic") == 5 and not a.industry_action("unload"),"factory output collected once")
 	check(not a.collect("wood","wood",25), "renewable not ready")
 	a.advance(80)
 	check(a.collect("wood","wood",25) and not a.collect("wood","wood",25), "regeneration and repeat protection")
 	check(not a.collect("q","quartz",4), "ore remains finite")
+	var carve_first := a.carve(Vector3i(9,3,5),false)
+	check(carve_first > 0, "volume brush carves actual solid samples")
+	check(a.carve(Vector3i(9,3,5),false) == 0, "same brush cannot duplicate ore")
+	var count_before_fill := a.count("stone")
+	check(a.carve(Vector3i(9,3,5),true) == carve_first and a.count("stone") == count_before_fill-carve_first, "refill exact samples and matching costs")
+	check(a.carve(Vector3i(7,3,0),false) == 0, "volume brush respects protected footprint")
+	check(a.carve(Vector3i(9,3,5),false) > 0,"volume edit committed for restart")
+	var legacy := a.snapshot()
+	legacy.version = 1
+	for w in legacy.worlds.values():
+		w.erase("volume")
+		w.erase("factory")
+		w.buildings.erase("kiln")
+	check(b.restore(JSON.parse_string(JSON.stringify(legacy))) and b.world().volume.is_empty(), "migrate v1 saved JSON without inventing terrain")
+	b.start(99)
 	var snapshot := a.snapshot()
 	snapshot.worlds.overworld.terrain["10:10"] = 99
 	check(not b.restore(snapshot) and b.seed_value == 99, "reject invalid snapshot without partial apply")
 	var store := Save.new()
 	store.folder = "user://qa-checkpoint-%d" % Time.get_ticks_usec()
 	check(store.save_data(a), "first verified slot")
-	var first := a.tick
 	a.advance(20)
 	check(store.save_data(a), "second verified slot")
 	var reopened := Save.new()
@@ -68,11 +98,15 @@ func run() -> void:
 	check(reopened.load_data(b) and b.tick == a.tick, "load latest complete checkpoint")
 	OS.delay_msec(45)
 	check(b.tick == a.tick, "wall time does not change snapshot")
-	var bad := FileAccess.open(store.folder.path_join("slot1.json"),FileAccess.WRITE)
+	var second := a.tick
+	a.advance(5)
+	check(store.save_data(a), "overwrite only alternate slot on third checkpoint")
+	var bad := FileAccess.open(store.folder.path_join("slot0.json"),FileAccess.WRITE)
 	bad.store_string(JSON.stringify({"bad":true}))
 	bad.close()
-	check(reopened.load_data(b) and b.tick == first, "corrupt latest checkpoint fallback")
+	check(reopened.load_data(b) and b.tick == second, "corrupt latest checkpoint fallback")
 	check(b.worlds.overworld.terrain.has("20:-10"), "edited sample survives checkpoint")
+	check(not b.world().volume.is_empty(),"sparse 3D edit survives checkpoint")
 	for f in ["slot0.json","slot1.json"]:
 		DirAccess.remove_absolute(store.folder.path_join(f))
 	DirAccess.remove_absolute(store.folder)
@@ -99,7 +133,46 @@ func run() -> void:
 	check(game.state.occupied == "far_shore", "scene transition and one detailed scene")
 	game.handle_key(KEY_G)
 	check(game.state.occupied == "overworld" and game.state.world().buildings.has("beacon"), "scene returns with original state")
-	game.player.position = Vector3(90,game.ground(90,75)+0.2,75)
+	var track := Vector2i.ZERO
+	for z in range(-112,112):
+		var high := true
+		for x in range(28,37):
+			if game.ground(x,z) < 5.5:
+				high = false
+				break
+		if high:
+			track = Vector2i(32,z)
+			break
+	check(track != Vector2i.ZERO,"seam fixture with hill overhead")
+	var moved := 0
+	for x in range(28,37):
+		moved += game.state.carve(Vector3i(x,3,track.y),false)
+	check(moved>0,"volume solid removed across a chunk boundary")
+	game.player.position = Vector3(30,1.4,track.y)
+	game.refresh_window()
+	game.render_edits(32,track.y)
+	for i in range(35):
+		await physics_frame
+	check(game.chunks.has(Vector2i(1,floori(track.y/16.0))) and game.chunks.has(Vector2i(2,floori(track.y/16.0))),"both volumetric chunk meshes resident")
+	check(game.player.is_on_floor() and game.player.position.y < 3.0, "avatar settles on internal cavity floor, not terrain surface")
+	game.player.position = Vector3(30,1.95,track.y)
+	game.player.velocity = Vector3.ZERO
+	game.lock_input = true
+	await physics_frame
+	var before_x: float = game.player.position.x
+	game.player.move_and_collide(Vector3(3.8,0.0,0.0))
+	check(game.player.position.x - before_x > 3.2, "native capsule crosses internal tunnel seam")
+	game.lock_input = false
+	var dry := Vector2i.ZERO
+	for x in range(64,177,16):
+		for z in range(64,177,16):
+			if game.ground(x,z) > 1.5:
+				dry = Vector2i(x,z)
+				break
+		if dry != Vector2i.ZERO:
+			break
+	check(dry != Vector2i.ZERO, "dry remote fixture for the seed")
+	game.player.position = Vector3(dry.x,game.ground(dry.x,dry.y)+0.2,dry.y)
 	game.refresh_window()
 	for i in range(33):
 		await physics_frame

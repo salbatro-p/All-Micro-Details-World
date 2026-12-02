@@ -39,3 +39,6 @@ Code/docs only. No large binaries; private Drive and asset registry unchanged. R
 
 ## 2026-12-02 — native Godot project
 Code and docs only. No large binaries; private Drive, permissions and registry unchanged. See the [native review](GODOT_CHAPTER_I_ACCEPTANCE.md). Rollback: revert the native code commit, retaining all saves.
+
+## 2026-12-02 — native volume and industry
+Source, QA and export preset only. PCK generated in ignored build directory, not added to GitHub/Drive. No private asset or permission changes.

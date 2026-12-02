@@ -1,15 +1,17 @@
 extends RefCounted
 ## Stable IDs and integer earned ticks. Quantities in this edition are game units.
-const BUILD := 1
+const Industry = preload("res://industry.gd")
+const BUILD := 3
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
-const ITEMS := ["wood", "stone", "fiber", "quartz", "berries", "water", "glass"]
+const ITEMS := ["wood", "stone", "fiber", "quartz", "berries", "water", "glass", "ceramic"]
 const RECIPES := {
 	"axe": {"wood": 2, "stone": 2, "fiber": 1},
 	"camp": {"wood": 3, "stone": 2},
 	"bench": {"wood": 4, "stone": 2},
 	"lens": {"quartz": 2, "wood": 2},
 	"beacon": {"wood": 8, "stone": 5, "glass": 1},
+	"kiln": {"stone": 6, "wood": 4},
 }
 var seed_value := 1
 var tick := 0
@@ -33,7 +35,8 @@ func start(seed_id: int) -> void:
 	health = 100
 
 func new_world(at_tick: int) -> Dictionary:
-	return {"cursor": at_tick, "removed": {}, "terrain": {}, "buildings": {},
+	return {"cursor": at_tick, "removed": {}, "terrain": {}, "volume": {}, "buildings": {},
+		"factory": Industry.new_state(at_tick),
 		"farm": {"water": 0, "seeds": 0, "harvest": 0},
 		"position": [0.0, 0.0, 0.0]}
 
@@ -140,11 +143,96 @@ func edit(x: int, z: int, fill: bool) -> bool:
 		add("stone", 1)
 	return true
 
+func voxel_id(p: Vector3i) -> String:
+	return "%d:%d:%d" % [p.x,p.y,p.z]
+
+func volume_value(p: Vector3i, surface: float) -> float:
+	var base := surface - float(p.y)
+	if absf(base) < 0.0001:
+		base = -0.0001
+	return float(world().volume.get(voxel_id(p),base))
+
+func volume_chunks() -> Dictionary:
+	var ids := {}
+	for key in world().volume:
+		var parts: PackedStringArray = key.split(":")
+		var x := int(parts[0])
+		var z := int(parts[2])
+		for vx in [x-1,x]:
+			for vz in [z-1,z]:
+				ids[Vector2i(floori(float(vx)/16),floori(float(vz)/16))] = true
+	return ids
+
+func carve(center: Vector3i, fill: bool) -> int:
+	if not world().buildings.has("axe") or center.y < 0 or center.y > 12:
+		return 0
+	if absi(center.x) >= MAX_COORD-3 or absi(center.z) >= MAX_COORD-3:
+		return 0
+	var edits: Dictionary = world().volume
+	var changes := {}
+	for z in range(-2,3):
+		for y in range(-2,3):
+			for x in range(-2,3):
+				var delta := Vector3i(x,y,z)
+				if delta.length_squared() > 4:
+					continue
+				var p := center + delta
+				if Vector2(p.x,p.z).length() < 7.0 or Vector2(p.x-18,p.z-10).length() < 5.0:
+					return 0
+				var key := voxel_id(p)
+				var surface := height(p.x,p.z,occupied)
+				if fill and edits.has(key):
+					changes[key] = true
+				elif not fill and volume_value(p,surface) > 0.0:
+					changes[key] = -maxf(0.18,2.2-delta.length())
+	if changes.is_empty() or (not fill and edits.size()+changes.size()>8192):
+		return 0
+	if fill and not spend({"stone":changes.size()}):
+		return 0
+	for key in changes:
+		if fill:
+			edits.erase(key)
+		else:
+			edits[key] = changes[key]
+	if not fill:
+		add("stone",changes.size())
+	return changes.size()
+
 func plant() -> bool:
 	if not world().buildings.has("camp") or not spend({"berries": 1, "water": 1}):
 		return false
 	world().farm.seeds += 1
 	world().farm.water += 1
+	return true
+
+func industry_action(action: String) -> bool:
+	if not world().buildings.has("kiln"):
+		return false
+	var f: Dictionary = world().factory
+	match action:
+		"feed":
+			var quantity := mini(5,count("stone"))
+			if quantity <= 0 or f.ore + quantity > Industry.MAX_STOCK:
+				return false
+			add("stone",-quantity)
+			f.ore += quantity
+		"charge":
+			if f.energy > Industry.MAX_STOCK - 15 or not spend({"wood":1}):
+				return false
+			f.energy += 15
+		"authorize":
+			f.enabled = not f.enabled
+		"unload":
+			if f.ready <= 0:
+				return false
+			add("ceramic",int(f.ready))
+			f.ready = 0
+		"repair":
+			if f.wear <= 0 or not spend({"stone":2}):
+				return false
+			f.wear = 0
+		_:
+			return false
 	return true
 
 func advance(steps: int) -> void:
@@ -165,6 +253,7 @@ func advance(steps: int) -> void:
 		farm.seeds -= growth
 		farm.water -= growth
 		farm.harvest += growth * 2
+		Industry.advance(entry.factory,next_tick)
 		entry.cursor = next_tick
 	tick = next_tick
 
@@ -188,7 +277,7 @@ func natural(v: Variant, maximum: int) -> bool:
 	return (v is int or v is float) and is_finite(float(v)) and float(v) == floorf(float(v)) and v >= 0 and v <= maximum
 
 func restore(d: Variant) -> bool:
-	if not d is Dictionary or d.get("version") != BUILD or not natural(d.get("seed"), 2147483647) or not natural(d.get("tick"), MAX_SAFE_TICK):
+	if not d is Dictionary or (d.get("version") != 1 and d.get("version") != 2 and d.get("version") != BUILD) or not natural(d.get("seed"), 2147483647) or not natural(d.get("tick"), MAX_SAFE_TICK):
 		return false
 	if not d.get("bag") is Dictionary or not d.get("knowledge") is Dictionary or not d.get("worlds") is Dictionary:
 		return false
@@ -214,6 +303,20 @@ func restore(d: Variant) -> bool:
 				return false
 		if w.removed.size() > 100000 or w.terrain.size() > 8192:
 			return false
+		var volume: Variant = w.get("volume",{})
+		if not volume is Dictionary or volume.size() > 8192:
+			return false
+		for key_id in volume:
+			if not key_id is String or key_id.length() > 32:
+				return false
+			var parts: PackedStringArray = key_id.split(":")
+			if parts.size() != 3 or not parts[0].is_valid_int() or not parts[1].is_valid_int() or not parts[2].is_valid_int():
+				return false
+			if voxel_id(Vector3i(int(parts[0]),int(parts[1]),int(parts[2]))) != key_id or absi(int(parts[0])) > MAX_COORD or absi(int(parts[2])) > MAX_COORD or int(parts[1]) < -2 or int(parts[1]) > 14:
+				return false
+			var density: Variant = volume[key_id]
+			if not (density is float or density is int) or not is_finite(float(density)) or density >= 0.0 or density < -3.0:
+				return false
 		for v in w.terrain.values():
 			if not (v is int or v is float) or not is_finite(float(v)) or absf(float(v)) > 4:
 				return false
@@ -223,6 +326,15 @@ func restore(d: Variant) -> bool:
 		for id in w.buildings:
 			if not RECIPES.has(id) or w.buildings[id] != true:
 				return false
+		var factory: Variant = w.get("factory",Industry.new_state(int(d.tick)))
+		if not factory is Dictionary or factory.get("reference_tick") != d.tick or not factory.get("enabled") is bool:
+			return false
+		for field in ["ore","energy","ready","wear"]:
+			var cap := 100 if field in ["ready","wear"] else Industry.MAX_STOCK
+			if not natural(factory.get(field),cap):
+				return false
+		if not w.buildings.has("kiln") and (factory.ore != 0 or factory.energy != 0 or factory.ready != 0 or factory.wear != 0 or factory.enabled):
+			return false
 		for field in ["seeds", "water", "harvest"]:
 			if not natural(w.farm.get(field), 1000000):
 				return false
@@ -237,6 +349,11 @@ func restore(d: Variant) -> bool:
 	bag = d.bag.duplicate(true)
 	knowledge = d.knowledge.duplicate(true)
 	worlds = d.worlds.duplicate(true)
+	for key in worlds:
+		if not worlds[key].has("volume"):
+			worlds[key].volume = {}
+		if not worlds[key].has("factory"):
+			worlds[key].factory = Industry.new_state(tick)
 	food = int(d.food)
 	water = int(d.water)
 	health = int(d.health)

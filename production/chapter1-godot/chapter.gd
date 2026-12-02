@@ -2,6 +2,7 @@ extends Node3D
 
 const State = preload("res://state.gd")
 const Checkpoint = preload("res://checkpoint.gd")
+const Volume = preload("res://volume.gd")
 const CHUNK := 16
 const RADIUS := 2
 const SEA := 0.15
@@ -37,10 +38,12 @@ var local_markers: Node3D
 var terrain_material := StandardMaterial3D.new()
 var ocean: MeshInstance3D
 var is_test := false
+var depth_adjust := 0
+var volume_window: Dictionary = {}
 
 func _ready() -> void:
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
-	state.start(int(randi() & 0x7fffffff))
+	state.start(54321 if is_test else int(randi() & 0x7fffffff))
 	if not is_test:
 		save_store.load_data(state)
 	get_tree().auto_accept_quit = false
@@ -137,6 +140,7 @@ func load_world() -> void:
 		remove_child(scene_world)
 		scene_world.queue_free()
 	chunks.clear()
+	volume_window = state.volume_chunks()
 	wanted.clear()
 	center_chunk = Vector2i(999,999)
 	scene_world = Node3D.new()
@@ -201,6 +205,9 @@ func terrain_point(x: int, z: int) -> Vector3:
 	return Vector3(x, state.height(x,z,state.occupied), z)
 
 func create_chunk(id: Vector2i) -> void:
+	if volume_window.has(id):
+		install_surface(id,Volume.mesh_for(state,id*CHUNK,CHUNK))
+		return
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for z in range(id.y * CHUNK, (id.y + 1) * CHUNK):
@@ -222,9 +229,12 @@ func create_chunk(id: Vector2i) -> void:
 					2.0, state.height(px,pz-1,state.occupied) - state.height(px,pz+1,state.occupied)).normalized())
 				st.add_vertex(pos)
 	st.index()
+	install_surface(id,st.commit())
+
+func install_surface(id: Vector2i, mesh: ArrayMesh) -> void:
 	var surface := MeshInstance3D.new()
 	surface.name = "Chunk_%s_%s" % [id.x,id.y]
-	surface.mesh = st.commit()
+	surface.mesh = mesh
 	surface.material_override = terrain_material
 	scene_world.add_child(surface)
 	surface.create_trimesh_collision()
@@ -232,8 +242,9 @@ func create_chunk(id: Vector2i) -> void:
 
 func render_edits(x: int, z: int) -> void:
 	var dirty: Dictionary = {}
-	for dz in range(-2,3):
-		for dx in range(-2,3):
+	volume_window = state.volume_chunks()
+	for dz in range(-3,4):
+		for dx in range(-3,4):
 			var id := Vector2i(floori(float(x+dx) / CHUNK),floori(float(z+dz) / CHUNK))
 			dirty[id] = true
 	for id in dirty:
@@ -261,6 +272,8 @@ func build_markers() -> void:
 	var origin := Vector3(2,ground(2,1),1)
 	if state.world().buildings.has("camp"):
 		block(local_markers, origin + Vector3(0,0.24,0), Vector3(0.72,0.48,0.72), Color("#be6949"))
+	if state.world().buildings.has("kiln"):
+		block(local_markers, origin + Vector3(2,0.58,0), Vector3(0.9,1.1,0.9), Color("#805348"))
 	if state.world().buildings.has("bench"):
 		block(local_markers, origin + Vector3(1,0.48,0), Vector3(0.9,0.62,0.52), Color("#705541"))
 	for i in range(STARTER.size()):
@@ -333,7 +346,7 @@ func _refresh_ui() -> void:
 			items.append("%s × %d" % [item,state.count(item)])
 	var nearby := near_resource()
 	var hint := " | E gather " + str(STARTER[nearby][2]) if nearby >= 0 else ""
-	hud.text = "WILDHAVEN  /  CHAPTER I     •     %s     •     Tick %d\nFood %d    Water %d    Health %d   |   %s%s\nWASD move • E gather • 1–5 craft • H drink • R eat • P plant • J ASAG • G gateway\nShift sprint • Space jump • X excavate • C fill • F5 checkpoint • Esc mouse" % [
+	hud.text = "WILDHAVEN  /  CHAPTER I     •     %s     •     Tick %d\nFood %d    Water %d    Health %d   |   %s%s\nWASD move • E gather • 1–6 craft • H drink • R eat • P plant • J ASAG • G gateway\nShift sprint • Space jump • X excavate • C refill • Q/Z depth • F5 save • Esc mouse" % [
 		state.occupied.capitalize(),state.tick,state.food,state.water,state.health,
 		" / ".join(items) if not items.is_empty() else "Empty pack",hint]
 	asag_text.text = ("ASAG / FIELD NOTEBOOK\n" +
@@ -341,7 +354,7 @@ func _refresh_ui() -> void:
 		"Quartz: observed %s  |  optics evidence %s\n" +
 		"Quartz is crystalline silicon dioxide. The lens experiment and its yield are game abstractions.\n" +
 		"Build a bench (3), observe quartz, craft a lens (4), then run the sample experiment (T).\n" +
-		"Gateway note: %s.\nPress J to close.") % [
+		"Gateway note: %s.\nSample kiln: 6 build · 7 feed · 8 fuel · 9 toggle · 0 unload · U repair.\nPress J to close.") % [
 		"yes" if state.knowledge.has("quartz_observed") else "not yet",
 		"verified in game" if state.knowledge.has("optics_tested") else "not yet",
 		"available; mechanism unknown" if state.knowledge.has("optics_tested") else "locked"]
@@ -455,13 +468,23 @@ func handle_key(key: int) -> void:
 				state.add("berries",int(state.world().farm.harvest))
 				state.world().farm.harvest = 0
 				set_message("Harvest collected.")
-		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5:
-			var recipe: String = ["axe","camp","bench","lens","beacon"][key - KEY_1]
+		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6:
+			var recipe: String = ["axe","camp","bench","lens","beacon","kiln"][key - KEY_1]
 			if state.craft(recipe):
 				set_message("Crafted " + recipe)
 				build_markers()
 			else:
 				set_message("Cannot craft %s: check materials, evidence, bench or existing build." % recipe)
+		KEY_7, KEY_8, KEY_9, KEY_0, KEY_U:
+			if Vector2(player.position.x-4,player.position.z-1).length() > 3.0:
+				set_message("Operate the kiln next to the workbench.")
+			else:
+				var actions := {KEY_7:"feed",KEY_8:"charge",KEY_9:"authorize",KEY_0:"unload",KEY_U:"repair"}
+				if state.industry_action(actions[key]):
+					var r: Dictionary = state.world().factory
+					set_message("%s | stock %d | energy %d | output %d | wear %d" % [State.Industry.diagnostic(r),r.ore,r.energy,r.ready,r.wear])
+				else:
+					set_message("Cannot operate kiln: check construction, supply, or repair cost.")
 		KEY_T:
 			set_message("Optics evidence recorded." if state.experiment_optics() else "Optics lab needs a lens and one quartz sample.")
 		KEY_H:
@@ -475,15 +498,18 @@ func handle_key(key: int) -> void:
 				set_message("Planted a berry plot. Growth uses earned gameplay time.")
 			else:
 				set_message("Plant near camp with berries and water.")
+		KEY_Q, KEY_Z:
+			depth_adjust = clampi(depth_adjust + (1 if key == KEY_Q else -1),-4,4)
+			set_message("Dig height offset: %d m" % depth_adjust)
 		KEY_X, KEY_C:
-			var target := player.position + avatar.global_basis * Vector3(0,0,-2)
-			var x := roundi(target.x)
-			var z := roundi(target.z)
-			if state.edit(x,z,key == KEY_C):
-				render_edits(x,z)
-				set_message("Terrain changed.")
+			var target := player.position + avatar.global_basis * Vector3(0,0,-3.5)
+			var at := Vector3i(roundi(target.x), roundi(player.position.y)+depth_adjust, roundi(target.z))
+			var samples := state.carve(at,key == KEY_C)
+			if samples > 0:
+				render_edits(at.x,at.z)
+				set_message("Changed %d solid samples (game units)." % samples)
 			else:
-				set_message("Edit denied: tool, materials, depth cap or protected approach.")
+				set_message("Edit denied: tool, materials, height, empty brush or protected approach.")
 		KEY_G:
 			travel()
 		KEY_F5:

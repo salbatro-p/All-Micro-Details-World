@@ -41,3 +41,6 @@ Follow-up: six seed scripted routes failed initially (iron bottleneck), correcte
 
 ## Native Godot project — 2026-12-02
 Headless Godot 4.7.2 editor import and main scene run; 52 native test checks with zero failures. See [39-gate disposition and limitations](GODOT_CHAPTER_I_ACCEPTANCE.md). No production gate certified. Legacy unchanged; Drive unchanged.
+
+## Native Godot: volume, kiln and Windows verification
+74/74 in Godot 4.7.2 on Linux and Windows. Windows OpenGL NVIDIA Quadro P1000 game launch. Exported and booted a local, untracked PCK. Native collision test crosses an underground chunk seam; full terrain, production art, systems and release gate verification remain outstanding. See the native review.
