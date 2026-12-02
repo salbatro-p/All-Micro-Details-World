@@ -1,5 +1,9 @@
 extends Node3D
 
+const Bindings = preload("res://presentation/input_bindings.gd")
+const Prefs = preload("res://presentation/preferences.gd")
+const FirstShore = preload("res://presentation/first_shore.gd")
+const Front = preload("res://presentation/front_end.gd")
 const Art = preload("res://presentation/art.gd")
 const Anfa = preload("res://presentation/anfa.gd")
 const Grove = preload("res://presentation/grove.gd")
@@ -32,6 +36,12 @@ var chunks: Dictionary = {}
 var wanted: Array[Vector2i] = []
 var center_chunk := Vector2i(999,999)
 var hud: Control
+var shell: Control
+var prefs := Prefs.new()
+var profile_has_save := false
+var expedition_started := false
+var camera: Camera3D
+var using_pad := false
 var soundscape := Soundscape.new()
 var asag: PanelContainer
 var wildlife: Node3D
@@ -41,6 +51,7 @@ var mouse_sensitivity := 0.003
 var message := ""
 var lock_input := false
 var local_markers: Node3D
+var shore_art: Node3D
 var terrain_material := Art.start_material(true)
 var world_environment: Environment
 var ocean: MeshInstance3D
@@ -52,20 +63,30 @@ var read_shelf := false
 
 func _ready() -> void:
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
+	Bindings.install()
 	state.start(54321 if is_test else int(randi() & 0x7fffffff))
 	if not is_test:
-		save_store.load_data(state)
+		prefs.read()
+		save_store.folder = prefs.folder(prefs.active_profile)
+		profile_has_save = save_store.load_data(state)
+		if not profile_has_save and prefs.active_profile != "legacy":
+			prefs.active_profile = "legacy"
+			save_store = Checkpoint.new()
+			profile_has_save = save_store.load_data(state)
 	get_tree().auto_accept_quit = false
 	create_lighting()
 	add_child(soundscape)
 	create_player()
 	create_ui()
-	if not is_test and not state.intro_complete:
+	if (not is_test or "--qa-menu" in OS.get_cmdline_user_args()) and not state.intro_complete:
 		start_intro()
 	else:
 		load_world()
-	if not is_test and DisplayServer.get_name() != "headless":
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	apply_settings()
+	if "--qa-menu" in OS.get_cmdline_user_args() or not is_test:
+		show_shell("title")
+	else:
+		expedition_started = true
 	if not inside_shelter:
 		set_message("Anfa • The shelter is behind you. Explore, gather and rebuild.")
 	_refresh_ui()
@@ -122,7 +143,7 @@ func create_player() -> void:
 	boom.margin = 0.2
 	boom.add_excluded_object(player.get_rid())
 	pitch.add_child(boom)
-	var camera := Camera3D.new()
+	camera = Camera3D.new()
 	camera.fov = 59
 	camera.far = 250.0
 	boom.add_child(camera)
@@ -148,6 +169,7 @@ func start_intro() -> void:
 	chunks.clear()
 	wanted.clear()
 	inside_shelter = true
+	terrain_material.set_shader_parameter("first_shore",false)
 	read_shelf = false
 	yaw.rotation.y = 0.18
 	pitch.rotation.x = -0.19
@@ -175,7 +197,7 @@ func intro_interact() -> void:
 			return
 		inside_shelter = false
 		state.intro_complete = true
-		yaw.rotation.y = -0.46
+		yaw.rotation.y = -1.97
 		pitch.rotation.x = -0.19
 		load_world()
 		set_message("Chapter I • First light. Gather nearby wood, stone and fiber.")
@@ -184,6 +206,8 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	inside_shelter = false
+	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
 	world_environment.ambient_light_energy = 0.59
@@ -211,6 +235,7 @@ func load_world() -> void:
 	refresh_window()
 	create_chunk(center_chunk)
 	wanted.erase(center_chunk)
+	refresh_shore()
 	build_markers()
 	wildlife = Node3D.new()
 	wildlife.name = "Wildlife"
@@ -305,7 +330,17 @@ func render_edits(x: int, z: int) -> void:
 			chunks[id].queue_free()
 			chunks.erase(id)
 			create_chunk(id)
+	if x >= -4 and x <= 22 and z >= -4 and z <= 14:
+		refresh_shore()
 	build_markers()
+
+func refresh_shore() -> void:
+	if is_instance_valid(shore_art) and shore_art.get_parent() == scene_world:
+		scene_world.remove_child(shore_art)
+		shore_art.queue_free()
+	shore_art = null
+	if state.occupied == "overworld":
+		shore_art = FirstShore.art_for(self,scene_world)
 
 func build_markers() -> void:
 	if is_instance_valid(local_markers) and local_markers.get_parent() == scene_world:
@@ -318,9 +353,10 @@ func build_markers() -> void:
 		block(local_markers, shelter + Vector3(0,0.23,0), Vector3(2.2,0.46,1.5), Color("#454a42"))
 		block(local_markers, shelter + Vector3(0,0.47,0), Vector3(1.3,0.07,0.95), Color("#353b39"))
 	var gate := Vector3(GATE.x, ground(GATE.x,GATE.y), GATE.y)
-	for side in [-1,1]:
-		block(local_markers, gate + Vector3(side * 0.97,1.3,0), Vector3(0.6,2.6,0.57), Color("#495a55"))
-	block(local_markers, gate + Vector3(0,2.55,0), Vector3(2.55,0.44,0.57), Color("#495a55"))
+	if state.occupied != "overworld":
+		for side in [-1,1]:
+			block(local_markers,gate+Vector3(side*0.97,1.3,0),Vector3(0.6,2.6,0.57),Color("#495a55"))
+		block(local_markers,gate+Vector3(0,2.55,0),Vector3(2.55,0.44,0.57),Color("#495a55"))
 	var origin := Vector3(2,ground(2,1),1)
 	if state.world().buildings.has("camp"):
 		block(local_markers, origin + Vector3(0,0.24,0), Vector3(0.72,0.48,0.72), Color("#be6949"))
@@ -381,6 +417,142 @@ func create_ui() -> void:
 	asag.configure(state)
 	asag.observe_optics.connect(func() -> void: handle_key(KEY_T))
 	asag.visibility_changed.connect(_refresh_ui)
+	shell = Front.new()
+	screen.add_child(shell)
+	shell.command.connect(route_menu)
+	shell.preference.connect(update_preference)
+	shell.profile_selected.connect(choose_profile)
+
+func apply_settings() -> void:
+	mouse_sensitivity = 0.003 * prefs.values.look_speed
+	if is_instance_valid(camera):
+		camera.fov = prefs.values.field_of_view
+	if is_instance_valid(soundscape.bed):
+		var gain := linear_to_db(maxf(0.001,prefs.values.volume))
+		soundscape.bed.volume_db = -9.0 + gain
+		soundscape.step.volume_db = -9.5 + gain
+	if is_instance_valid(hud):
+		hud.base_scale = prefs.values.hud_scale
+	if is_instance_valid(shell):
+		shell.preferences = prefs.values
+		shell.motion_reduced = prefs.values.reduced_motion
+	if is_instance_valid(asag) and is_instance_valid(asag.specimen):
+		asag.specimen.is_reduced = prefs.values.reduced_motion
+
+func update_preference(key: String,value: Variant) -> void:
+	prefs.update(key,value)
+	apply_settings()
+	if not is_test and not prefs.write():
+		shell.badge.text = "Setting applied for this session. Could not write it to disk."
+
+func show_shell(page: String) -> void:
+	asag.hide()
+	shell.page(page,profile_has_save)
+	unlock_mouse()
+	_refresh_ui()
+	if page == "saves":
+		for id in ([] if is_test else prefs.profiles()):
+			var candidate := Checkpoint.new()
+			candidate.folder = prefs.folder(id)
+			var trial := State.new()
+			if candidate.load_data(trial):
+				shell.profile_button(id,"%s  ·  checkpoint %d" % [("Original expedition" if id=="legacy" else "Expedition %s" % id.right(6)),candidate.revision])
+		shell.button("back","Back","↩")
+		shell.restore_focus.call_deferred()
+	if page == "kit":
+		for recipe in State.RECIPES:
+			if state.world().buildings.has(recipe):
+				continue
+			var bill: PackedStringArray = []
+			for item in State.RECIPES[recipe]:
+				bill.append("%s %d/%d" % [item,state.count(item),State.RECIPES[recipe][item]])
+			var part: Button = shell.button("craft-"+recipe,"%s    %s" % [recipe.capitalize(),", ".join(bill)],"◇")
+			part.custom_minimum_size.y = 40
+		shell.button("resume","Back to expedition","↩")
+		shell.restore_focus.call_deferred()
+
+func unlock_mouse() -> void:
+	if DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func resume_game() -> void:
+	expedition_started = true
+	shell.hide()
+	_refresh_ui()
+	if DisplayServer.get_name() != "headless" and not using_pad and not is_test:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func start_new_expedition() -> void:
+	# Every new expedition gets a separate folder. The older profile stays selectable.
+	prefs.active_profile = prefs.new_id()
+	save_store = Checkpoint.new()
+	save_store.folder = prefs.folder(prefs.active_profile)
+	profile_has_save = false
+	state.start(54321 if is_test else int(randi() & 0x7fffffff))
+	start_intro()
+	resume_game()
+
+func choose_profile(id: String) -> void:
+	if not prefs.valid_profile(id) or is_test:
+		return
+	var candidate := Checkpoint.new()
+	candidate.folder = prefs.folder(id)
+	if not candidate.load_data(state):
+		shell.badge.text = "This checkpoint could not be verified; existing files were not changed."
+		return
+	prefs.active_profile = id
+	save_store = candidate
+	profile_has_save = true
+	prefs.write()
+	if state.intro_complete:
+		load_world()
+	else:
+		start_intro()
+	resume_game()
+
+func route_menu(action: String) -> void:
+	match action:
+		"new": start_new_expedition()
+		"continue","resume": resume_game()
+		"settings","controls":
+			shell.return_page = "pause" if expedition_started else "title"
+			show_shell(action)
+		"saves":
+			shell.return_page = "title"
+			show_shell("saves")
+		"back": show_shell(shell.return_page)
+		"save":
+			shell.badge.text = "Checkpoint saved." if request_save() else "Could not write checkpoint."
+		"title":
+			if request_save():
+				expedition_started = false
+				show_shell("title")
+			else:
+				shell.badge.text = "The checkpoint was not written. You are still in your expedition."
+		"quit":
+			get_tree().quit()
+		_:
+			if action.begins_with("craft-"):
+				var id := action.substr(6)
+				if not inside_shelter and state.craft(id):
+					build_markers()
+					show_shell("kit")
+					shell.badge.text = "%s built." % id.capitalize()
+				else:
+					shell.badge.text = "Not available yet. Check materials and ASAG requirements."
+
+func back_or_pause() -> void:
+	if asag.visible:
+		asag.hide()
+		if expedition_started:
+			resume_game()
+		return
+	if shell.visible:
+		match shell.current:
+			"pause","kit": resume_game()
+			"settings","controls","saves": show_shell(shell.return_page)
+		return
+	show_shell("pause")
 
 func set_message(value: String) -> void:
 	message = value
@@ -390,19 +562,34 @@ func set_message(value: String) -> void:
 func _refresh_ui() -> void:
 	var nearby := near_resource() if not inside_shelter else -1
 	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
-	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible)
+	var local_action := ""
+	if inside_shelter:
+		var here := Vector2(player.position.x,player.position.z)
+		if here.distance_to(Prologue.BOOKS) < 1.8:
+			local_action = "Inspect the library"
+		elif here.distance_to(Prologue.DOOR) < 1.8:
+			local_action = "Open the bulkhead" if read_shelf else "Read the books first"
+	elif not target.is_empty():
+		local_action = "Gather " + target
+	elif Vector2(player.position.x-GATE.x,player.position.z-GATE.y).length()<3.0:
+		local_action = "Gateway · G"
+	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad)
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
 	if not wanted.is_empty():
 		create_chunk(wanted.pop_front())
-	if asag.visible or lock_input:
+	if asag.visible or shell.visible or lock_input:
 		return
-	var m := Vector2(float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
-		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W)))
-	var heading := (yaw.global_basis * Vector3(m.x,0,m.y)).normalized()
-	var speed := 6.3 if Input.is_physical_key_pressed(KEY_SHIFT) else 4.3
+	var m := Input.get_vector("wild_left","wild_right","wild_forward","wild_back")
+	var look := Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down")
+	if look.length_squared() > 0.01:
+		using_pad = true
+		yaw.rotate_y(-look.x*delta*2.8*prefs.values.look_speed)
+		pitch.rotation.x = clampf(pitch.rotation.x-look.y*delta*2.4*prefs.values.look_speed*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
+	var heading := yaw.global_basis * Vector3(m.x,0,m.y)
+	var speed := 6.3 if Input.is_action_pressed("wild_sprint") else 4.3
 	player.velocity.x = heading.x * speed
 	player.velocity.z = heading.z * speed
 	if heading.length_squared() > 0.1:
@@ -413,6 +600,7 @@ func _physics_process(delta: float) -> void:
 	avatar.animate(delta,m.length(),player.is_on_floor())
 	soundscape.leg_step(delta,m.length_squared()>0.01,player.is_on_floor(),speed>5.0)
 	if inside_shelter:
+		_refresh_ui()
 		return
 	if player.position.y < SEA - 2.0 or absf(player.position.x) > State.MAX_COORD - 100 or absf(player.position.z) > State.MAX_COORD - 100:
 		player.position = Vector3(0,ground(0,0)+0.2,0)
@@ -441,7 +629,13 @@ func store_position() -> void:
 
 func request_save() -> bool:
 	store_position()
-	return is_test or save_store.save_data(state)
+	if is_test:
+		return true
+	if not save_store.save_data(state):
+		return false
+	profile_has_save = true
+	prefs.write()
+	return true
 
 func travel() -> void:
 	if Vector2(player.position.x-GATE.x,player.position.z-GATE.y).length() > 3.0:
@@ -461,31 +655,55 @@ func travel() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if is_instance_valid(player):
+		if is_instance_valid(player) and expedition_started:
 			if not request_save():
 				set_message("Checkpoint write failed. Retry F5 before closing.")
 				return
 		get_tree().quit()
 
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(shell):
+		return
+	# Pause/back must take precedence over a focused button.
+	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_ESCAPE or event.keycode == KEY_ESCAPE):
+		back_or_pause()
+		get_viewport().set_input_as_handled()
+	elif event is InputEventJoypadButton and event.pressed and (event.button_index == JOY_BUTTON_START or (event.button_index == JOY_BUTTON_B and (shell.visible or asag.visible))):
+		using_pad = true
+		back_or_pause()
+		get_viewport().set_input_as_handled()
+
 func _unhandled_input(event: InputEvent) -> void:
+	if shell.visible:
+		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not asag.visible:
+		using_pad = false
 		yaw.rotate_y(-event.relative.x * mouse_sensitivity)
-		pitch.rotation.x = clampf(pitch.rotation.x - event.relative.y * mouse_sensitivity,-1.1,0.38)
+		pitch.rotation.x = clampf(pitch.rotation.x - event.relative.y * mouse_sensitivity*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not asag.visible and DisplayServer.get_name() != "headless":
+		using_pad = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventJoypadButton and event.pressed:
+		using_pad = true
+		var mapped := Bindings.key_from_pad(event.button_index)
+		if mapped != 0:
+			handle_key(mapped)
+		return
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	using_pad = false
 	var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
 	handle_key(key)
 
 func handle_key(key: int) -> void:
+	if key == KEY_I and not asag.visible and not shell.visible:
+		show_shell("kit")
+		return
 	if key == KEY_M:
 		soundscape.toggle()
 		return
 	if key == KEY_ESCAPE:
-		if asag.visible:
-			asag.hide()
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		back_or_pause()
 		return
 	if key == KEY_J:
 		asag.visible = not asag.visible

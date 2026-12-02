@@ -1,6 +1,7 @@
 extends Control
 ## Responsive HUD component. Only updates display values when they change.
-const GOLD := Color("#e8c991")
+const Look = preload("res://presentation/palette.gd")
+const GOLD := Look.MINT
 const INK := Color("#111d26")
 const PAPER := Color("#f0ebdf")
 const MUTED := Color("#a9b9b9")
@@ -16,6 +17,10 @@ var screen_status: HBoxContainer
 var controls_group: PanelContainer
 var last_notice := ""
 var finish_card: PanelContainer
+var action_label: Label
+var action_panel: PanelContainer
+var base_scale := 1.0
+var applied_scale := 0.0
 
 func box(bg: Color, edge: Color, margin: int = 13, radius: int = 5) -> StyleBoxFlat:
 	var out := StyleBoxFlat.new()
@@ -99,6 +104,11 @@ func _ready() -> void:
 	finish_card.add_theme_stylebox_override("panel",box(Color(0.01,0.015,0.02,0.6),Color("#8dac9e"),0,50))
 	var aim := label(finish_card,"·",16,GOLD)
 	aim.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	action_panel = panel(self,Vector4(-164,70,164,112),Vector4(0.5,0.5,0.5,0.5))
+	action_panel.add_theme_stylebox_override("panel",Look.panel(Color(0.06,0.11,0.14,0.9),Look.MINT,5,8))
+	action_label = label(action_panel,"",16,Look.PAPER)
+	action_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	action_panel.hide()
 	resized.connect(reflow)
 	reflow()
 
@@ -110,15 +120,25 @@ func reflow() -> void:
 	else:
 		compass.get_parent().show()
 
-func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool) -> void:
+func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false) -> void:
 	if reading:
 		hide()
 		return
 	show()
+	if not is_equal_approx(base_scale,applied_scale):
+		applied_scale = base_scale
+		objective.add_theme_font_size_override("font_size",roundi(25*base_scale))
+		interaction.add_theme_font_size_override("font_size",roundi(15*base_scale))
+		action_label.add_theme_font_size_override("font_size",roundi(16*base_scale))
+		inventory.add_theme_font_size_override("font_size",roundi(14*base_scale))
+	action_panel.visible = not local_action.is_empty()
+	action_label.text = ("X    " if pad else "E    ") + local_action if not local_action.begins_with("Gateway") else local_action
 	chapter.text = " /  PROLOGUE" if interior else " /  CHAPTER I"
 	objective.text = ("Open the bulkhead" if studied else "The last night below") if interior else ("The first shore" if state.occupied=="overworld" else "The far shore")
-	if nearby != "" and not interior:
-		interaction.text = "[E]   Gather " + nearby
+	if interior:
+		interaction.text = "Take what your father left behind." if not studied else "Follow the teal light to the hatch."
+	elif state.occupied == "overworld" and not state.world().buildings.has("axe"):
+		interaction.text = "Gather wood, stone and fiber. Build your first tool."
 	else:
 		interaction.text = event_text
 	screen_status.get_parent().visible = not interior
@@ -126,7 +146,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	compass.get_parent().visible = not interior and size.x >= 900.0
 	finish_card.visible = not interior
 	if interior:
-		controls.text = "WASD  Move      E  Inspect      J  Field notebook"
+		controls.text = "LS  Move      X  Inspect      Y  Notebook" if pad else "WASD  Move      E  Inspect      J  Notebook"
 		return
 	var stats := [state.health,state.food,state.water]
 	for i in range(3):
@@ -136,7 +156,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		if state.count(name_of_item) > 0:
 			packed.append("%s %d" % [name_of_item.capitalize(),state.count(name_of_item)])
 	inventory.text = "FIELD PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
-	controls.text = "E  Interact     J  ASAG     1–6  Craft     X/C  Terrain     F5  Save"
+	controls.text = "X  Interact     Y  ASAG     View  Kit     Menu  Pause" if pad else "E  Interact     J  ASAG     I  Kit     X/C  Terrain     Esc  Pause"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]
 	var mid := posmod(roundi(facing / TAU * 8.0),8)
 	compass.text = "%s      ·      %s      ·      %s" % [directions[posmod(mid-1,8)],directions[mid],directions[posmod(mid+1,8)]]

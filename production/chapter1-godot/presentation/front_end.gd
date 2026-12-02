@@ -1,0 +1,194 @@
+extends Control
+signal command(id: String)
+signal preference(key: String,value: Variant)
+signal profile_selected(id: String)
+const Look = preload("res://presentation/palette.gd")
+var region: VBoxContainer
+var kicker: Label
+var headline: Label
+var standfirst: Label
+var badge: Label
+var body: VBoxContainer
+var hint: Label
+var game_has_save := false
+var current := ""
+var return_page := "title"
+var preferences := {}
+var actions: Dictionary = {}
+var shade: TextureRect
+var motion_reduced := false
+var last_action := ""
+var fade: Tween
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	shade = TextureRect.new()
+	var ramp := Gradient.new()
+	ramp.offsets = PackedFloat32Array([0.0,0.42,0.82,1.0])
+	ramp.colors = PackedColorArray([Color("#08151e"),Color(0.034,0.078,0.104,0.94),Color(0.027,0.062,0.080,0.48),Color(0.02,0.05,0.07,0.20)])
+	var texture := GradientTexture2D.new()
+	texture.width = 384
+	texture.height = 4
+	texture.gradient = ramp
+	shade.texture = texture
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(shade)
+	region = VBoxContainer.new()
+	region.name = "MenuContent"
+	add_child(region)
+	region.position = Vector2(63,49)
+	region.custom_minimum_size.x = 530
+	region.add_theme_constant_override("separation",7)
+	kicker = Look.label(region,"◆  W I L D H A V E N",22,Look.MINT)
+	headline = Look.label(region,"",68,Look.PAPER)
+	standfirst = Look.label(region,"",18,Look.MUTED)
+	standfirst.custom_minimum_size = Vector2(520,35)
+	region.add_child(HSeparator.new())
+	body = VBoxContainer.new()
+	body.add_theme_constant_override("separation",7)
+	region.add_child(body)
+	badge = Look.label(region,"",14,Look.WARM)
+	badge.custom_minimum_size.y = 20
+	var bottom := MarginContainer.new()
+	add_child(bottom)
+	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bottom.offset_left = 63
+	bottom.offset_top = -53
+	bottom.offset_bottom = -21
+	hint = Look.label(bottom,"",14,Look.MUTED)
+	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	resized.connect(reflow)
+	hide()
+
+func reflow() -> void:
+	region.position = Vector2(38,29) if size.x < 920 else Vector2(63,49)
+	headline.add_theme_font_size_override("font_size",50 if size.x < 920 else 68)
+
+func clear_rows() -> void:
+	for child in body.get_children():
+		body.remove_child(child)
+		child.queue_free()
+	actions.clear()
+
+func button(id: String, name_of_action: String, icon: String, primary: bool = false) -> Button:
+	var item := Button.new()
+	item.text = "%s   %s" % [icon,name_of_action]
+	item.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	item.custom_minimum_size = Vector2(422,47)
+	item.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	item.add_theme_font_size_override("font_size",19)
+	Look.button_style(item,primary)
+	body.add_child(item)
+	actions[id] = item
+	item.pressed.connect(func() -> void:
+		last_action = id
+		command.emit(id))
+	return item
+
+func restore_focus() -> void:
+	for child in body.get_children():
+		if child is BaseButton and not child.disabled:
+			child.grab_focus()
+			return
+
+func page(id: String, available_save: bool) -> void:
+	current = id
+	game_has_save = available_save
+	clear_rows()
+	badge.text = ""
+	kicker.text = "◆  W I L D H A V E N"
+	hint.text = "↑  ↓  Navigate    ·    Enter / A  Select    ·    Esc / B  Back"
+	match id:
+		"title":
+			headline.text = "First Light"
+			standfirst.text = "CHAPTER I    /    SURVIVAL  •  EXPLORATION  •  REBUILDING"
+			if game_has_save:
+				button("continue","Continue expedition","▶",true)
+			button("new","New expedition","＋",not game_has_save)
+			button("saves","Load expedition","↳")
+			button("settings","Settings","≡")
+			button("controls","Controls","⌁")
+			button("quit","Quit to desktop","×")
+			badge.text = "OFFLINE    /    LOCAL SAVE"
+		"pause":
+			headline.text = "Paused"
+			standfirst.text = "World time is frozen. Your expedition stays where you left it."
+			button("resume","Resume expedition","▶",true)
+			button("save","Save checkpoint","◇")
+			button("settings","Settings","≡")
+			button("controls","Controls","⌁")
+			button("title","Save & return to title","↩")
+		"settings":
+			headline.text = "Settings"
+			standfirst.text = "CAMERA · AUDIO · ACCESSIBILITY"
+			slider("field_of_view","Field of view",55,90,1)
+			slider("look_speed","Look sensitivity",0.4,2,0.05)
+			slider("volume","Game volume",0,1,0.05)
+			slider("hud_scale","HUD scale",0.8,1.25,0.05)
+			tick("invert_y","Invert vertical look")
+			tick("reduced_motion","Reduce menu motion")
+			button("back","Back","↩")
+		"controls":
+			headline.text = "Controls"
+			standfirst.text = "KEYBOARD & MOUSE    /    GAMEPAD"
+			for row in ["WASD / Left stick       Move","Mouse / Right stick     Look","E / X                         Interact","Space / A                   Jump","Shift / L3                   Sprint","J / Y                         Field notebook","I / View                     Field kit","Esc / Menu                 Pause","M / D-pad down          Mute","F5 / D-pad up            Save"]:
+				var item := Look.label(body,row,17,Look.PAPER)
+				item.custom_minimum_size.y = 22
+			button("back","Back","↩")
+		"saves":
+			headline.text = "Expeditions"
+			standfirst.text = "Choose a recovered checkpoint. New expeditions keep the older saves."
+		_:
+			headline.text = "Field Kit"
+			standfirst.text = "Review stock and choose a recipe without leaving the game."
+	show()
+	if fade != null and fade.is_valid():
+		fade.kill()
+	if not motion_reduced:
+		modulate.a = 0.0
+		fade = create_tween()
+		fade.tween_property(self,"modulate:a",1.0,0.13)
+	else:
+		modulate.a = 1.0
+	restore_focus.call_deferred()
+
+func profile_button(id: String, name_of_profile: String) -> void:
+	var item := button("profile-"+id,name_of_profile,"◇")
+	item.pressed.connect(func() -> void: profile_selected.emit(id))
+
+func slider(id: String,title: String,low: float,high: float,increment: float) -> void:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size = Vector2(525,41)
+	body.add_child(row)
+	var caption := Look.label(row,title,17,Look.PAPER)
+	caption.custom_minimum_size.x = 184
+	var knob := HSlider.new()
+	knob.min_value = low
+	knob.max_value = high
+	knob.step = increment
+	knob.value = preferences.get(id,low)
+	knob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(knob)
+	var number := Look.label(row,display_value(id,knob.value),16,Look.MINT)
+	number.custom_minimum_size.x = 66
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	knob.value_changed.connect(func(value: float) -> void:
+		number.text = display_value(id,value)
+		preference.emit(id,value))
+
+func display_value(key: String,value: float) -> String:
+	match key:
+		"field_of_view": return "%d°" % roundi(value)
+		"volume","hud_scale": return "%d%%" % roundi(value*100.0)
+	return "%.2f×" % value
+
+func tick(id: String,title: String) -> void:
+	var control := CheckButton.new()
+	control.text = title
+	control.button_pressed = preferences.get(id,false)
+	control.custom_minimum_size.y = 30
+	control.add_theme_color_override("font_color",Look.PAPER)
+	body.add_child(control)
+	control.toggled.connect(func(value: bool) -> void: preference.emit(id,value))

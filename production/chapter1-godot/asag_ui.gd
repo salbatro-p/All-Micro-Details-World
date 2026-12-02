@@ -1,5 +1,7 @@
 extends PanelContainer
 signal observe_optics
+const Look = preload("res://presentation/palette.gd")
+const Specimen = preload("res://presentation/specimen.gd")
 const Book = preload("res://asag.gd")
 var model := Book.new()
 var game_state: RefCounted
@@ -13,12 +15,14 @@ var volts: SpinBox
 var resistance: SpinBox
 var lab: Label
 var mass: SpinBox
+var specimen: PanelContainer
 var selected := "MIN_QUARTZ"
 
 func button(parent: Control,text: String) -> Button:
 	var item := Button.new()
 	item.text = text
-	item.custom_minimum_size.y = 32.0
+	item.custom_minimum_size.y = 36.0
+	Look.button_style(item)
 	parent.add_child(item)
 	return item
 
@@ -38,8 +42,8 @@ func configure(state: RefCounted) -> void:
 	game_state = state
 	custom_minimum_size = Vector2(970,540)
 	var color := StyleBoxFlat.new()
-	color.bg_color = Color("#101c26")
-	color.border_color = Color("#d5aa65")
+	color.bg_color = Look.INK
+	color.border_color = Look.EDGE
 	color.set_border_width_all(1)
 	color.set_corner_radius_all(5)
 	color.content_margin_left = 24
@@ -55,7 +59,7 @@ func configure(state: RefCounted) -> void:
 	var title := Label.new()
 	title.text = "◆   ANFA’S FIELD NOTEBOOK"
 	title.add_theme_font_size_override("font_size",29)
-	title.add_theme_color_override("font_color",Color("#f1cf90"))
+	title.add_theme_color_override("font_color",Look.MINT)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	button(header,"Close [Esc]").pressed.connect(hide)
@@ -72,6 +76,7 @@ func configure(state: RefCounted) -> void:
 	search.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	filters.add_child(search)
 	categories = OptionButton.new()
+	Look.button_style(categories)
 	categories.add_item("All")
 	for name_of_category in Book.CATEGORIES:
 		categories.add_item(name_of_category)
@@ -90,17 +95,24 @@ func configure(state: RefCounted) -> void:
 	var switches := HBoxContainer.new()
 	right.add_child(switches)
 	tabs = OptionButton.new()
+	Look.button_style(tabs)
 	for tab_name in Book.TABS:
 		tabs.add_item(tab_name)
 	switches.add_child(tabs)
 	depths = OptionButton.new()
+	Look.button_style(depths)
 	for level in Book.DEPTHS:
 		depths.add_item(level)
 	switches.add_child(depths)
+	var article := HBoxContainer.new()
+	article.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	article.add_theme_constant_override("separation",12)
+	right.add_child(article)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(scroll)
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	article.add_child(scroll)
 	body = Label.new()
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -109,6 +121,8 @@ func configure(state: RefCounted) -> void:
 	body.add_theme_color_override("font_color",Color("#e8ebdf"))
 	body.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	scroll.add_child(body)
+	specimen = Specimen.new()
+	article.add_child(specimen)
 	column.add_child(HSeparator.new())
 	var controls := HBoxContainer.new()
 	controls.add_theme_constant_override("separation",9)
@@ -118,7 +132,7 @@ func configure(state: RefCounted) -> void:
 	mass = number(controls,"SiO₂ g",100,10000,100,100)
 	button(controls,"Run field optics [T]").pressed.connect(func() -> void: observe_optics.emit())
 	lab = Label.new()
-	lab.add_theme_color_override("font_color",Color("#f1cf90"))
+	lab.add_theme_color_override("font_color",Look.MINT)
 	lab.add_theme_font_size_override("font_size",15)
 	column.add_child(lab)
 	search.text_changed.connect(func(_v: String) -> void: refresh_index())
@@ -152,6 +166,7 @@ func refresh_index() -> void:
 
 func refresh_page() -> void:
 	var entry := model.page(game_state,selected,tabs.selected,depths.selected)
+	specimen.visible = selected == "MIN_QUARTZ" and not entry.is_empty()
 	if entry.is_empty():
 		body.text = "No matches. Try another topic or category."
 		return

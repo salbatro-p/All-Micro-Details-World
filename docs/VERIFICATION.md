@@ -50,3 +50,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ## First Light v04 — presentation regression
 121/121 checks on Windows; final Quadro P1000 renderer captures reviewed after silhouette/framing revision. See [art pass, evidence and limits](FIRST_LIGHT_VISUAL_PASS.md). No full Chapter I or AAA sign-off.
+
+## First Light v05 — player experience
+139/139 final Windows Godot checks plus six real renderer captures; see [player experience review](FIRST_LIGHT_PLAYER_EXPERIENCE.md) for inputs verified and remaining gates.

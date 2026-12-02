@@ -48,3 +48,6 @@ Added two small, in-engine Windows screenshots as GitHub verification evidence, 
 
 ## First Light v04 — visual presentation
 Original source-generated materials, meshes and audio. Three small Windows viewport JPEGs in private GitHub only; no large files, Drive permission changes or registry updates.
+
+## First Light v05 — presentation and evidence
+Source-generated arch and Quartz card, plus six small game viewport evidence images in GitHub. No Drive changes or runtime asset rights changes.

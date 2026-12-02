@@ -1,4 +1,6 @@
 extends SceneTree
+const P = preload("res://presentation/preferences.gd")
+const B = preload("res://presentation/input_bindings.gd")
 const Book = preload("res://asag.gd")
 const D = preload("res://dependency.gd")
 const Sound = preload("res://presentation/soundscape.gd")
@@ -143,6 +145,9 @@ func run() -> void:
 	check(game.player is CharacterBody3D and game.player.is_on_floor(), "actual engine physics floor collision")
 	check(game.chunks.size() == 25, "bounded streamed chunks")
 	check(game.get_viewport().get_camera_3d() is Camera3D, "third person camera active")
+	var ridge: Node3D = game.shore_art
+	game.build_markers()
+	check(ridge == game.shore_art and ridge.get_parent() == game.scene_world,"authored shore landmark is persistent across resource redraws")
 	check(game.avatar.arms.size() == 2 and game.avatar.legs.size() == 2, "articulated avatar has both paired joints")
 	game.avatar.animate(0.2,1.0,true)
 	check(game.avatar.locomotion > 0.0 and game.avatar.arms[0].rotation.x != game.avatar.arms[1].rotation.x, "procedural walk counter-swings paired joints")
@@ -231,5 +236,61 @@ func run() -> void:
 	intro.player.position = Vector3(2.65,-15.0,-2.4)
 	intro.handle_key(KEY_E)
 	check(not intro.inside_shelter and intro.state.intro_complete,"read shelf then leave, no human NPCs")
+	var settings := P.new()
+	settings.path = "user://qa-prefs-%d.cfg" % Time.get_ticks_usec()
+	settings.update("field_of_view",115)
+	settings.update("look_speed",-4)
+	settings.update("hud_scale",1.2)
+	settings.update("invert_y",true)
+	check(settings.values.field_of_view == 90.0 and settings.values.look_speed == 0.4,"camera options validate supported bounds")
+	check(not settings.valid_profile("../legacy") and settings.valid_profile(settings.new_id()),"save profile identifier cannot escape folder")
+	settings.active_profile = settings.new_id()
+	check(settings.folder(settings.active_profile) != settings.folder("legacy"),"new expeditions use isolated save dirs")
+	check(settings.write(),"settings can be written separately")
+	var reopened_settings := P.new()
+	reopened_settings.path = settings.path
+	reopened_settings.read()
+	check(is_equal_approx(reopened_settings.values.hud_scale,1.2) and reopened_settings.values.invert_y,"settings survive reload")
+	DirAccess.remove_absolute(settings.path)
+	intro.show_shell("title")
+	intro.expedition_started = false
+	await process_frame
+	check(intro.shell.visible and intro.shell.current == "title" and not intro.hud.visible,"title replaces HUD")
+	var freeze: int = intro.state.tick
+	for i in range(74):
+		await physics_frame
+	check(freeze == intro.state.tick,"title never consumes earned world time")
+	intro.shell.actions.settings.pressed.emit()
+	await process_frame
+	check(intro.shell.current == "settings","wired Settings action opens real settings page")
+	intro.shell.preference.emit("field_of_view",79.0)
+	intro.shell.preference.emit("reduced_motion",true)
+	check(intro.camera.fov == 79.0 and intro.shell.motion_reduced,"settings are applied live")
+	intro.shell.actions.back.pressed.emit()
+	await process_frame
+	check(intro.shell.current == "title","settings Back returns to the correct shell")
+	intro.shell.actions.new.pressed.emit()
+	await process_frame
+	check(not intro.shell.visible and intro.inside_shelter and intro.hud.visible,"New expedition enters shelter from real title button")
+	intro.player.position = Vector3(-2.4,-15.0,-1.7)
+	intro._refresh_ui()
+	check(intro.hud.action_panel.visible and intro.hud.action_label.text.contains("Inspect"),"proximity gives an actual contextual prompt")
+	var esc := InputEventKey.new()
+	esc.physical_keycode = KEY_ESCAPE
+	esc.pressed = true
+	Input.parse_input_event(esc)
+	await process_frame
+	check(intro.shell.visible and intro.shell.current == "pause","Escape opens pause from game")
+	esc.pressed = false
+	Input.parse_input_event(esc)
+	intro.shell.actions.resume.pressed.emit()
+	await process_frame
+	check(not intro.shell.visible and intro.hud.visible,"Resume restores gameplay and HUD")
+	check(InputMap.action_get_events("wild_look_up").size() == 1 and B.key_from_pad(JOY_BUTTON_X) == KEY_E,"gamepad look and interact mappings installed")
+	intro.handle_key(KEY_I)
+	check(intro.shell.visible and intro.shell.current == "kit" and intro.shell.actions.has("craft-axe"),"field kit builds actions from recipe state")
+	intro.shell.actions["craft-axe"].pressed.emit()
+	check(intro.shell.badge.text.contains("Not available"),"field kit refuses crafting in the shelter")
+	intro.shell.actions.resume.pressed.emit()
 	print("WILDHAVEN: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)

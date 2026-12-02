@@ -6,6 +6,7 @@ uniform float worn = 0.25;
 uniform float metal = 0.0;
 uniform float rough = 0.84;
 uniform bool vertex_palette = false;
+uniform bool first_shore = false;
 varying vec3 position_ws;
 varying vec3 normal_ws;
 void vertex(){
@@ -22,6 +23,10 @@ float n(vec3 p) {
 	return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
 		mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
 }
+float trace(vec2 p,vec2 a,vec2 b){
+	vec2 t=b-a;
+	return length(p-a-t*clamp(dot(p-a,t)/dot(t,t),0.0,1.0));
+}
 void fragment(){
 	vec3 p=position_ws * brush_scale;
 	float broad=n(p*0.28);
@@ -30,6 +35,13 @@ void fragment(){
 	float tone=mix(broad,marks,0.42)*0.79+grain*0.21;
 	float stroke=smoothstep(0.25,0.72,tone);
 	vec3 base=vertex_palette?COLOR.rgb:tint.rgb;
+	if(first_shore && position_ws.x > -4.0 && position_ws.x < 21.0 && position_ws.z > -3.0 && position_ws.z < 13.0 && normal_ws.y > .45){
+		vec2 r=position_ws.xz;
+		float route=min(min(trace(r,vec2(-1,0),vec2(2,2)),trace(r,vec2(2,2),vec2(6,2.6))),
+			min(min(trace(r,vec2(6,2.6),vec2(9,5.7)),trace(r,vec2(9,5.7),vec2(13,7.4))),trace(r,vec2(13,7.4),vec2(18,10))));
+		float blend=1.0-smoothstep(.55,1.4,route+(marks-.5)*.48);
+		base=mix(base,vec3(.29,.229,.156)*(0.88+grain*.27),blend*.82);
+	}
 	vec3 cool=vec3(0.77,0.86,0.98);
 	vec3 warm=vec3(1.17,1.08,0.89);
 	ALBEDO=base*mix(cool,warm,stroke)*(1.0+worn*(2.0*tone-1.0));

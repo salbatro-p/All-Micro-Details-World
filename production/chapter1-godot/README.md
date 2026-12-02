@@ -21,3 +21,6 @@ godot --headless --path . --script res://tests/chapter_test.gd -- --qa-fresh
 
 ## First Light v04
 [Visual notes and real Windows screenshots](../../docs/FIRST_LIGHT_VISUAL_PASS.md). Press **M** to mute audio. Presentation updates retain the existing save format and gameplay systems. Not a finished chapter.
+
+## First Light v05 controls
+Start via **New expedition** or recover a checkpoint via **Load expedition**. **Esc** pauses, **I** opens the field kit, **J** opens ASAG, **M** mutes. Use the title's Controls screen for gamepad basics. [In-engine screenshots and scope](../../docs/FIRST_LIGHT_PLAYER_EXPERIENCE.md).

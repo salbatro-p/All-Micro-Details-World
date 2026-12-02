@@ -25,7 +25,7 @@ static func visual_for(game: Node3D, chunk: Node3D, id: Vector2i, width: int) ->
 		var z := float(id.y*width)+random.randf_range(0.5,width-0.5)
 		var p := Vector2(x,z)
 		var y: float = game.ground(x,z)
-		if y < 0.87 or p.length()<10.8 or p.distance_to(Vector2(18,10))<4.9:
+		if y < 0.87 or p.length()<10.8 or p.distance_to(Vector2(18,10))<4.9 or (p.x>8.0 and p.x<19.0 and absf(p.y-p.x*0.53)<2.65):
 			continue
 		if sin(x*0.11)*cos(z*0.12)<-0.65:
 			continue
