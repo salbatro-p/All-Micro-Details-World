@@ -41,3 +41,6 @@ Follow-up: six seed scripted routes failed initially (iron bottleneck), correcte
 
 ## Native foundation candidate
 Godot 4 project and terrain test authored; engine absent and download DNS failed. No native run, build, screenshots or tests passed claimed. [Evidence](NATIVE_ENGINE_FOUNDATION.md).
+
+## Native 0.2 source
+Data port, native survival/gather/craft/farm UI, animation blockout, and headless gameplay tests authored. No engine execution, screenshots, native test passes or exports claimed. Existing JS and canon unchanged. See native foundation record.

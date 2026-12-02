@@ -134,9 +134,11 @@ func button(parent:Control,label:String,fn:Callable) -> void:
 	b.pressed.connect(fn)
 
 func toggle_pause() -> void:
+	if player==null: return
 	if book!=null and book.visible:
 		toggle_book()
 		return
+	if game.health<=0: return
 	paused=not paused
 	player.set_physics_process(not paused)
 	player.touch_axis=Vector2.ZERO
@@ -145,7 +147,7 @@ func toggle_pause() -> void:
 	refresh()
 
 func _process(dt:float) -> void:
-	if game==null or paused: return
+	if game==null or player==null or paused: return
 	terrain.update_stream(player.position)
 	terrain.stream_step()
 	fraction+=minf(dt,.1)
@@ -153,6 +155,10 @@ func _process(dt:float) -> void:
 		fraction-=1.0
 		tick+=1
 		game.step()
+		if game.health<=0.0:
+			status="Survival failed. Saved progress is retained; restart to load your checkpoint."
+			paused=true
+			player.set_physics_process(false)
 		refresh()
 	game.sync(player.position,tick)
 	if player.position.y<Terrain.LOW-8 or absf(player.position.x)>999900.0 or absf(player.position.z)>999900.0:
@@ -181,7 +187,7 @@ func _physics_process(_dt:float) -> void:
 	if pending_brush==0: return
 	var fill:bool=pending_brush==2
 	pending_brush=0
-	if paused: return
+	if paused or player==null: return
 	var cam:Camera3D=player.camera
 	var origin:Vector3=cam.global_position
 	var target:Vector3=origin-cam.global_basis.z*16
@@ -193,7 +199,7 @@ func _physics_process(_dt:float) -> void:
 		refresh()
 		return
 	var point:Vector3=hit.position+hit.normal*(.6 if fill else -.6)
-	if fill and point.distance_to(player.position)<2.8:
+	if fill and point.distance_to(player.position)<3.3:
 		status="Cannot fill through player."
 		refresh()
 		return
@@ -217,6 +223,7 @@ func refresh() -> void:
 	if book!=null and book.visible: refresh_book()
 
 func save_state() -> void:
+	if player==null or game==null: return
 	if save_blocked:
 		status="Existing save invalid; preserved. Rename it manually before a new save."
 		refresh()
@@ -334,12 +341,13 @@ func setup_book() -> void:
 	var actions:=HBoxContainer.new()
 	col.add_child(actions)
 	button(actions,"Craft / build",func():
-		status=game.craft(selected_recipe,player.position)
+		if game.health>0:
+			status=game.craft(selected_recipe,player.position)
 		refresh())
 	button(actions,"Close / resume",toggle_book)
 	book.hide()
 func toggle_book() -> void:
-	if book==null: return
+	if book==null or game.health<=0: return
 	book.visible=not book.visible
 	paused=book.visible
 	player.set_physics_process(not paused)

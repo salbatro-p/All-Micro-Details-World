@@ -62,3 +62,6 @@ The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitiv
 
 ## Native 3D implementation candidate
 [Godot 4 foundation](production/README.md) · [Evidence and limits](docs/NATIVE_ENGINE_FOUNDATION.md). Separate from browser prototype, unverified until actual engine execution.
+
+### Native candidate 0.2
+[Native source and run instructions](production/README.md). First survival/crafting/ASAG loop source, unverified runtime. Browser prototype preserved.

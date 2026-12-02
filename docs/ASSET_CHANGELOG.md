@@ -39,3 +39,6 @@ Code/docs only. No large binaries; private Drive and asset registry unchanged. R
 
 ## 2026-12-02 — Native engine foundation candidate
 Code/docs only, no large binary or private art packaged; Drive and registry unchanged. Separate branch, preserve main and saves.
+
+## Native 0.2 source
+Code and data only; no new binary assets, Drive/registry unchanged. Separate branch; retain old saves and main. Rollback by reverting native 0.2 commits on branch.

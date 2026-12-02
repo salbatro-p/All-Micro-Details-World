@@ -176,6 +176,10 @@ func reasons(id:String,p:Vector3) -> PackedStringArray:
 	if id=="gateway": why.append("Native world transition not ported yet")
 	if id in STRUCTURES:
 		if p.y<1.0: why.append("Build on dry land")
+		if absf(p.y-0.9-terrain.ground(p.x,p.z))>1.4: why.append("Stand on the surface")
+		for q in terrain.deltas.keys():
+			if Vector2(p.x-q.x,p.z-q.z).length()<3.0 and terrain.density(q)<=0.0 and terrain.baseline(q)>0.0:
+				why.append("Excavated foundation: choose another site"); break
 		if structures.size()>=128: why.append("Structure limit")
 		for b in structures:
 			if Vector2(p.x-b.x,p.z-b.z).length()<2.0: why.append("Clear nearby construction"); break
@@ -217,6 +221,7 @@ func add_structure(row:Dictionary) -> void:
 	n.add_child(label)
 
 func verify_quartz() -> String:
+	if discovered.has("quartz.glass"): return "Observation already recorded."
 	if amount("quartz")<1: return "Collect a quartz sample first."
 	discovered["quartz.glass"]=true
 	return "Quartz observation recorded (simplified evidence gate)."
@@ -234,6 +239,7 @@ func supply() -> String:
 	farm.seed+=1
 	return "Farm supplied."
 func harvest() -> String:
+	if int(built.get("farm",0))==0: return "No farm built."
 	var n:int=int(farm.harvest)
 	add("berries",n)
 	farm.harvest=0
@@ -273,7 +279,7 @@ func restore(s:Dictionary) -> bool:
 	if s.farm.progress>=12 or s.farm.harvest>100: return false
 	if not s.get("structures") is Array or s.structures.size()>128: return false
 	for b in s.structures:
-		if not b is Dictionary or not b.get("id") in STRUCTURES: return false
+		if not b is Dictionary or b.get("id") not in STRUCTURES: return false
 		for k in ["x","y","z"]:
 			var v=b.get(k)
 			if not (v is float or v is int) or not is_finite(float(v)) or absf(float(v))>1000000: return false
