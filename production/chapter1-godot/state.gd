@@ -2,6 +2,7 @@ extends RefCounted
 ## Stable IDs and integer earned ticks. Quantities in this edition are game units.
 const Dependency = preload("res://dependency.gd")
 const Industry = preload("res://industry.gd")
+const FieldLedger = preload("res://expedition/survey_ledger.gd")
 const BUILD := 6
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
@@ -145,7 +146,7 @@ func edit(x: int, z: int, fill: bool) -> bool:
 		for oz in range(-1, 2):
 			var px := x + ox
 			var pz := z + oz
-			if Vector2(px, pz).length() < 7.0 or Vector2(px - 18, pz - 10).length() < 5.0:
+			if Vector2(px, pz).length() < 7.0 or Vector2(px - 18, pz - 10).length() < 5.0 or survey_protected(Vector2(px,pz)):
 				return false
 			var k := coord_id(px, pz)
 			var d := (1.0 if ox == 0 and oz == 0 else 0.5) * (1 if fill else -1)
@@ -186,6 +187,9 @@ func volume_chunks() -> Dictionary:
 				ids[Vector2i(floori(float(vx)/16),floori(float(vz)/16))] = true
 	return ids
 
+func survey_protected(at: Vector2) -> bool:
+	return occupied=="overworld" and FieldLedger.protected_foot(at,world().get("field_survey",{}).get("line",false))
+
 func carve(center: Vector3i, fill: bool) -> int:
 	if not world().buildings.has("axe") or center.y < 0 or center.y > 12:
 		return 0
@@ -200,7 +204,7 @@ func carve(center: Vector3i, fill: bool) -> int:
 				if delta.length_squared() > 4:
 					continue
 				var p := center + delta
-				if Vector2(p.x,p.z).length() < 7.0 or Vector2(p.x-18,p.z-10).length() < 5.0:
+				if Vector2(p.x,p.z).length() < 7.0 or Vector2(p.x-18,p.z-10).length() < 5.0 or survey_protected(Vector2(p.x,p.z)):
 					return 0
 				var key := voxel_id(p)
 				var surface := height(p.x,p.z,occupied)
@@ -323,6 +327,8 @@ func restore(d: Variant) -> bool:
 		var w: Variant = d.worlds[key]
 		if not w is Dictionary or w.get("cursor") != d.tick:
 			return false
+		if w.has("field_survey") and (key!="overworld" or not FieldLedger.valid(w.field_survey,int(d.tick))):
+			return false
 		for field in ["removed", "terrain", "buildings", "farm"]:
 			if not w.get(field) is Dictionary:
 				return false
@@ -404,3 +410,4 @@ func restore(d: Variant) -> bool:
 	breath = float(stored_air)
 	intro_complete = d.get("intro_complete",true)
 	return true
+

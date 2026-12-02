@@ -65,3 +65,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ### First Light v09
 255 native Windows checks, no-save input tour, portable PCK boot and four actual GPU views. [Technical evidence and independent no-go review](FIRST_LIGHT_V09_REVIEW.md). Game enjoyment and production certification remain unverified.
+
+### Wind Survey v10
+314 native checks passed on Linux; portable pack boot and F7–F11 no-save fixture confirmed. [Evidence and independent release review](WIND_SURVEY_V10_REVIEW.md).

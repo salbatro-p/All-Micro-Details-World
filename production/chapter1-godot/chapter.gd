@@ -19,6 +19,8 @@ const State = preload("res://state.gd")
 const Checkpoint = preload("res://checkpoint.gd")
 const Prologue = preload("res://prologue.gd")
 const Notebook = preload("res://asag_ui.gd")
+const Survey = preload("res://expedition/wind_survey.gd")
+var field_survey: Node3D
 const Volume = preload("res://volume.gd")
 const CHUNK := 16
 const RADIUS := 2
@@ -181,6 +183,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	field_survey = null
 	gateway_collision = null
 	loose_props = null
 	motion.reset()
@@ -229,6 +232,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	field_survey = null
 	gateway_collision = null
 	loose_props = null
 	motion.reset()
@@ -278,6 +282,10 @@ func load_world() -> void:
 	refresh_shore()
 	build_gateway()
 	build_markers()
+	if state.occupied=="overworld":
+		field_survey = Survey.new()
+		scene_world.add_child(field_survey)
+		field_survey.setup(self)
 	wildlife = Node3D.new()
 	wildlife.name = "Wildlife"
 	scene_world.add_child(wildlife)
@@ -661,16 +669,20 @@ func _refresh_ui() -> void:
 	var nearby := near_resource() if not inside_shelter else -1
 	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
 	var local_action := ""
+	var survey_action: String = field_survey.prompt(player.position) if is_instance_valid(field_survey) else ""
 	if inside_shelter:
 		var here := Vector2(player.position.x,player.position.z)
 		if here.distance_to(Prologue.BOOKS) < 1.8:
 			local_action = "Inspect the library"
 		elif here.distance_to(Prologue.DOOR) < 1.8:
 			local_action = "Open the bulkhead" if read_shelf else "Read the books first"
+	elif not survey_action.is_empty():
+		local_action = survey_action
 	elif not target.is_empty():
 		local_action = "Gather " + target
 	elif Vector2(player.position.x-GATE.x,player.position.z-GATE.y).length()<3.0:
 		local_action = "Gateway: G to cross" if is_gateway_open() else "Gateway sealed · requires beacon"
+	hud.set_survey_line(field_survey.objective(player.position) if is_instance_valid(field_survey) else "")
 	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad)
 
 func _physics_process(delta: float) -> void:
@@ -698,6 +710,8 @@ func _physics_process(delta: float) -> void:
 		if not loose_props.paused:
 			loose_props.apply_tide(self)
 			loose_props.recover_outside()
+	if is_instance_valid(field_survey):
+		field_survey.tick_visual(float(state.tick)+task_elapsed)
 	var actual := player.get_real_velocity()
 	var feet_speed := Vector2(actual.x,actual.z).length()
 	if tide.zone != Tide.Zone.SWIM:
@@ -791,7 +805,10 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		avatar.animate_swim(delta,Vector2(player.velocity.x,player.velocity.z).length(),dive)
 	else:
 		var traction := Tide.walk_multiplier(feet) if tide.zone == Tide.Zone.WADE else 1.0
-		motion.simulate(player,move_aim,sprinting,ascend,delta,traction)
+		var wind := Vector2.ZERO
+		if is_instance_valid(field_survey) and not shell.visible and not asag.visible:
+			wind = field_survey.wind_force(pos,float(state.tick)+task_elapsed,delta)
+		motion.simulate(player,move_aim,sprinting,ascend,delta,traction,wind)
 	var eye := player.position+Vector3.UP*Tide.EYE_HEIGHT
 	var submerged := not inside_shelter and Tide.wet_eye(player.position.y) and (water_at(eye) if coastal.edited(eye) else tide.zone == Tide.Zone.SWIM)
 	var respiration := tide.oxygen(state.breath,not submerged,delta)
@@ -912,6 +929,11 @@ func handle_key(key: int) -> void:
 		return
 	match key:
 		KEY_E:
+			if is_instance_valid(field_survey):
+				var field_result: String = field_survey.interact(player.position)
+				if not field_result.is_empty():
+					set_message(field_result)
+					return
 			var i := near_resource()
 			if i >= 0:
 				var e: Array = STARTER[i]
@@ -970,3 +992,4 @@ func handle_key(key: int) -> void:
 		KEY_F5:
 			set_message("Checkpoint saved." if request_save() else "Checkpoint failed.")
 	_refresh_ui()
+

@@ -9,6 +9,7 @@ var chapter: Label
 var objective: Label
 var interaction: Label
 var notice: Label
+var survey_line: Label
 var mission_box: PanelContainer
 var kit_panel: PanelContainer
 var inventory: Label
@@ -87,6 +88,9 @@ func _ready() -> void:
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	notice.max_lines_visible = 2
 	notice.add_theme_color_override("font_shadow_color",Color("#0b151a"))
+	survey_line = label(stack,"",13,Look.MINT)
+	survey_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	survey_line.hide()
 	var nav := panel(self,Vector4(-124,29,124,63),Vector4(0.5,0,0.5,0))
 	nav.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.74),Color("#4e5b57"),7))
 	compass = label(nav,"W    ·    N    ·    E",14,GOLD)
@@ -148,6 +152,10 @@ func _ready() -> void:
 	breath_panel.hide()
 	resized.connect(reflow)
 	reflow()
+
+func set_survey_line(value: String) -> void:
+	survey_line.text = value
+	survey_line.visible = not value.is_empty()
 
 func water_status(swimming: bool,air: float,under: bool,pad: bool) -> void:
 	breath_panel.visible = swimming or air < 99.9
@@ -240,3 +248,4 @@ static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) 
 	if not built.has("beacon"):
 		return ["Power the gateway","Build the beacon using the glass from your optics test."]
 	return ["The stone gateway","Follow the trail to the arch and cross the threshold."]
+

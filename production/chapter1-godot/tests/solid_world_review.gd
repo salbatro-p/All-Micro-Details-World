@@ -8,7 +8,7 @@ class ReviewControls extends Node:
 		if not is_instance_valid(game) or not event is InputEventKey or not event.pressed or event.echo:
 			return
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if key in [KEY_F8,KEY_F9,KEY_F10,KEY_F11]:
+		if key in [KEY_F7,KEY_F8,KEY_F9,KEY_F10,KEY_F11]:
 			preview(key)
 			get_viewport().set_input_as_handled()
 
@@ -16,6 +16,16 @@ class ReviewControls extends Node:
 		game.asag.hide()
 		game.state.intro_complete = true
 		game.state.occupied = "overworld"
+		if key==KEY_F7:
+			var start := Vector2(-8.1,-6.5)
+			game.state.world().position = [start.x,game.ground(start.x,start.y)+0.08,start.y]
+			game.load_world()
+			game.yaw.rotation.y=1.44
+			game.pitch.rotation.x=-0.14
+			game.avatar.rotation.y=1.44
+			game.resume_game()
+			game.set_message("F7 playtest: approach the teal station, then use Interact.")
+			return
 		if key in [KEY_F10,KEY_F11]:
 			var start := Vector2(-62.4,-5.45)
 			game.state.world().position = [start.x,game.ground(start.x,start.y)+0.1,start.y]
@@ -57,7 +67,7 @@ func run() -> void:
 	var controls := ReviewControls.new()
 	controls.game = game
 	root.add_child(controls)
-	root.title = "WILDHAVEN - First Light v09 Playtest (no saves)"
+	root.title = "WILDHAVEN - Wind Survey v10 Playtest (no saves)"
 	if "--qa-tour-test" in OS.get_cmdline_user_args():
 		await process_frame
 		emit_key(KEY_F8,true)
@@ -80,5 +90,10 @@ func run() -> void:
 		await process_frame
 		emit_key(KEY_F10,false)
 		var sealed: bool = not game.water_at(Site.WET_POINT)
-		print("WILDHAVEN v09 live keys: F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
-		quit(0 if gate and sea and dry and wet and sealed else 1)
+		emit_key(KEY_F7,true)
+		await process_frame
+		emit_key(KEY_F7,false)
+		var survey: bool = is_instance_valid(game.field_survey) and game.player.position.x < -7.0 and game.player.position.x > -9.0 and game.player.position.z < -6.0
+		print("WILDHAVEN v10 live keys: F7=",survey," F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
+		quit(0 if survey and gate and sea and dry and wet and sealed else 1)
+

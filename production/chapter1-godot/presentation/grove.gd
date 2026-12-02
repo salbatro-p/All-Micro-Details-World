@@ -94,6 +94,8 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int) -> vo
 		var y: float = game.ground(x,z)
 		if y < 0.87 or p.length()<10.8 or p.distance_to(Vector2(18,10))<4.9 or (p.x>8.0 and p.x<19.0 and absf(p.y-p.x*0.53)<2.65):
 			continue
+		if game.state.occupied=="overworld" and x<-9.0 and x>-31.0 and z<-5.0 and z>-16.9:
+			continue
 		if sin(x*0.11)*cos(z*0.12)<-0.65:
 			continue
 		var height := random.randf_range(0.82,2.0)
@@ -167,3 +169,4 @@ static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D]
 	if id=="GroveGroundCover":
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(visual)
+
