@@ -2,7 +2,7 @@ extends RefCounted
 ## Stable IDs and integer earned ticks. Quantities in this edition are game units.
 const Dependency = preload("res://dependency.gd")
 const Industry = preload("res://industry.gd")
-const BUILD := 5
+const BUILD := 6
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
 const ITEMS := ["wood", "stone", "fiber", "quartz", "berries", "water", "glass", "ceramic"]
@@ -23,6 +23,7 @@ var worlds: Dictionary = {}
 var food := 100
 var water := 100
 var health := 100
+var breath := 100.0
 var intro_complete := false
 
 func start(seed_id: int) -> void:
@@ -35,6 +36,7 @@ func start(seed_id: int) -> void:
 	food = 100
 	water = 100
 	health = 100
+	breath = 100.0
 	intro_complete = false
 
 func new_world(at_tick: int) -> Dictionary:
@@ -273,7 +275,7 @@ func cross() -> bool:
 func snapshot() -> Dictionary:
 	return {"version": BUILD, "seed": seed_value, "tick": tick, "occupied": occupied,
 		"bag": bag.duplicate(true), "knowledge": knowledge.duplicate(true),
-		"worlds": worlds.duplicate(true), "food": food, "water": water, "health": health,"intro_complete":intro_complete}
+		"worlds": worlds.duplicate(true), "food": food, "water": water, "health": health,"breath":breath,"intro_complete":intro_complete}
 
 func natural(v: Variant, maximum: int) -> bool:
 	return (v is int or v is float) and is_finite(float(v)) and float(v) == floorf(float(v)) and v >= 0 and v <= maximum
@@ -361,6 +363,9 @@ func restore(d: Variant) -> bool:
 		for val in w.position:
 			if not (val is float or val is int) or not is_finite(float(val)) or absf(float(val)) > MAX_COORD:
 				return false
+	var stored_air: Variant = d.get("breath",100.0)
+	if not (stored_air is float or stored_air is int) or not is_finite(float(stored_air)) or float(stored_air)<0.0 or float(stored_air)>100.0:
+		return false
 	seed_value = int(d.seed)
 	tick = int(d.tick)
 	occupied = d.occupied
@@ -377,5 +382,6 @@ func restore(d: Variant) -> bool:
 	food = int(d.food)
 	water = int(d.water)
 	health = int(d.health)
+	breath = float(stored_air)
 	intro_complete = d.get("intro_complete",true)
 	return true

@@ -27,3 +27,6 @@ Start via **New expedition** or recover a checkpoint via **Load expedition**. **
 
 ## First Light v06 physics
 Tap or hold **Space/A** for different jump heights. Push the small trail crate by walking against it. [Physics mechanics, measurable fixtures and limits](../../docs/FIRST_LIGHT_PHYSICS.md).
+
+## Solid World v07
+Ocean controls: **Ctrl / RB** to dive and **Space / A** to rise. Approach the gate: its visible seal is solid until the existing beacon condition. [World collision/ocean audit and optional no-save playtest](../../docs/SOLID_WORLD_V07.md).

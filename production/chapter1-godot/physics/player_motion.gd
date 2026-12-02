@@ -42,9 +42,9 @@ func reset() -> void:
 func request_jump() -> void:
 	queue = BUFFER_SECONDS
 
-static func planar_velocity(current: Vector2,direction: Vector2,sprinting: bool,grounded: bool,delta: float) -> Vector2:
+static func planar_velocity(current: Vector2,direction: Vector2,sprinting: bool,grounded: bool,delta: float,pace: float = 1.0) -> Vector2:
 	var input := direction.limit_length()
-	var target := input * (RUN if sprinting else WALK)
+	var target := input * (RUN if sprinting else WALK) * pace
 	var rate := GROUND_ACCEL if grounded else AIR_ACCEL
 	if input.length_squared()<0.00001:
 		if not grounded:
@@ -57,7 +57,7 @@ static func planar_velocity(current: Vector2,direction: Vector2,sprinting: bool,
 static func impact_damage(down_speed: float) -> int:
 	return clampi(roundi((down_speed-IMPACT_DAMAGE_SPEED)*6.0),0,58) if down_speed>IMPACT_DAMAGE_SPEED else 0
 
-func simulate(body: CharacterBody3D,direction: Vector2,sprinting: bool,held_jump: bool,delta: float) -> void:
+func simulate(body: CharacterBody3D,direction: Vector2,sprinting: bool,held_jump: bool,delta: float,pace: float = 1.0) -> void:
 	var dt := minf(delta,0.05)
 	var was_grounded := body.is_on_floor()
 	last_landing_speed = 0.0
@@ -69,7 +69,7 @@ func simulate(body: CharacterBody3D,direction: Vector2,sprinting: bool,held_jump
 		edge_time = COYOTE_SECONDS
 	elif armed:
 		edge_time = maxf(0.0,edge_time-dt)
-	var horizontal := planar_velocity(Vector2(body.velocity.x,body.velocity.z),direction,sprinting,was_grounded,dt)
+	var horizontal := planar_velocity(Vector2(body.velocity.x,body.velocity.z),direction,sprinting,was_grounded,dt,pace)
 	body.velocity.x = horizontal.x
 	body.velocity.z = horizontal.y
 	if armed and queue > 0.0 and (was_grounded or edge_time > 0.0):

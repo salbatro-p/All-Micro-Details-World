@@ -48,6 +48,15 @@ static func install() -> void:
 		confirm.device = -1
 		confirm.button_index = JOY_BUTTON_A
 		InputMap.action_add_event("wild_jump",confirm)
+	if not InputMap.has_action("wild_dive"):
+		InputMap.add_action("wild_dive")
+		var key := InputEventKey.new()
+		key.physical_keycode = KEY_CTRL
+		InputMap.action_add_event("wild_dive",key)
+		var trigger := InputEventJoypadButton.new()
+		trigger.device = -1
+		trigger.button_index = JOY_BUTTON_RIGHT_SHOULDER
+		InputMap.action_add_event("wild_dive",trigger)
 
 static func key_from_pad(button: int) -> int:
 	return PAD_KEYS.get(button,0)

@@ -19,6 +19,9 @@ var last_notice := ""
 var finish_card: PanelContainer
 var action_label: Label
 var action_panel: PanelContainer
+var breath_panel: PanelContainer
+var breath_meter: ProgressBar
+var breath_hint: Label
 var impact_text: Label
 var impact_tween: Tween
 var base_scale := 1.0
@@ -116,8 +119,27 @@ func _ready() -> void:
 	impact_text = label(damage,"",16,Look.WARM)
 	impact_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	damage.hide()
+	breath_panel = panel(self,Vector4(-173,-109,173,-47),Vector4(0.5,1,0.5,1))
+	var oxygen := VBoxContainer.new()
+	breath_panel.add_child(oxygen)
+	breath_hint = label(oxygen,"",13,Look.MINT)
+	breath_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	breath_meter = ProgressBar.new()
+	breath_meter.custom_minimum_size = Vector2(280,7)
+	breath_meter.show_percentage = false
+	breath_meter.add_theme_stylebox_override("background",box(Color("#24445a"),Color("#24445a"),0,3))
+	breath_meter.add_theme_stylebox_override("fill",box(Color("#70c5c0"),Color("#70c5c0"),0,3))
+	oxygen.add_child(breath_meter)
+	breath_panel.hide()
 	resized.connect(reflow)
 	reflow()
+
+func water_status(swimming: bool,air: float,under: bool,pad: bool) -> void:
+	breath_panel.visible = swimming or air < 99.9
+	breath_meter.value = air
+	var binding := "A surface  ·  RB dive" if pad else "Space surface  ·  Ctrl dive"
+	breath_hint.text = ("AIR %d%%   " % roundi(air)) + (binding if swimming else "recovering")
+	breath_hint.modulate = Color("#ff9390") if under and air<25.0 else Color.WHITE
 
 func impact_feedback(value: String) -> void:
 	if impact_tween != null and impact_tween.is_valid():

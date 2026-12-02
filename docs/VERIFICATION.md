@@ -56,3 +56,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ## First Light v06 — native gameplay physics
 139/139 chapter checks and 25/25 measured physics checks on Linux and Windows. [Fixtures, numbers, and open scope](FIRST_LIGHT_PHYSICS.md).
+
+## Solid World v07
+194 Windows checks across chapter, motor, actual world object collision and ocean; F8/F9 inputs and real GPU captures verified. [Audit, evidence and limits](SOLID_WORLD_V07.md).

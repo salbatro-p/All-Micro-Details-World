@@ -1,5 +1,6 @@
 extends RefCounted
 ## Two instanced batches per terrain chunk; stable decorative scatter (not resources).
+const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
 static var bark_mesh: CylinderMesh
 static var leaf_mesh: SphereMesh
@@ -39,6 +40,11 @@ static func visual_for(game: Node3D, chunk: Node3D, id: Vector2i, width: int) ->
 			var where := base+Vector3(cos(heading)*height*.54,height*(1.53+lobe*.23),sin(heading)*height*.53)
 			var wings := Vector3(depth*1.20,depth*0.91,depth*1.13)
 			crowns.append(Transform3D(Basis(Vector3.UP,heading).scaled_local(wings),where))
+	if not stalks.is_empty():
+		var wood := Solid.body(chunk,"GroveTrunks")
+		for tr in stalks:
+			var axis := tr.basis.y * 0.925
+			Solid.trunk(wood,tr.origin-axis,tr.origin+axis,0.137*tr.basis.x.length())
 	batch(chunk,bark_mesh,stalks,Art.surface(Color("#62584e"),5.7,0.40))
 	batch(chunk,leaf_mesh,crowns,Art.surface(Color("#3a6554"),3.5,0.42))
 

@@ -1,9 +1,12 @@
 extends Node3D
 
+const Tide = preload("res://physics/ocean_motion.gd")
 const Motion = preload("res://physics/player_motion.gd")
 const Props = preload("res://physics/loose_props.gd")
 const Bindings = preload("res://presentation/input_bindings.gd")
 const Prefs = preload("res://presentation/preferences.gd")
+const Solid = preload("res://physics/world_solids.gd")
+const Gateway = preload("res://physics/gateway.gd")
 const FirstShore = preload("res://presentation/first_shore.gd")
 const Front = preload("res://presentation/front_end.gd")
 const Art = preload("res://presentation/art.gd")
@@ -18,7 +21,7 @@ const Notebook = preload("res://asag_ui.gd")
 const Volume = preload("res://volume.gd")
 const CHUNK := 16
 const RADIUS := 2
-const SEA := 0.15
+const SEA := Tide.SURFACE
 const GATE := Vector2(18, 10)
 const STARTER := [
 	[4, 3, "wood", 6], [7, -5, "wood", 8], [11, 3, "wood", 8],
@@ -31,6 +34,8 @@ var save_store := Checkpoint.new()
 var scene_world: Node3D
 var player: CharacterBody3D
 var motion := Motion.new()
+var tide := Tide.new()
+var under_camera := false
 var loose_props: Node3D
 var avatar: Node3D
 var yaw: Node3D
@@ -56,6 +61,7 @@ var message := ""
 var lock_input := false
 var local_markers: Node3D
 var shore_art: Node3D
+var gateway_collision: Node3D
 var terrain_material := Art.start_material(true)
 var world_environment: Environment
 var ocean: MeshInstance3D
@@ -173,8 +179,11 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	gateway_collision = null
 	loose_props = null
 	motion.reset()
+	tide.reset()
+	under_camera = false
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
 		scene_world.queue_free()
@@ -218,13 +227,17 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	gateway_collision = null
 	loose_props = null
 	motion.reset()
+	tide.reset()
+	under_camera = false
 	inside_shelter = false
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
 	world_environment.ambient_light_energy = 0.59
+	world_environment.fog_light_color = Color("#829ca1")
 	world_environment.fog_density = 0.007
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
@@ -244,8 +257,13 @@ func load_world() -> void:
 		where.y = ground(where.x, where.z) + 0.2
 	player.position = where
 	player.velocity = Vector3.ZERO
-	ocean = block(scene_world, Vector3(where.x,SEA - 0.15,where.z), Vector3(130,0.3,130), Color("#31556a"))
+	ocean = MeshInstance3D.new()
+	var sea_mesh := PlaneMesh.new()
+	sea_mesh.size = Vector2(132,132)
+	ocean.mesh = sea_mesh
+	ocean.position = Vector3(where.x,SEA,where.z)
 	ocean.material_override = Art.start_material(false)
+	scene_world.add_child(ocean)
 	refresh_window()
 	create_chunk(center_chunk)
 	wanted.erase(center_chunk)
@@ -255,6 +273,7 @@ func load_world() -> void:
 		loose_props.place(self,state.world().physics)
 		synchronize_prop_pause()
 	refresh_shore()
+	build_gateway()
 	build_markers()
 	wildlife = Node3D.new()
 	wildlife.name = "Wildlife"
@@ -361,7 +380,17 @@ func refresh_shore() -> void:
 	if state.occupied == "overworld":
 		shore_art = FirstShore.art_for(self,scene_world)
 
+func is_gateway_open() -> bool:
+	return state.occupied != "overworld" or state.world().buildings.has("beacon")
+
+func build_gateway() -> void:
+	gateway_collision = Gateway.new()
+	scene_world.add_child(gateway_collision)
+	gateway_collision.build(Vector3(GATE.x,ground(GATE.x,GATE.y),GATE.y),state.occupied=="overworld",is_gateway_open())
+
 func build_markers() -> void:
+	if is_instance_valid(gateway_collision):
+		gateway_collision.set_access(is_gateway_open())
 	if is_instance_valid(local_markers) and local_markers.get_parent() == scene_world:
 		scene_world.remove_child(local_markers)
 		local_markers.queue_free()
@@ -371,6 +400,7 @@ func build_markers() -> void:
 		var shelter := Vector3(-2, ground(-2,-1), -1)
 		block(local_markers, shelter + Vector3(0,0.23,0), Vector3(2.2,0.46,1.5), Color("#454a42"))
 		block(local_markers, shelter + Vector3(0,0.47,0), Vector3(1.3,0.07,0.95), Color("#353b39"))
+		Solid.box(Solid.body(local_markers,"ShelterHatchBody"),shelter+Vector3(0,0.23,0),Vector3(2.18,0.46,1.49))
 	var gate := Vector3(GATE.x, ground(GATE.x,GATE.y), GATE.y)
 	if state.occupied != "overworld":
 		for side in [-1,1]:
@@ -379,10 +409,13 @@ func build_markers() -> void:
 	var origin := Vector3(2,ground(2,1),1)
 	if state.world().buildings.has("camp"):
 		block(local_markers, origin + Vector3(0,0.24,0), Vector3(0.72,0.48,0.72), Color("#be6949"))
+		Solid.box(Solid.body(local_markers,"CampSolid"),origin+Vector3(0,0.24,0),Vector3(0.70,0.48,0.70))
 	if state.world().buildings.has("kiln"):
 		block(local_markers, origin + Vector3(2,0.58,0), Vector3(0.9,1.1,0.9), Color("#805348"))
+		Solid.box(Solid.body(local_markers,"KilnSolid"),origin+Vector3(2,0.58,0),Vector3(0.90,1.10,0.90))
 	if state.world().buildings.has("bench"):
 		block(local_markers, origin + Vector3(1,0.48,0), Vector3(0.9,0.62,0.52), Color("#705541"))
+		Solid.box(Solid.body(local_markers,"BenchSolid"),origin+Vector3(1,0.48,0),Vector3(0.90,0.62,0.52))
 	for i in range(STARTER.size()):
 		var entry: Array = STARTER[i]
 		var key := "starter-%d" % i
@@ -391,7 +424,10 @@ func build_markers() -> void:
 		var p := Vector3(entry[0], ground(entry[0],entry[1]), entry[1])
 		match entry[2]:
 			"wood":
-				Art.tube(local_markers,p,p+Vector3(0.20,2.25,0.20),0.125,"#685543",0.02)
+				var top := p+Vector3(0.20,2.25,0.20)
+				Art.tube(local_markers,p,top,0.125,"#685543",0.02)
+				var wooden_body := Solid.body(local_markers,"ResourceTrunk_%d" % i)
+				Solid.trunk(wooden_body,p,top,0.123)
 				Art.tube(local_markers,p+Vector3(0.15,1.5,0.1),p+Vector3(-0.46,2.27,0.20),0.064,"#685543",0.02)
 				Art.tube(local_markers,p+Vector3(0.14,1.38,0.02),p+Vector3(0.64,2.14,-0.37),0.066,"#685543",0.02)
 				for lobe in range(4):
@@ -403,6 +439,7 @@ func build_markers() -> void:
 				Art.sphere(local_markers,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true)
 			"stone":
 				Art.sphere(local_markers,p+Vector3(0,0.22,0),Vector3(0.74,0.53,0.60),"#797b71",true).rotation.z = float(i)
+				Solid.box(Solid.body(local_markers,"ResourceRock_%d" % i),p+Vector3(0,0.17,0),Vector3(0.49,0.31,0.44))
 			"quartz":
 				for crystal in range(3):
 					var offset := Vector3((crystal-1)*0.14,0.26+(crystal%2)*0.15,(crystal%2)*0.07)
@@ -598,7 +635,7 @@ func _refresh_ui() -> void:
 	elif not target.is_empty():
 		local_action = "Gather " + target
 	elif Vector2(player.position.x-GATE.x,player.position.z-GATE.y).length()<3.0:
-		local_action = "Gateway · G"
+		local_action = "Gateway: G to cross" if is_gateway_open() else "Gateway sealed · requires beacon"
 	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad)
 
 func _physics_process(delta: float) -> void:
@@ -619,17 +656,19 @@ func _physics_process(delta: float) -> void:
 	var move_aim := Vector2(heading.x,heading.z)
 	if heading.length_squared() > 0.1:
 		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z),minf(delta*12.0,1.0))
-	motion.simulate(player,move_aim,sprinting,Input.is_action_pressed("wild_jump"),delta)
+	step_traversal(move_aim,sprinting,Input.is_action_pressed("wild_jump"),Input.is_action_pressed("wild_dive"),delta)
 	if is_instance_valid(loose_props):
 		synchronize_prop_pause()
 		Props.transfer(player,heading*(Motion.RUN if sprinting else Motion.WALK),delta)
 		if not loose_props.paused:
+			loose_props.apply_tide(self)
 			loose_props.recover_outside()
 	var actual := player.get_real_velocity()
 	var feet_speed := Vector2(actual.x,actual.z).length()
-	avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor())
-	soundscape.leg_step(delta,feet_speed>0.36,player.is_on_floor(),feet_speed>5.0)
-	if motion.last_landing_speed > 2.6:
+	if tide.zone != Tide.Zone.SWIM:
+		avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor())
+	soundscape.leg_step(delta,tide.zone != Tide.Zone.SWIM and feet_speed>0.36,player.is_on_floor(),feet_speed>5.0)
+	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
 		soundscape.land(motion.last_landing_speed)
 		if harm > 0:
@@ -638,11 +677,11 @@ func _physics_process(delta: float) -> void:
 	if inside_shelter:
 		_refresh_ui()
 		return
-	if player.position.y < SEA - 2.0 or absf(player.position.x) > State.MAX_COORD - 100 or absf(player.position.z) > State.MAX_COORD - 100:
+	if player.position.y < -28.0 or absf(player.position.x) > State.MAX_COORD - 100 or absf(player.position.z) > State.MAX_COORD - 100:
 		player.position = Vector3(0,ground(0,0)+0.2,0)
 		player.velocity = Vector3.ZERO
 		motion.reset()
-		set_message("Returned to safe ground. Sea traversal is not implemented.")
+		set_message("Returned to safe ground from outside the playable depth.")
 	refresh_window()
 	task_elapsed += delta
 	wildlife_phase += delta * 0.55
@@ -659,6 +698,38 @@ func _physics_process(delta: float) -> void:
 					build_markers()
 					break
 	_refresh_ui()
+
+func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,delta: float) -> void:
+	var feet := player.position.y
+	var floor_y := ground(player.position.x,player.position.z) if not inside_shelter else feet
+	var before_zone := tide.zone
+	tide.zone = Tide.classify(floor_y,feet,inside_shelter)
+	if tide.zone == Tide.Zone.SWIM:
+		if before_zone != Tide.Zone.SWIM:
+			motion.reset()
+		var bank_y := ground(player.position.x+move_aim.x*0.56,player.position.z+move_aim.y*0.56)
+		player.velocity = Tide.swim_velocity(player.velocity,move_aim,feet,float(ascend)-float(dive),bank_y,delta)
+		player.move_and_slide()
+		avatar.animate_swim(delta,Vector2(player.velocity.x,player.velocity.z).length(),dive)
+	else:
+		var traction := Tide.walk_multiplier(feet) if tide.zone == Tide.Zone.WADE else 1.0
+		motion.simulate(player,move_aim,sprinting,ascend,delta,traction)
+	var submerged := tide.zone == Tide.Zone.SWIM and Tide.wet_eye(player.position.y)
+	var respiration := tide.oxygen(state.breath,not submerged,delta)
+	state.breath = respiration.air
+	if respiration.damage > 0:
+		state.health = maxi(1,state.health-int(respiration.damage))
+		hud.impact_feedback("Depleted air · surface to breathe")
+	hud.water_status(tide.zone == Tide.Zone.SWIM,state.breath,submerged,using_pad)
+	if not inside_shelter and is_instance_valid(ocean):
+		var material := ocean.material_override as ShaderMaterial
+		var amount := 0.0 if tide.zone == Tide.Zone.DRY else clampf(player.velocity.length()*0.45+0.18,0.0,1.0)
+		material.set_shader_parameter("disturbance",Vector3(player.position.x,player.position.z,amount))
+		var now_under := camera.global_position.y<SEA-0.02 and ground(camera.global_position.x,camera.global_position.z)<SEA-0.04
+		if now_under != under_camera:
+			under_camera = now_under
+			world_environment.fog_light_color = Color("#3e8d90") if under_camera else Color("#829ca1")
+			world_environment.fog_density = 0.15 if under_camera else 0.007
 
 func store_position() -> void:
 	if not inside_shelter:

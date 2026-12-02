@@ -1,5 +1,6 @@
 extends RefCounted
 ## An authored line of sight from shelter to the trial arch. Gameplay IDs are unchanged.
+const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
 const GUIDE := [Vector2(-1,0),Vector2(2,2),Vector2(6,2.6),Vector2(9,5.7),Vector2(13,7.4),Vector2(18,10)]
 const ARC_POS := Vector2(18,10)
@@ -19,10 +20,12 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 			var depth: float = game.ground(point.x,point.y)
 			var rock := Art.sphere(stage,Vector3(point.x,depth+0.06,point.y),Vector3(0.56+j*0.04,0.30,0.41),hill_colors[(i+j)%5],true)
 			rock.rotation = Vector3(0.03*j,0.56*j+i,0.04*i)
+	var ridge_rocks := Solid.body(stage,"RidgeBoulders")
 	for pos in [Vector2(4.5,7.2),Vector2(11,2.8),Vector2(13,9.9),Vector2(16.0,10.7),Vector2(19.0,8.0)]:
 		var y: float = game.ground(pos.x,pos.y)
 		var rim := Art.sphere(stage,Vector3(pos.x,y+0.7,pos.y),Vector3(1.46,1.38,1.25),"#536661",true)
 		rim.rotation = Vector3(0.17,pos.x,0.36)
+		Solid.box(ridge_rocks,Vector3(pos.x,y+0.51,pos.y),Vector3(0.81,1.02,0.78))
 		Art.sphere(stage,Vector3(pos.x-0.39,y+0.20,pos.y+0.2),Vector3(.89,.53,.94),"#6f8171",true)
 	var root_y: float = game.ground(ARC_POS.x,ARC_POS.y)
 	var origin := Vector3(ARC_POS.x,root_y,ARC_POS.y)

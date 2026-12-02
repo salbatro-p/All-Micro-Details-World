@@ -54,6 +54,8 @@ func _ready() -> void:
 		Art.box(torso,Vector3(side*0.141,0.367,0.471),Vector3(0.047,0.054,0.014),"#bd9a62",0.36)
 
 func animate(delta: float, effort: float, grounded: bool) -> void:
+	rotation.x = lerpf(rotation.x,0.0,minf(delta*9.0,1.0))
+	position.y = lerpf(position.y,0.0,minf(delta*9.0,1.0))
 	locomotion = move_toward(locomotion,clampf(effort,0.0,1.0),delta*5.0)
 	stride += delta * lerpf(5.0,11.0,locomotion)
 	var amount := locomotion*(0.36 if grounded else 0.08)
@@ -61,5 +63,20 @@ func animate(delta: float, effort: float, grounded: bool) -> void:
 	torso.rotation.z = sin(stride)*locomotion*0.035
 	for i in range(2):
 		var sign_side := -1.0 if i==0 else 1.0
+		arms[i].rotation.z = lerpf(arms[i].rotation.z,sign_side*0.13,minf(delta*9.0,1.0))
 		arms[i].rotation.x = sin(stride)*sign_side*amount
 		legs[i].rotation.x = -sin(stride)*sign_side*amount
+
+func animate_swim(delta: float, speed: float, diving: bool) -> void:
+	var drive := clampf(speed / 2.75,0.0,1.0)
+	var pitch_goal := -0.35 if diving and drive<0.12 else lerpf(-0.12,-1.05,drive)
+	rotation.x = lerpf(rotation.x,pitch_goal,minf(delta*6.5,1.0))
+	position.y = lerpf(position.y,drive*0.42,minf(delta*6.5,1.0))
+	stride += delta*lerpf(3.3,6.0,drive)
+	torso.position.y = 0.91 + sin(stride*1.1)*0.025
+	torso.rotation.z = sin(stride)*drive*0.12
+	for i in range(2):
+		var phase := stride+i*PI
+		arms[i].rotation.z = (-1.0 if i==0 else 1.0)*lerpf(0.37,0.18,drive)
+		arms[i].rotation.x = lerpf(-0.26,-0.92,drive)+sin(phase)*lerpf(0.29,0.79,drive)
+		legs[i].rotation.x = sin(phase+0.56)*lerpf(0.24,0.35,drive)

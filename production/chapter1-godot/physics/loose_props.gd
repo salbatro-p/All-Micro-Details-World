@@ -1,5 +1,6 @@
 extends Node3D
 ## Bounded specific props. Dynamic state stored independently of terrain and resources.
+const Tide = preload("res://physics/ocean_motion.gd")
 const Art = preload("res://presentation/art.gd")
 const SPECS := [
 	["trail_crate",Vector2(3.2,1.8),6.0,Vector3(0.67,0.56,0.49)],
@@ -84,6 +85,20 @@ func observe() -> Dictionary:
 			continue
 		result[key] = flat(object.position)+flat(object.rotation)+flat(v.limit_length(45.0))+flat(w.limit_length(50.0))
 	return result
+
+func apply_tide(game: Node3D) -> void:
+	if paused:
+		return
+	for id in items:
+		var object: RigidBody3D = items[id]
+		if object.position.y>Tide.SURFACE+0.28:
+			continue
+		if game.ground(object.position.x,object.position.z)>Tide.SURFACE-0.04:
+			continue
+		var depth := clampf((Tide.SURFACE-(object.position.y-0.26))/0.52,0.0,1.0)
+		if depth > 0.0:
+			var force := Vector3.UP*Tide.lift_force(object.mass,depth,id=="trail_crate")
+			object.apply_central_force(force-object.linear_velocity*(object.mass*1.20*depth))
 
 func recover_outside() -> void:
 	for key in items:

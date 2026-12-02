@@ -54,3 +54,6 @@ Source-generated arch and Quartz card, plus six small game viewport evidence ima
 
 ## First Light v06 — mechanics
 Source and verification only. Two original source-built rigid-body props; no contributed artwork or external binaries. Drive and the registry are unchanged.
+
+## Solid World v07
+Original collision, figures and shader changes; two small actual Windows viewport images in the private repository. Drive and registry unchanged.
