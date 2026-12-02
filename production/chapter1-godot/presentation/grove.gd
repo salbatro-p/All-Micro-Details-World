@@ -72,6 +72,7 @@ static func setup() -> void:
 	leaf_material = ShaderMaterial.new()
 	leaf_material.shader = Leaf
 	leaf_material.set_shader_parameter("wind",0.035)
+	leaf_material.set_shader_parameter("camera_clearance",true)
 	grass_material = ShaderMaterial.new()
 	grass_material.shader = Leaf
 	grass_material.set_shader_parameter("wind",0.21)

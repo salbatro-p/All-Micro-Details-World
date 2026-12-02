@@ -153,13 +153,16 @@ func page(id: String, available_save: bool) -> void:
 		"controls":
 			headline.text = "Controls"
 			standfirst.text = "KEYBOARD & MOUSE    /    GAMEPAD"
-			for row in ["WASD / Left stick       Move","Mouse / Right stick     Look","E / X                         Interact","Space / A                   Jump","Shift / L3                   Sprint","J / Y                         Field notebook","I / View                     Field kit","Esc / Menu                 Pause","M / D-pad down          Mute","F5 / D-pad up            Save"]:
+			for row in ["WASD / Left stick       Move","Mouse / Right stick     Look","E / X                         Interact","Space / A                   Jump","Ctrl / RB                    Quiet step or dive","G / LB                         Cross gateway","X,C / D-pad left,right    Dig or refill","Shift / L3                   Sprint","J / Y                         Field notebook","I / View                     Field kit","Esc / Menu                 Pause","M / D-pad down          Mute","F5 / D-pad up            Save"]:
 				var item := Look.label(body,row,17,Look.PAPER)
 				item.custom_minimum_size.y = 22
 			button("back","Back","↩")
 		"saves":
 			headline.text = "Expeditions"
 			standfirst.text = "Choose a recovered checkpoint. New expeditions keep the older saves."
+		"wildlife":
+			headline.text = "Wildlife notes"
+			standfirst.text = "Observations from this island, kept with your expedition."
 		_:
 			headline.text = "Field Kit"
 			standfirst.text = "Review stock and choose a recipe without leaving the game."

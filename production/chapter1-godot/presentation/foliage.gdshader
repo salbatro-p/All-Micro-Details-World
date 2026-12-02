@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, cull_disabled, specular_disabled;
 uniform float wind = 0.035;
+uniform bool camera_clearance = false;
 varying vec3 world;
 varying float blade;
 void vertex() {
@@ -14,6 +15,12 @@ float mark(vec3 p) {
 	return fract(sin(dot(p,vec3(36.72,58.41,35.1)))*1324.234);
 }
 void fragment() {
+	if(camera_clearance) {
+		float distance_to_camera = distance(world,CAMERA_POSITION_WORLD);
+		float coverage = smoothstep(0.65,1.65,distance_to_camera);
+		float dither = fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(0.06711056,0.00583715))));
+		if(coverage<dither) { discard; }
+	}
 	vec3 p=floor(world*vec3(35.0,58.0,35.0));
 	float strokes=0.89+mark(p)*0.15;
 	float lit=clamp(blade*0.67,0.0,1.0);

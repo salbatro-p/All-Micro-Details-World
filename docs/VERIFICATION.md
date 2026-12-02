@@ -68,3 +68,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ### Wind Survey v10
 314 native checks passed on Linux; portable pack boot and F7–F11 no-save fixture confirmed. [Evidence and independent release review](WIND_SURVEY_V10_REVIEW.md).
+
+### Wildlife & Contact v11
+339 native Windows checks, short 720p GPU sample and independent release review. See [cross-discipline review](CHAPTER_I_V11_COMPREHENSIVE_REVIEW.md). No production gate certified.

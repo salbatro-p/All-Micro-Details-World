@@ -20,6 +20,10 @@ const Checkpoint = preload("res://checkpoint.gd")
 const Prologue = preload("res://prologue.gd")
 const Notebook = preload("res://asag_ui.gd")
 const Survey = preload("res://expedition/wind_survey.gd")
+const Animal = preload("res://wildlife/woodland_animal.gd")
+const TrackLog = preload("res://wildlife/track_ledger.gd")
+var fauna: Array[CharacterBody3D] = []
+var quiet := false
 var field_survey: Node3D
 const Volume = preload("res://volume.gd")
 const CHUNK := 16
@@ -57,9 +61,7 @@ var camera: Camera3D
 var using_pad := false
 var soundscape := Soundscape.new()
 var asag: PanelContainer
-var wildlife: Node3D
 var task_elapsed := 0.0
-var wildlife_phase := 0.0
 var mouse_sensitivity := 0.003
 var message := ""
 var lock_input := false
@@ -136,7 +138,7 @@ func create_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Anfa"
 	player.collision_layer = 2
-	player.collision_mask = 5
+	player.collision_mask = 13
 	motion.configure(player)
 	add_child(player)
 	var capsule := CollisionShape3D.new()
@@ -183,6 +185,8 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	fauna.clear()
+	quiet=false
 	field_survey = null
 	gateway_collision = null
 	loose_props = null
@@ -232,6 +236,8 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	fauna.clear()
+	quiet=false
 	field_survey = null
 	gateway_collision = null
 	loose_props = null
@@ -286,15 +292,12 @@ func load_world() -> void:
 		field_survey = Survey.new()
 		scene_world.add_child(field_survey)
 		field_survey.setup(self)
-	wildlife = Node3D.new()
-	wildlife.name = "Wildlife"
-	scene_world.add_child(wildlife)
-	block(wildlife, Vector3(0,0.45,0), Vector3(0.35,0.45,0.8), Color("#825a43"))
-	block(wildlife, Vector3(0,0.72,-0.4), Vector3(0.23,0.33,0.31), Color("#825a43"))
-	for dx in [-0.11,0.11]:
-		for dz in [-0.23,0.23]:
-			block(wildlife, Vector3(dx,0.19,dz), Vector3(0.075,0.41,0.08), Color("#5a3d31"))
-
+	if state.occupied=="overworld":
+		for species in [true,false]:
+			var creature := Animal.new()
+			scene_world.add_child(creature)
+			creature.setup(self,species)
+			fauna.append(creature)
 func ground(x: float, z: float) -> float:
 	var ix := floori(x)
 	var iz := floori(z)
@@ -561,6 +564,20 @@ func show_shell(page: String) -> void:
 				shell.profile_button(id,"%s  ·  checkpoint %d" % [("Original expedition" if id=="legacy" else "Expedition %s" % id.right(6)),candidate.revision])
 		shell.button("back","Back","↩")
 		shell.restore_focus.call_deferred()
+	if page=="wildlife":
+		for species: String in TrackLog.SPECIES:
+			var entry: Array = TrackLog.NOTES[species]
+			var headings := Label.new()
+			headings.text=entry[0]
+			headings.add_theme_font_size_override("font_size",20)
+			shell.body.add_child(headings)
+			var copy := Label.new()
+			copy.text=entry[1] if TrackLog.seen(state,species) else "Not yet observed. Hold Ctrl / RB and watch from a quiet distance."
+			copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+			copy.custom_minimum_size=Vector2(440,51)
+			shell.body.add_child(copy)
+		shell.button("back-kit","Back to Field Kit","↩")
+		shell.restore_focus.call_deferred()
 	if page == "kit":
 		for recipe in State.RECIPES:
 			if state.world().buildings.has(recipe):
@@ -574,6 +591,7 @@ func show_shell(page: String) -> void:
 			part.focus_entered.connect(func() -> void:
 				shell.badge.text = ("Ready to craft." if reason.is_empty() else reason))
 			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
+		shell.button("wildlife","Wildlife notes","•")
 		shell.button("resume","Back to expedition","↩")
 		shell.restore_focus.call_deferred()
 
@@ -620,6 +638,8 @@ func route_menu(action: String) -> void:
 	match action:
 		"new": start_new_expedition()
 		"continue","resume": resume_game()
+		"wildlife": show_shell("wildlife")
+		"back-kit": show_shell("kit")
 		"settings","controls":
 			shell.return_page = "pause" if expedition_started else "title"
 			show_shell(action)
@@ -656,6 +676,7 @@ func back_or_pause() -> void:
 	if shell.visible:
 		match shell.current:
 			"pause","kit": resume_game()
+			"wildlife": show_shell("kit")
 			"settings","controls","saves": show_shell(shell.return_page)
 		return
 	show_shell("pause")
@@ -670,6 +691,7 @@ func _refresh_ui() -> void:
 	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
 	var local_action := ""
 	var survey_action: String = field_survey.prompt(player.position) if is_instance_valid(field_survey) else ""
+	var subject := nearest_observable()
 	if inside_shelter:
 		var here := Vector2(player.position.x,player.position.z)
 		if here.distance_to(Prologue.BOOKS) < 1.8:
@@ -680,10 +702,33 @@ func _refresh_ui() -> void:
 		local_action = survey_action
 	elif not target.is_empty():
 		local_action = "Gather " + target
-	elif Vector2(player.position.x-GATE.x,player.position.z-GATE.y).length()<3.0:
-		local_action = "Gateway: G to cross" if is_gateway_open() else "Gateway sealed · requires beacon"
+	elif subject!=null:
+		local_action = "Record wildlife observation"
+	elif near_gateway():
+		local_action = ("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
+	hud.set_wildlife_line(wildlife_status())
 	hud.set_survey_line(field_survey.objective(player.position) if is_instance_valid(field_survey) else "")
 	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad)
+
+func nearest_observable() -> CharacterBody3D:
+	var best: CharacterBody3D
+	var closest := INF
+	for animal in fauna:
+		if animal.ready_observe():
+			var distance := player.position.distance_squared_to(animal.position)
+			if distance<closest:
+				closest=distance
+				best=animal
+	return best
+
+func wildlife_status() -> String:
+	for animal in fauna:
+		if player.position.distance_to(animal.position)<11.0 and animal.alert_label.visible:
+			return ("Boar: " if animal.boar else "Deer: ")+animal.alert_label.text
+	for animal in fauna:
+		if quiet and animal.observation>0.04 and not TrackLog.seen(state,animal.id):
+			return "Watching wildlife  %d%%" % mini(100,roundi(animal.observation/1.3*100.0))
+	return ""
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
@@ -699,7 +744,7 @@ func _physics_process(delta: float) -> void:
 		yaw.rotate_y(-look.x*delta*2.8*prefs.values.look_speed)
 		pitch.rotation.x = clampf(pitch.rotation.x-look.y*delta*2.4*prefs.values.look_speed*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
 	var heading := yaw.global_basis * Vector3(m.x,0,m.y)
-	var sprinting := Input.is_action_pressed("wild_sprint") and not inside_shelter
+	var sprinting := Input.is_action_pressed("wild_sprint") and not inside_shelter and not Input.is_action_pressed("wild_dive")
 	var move_aim := Vector2(heading.x,heading.z)
 	if heading.length_squared() > 0.1:
 		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z),minf(delta*12.0,1.0))
@@ -715,8 +760,8 @@ func _physics_process(delta: float) -> void:
 	var actual := player.get_real_velocity()
 	var feet_speed := Vector2(actual.x,actual.z).length()
 	if tide.zone != Tide.Zone.SWIM:
-		avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor())
-	soundscape.leg_step(delta,tide.zone != Tide.Zone.SWIM and feet_speed>0.36,player.is_on_floor(),feet_speed>5.0)
+		avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet)
+	soundscape.leg_step(delta,tide.zone != Tide.Zone.SWIM and feet_speed>0.36 and not quiet,player.is_on_floor(),feet_speed>5.0)
 	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
 		soundscape.land(motion.last_landing_speed)
@@ -735,11 +780,10 @@ func _physics_process(delta: float) -> void:
 	if recover_exhausted():
 		return
 	task_elapsed += delta
-	wildlife_phase += delta * 0.55
-	var wx := 12.0 + cos(wildlife_phase) * 3.0
-	var wz := -4.0 + sin(wildlife_phase) * 3.0
-	wildlife.position = Vector3(wx,ground(wx,wz),wz)
-	wildlife.rotation.y = -wildlife_phase + PI
+	for animal in fauna:
+		animal.advance(delta,player,quiet,sprinting,feet_speed)
+	if recover_exhausted():
+		return
 	if task_elapsed >= 1.0:
 		task_elapsed -= 1.0
 		state.advance(1)
@@ -792,6 +836,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		floor_y = coastal.floor_below(pos+Vector3.UP*0.08,floor_y)
 	var before_zone := tide.zone
 	tide.zone = Tide.classify(floor_y,feet,inside_shelter or blocked_water)
+	quiet = not inside_shelter and dive and tide.zone==Tide.Zone.DRY
 	coastal.age = minf(10.0,coastal.age+delta)
 	if tide.zone == Tide.Zone.SWIM:
 		if before_zone != Tide.Zone.SWIM:
@@ -799,16 +844,17 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		var bank_y := ground(player.position.x+move_aim.x*0.56,player.position.z+move_aim.y*0.56)
 		player.velocity = Tide.swim_velocity(player.velocity,move_aim,feet,float(ascend)-float(dive),bank_y,delta)
 		var drift := coastal.current(pos+Vector3.UP*0.15)
+		var intent := player.velocity
 		player.velocity += drift
 		player.move_and_slide()
-		player.velocity -= drift
+		player.velocity = Motion.remove_clipped_drift(player.velocity,intent,drift)
 		avatar.animate_swim(delta,Vector2(player.velocity.x,player.velocity.z).length(),dive)
 	else:
 		var traction := Tide.walk_multiplier(feet) if tide.zone == Tide.Zone.WADE else 1.0
 		var wind := Vector2.ZERO
 		if is_instance_valid(field_survey) and not shell.visible and not asag.visible:
 			wind = field_survey.wind_force(pos,float(state.tick)+task_elapsed,delta)
-		motion.simulate(player,move_aim,sprinting,ascend,delta,traction,wind)
+		motion.simulate(player,move_aim,sprinting and not quiet,ascend,delta,traction*(0.45 if quiet else 1.0),wind)
 	var eye := player.position+Vector3.UP*Tide.EYE_HEIGHT
 	var submerged := not inside_shelter and Tide.wet_eye(player.position.y) and (water_at(eye) if coastal.edited(eye) else tide.zone == Tide.Zone.SWIM)
 	var respiration := tide.oxygen(state.breath,not submerged,delta)
@@ -843,9 +889,23 @@ func request_save() -> bool:
 	prefs.write()
 	return true
 
+func near_gateway() -> bool:
+	if inside_shelter or not is_instance_valid(gateway_collision):
+		return false
+	return Vector2(player.position.x-GATE.x,player.position.z-GATE.y).length()<=3.0 and absf(player.position.y-gateway_collision.position.y)<=1.30
+
+func can_backfill(center: Vector3i) -> bool:
+	var sphere := SphereShape3D.new()
+	sphere.radius=2.55
+	var check := PhysicsShapeQueryParameters3D.new()
+	check.shape=sphere
+	check.transform=Transform3D(Basis.IDENTITY,Vector3(center))
+	check.collision_mask=14
+	return get_world_3d().direct_space_state.intersect_shape(check,1).is_empty()
+
 func travel() -> void:
-	if Vector2(player.position.x-GATE.x,player.position.z-GATE.y).length() > 3.0:
-		set_message("The stone arch lies southeast of the shelter.")
+	if not near_gateway():
+		set_message("Approach the arch at ground level to cross.")
 		return
 	store_position()
 	var before := state.snapshot()
@@ -934,6 +994,12 @@ func handle_key(key: int) -> void:
 				if not field_result.is_empty():
 					set_message(field_result)
 					return
+			var subject := nearest_observable()
+			if subject!=null:
+				var note: String = subject.observe()
+				if not note.is_empty():
+					set_message(note)
+					return
 			var i := near_resource()
 			if i >= 0:
 				var e: Array = STARTER[i]
@@ -981,6 +1047,9 @@ func handle_key(key: int) -> void:
 		KEY_X, KEY_C:
 			var target := player.position + avatar.global_basis * Vector3(0,0,-3.5)
 			var at := Vector3i(roundi(target.x), roundi(player.position.y)+depth_adjust, roundi(target.z))
+			if key==KEY_C and not can_backfill(at):
+				set_message("Backfill blocked: move clear of the brush and make room around bodies.")
+				return
 			var samples := state.carve(at,key == KEY_C)
 			if samples > 0:
 				render_edits(at.x,at.z)

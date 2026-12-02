@@ -3,6 +3,7 @@ extends RefCounted
 const Dependency = preload("res://dependency.gd")
 const Industry = preload("res://industry.gd")
 const FieldLedger = preload("res://expedition/survey_ledger.gd")
+const TrackLedger = preload("res://wildlife/track_ledger.gd")
 const BUILD := 6
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
@@ -326,6 +327,8 @@ func restore(d: Variant) -> bool:
 			return false
 		var w: Variant = d.worlds[key]
 		if not w is Dictionary or w.get("cursor") != d.tick:
+			return false
+		if w.has("animal_tracks") and (key!="overworld" or not TrackLedger.valid(w.animal_tracks)):
 			return false
 		if w.has("field_survey") and (key!="overworld" or not FieldLedger.valid(w.field_survey,int(d.tick))):
 			return false

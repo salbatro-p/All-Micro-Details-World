@@ -85,16 +85,25 @@ func simulate(body: CharacterBody3D,direction: Vector2,sprinting: bool,held_jump
 		body.velocity.y = maxf(-FALL_LIMIT,body.velocity.y-GRAVITY*dt)
 	else:
 		body.velocity.y = -0.15
+	var intended := Vector3(horizontal.x,body.velocity.y,horizontal.y)
 	var incoming := maxf(0.0,-body.velocity.y)
 	if was_grounded and not last_jump and horizontal.length_squared()>0.04:
 		last_step = raise_for_step(body,Vector3(horizontal.x,0.0,horizontal.y)*dt)
 	body.move_and_slide()
-	body.velocity.x -= external.x
-	body.velocity.z -= external.y
+	body.velocity=remove_clipped_drift(body.velocity,intended,Vector3(external.x,0.0,external.y))
 	if body.is_on_floor():
 		jump_in_flight = false
 		if not was_grounded:
 			last_landing_speed = incoming
+
+static func remove_clipped_drift(actual: Vector3,intent: Vector3,external: Vector3) -> Vector3:
+	# Recover only the environmental velocity which survived the collision.
+	var remaining := actual
+	for axis in range(3):
+		var direction := signf(external[axis])
+		var survived := clampf((actual[axis]-intent[axis])*direction,0.0,absf(external[axis]))
+		remaining[axis] -= direction*survived
+	return remaining
 
 static func raise_for_step(body: CharacterBody3D,horizontal: Vector3) -> bool:
 	var pose := body.global_transform

@@ -66,3 +66,6 @@ Original code-generated foliage and graphics, no third-party production art. Fou
 
 ### Wind Survey v10
 Native source, procedural art/audio and tests only. Drive unchanged — no asset changes; registry unchanged.
+
+### Wildlife & Contact v11
+Original source-native wildlife art/audio and two small original GPU evidence images in private GitHub only. Drive and registry unchanged. Pack excluded from GitHub.
