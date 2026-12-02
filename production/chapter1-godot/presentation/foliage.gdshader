@@ -1,0 +1,23 @@
+shader_type spatial;
+render_mode diffuse_burley, cull_disabled, specular_disabled;
+uniform float wind = 0.035;
+varying vec3 world;
+varying float blade;
+void vertex() {
+	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+	blade=max(VERTEX.y,0.0);
+	float sway=sin(world.x*0.27+world.z*0.17+TIME*1.3)+sin(world.z*0.47-TIME*1.75)*0.38;
+	VERTEX.x+=sway*blade*wind;
+	VERTEX.z+=cos(world.x*0.19+TIME*1.2)*blade*wind*0.62;
+}
+float mark(vec3 p) {
+	return fract(sin(dot(p,vec3(36.72,58.41,35.1)))*1324.234);
+}
+void fragment() {
+	vec3 p=floor(world*vec3(35.0,58.0,35.0));
+	float strokes=0.89+mark(p)*0.15;
+	float lit=clamp(blade*0.67,0.0,1.0);
+	ALBEDO=COLOR.rgb*strokes*mix(vec3(0.63,0.84,0.82),vec3(1.21,1.13,0.80),lit);
+	EMISSION=COLOR.rgb*(0.014+0.035*lit);
+	ROUGHNESS=0.91;
+}

@@ -8,6 +8,9 @@ const MUTED := Color("#a9b9b9")
 var chapter: Label
 var objective: Label
 var interaction: Label
+var notice: Label
+var mission_box: PanelContainer
+var kit_panel: PanelContainer
 var inventory: Label
 var status_labels: Array[Label] = []
 var meters: Array[ProgressBar] = []
@@ -63,9 +66,14 @@ func panel(free: Control, rect: Vector4, anchor: Vector4) -> PanelContainer:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var mission := panel(self,Vector4(34,30,433,138),Vector4.ZERO)
+	mission_box = panel(self,Vector4(26,25,369,25),Vector4.ZERO)
+	var mission := mission_box
+	var card := box(Color(0.035,0.071,0.094,0.91),Color("#40594e"),12,8)
+	card.border_width_left = 3
+	mission.add_theme_stylebox_override("panel",card)
 	var stack := VBoxContainer.new()
 	mission.add_child(stack)
+	stack.add_theme_constant_override("separation",5)
 	var brand := HBoxContainer.new()
 	brand.add_theme_constant_override("separation",12)
 	stack.add_child(brand)
@@ -74,7 +82,11 @@ func _ready() -> void:
 	objective = label(stack,"",25,PAPER)
 	interaction = label(stack,"",15,GOLD)
 	interaction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	interaction.custom_minimum_size.x = 338
+	interaction.custom_minimum_size.x = 245
+	notice = label(stack,"",13,Look.WARM)
+	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	notice.max_lines_visible = 2
+	notice.add_theme_color_override("font_shadow_color",Color("#0b151a"))
 	var nav := panel(self,Vector4(-124,29,124,63),Vector4(0.5,0,0.5,0))
 	nav.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.74),Color("#4e5b57"),7))
 	compass = label(nav,"W    ·    N    ·    E",14,GOLD)
@@ -99,7 +111,10 @@ func _ready() -> void:
 		group.add_child(bar)
 		meters.append(bar)
 	var inv := panel(self,Vector4(-315,-105,-34,-62),Vector4(1,1,1,1))
-	inventory = label(inv,"",14,MUTED)
+	kit_panel = inv
+	inventory = label(inv,"",14,PAPER)
+	inventory.max_lines_visible = 2
+	inventory.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	inventory.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	controls_group = panel(self,Vector4(-460,-51,-34,-25),Vector4(1,1,1,1))
 	controls_group.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.8),Color("#4e5b57"),6))
@@ -152,6 +167,10 @@ func impact_feedback(value: String) -> void:
 
 func reflow() -> void:
 	var tight := size.x < 900.0
+	mission_box.offset_right = 313.0 if tight else 369.0
+	kit_panel.offset_left = -222.0 if tight else -315.0
+	breath_panel.offset_bottom = -126.0 if tight else -47.0
+	breath_panel.offset_top = -180.0 if tight else -109.0
 	controls_group.visible = not tight
 	if tight:
 		compass.get_parent().hide()
@@ -172,15 +191,13 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	action_panel.visible = not local_action.is_empty()
 	action_label.text = ("X    " if pad else "E    ") + local_action if not local_action.begins_with("Gateway") else local_action
 	chapter.text = " /  PROLOGUE" if interior else " /  CHAPTER I"
-	objective.text = ("Open the bulkhead" if studied else "The last night below") if interior else ("The first shore" if state.occupied=="overworld" else "The far shore")
-	if interior:
-		interaction.text = "Take what your father left behind." if not studied else "Follow the teal light to the hatch."
-	elif state.occupied == "overworld" and not state.world().buildings.has("axe"):
-		interaction.text = "Gather wood, stone and fiber. Build your first tool."
-	else:
-		interaction.text = event_text
+	var next := next_step(state,interior,studied,pad)
+	objective.text = next[0]
+	interaction.text = next[1]
+	notice.text = event_text
+	notice.visible = not interior and not event_text.is_empty()
 	screen_status.get_parent().visible = not interior
-	inventory.get_parent().visible = not interior
+	kit_panel.visible = not interior and size.x >= 690.0
 	compass.get_parent().visible = not interior and size.x >= 900.0
 	finish_card.visible = not interior
 	if interior:
@@ -189,12 +206,37 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	var stats := [state.health,state.food,state.water]
 	for i in range(3):
 		meters[i].value = stats[i]
+		status_labels[i].text = "%s%s" % [["HP","FOOD","WATER"][i],"  %d" % stats[i]]
+		status_labels[i].modulate = Color("#ff9e8d") if stats[i]<24 else Color.WHITE
 	var packed: PackedStringArray = []
 	for name_of_item in state.ITEMS:
 		if state.count(name_of_item) > 0:
 			packed.append("%s %d" % [name_of_item.capitalize(),state.count(name_of_item)])
-	inventory.text = "FIELD PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
+	inventory.text = "PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
 	controls.text = "X  Interact     Y  ASAG     View  Kit     Menu  Pause" if pad else "E  Interact     J  ASAG     I  Kit     X/C  Terrain     Esc  Pause"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]
 	var mid := posmod(roundi(facing / TAU * 8.0),8)
 	compass.text = "%s      ·      %s      ·      %s" % [directions[posmod(mid-1,8)],directions[mid],directions[posmod(mid+1,8)]]
+
+
+static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) -> Array:
+	if interior:
+		return ["Open the bulkhead","Follow the teal light to the hatch."] if studied else ["The last night below","Inspect your father's library."]
+	if state.occupied != "overworld":
+		return ["The far shore","Explore. The gateway is your way back."]
+	var built: Dictionary = state.world().buildings
+	if not built.has("axe"):
+		var needs: Dictionary = state.RECIPES.axe
+		var enough: bool = state.count("wood")>=needs.wood and state.count("stone")>=needs.stone and state.count("fiber")>=needs.fiber
+		return ["Make your first tool",("Open Kit to craft the axe." if pad else "Press 1 or open Kit to craft the axe.") if enough else "Wood %d/%d   Stone %d/%d   Fiber %d/%d" % [state.count("wood"),needs.wood,state.count("stone"),needs.stone,state.count("fiber"),needs.fiber]]
+	if not built.has("bench"):
+		return ["Set up a workbench","Gather wood and stone, then craft it in Kit."]
+	if not state.knowledge.get("quartz_observed",false):
+		return ["Find quartz","Look for pale crystals beside the trail."]
+	if not built.has("lens"):
+		return ["Build a lens","Craft a lens from quartz and wood in Kit."]
+	if not state.knowledge.get("optics_tested",false):
+		return ["Run the optics experiment","Use the ASAG notebook with one spare quartz." if pad else "Press T or use ASAG with one spare quartz."]
+	if not built.has("beacon"):
+		return ["Power the gateway","Build the beacon using the glass from your optics test."]
+	return ["The stone gateway","Follow the trail to the arch and cross the threshold."]

@@ -57,7 +57,7 @@ func run() -> void:
 	var controls := ReviewControls.new()
 	controls.game = game
 	root.add_child(controls)
-	root.title = "WILDHAVEN - Coast & Contact v08 Playtest (no saves)"
+	root.title = "WILDHAVEN - First Light v09 Playtest (no saves)"
 	if "--qa-tour-test" in OS.get_cmdline_user_args():
 		await process_frame
 		emit_key(KEY_F8,true)
@@ -80,5 +80,5 @@ func run() -> void:
 		await process_frame
 		emit_key(KEY_F10,false)
 		var sealed: bool = not game.water_at(Site.WET_POINT)
-		print("WILDHAVEN v08 live keys: F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
+		print("WILDHAVEN v09 live keys: F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
 		quit(0 if gate and sea and dry and wet and sealed else 1)

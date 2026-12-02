@@ -43,7 +43,15 @@ void fragment(){
 		float coast=smoothstep(0.12,1.09,position_ws.y+(broad-0.5)*0.24);
 		base=mix(sand,vegetation,coast);
 		float crag=smoothstep(0.63,0.96,1.0-normal_ws.y);
-		base=mix(base,vec3(0.24,0.215,0.179),crag*0.69);
+		vec3 strata=vec3(0.20,0.225,0.200);
+		float split=n(position_ws*vec3(1.8,1.45,1.8)+vec3(11.3,8.2,4.0));
+		float slabs=smoothstep(0.55,0.74,split)*smoothstep(0.1,0.64,1.0-normal_ws.y);
+		base=mix(base,strata,max(crag*0.58,slabs*0.72));
+		float pebble=smoothstep(0.66,0.82,n(position_ws*vec3(11.0,8.0,11.0)));
+		float grit=0.55+0.45*n(position_ws*46.0);
+		base=mix(base,vec3(0.28,0.31,0.28)*grit,pebble*(1.0-coast)*0.60);
+		float moss=smoothstep(0.44,0.74,n(position_ws*vec3(3.9,2.8,3.9)));
+		base=mix(base,vec3(0.27,0.34,0.16),moss*coast*0.28);
 	}
 	if(first_shore && position_ws.x > -4.0 && position_ws.x < 21.0 && position_ws.z > -3.0 && position_ws.z < 13.0 && normal_ws.y > .45){
 		vec2 r=position_ws.xz;

@@ -62,3 +62,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ### Coast & Contact v08
 222 native Windows checks; GPU captures compare the same dry and sea-connected cut. Windows PCK export and boot passed. See [evidence and known limits](COAST_CONTACT_V08.md). Drive unchanged; no full Chapter I or production-gate certification.
+
+### First Light v09
+255 native Windows checks, no-save input tour, portable PCK boot and four actual GPU views. [Technical evidence and independent no-go review](FIRST_LIGHT_V09_REVIEW.md). Game enjoyment and production certification remain unverified.

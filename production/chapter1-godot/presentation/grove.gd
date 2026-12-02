@@ -1,26 +1,92 @@
 extends RefCounted
-## Two instanced batches per terrain chunk; stable decorative scatter (not resources).
+## Deterministic coastal flora. Only trunk geometry blocks movement; ground cover is decorative.
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
+const Leaf = preload("res://presentation/foliage.gdshader")
 static var bark_mesh: CylinderMesh
-static var leaf_mesh: SphereMesh
+static var leaf_mesh: ArrayMesh
+static var cedar_mesh: ArrayMesh
+static var grass_mesh: ArrayMesh
+static var leaf_material: ShaderMaterial
+static var grass_material: ShaderMaterial
 
-static func visual_for(game: Node3D, chunk: Node3D, id: Vector2i, width: int) -> void:
+static func face(st: SurfaceTool,a: Vector3,b: Vector3,c: Vector3,color: Color) -> void:
+	for p in [a,b,c]:
+		st.set_color(color)
+		st.add_vertex(p)
+
+static func leaves(cedar: bool) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var tiers := 5 if cedar else 3
+	for tier in range(tiers):
+		var t := float(tier)
+		var spread := (0.77-t*0.137) if cedar else (0.63 if tier==1 else 0.41)
+		var level := (0.31+t*0.35) if cedar else (-0.23+t*0.25)
+		var tip := Vector3(0,level+(0.88 if cedar else 0.51),0)
+		var bottom := Vector3(0,level-0.25,0)
+		for i in range(20):
+			var p := edge_point(i,tier,spread,level)
+			var q := edge_point(i+1,tier,spread,level)
+			var c := Color.WHITE.darkened(0.09*(0.5+0.5*sin(float(i)*2.1+t)))
+			face(st,tip,p,q,c)
+			face(st,bottom,q,p,c.darkened(0.22))
+	st.generate_normals()
+	return st.commit()
+
+static func edge_point(i: int,tier: int,radius: float,y: float) -> Vector3:
+	var a := float(i%20)*TAU/20.0+float(tier)*0.27
+	var r := radius*(1.0 if i%2==0 else 0.64)*(1.0+0.12*sin(a*3.0+float(tier)))
+	return Vector3(cos(a)*r+sin(tier*2.2)*0.045,y+0.075*cos(a*4.0)+0.09*sin(a*7.0+tier),sin(a)*r)
+
+static func grasses() -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	for i in range(7):
+		var a := i*2.4
+		var axis := Vector3(cos(a),0,sin(a))
+		var side := axis.cross(Vector3.UP)*0.039
+		var low := axis*0.034
+		var middle := low+axis*0.10+Vector3.UP*(0.22+0.035*(i%3))
+		var tip := low+axis*0.29+Vector3.UP*(0.31+0.037*(i%3))
+		face(st,low-side,low+side,middle+side*0.54,Color.WHITE.darkened(0.21))
+		face(st,low-side,middle+side*0.54,middle-side*0.54,Color.WHITE.darkened(0.13))
+		face(st,middle-side*0.54,middle+side*0.54,tip,Color.WHITE)
+	st.generate_normals()
+	return st.commit()
+
+static func setup() -> void:
+	if bark_mesh != null:
+		return
+	bark_mesh = CylinderMesh.new()
+	bark_mesh.radial_segments = 8
+	bark_mesh.rings = 1
+	bark_mesh.top_radius = 0.075
+	bark_mesh.bottom_radius = 0.16
+	bark_mesh.height = 1.85
+	cedar_mesh = leaves(true)
+	leaf_mesh = leaves(false)
+	grass_mesh = grasses()
+	leaf_material = ShaderMaterial.new()
+	leaf_material.shader = Leaf
+	leaf_material.set_shader_parameter("wind",0.035)
+	grass_material = ShaderMaterial.new()
+	grass_material.shader = Leaf
+	grass_material.set_shader_parameter("wind",0.21)
+
+static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int) -> void:
+	setup()
 	var seed_text := "%d/%s/%d/%d" % [game.state.seed_value,game.state.occupied,id.x,id.y]
 	var random := RandomNumberGenerator.new()
 	random.seed = seed_text.hash()
-	if bark_mesh == null:
-		bark_mesh = CylinderMesh.new()
-		bark_mesh.radial_segments = 7
-		bark_mesh.rings = 1
-		bark_mesh.top_radius = 0.075
-		bark_mesh.bottom_radius = 0.16
-		bark_mesh.height = 1.85
-		leaf_mesh = SphereMesh.new()
-		leaf_mesh.radial_segments = 9
-		leaf_mesh.rings = 5
 	var stalks: Array[Transform3D] = []
 	var crowns: Array[Transform3D] = []
+	var needles: Array[Transform3D] = []
+	var crown_colors: Array[Color] = []
+	var needle_colors: Array[Color] = []
+	var edits: bool = game.volume_window.has(id)
 	for index in range(13):
 		var x := float(id.x*width)+random.randf_range(0.5,width-0.5)
 		var z := float(id.y*width)+random.randf_range(0.5,width-0.5)
@@ -33,31 +99,71 @@ static func visual_for(game: Node3D, chunk: Node3D, id: Vector2i, width: int) ->
 		var height := random.randf_range(0.82,2.0)
 		var tilt := random.randf_range(-0.20,0.20)
 		var base := Vector3(x,y,z)
-		stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
+		var removed: bool = edits and game.coastal.density(base-Vector3.UP*0.26)<0.0
+		if not removed:
+			stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
+		var evergreen := sin(x*0.21+z*0.18+float(index))>0.05
+		var variance := 0.5+0.5*sin(x*2.8+z*0.5)
+		if evergreen and not removed:
+			needles.append(Transform3D(Basis(Vector3.UP,index*0.43).scaled_local(Vector3(height*1.37,height*1.13,height*1.29)),base+Vector3(0,height*1.18,0)))
+			needle_colors.append(Color("#245344").lerp(Color("#657d47"),variance*0.72))
 		for lobe in range(3):
-			var heading := lobe*TAU/3.0+index*.35
-			var depth := random.randf_range(.77,1.20)*height
-			var where := base+Vector3(cos(heading)*height*.54,height*(1.53+lobe*.23),sin(heading)*height*.53)
-			var wings := Vector3(depth*1.20,depth*0.91,depth*1.13)
+			var heading := lobe*TAU/3.0+index*0.35
+			var depth := random.randf_range(0.77,1.20)*height
+			if evergreen or removed:
+				continue
+			var where := base+Vector3(cos(heading)*height*0.52,height*(1.50+lobe*0.20),sin(heading)*height*0.49)
+			var wings := Vector3(depth*1.28,depth*0.92,depth*1.16)
 			crowns.append(Transform3D(Basis(Vector3.UP,heading).scaled_local(wings),where))
+			crown_colors.append(Color("#355f49").lerp(Color("#70824a"),variance))
 	if not stalks.is_empty():
 		var wood := Solid.body(chunk,"GroveTrunks")
 		for tr in stalks:
-			var axis := tr.basis.y * 0.925
+			var axis := tr.basis.y*0.925
 			Solid.trunk(wood,tr.origin-axis,tr.origin+axis,0.137*tr.basis.x.length())
-	batch(chunk,bark_mesh,stalks,Art.surface(Color("#62584e"),5.7,0.40))
-	batch(chunk,leaf_mesh,crowns,Art.surface(Color("#3a6554"),3.5,0.42))
+	batch(chunk,"GroveBark",bark_mesh,stalks,[],Art.surface(Color("#594035"),5.7,0.55))
+	batch(chunk,"GroveCedar",cedar_mesh,needles,needle_colors,leaf_material)
+	batch(chunk,"GroveBroadleaf",leaf_mesh,crowns,crown_colors,leaf_material)
+	if not edits:
+		ground_cover(game,chunk,id,width,random)
 
-static func batch(root: Node3D, mesh: Mesh, entries: Array[Transform3D], mat: Material) -> void:
+static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,random: RandomNumberGenerator) -> void:
+	var entries: Array[Transform3D] = []
+	var colors: Array[Color] = []
+	for i in range(108):
+		var x := float(id.x*width)+random.randf_range(0.24,width-0.24)
+		var z := float(id.y*width)+random.randf_range(0.24,width-0.24)
+		var height: float = game.ground(x,z)
+		if height<0.61 or Vector2(x,z).length()<2.1 or Vector2(x-18.0,z-10.0).length()<2.2:
+			continue
+		if sin(x*0.72+sin(z*0.38))*cos(z*0.61-x*0.24)<-0.17:
+			continue
+		if x>-1.5 and x<16.8 and absf(z-(x*0.43+0.3))<0.85:
+			continue
+		var size := random.randf_range(0.55,1.27)
+		var angle := random.randf_range(0.0,TAU)
+		entries.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3.ONE*size),Vector3(x,height-0.014,z)))
+		var shore := clampf(1.0-(height-0.65)*0.48,0,1)
+		var shade := (0.25+shore*0.37)*random.randf_range(0.35,1.35)
+		colors.append(Color("#3d7154").lerp(Color("#cbc182"),shade))
+	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material)
+
+static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D],colors: Array[Color],mat: Material) -> void:
 	if entries.is_empty():
 		return
 	var m := MultiMesh.new()
 	m.transform_format = MultiMesh.TRANSFORM_3D
+	m.use_colors = not colors.is_empty()
 	m.mesh = mesh
 	m.instance_count = entries.size()
 	for i in range(entries.size()):
 		m.set_instance_transform(i,entries[i])
+		if m.use_colors:
+			m.set_instance_color(i,colors[i])
 	var visual := MultiMeshInstance3D.new()
+	visual.name = id
 	visual.multimesh = m
 	visual.material_override = mat
+	if id=="GroveGroundCover":
+		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(visual)

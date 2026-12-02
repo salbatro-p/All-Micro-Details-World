@@ -16,6 +16,8 @@ var return_page := "title"
 var preferences := {}
 var actions: Dictionary = {}
 var shade: TextureRect
+var chart: ColorRect
+var chart_caption: Label
 var motion_reduced := false
 var last_action := ""
 var fade: Tween
@@ -35,6 +37,21 @@ func _ready() -> void:
 	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
+	chart = ColorRect.new()
+	add_child(chart)
+	chart.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	chart.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var linework := ShaderMaterial.new()
+	linework.shader = preload("res://presentation/menu_chart.gdshader")
+	chart.material = linework
+	chart_caption = Look.label(self,"W I L D H A V E N   /   F I E L D   A T L A S",14,Look.MINT)
+	chart_caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	chart_caption.offset_left = -342
+	chart_caption.offset_top = -52
+	chart_caption.offset_right = -38
+	chart_caption.offset_bottom = -23
+	chart_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	chart_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	region = VBoxContainer.new()
 	region.name = "MenuContent"
 	add_child(region)
@@ -45,6 +62,7 @@ func _ready() -> void:
 	headline = Look.label(region,"",68,Look.PAPER)
 	standfirst = Look.label(region,"",18,Look.MUTED)
 	standfirst.custom_minimum_size = Vector2(520,35)
+	standfirst.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	region.add_child(HSeparator.new())
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation",7)
@@ -65,6 +83,8 @@ func _ready() -> void:
 func reflow() -> void:
 	region.position = Vector2(38,29) if size.x < 920 else Vector2(63,49)
 	headline.add_theme_font_size_override("font_size",50 if size.x < 920 else 68)
+	chart_caption.visible = current=="title" and size.x >= 960.0
+	chart.visible = chart_caption.visible
 
 func clear_rows() -> void:
 	for child in body.get_children():
@@ -143,6 +163,7 @@ func page(id: String, available_save: bool) -> void:
 		_:
 			headline.text = "Field Kit"
 			standfirst.text = "Review stock and choose a recipe without leaving the game."
+	reflow()
 	show()
 	if fade != null and fade.is_valid():
 		fade.kill()

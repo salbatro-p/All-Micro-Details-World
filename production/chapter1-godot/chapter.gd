@@ -25,7 +25,7 @@ const RADIUS := 2
 const SEA := Tide.SURFACE
 const GATE := Vector2(18, 10)
 const STARTER := [
-	[4, 3, "wood", 6], [7, -5, "wood", 8], [11, 3, "wood", 8],
+	[4, 3, "wood", 6], [7, -5, "wood", 8], [12, 2, "wood", 8],
 	[5, -3, "stone", 6], [9, 5, "stone", 7], [9, 1, "quartz", 4],
 	[4, -1, "fiber", 3], [3, 7, "berries", 4], [0, 7, "water", 4],
 	[-3, 3, "wood", 6], [-5, 1, "stone", 6],
@@ -468,16 +468,28 @@ func build_markers() -> void:
 				Art.sphere(local_markers,p+Vector3(0,0.20,0),Vector3(0.53,0.34,0.47),color.to_html(),true)
 
 func near_resource() -> int:
+	if inside_shelter or not is_instance_valid(scene_world):
+		return -1
 	var best := 2.25
 	var result := -1
+	var actor := player.global_position
 	for i in range(STARTER.size()):
 		if state.tick < int(state.world().removed.get("starter-%d" % i, -1)):
 			continue
 		var e: Array = STARTER[i]
-		var dist := Vector2(player.position.x - float(e[0]),player.position.z - float(e[1])).length()
-		if dist < best:
-			best = dist
-			result = i
+		var x := float(e[0])
+		var z := float(e[1])
+		var foot := Vector3(x,ground(x,z),z)
+		var dist := actor.distance_to(foot)
+		if dist >= best or absf(actor.y-foot.y)>1.05:
+			continue
+		var target := foot+Vector3.UP*(1.0 if e[2]=="wood" else 0.32)
+		var sight := PhysicsRayQueryParameters3D.create(actor+Vector3.UP*1.25,target,1)
+		var hit := get_world_3d().direct_space_state.intersect_ray(sight)
+		if not hit.is_empty() and str(hit.collider.name) not in ["ResourceTrunk_%d" % i,"ResourceRock_%d" % i]:
+			continue
+		best = dist
+		result = i
 	return result
 
 func create_ui() -> void:
@@ -550,6 +562,10 @@ func show_shell(page: String) -> void:
 				bill.append("%s %d/%d" % [item,state.count(item),State.RECIPES[recipe][item]])
 			var part: Button = shell.button("craft-"+recipe,"%s    %s" % [recipe.capitalize(),", ".join(bill)],"◇")
 			part.custom_minimum_size.y = 40
+			var reason: String = "Leave the shelter before crafting." if inside_shelter else state.craft_status(recipe)
+			part.focus_entered.connect(func() -> void:
+				shell.badge.text = ("Ready to craft." if reason.is_empty() else reason))
+			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
 		shell.button("resume","Back to expedition","↩")
 		shell.restore_focus.call_deferred()
 
@@ -691,7 +707,7 @@ func _physics_process(delta: float) -> void:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
 		soundscape.land(motion.last_landing_speed)
 		if harm > 0:
-			state.health = maxi(1,state.health-harm)
+			state.health = maxi(0,state.health-harm)
 			hud.impact_feedback("Hard landing  −%d health" % harm)
 	if inside_shelter:
 		_refresh_ui()
@@ -702,6 +718,8 @@ func _physics_process(delta: float) -> void:
 		motion.reset()
 		set_message("Returned to safe ground from outside the playable depth.")
 	refresh_window()
+	if recover_exhausted():
+		return
 	task_elapsed += delta
 	wildlife_phase += delta * 0.55
 	var wx := 12.0 + cos(wildlife_phase) * 3.0
@@ -711,12 +729,43 @@ func _physics_process(delta: float) -> void:
 	if task_elapsed >= 1.0:
 		task_elapsed -= 1.0
 		state.advance(1)
+		if recover_exhausted():
+			return
 		if state.tick >= 160:
 			for expiry in state.world().removed.values():
 				if int(expiry) == state.tick:
 					build_markers()
 					break
 	_refresh_ui()
+
+func recover_exhausted() -> bool:
+	if inside_shelter or state.health>0:
+		return false
+	var camp: bool = state.world().buildings.has("camp")
+	# Both refuges sit inside the protected clearing, away from the hatch, camp and benches.
+	var at := Vector2(1.9,-1.7) if camp else Vector2(-1.9,-2.0)
+	player.position = Vector3(at.x,ground(at.x,at.y)+0.13,at.y)
+	player.velocity = Vector3.ZERO
+	player.force_update_transform()
+	motion.reset()
+	tide.reset()
+	var consumed := PackedStringArray()
+	for supply: String in ["berries","water"]:
+		if state.count(supply)>0:
+			state.add(supply,-1)
+			consumed.append(supply)
+	state.health = 48 if camp else 32
+	state.food = maxi(state.food,28)
+	state.water = maxi(state.water,33)
+	state.breath = 100.0
+	refresh_window()
+	if not chunks.has(center_chunk):
+		create_chunk(center_chunk)
+		wanted.erase(center_chunk)
+	store_position()
+	var cost := "No packed food or water left." if consumed.is_empty() else "Used one of each: %s." % ", ".join(consumed)
+	set_message(("Collapsed. Recovered near the fire. " if camp else "Collapsed. Recovered near the refuge. ")+cost)
+	return true
 
 func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,delta: float) -> void:
 	var pos := player.position
@@ -748,7 +797,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 	var respiration := tide.oxygen(state.breath,not submerged,delta)
 	state.breath = respiration.air
 	if respiration.damage > 0:
-		state.health = maxi(1,state.health-int(respiration.damage))
+		state.health = maxi(0,state.health-int(respiration.damage))
 		hud.impact_feedback("Depleted air · surface to breathe")
 	hud.water_status(tide.zone == Tide.Zone.SWIM,state.breath,submerged,using_pad)
 	if not inside_shelter and is_instance_valid(ocean):

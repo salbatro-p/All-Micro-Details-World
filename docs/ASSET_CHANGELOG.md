@@ -60,3 +60,6 @@ Original collision, figures and shader changes; two small actual Windows viewpor
 
 ### Coast & Contact v08
 Source and QA only plus two small original Windows in-engine evidence JPEGs kept in the private repository. Drive unchanged — no asset changes; registry unchanged. Clean exported PCK excluded from version control.
+
+### First Light v09
+Original code-generated foliage and graphics, no third-party production art. Four small private in-engine evidence images. Drive unchanged — no asset changes; registry unchanged.

@@ -92,15 +92,34 @@ func collect(key: String, item: String, amount: int) -> bool:
 		knowledge.quartz_observed = true
 	return true
 
-func craft(key: String) -> bool:
-	if not RECIPES.has(key) or world().buildings.has(key):
-		return false
+func craft_status(key: String) -> String:
+	if not RECIPES.has(key):
+		return "Unknown recipe."
+	if world().buildings.has(key):
+		return "Already built."
 	var completed: Dictionary = world().buildings.duplicate()
 	completed.sample_quartz = knowledge.get("quartz_observed",false)
 	completed.optics = knowledge.get("optics_tested",false)
 	if not Dependency.satisfied(key,Dependency.GRAPH,completed):
-		return false
-	if not spend(RECIPES[key]):
+		var names := {"bench":"workbench","sample_quartz":"quartz sample","optics":"optics experiment"}
+		var alternatives := PackedStringArray()
+		for group in Dependency.GRAPH[key]:
+			var need := PackedStringArray()
+			for id in group:
+				if not completed.get(id,false):
+					need.append(names.get(id,id))
+			if not need.is_empty():
+				alternatives.append(", ".join(need))
+		return "First complete: %s." % " or ".join(alternatives)
+	var shortages := PackedStringArray()
+	for item in RECIPES[key]:
+		var gap: int = int(RECIPES[key][item])-count(item)
+		if gap>0:
+			shortages.append("%d %s" % [gap,item])
+	return "" if shortages.is_empty() else "Need %s." % ", ".join(shortages)
+
+func craft(key: String) -> bool:
+	if not craft_status(key).is_empty() or not spend(RECIPES[key]):
 		return false
 	world().buildings[key] = true
 	return true
@@ -249,7 +268,7 @@ func advance(steps: int) -> void:
 	if next_tick / 24 > tick / 24:
 		water = maxi(0, water - (next_tick / 24 - tick / 24))
 	if (food == 0 or water == 0) and next_tick / 12 > tick / 12:
-		health = maxi(1, health - (next_tick / 12 - tick / 12))
+		health = maxi(0, health - (next_tick / 12 - tick / 12))
 	for key in worlds:
 		var entry: Dictionary = worlds[key]
 		var farm: Dictionary = entry.farm

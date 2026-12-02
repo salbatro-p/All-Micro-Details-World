@@ -1,0 +1,64 @@
+extends SceneTree
+const State = preload("res://state.gd")
+const Hud = preload("res://presentation/hud.gd")
+const Site = preload("res://tests/coast_site.gd")
+var total := 0
+var errors := 0
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(ok: bool,what: String) -> void:
+	total+=1
+	if not ok:
+		errors+=1
+		printerr("FAIL: ",what)
+
+func run() -> void:
+	var story := State.new()
+	story.start(54321)
+	check(Hud.next_step(story,true,false,false)[1].contains("library"),"shelter directs the player to the library")
+	check(Hud.next_step(story,true,true,false)[0]=="Open the bulkhead","read state changes objective")
+	check(Hud.next_step(story,false,false,false)[1].contains("Wood 0/2"),"live initial recipe counts")
+	story.add("wood",20)
+	story.add("stone",15)
+	story.add("fiber",2)
+	check(Hud.next_step(story,false,false,false)[1].contains("Press 1"),"keyboard craft hint appears when materials are sufficient")
+	check(not Hud.next_step(story,false,false,true)[1].contains("Press 1"),"gamepad hint does not ask for a key")
+	check(story.craft("axe") and Hud.next_step(story,false,false,false)[0]=="Set up a workbench","real axe recipe advances objective")
+	check(story.craft("bench") and Hud.next_step(story,false,false,false)[0]=="Find quartz","real bench recipe advances objective")
+	check(story.collect("starter-5","quartz",4) and Hud.next_step(story,false,false,false)[0]=="Build a lens","sample unlocks lens direction")
+	check(story.craft("lens") and Hud.next_step(story,false,false,false)[0]=="Run the optics experiment","lens enables evidence step")
+	check(story.experiment_optics() and Hud.next_step(story,false,false,false)[0]=="Power the gateway","experiment advances objective")
+	check(story.craft("beacon") and Hud.next_step(story,false,false,false)[0]=="The stone gateway","beacon completes first-shore guidance")
+	var game: Node3D = preload("res://main.tscn").instantiate()
+	root.add_child(game)
+	game.lock_input = true
+	game.player.position = Vector3(-62.4,game.ground(-62.4,-5.45)+0.08,-5.45)
+	game.refresh_window()
+	for i in range(28):
+		await physics_frame
+	game.set_message("Remeshing the world")
+	check(game.hud.interaction.text.contains("Wood") and game.hud.notice.text=="Remeshing the world","temporary events no longer overwrite the objective")
+	var groups := {"GroveGroundCover":0,"GroveCedar":0,"GroveBroadleaf":0,"GroveTrunks":0}
+	for chunk in game.chunks.values():
+		for group in groups:
+			var child: Node = chunk.get_node_or_null(group)
+			if child is MultiMeshInstance3D:
+				groups[group] += child.multimesh.instance_count
+			elif child is StaticBody3D:
+				groups[group] += child.get_child_count()
+	check(groups.GroveGroundCover > 100 and groups.GroveGroundCover <= 108*25,"deterministic ground cover stays within the per-chunk budget")
+	check(groups.GroveCedar>0 and groups.GroveBroadleaf>0 and groups.GroveTrunks>0,"both native canopy profiles render with retained collision bodies")
+	Site.dig_basin(game)
+	var edited_clean := true
+	for id in game.volume_window:
+		if game.chunks.has(id):
+			edited_clean = edited_clean and game.chunks[id].get_node_or_null("GroveGroundCover")==null
+	check(edited_clean,"ground cover does not float above fresh excavation")
+	game.hud.size = Vector2(650.0,450.0)
+	game.hud.reflow()
+	game._refresh_ui()
+	check(not game.hud.kit_panel.visible and not game.hud.controls_group.visible and not game.hud.compass.get_parent().visible,"compact HUD prioritizes mission and survival instead of panel overlap")
+	print("WILDHAVEN PRESENTATION: %d checks, %d failures %s" % [total,errors,groups])
+	quit(1 if errors else 0)
