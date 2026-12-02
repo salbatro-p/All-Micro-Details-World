@@ -1,12 +1,21 @@
 shader_type spatial;
 render_mode diffuse_burley, cull_disabled, depth_prepass_alpha;
 uniform vec3 disturbance = vec3(0.0,0.0,0.0);
+uniform bool use_coastal_mask = false;
+uniform sampler2D coastal_mask : filter_nearest, repeat_disable;
+uniform vec2 mask_origin = vec2(0.0);
 varying vec3 pos;
 void vertex(){
 	pos=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 }
 void fragment(){
 	vec2 p=pos.xz;
+	if (use_coastal_mask) {
+		vec2 uv=(p-mask_origin)/160.0;
+		if (all(greaterThanEqual(uv,vec2(0.0))) && all(lessThan(uv,vec2(1.0))) && texture(coastal_mask,uv).r<0.5) {
+			discard;
+		}
+	}
 	float a=sin(dot(p,vec2(0.64,1.03))+TIME*0.31);
 	float b=sin(dot(p,vec2(-1.27,0.39))-TIME*0.42);
 	float c=sin(2.82*p.x+0.33*p.y+TIME*0.37+a);

@@ -1,5 +1,6 @@
 extends SceneTree
 ## Playtest-only entry point. These shortcuts are not available in normal saves.
+const Site = preload("res://tests/coast_site.gd")
 class ReviewControls extends Node:
 	var game: Node3D
 
@@ -7,7 +8,7 @@ class ReviewControls extends Node:
 		if not is_instance_valid(game) or not event is InputEventKey or not event.pressed or event.echo:
 			return
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if key == KEY_F8 or key == KEY_F9:
+		if key in [KEY_F8,KEY_F9,KEY_F10,KEY_F11]:
 			preview(key)
 			get_viewport().set_input_as_handled()
 
@@ -15,6 +16,20 @@ class ReviewControls extends Node:
 		game.asag.hide()
 		game.state.intro_complete = true
 		game.state.occupied = "overworld"
+		if key in [KEY_F10,KEY_F11]:
+			var start := Vector2(-62.4,-5.45)
+			game.state.world().position = [start.x,game.ground(start.x,start.y)+0.1,start.y]
+			game.load_world()
+			Site.dig_basin(game)
+			var flooded: bool = game.water_at(Site.WET_POINT)
+			if (key==KEY_F11) != flooded:
+				Site.channel(game,key==KEY_F10)
+			game.yaw.rotation.y = -0.71
+			game.pitch.rotation.x = -0.49
+			game.avatar.rotation.y = -0.71
+			game.resume_game()
+			game.set_message("SEA TRIAL | Dry basin (F10) / open inlet (F11) | No saves")
+			return
 		var x := 18.0 if key == KEY_F8 else -54.0
 		var z := 7.0 if key == KEY_F8 else -22.0
 		game.state.world().position = [x,game.ground(x,z)+0.08 if key==KEY_F8 else -0.61,z]
@@ -42,7 +57,7 @@ func run() -> void:
 	var controls := ReviewControls.new()
 	controls.game = game
 	root.add_child(controls)
-	root.title = "WILDHAVEN - Solid World v07 Playtest (no saves)"
+	root.title = "WILDHAVEN - Coast & Contact v08 Playtest (no saves)"
 	if "--qa-tour-test" in OS.get_cmdline_user_args():
 		await process_frame
 		emit_key(KEY_F8,true)
@@ -53,5 +68,17 @@ func run() -> void:
 		await process_frame
 		emit_key(KEY_F9,false)
 		var sea: bool = game.player.position.x < -52.0 and game.player.position.y < 0.1
-		print("WILDHAVEN v07 live shortcut input: F8=",gate," F9=",sea)
-		quit(0 if gate and sea else 1)
+		emit_key(KEY_F10,true)
+		await process_frame
+		emit_key(KEY_F10,false)
+		var dry: bool = game.player.position.x < -59.0 and not game.water_at(Site.WET_POINT)
+		emit_key(KEY_F11,true)
+		await process_frame
+		emit_key(KEY_F11,false)
+		var wet: bool = game.water_at(Site.WET_POINT)
+		emit_key(KEY_F10,true)
+		await process_frame
+		emit_key(KEY_F10,false)
+		var sealed: bool = not game.water_at(Site.WET_POINT)
+		print("WILDHAVEN v08 live keys: F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
+		quit(0 if gate and sea and dry and wet and sealed else 1)

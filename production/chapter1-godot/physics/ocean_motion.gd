@@ -1,5 +1,5 @@
 extends RefCounted
-## World water movement. No volumetric flooding or source-block propagation.
+## Player/prop motion in water. Coastal connectivity lives in coastal_flow.gd.
 const SURFACE := 0.15
 const EYE_HEIGHT := 1.50
 const SWIM_DEPTH := 0.95

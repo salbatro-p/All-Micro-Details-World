@@ -57,3 +57,6 @@ Source and verification only. Two original source-built rigid-body props; no con
 
 ## Solid World v07
 Original collision, figures and shader changes; two small actual Windows viewport images in the private repository. Drive and registry unchanged.
+
+### Coast & Contact v08
+Source and QA only plus two small original Windows in-engine evidence JPEGs kept in the private repository. Drive unchanged — no asset changes; registry unchanged. Clean exported PCK excluded from version control.

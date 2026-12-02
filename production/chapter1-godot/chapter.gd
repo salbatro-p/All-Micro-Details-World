@@ -1,6 +1,7 @@
 extends Node3D
 
 const Tide = preload("res://physics/ocean_motion.gd")
+const CoastalFlow = preload("res://physics/coastal_flow.gd")
 const Motion = preload("res://physics/player_motion.gd")
 const Props = preload("res://physics/loose_props.gd")
 const Bindings = preload("res://presentation/input_bindings.gd")
@@ -35,6 +36,7 @@ var scene_world: Node3D
 var player: CharacterBody3D
 var motion := Motion.new()
 var tide := Tide.new()
+var coastal := CoastalFlow.new()
 var under_camera := false
 var loose_props: Node3D
 var avatar: Node3D
@@ -264,6 +266,7 @@ func load_world() -> void:
 	ocean.position = Vector3(where.x,SEA,where.z)
 	ocean.material_override = Art.start_material(false)
 	scene_world.add_child(ocean)
+	coastal.rebuild(state,false)
 	refresh_window()
 	create_chunk(center_chunk)
 	wanted.erase(center_chunk)
@@ -314,6 +317,19 @@ func refresh_window() -> void:
 					wanted.append(p)
 	ocean.position.x = player.position.x
 	ocean.position.z = player.position.z
+	refresh_sea_mask()
+
+func refresh_sea_mask() -> void:
+	var material := ocean.material_override as ShaderMaterial
+	material.set_shader_parameter("use_coastal_mask",not coastal.columns.is_empty())
+	if coastal.columns.is_empty():
+		return
+	var start := center_chunk*CHUNK+Vector2i.ONE*(CHUNK/2-CoastalFlow.MASK_SIDE/2)
+	material.set_shader_parameter("coastal_mask",ImageTexture.create_from_image(coastal.surface_mask(start)))
+	material.set_shader_parameter("mask_origin",Vector2(start))
+
+func water_at(point: Vector3) -> bool:
+	return not inside_shelter and coastal.contains(point)
 
 func terrain_point(x: int, z: int) -> Vector3:
 	return Vector3(x, state.height(x,z,state.occupied), z)
@@ -356,6 +372,8 @@ func install_surface(id: Vector2i, mesh: ArrayMesh) -> void:
 	chunks[id] = surface
 
 func render_edits(x: int, z: int) -> void:
+	coastal.rebuild(state,true)
+	refresh_sea_mask()
 	var dirty: Dictionary = {}
 	volume_window = state.volume_chunks()
 	for dz in range(-3,4):
@@ -370,6 +388,7 @@ func render_edits(x: int, z: int) -> void:
 			create_chunk(id)
 	if x >= -4 and x <= 22 and z >= -4 and z <= 14:
 		refresh_shore()
+	build_gateway()
 	build_markers()
 
 func refresh_shore() -> void:
@@ -700,21 +719,32 @@ func _physics_process(delta: float) -> void:
 	_refresh_ui()
 
 func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,delta: float) -> void:
-	var feet := player.position.y
-	var floor_y := ground(player.position.x,player.position.z) if not inside_shelter else feet
+	var pos := player.position
+	var feet := pos.y
+	var floor_y := ground(pos.x,pos.z) if not inside_shelter else feet
+	var sample := pos+Vector3.UP*maxf(0.0,minf(0.23,SEA-0.008-feet))
+	var edited := not inside_shelter and coastal.edited(pos)
+	var blocked_water := edited and not water_at(sample)
+	if edited:
+		floor_y = coastal.floor_below(pos+Vector3.UP*0.08,floor_y)
 	var before_zone := tide.zone
-	tide.zone = Tide.classify(floor_y,feet,inside_shelter)
+	tide.zone = Tide.classify(floor_y,feet,inside_shelter or blocked_water)
+	coastal.age = minf(10.0,coastal.age+delta)
 	if tide.zone == Tide.Zone.SWIM:
 		if before_zone != Tide.Zone.SWIM:
 			motion.reset()
 		var bank_y := ground(player.position.x+move_aim.x*0.56,player.position.z+move_aim.y*0.56)
 		player.velocity = Tide.swim_velocity(player.velocity,move_aim,feet,float(ascend)-float(dive),bank_y,delta)
+		var drift := coastal.current(pos+Vector3.UP*0.15)
+		player.velocity += drift
 		player.move_and_slide()
+		player.velocity -= drift
 		avatar.animate_swim(delta,Vector2(player.velocity.x,player.velocity.z).length(),dive)
 	else:
 		var traction := Tide.walk_multiplier(feet) if tide.zone == Tide.Zone.WADE else 1.0
 		motion.simulate(player,move_aim,sprinting,ascend,delta,traction)
-	var submerged := tide.zone == Tide.Zone.SWIM and Tide.wet_eye(player.position.y)
+	var eye := player.position+Vector3.UP*Tide.EYE_HEIGHT
+	var submerged := not inside_shelter and Tide.wet_eye(player.position.y) and (water_at(eye) if coastal.edited(eye) else tide.zone == Tide.Zone.SWIM)
 	var respiration := tide.oxygen(state.breath,not submerged,delta)
 	state.breath = respiration.air
 	if respiration.damage > 0:
@@ -725,7 +755,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		var material := ocean.material_override as ShaderMaterial
 		var amount := 0.0 if tide.zone == Tide.Zone.DRY else clampf(player.velocity.length()*0.45+0.18,0.0,1.0)
 		material.set_shader_parameter("disturbance",Vector3(player.position.x,player.position.z,amount))
-		var now_under := camera.global_position.y<SEA-0.02 and ground(camera.global_position.x,camera.global_position.z)<SEA-0.04
+		var now_under := camera.global_position.y<SEA-0.02 and water_at(camera.global_position)
 		if now_under != under_camera:
 			under_camera = now_under
 			world_environment.fog_light_color = Color("#3e8d90") if under_camera else Color("#829ca1")

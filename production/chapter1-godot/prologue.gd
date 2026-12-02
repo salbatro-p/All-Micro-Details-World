@@ -1,5 +1,6 @@
 extends RefCounted
 const Art = preload("res://presentation/art.gd")
+const Solid = preload("res://physics/world_solids.gd")
 const Y := -15.0
 const SPAWN := Vector3(0,Y+0.18,1.3)
 const BOOKS := Vector2(-2.4,-1.7)
@@ -29,6 +30,11 @@ static func build(game: Node3D, root: Node3D) -> void:
 		Art.tube(root,Vector3(x-0.045,Y+2.56,-3.08),Vector3(x+0.045,Y+2.56,-3.08),0.158,"#987451",0.57)
 	for z in [-2.3,0.6,2.3]:
 		Art.tube(root,Vector3(-3.56,Y+2.35,z),Vector3(-3.56,Y+2.35,z+0.82),0.057,"#586d6e",0.45)
+	# Furniture footprints protect the dresser/books and furnishings above narrow trims.
+	var blocking := Solid.body(root,"ShelterFurnishings")
+	Solid.box(blocking,Vector3(-2.40,Y+1.08,-2.58),Vector3(2.12,2.16,0.66))
+	Solid.box(blocking,Vector3(-2.67,Y+0.37,1.66),Vector3(1.27,0.74,2.21))
+	Solid.box(blocking,Vector3(2.33,Y+0.34,1.82),Vector3(1.69,0.68,0.62))
 	# Cabinet, books and low-grade provisions.
 	Art.box(root,Vector3(-2.40,Y+1.09,-2.74),Vector3(2.14,2.17,0.19),"#463b32")
 	for s in [-1.0,1.0]:

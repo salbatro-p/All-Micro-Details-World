@@ -93,12 +93,14 @@ func apply_tide(game: Node3D) -> void:
 		var object: RigidBody3D = items[id]
 		if object.position.y>Tide.SURFACE+0.28:
 			continue
-		if game.ground(object.position.x,object.position.z)>Tide.SURFACE-0.04:
+		var sample := object.position-Vector3.UP*0.21
+		sample.y = minf(sample.y,Tide.SURFACE-0.01)
+		if not game.water_at(sample):
 			continue
 		var depth := clampf((Tide.SURFACE-(object.position.y-0.26))/0.52,0.0,1.0)
 		if depth > 0.0:
 			var force := Vector3.UP*Tide.lift_force(object.mass,depth,id=="trail_crate")
-			object.apply_central_force(force-object.linear_velocity*(object.mass*1.20*depth))
+			object.apply_central_force(force-(object.linear_velocity-game.coastal.current(sample))*(object.mass*1.20*depth))
 
 func recover_outside() -> void:
 	for key in items:

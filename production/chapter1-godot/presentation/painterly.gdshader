@@ -34,7 +34,17 @@ void fragment(){
 	float grain=n(p*2.3);
 	float tone=mix(broad,marks,0.42)*0.79+grain*0.21;
 	float stroke=smoothstep(0.25,0.72,tone);
-	vec3 base=vertex_palette?COLOR.rgb:tint.rgb;
+	vec3 base=tint.rgb;
+	// Derive terrain colors continuously in world space so a remeshed chunk does not introduce a square palette edge.
+	if (vertex_palette) {
+		float high=clamp((position_ws.y-1.0)/7.0,0.0,1.0);
+		vec3 vegetation=mix(vec3(0.108,0.223,0.185),vec3(0.355,0.418,0.272),high);
+		vec3 sand=vec3(0.52,0.435,0.28);
+		float coast=smoothstep(0.12,1.09,position_ws.y+(broad-0.5)*0.24);
+		base=mix(sand,vegetation,coast);
+		float crag=smoothstep(0.63,0.96,1.0-normal_ws.y);
+		base=mix(base,vec3(0.24,0.215,0.179),crag*0.69);
+	}
 	if(first_shore && position_ws.x > -4.0 && position_ws.x < 21.0 && position_ws.z > -3.0 && position_ws.z < 13.0 && normal_ws.y > .45){
 		vec2 r=position_ws.xz;
 		float route=min(min(trace(r,vec2(-1,0),vec2(2,2)),trace(r,vec2(2,2),vec2(6,2.6))),

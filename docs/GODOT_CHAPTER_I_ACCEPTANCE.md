@@ -30,7 +30,7 @@ Selected Godot 4, GDScript and the Compatibility renderer: installed and executa
 | WC-T04 | Partial | Reversible signed solid-sample units, duplicate mining blocked; physical volumes, grades and structural analysis pending. |
 | WC-T05 | Partial | Sparse 3D edit records persisted and corruption fallback tested in Linux/Windows; full OS/power-loss edit/reload workflow pending. |
 | WC-T06 | Partial | 25-resident-chunk cap and checked eviction; untouched-chunk disk measurement and memory profiling pending. |
-| WC-T07 | Partial | Narrow protected brush areas; foundation, slope and water solvers pending. |
+| WC-T07 | Partial | Narrow protected brush areas; v08 tests a dry cut, seawater inlet, replug, save/rebuild and shared rendered/physical occupancy. Free-source fluids, foundations and structural slope analysis pending. |
 | WC-T08 | Partial | Two native scene transitions and retained state; complete civilization and permanent destination not implemented. |
 | WC-T09 | Partial | Shared clock and one native detailed scene; compact crop and kiln models, not full PMWS. |
 | WC-T10 | Partial | State restoration has no wall-time path; OS-clock and shutdown/restart matrix pending. |
@@ -69,3 +69,5 @@ Selected Godot 4, GDScript and the Compatibility renderer: installed and executa
 Code/documents only. Private Drive folders were accessible by connector; Drive bytes, rights, permissions and asset registry were not changed. No large binary or public release. This native project uses a new save namespace. To roll back, return to the unchanged main branch or revert the native branch commit; do not delete private Drive references or any saves.
 
 Next: instrument real traversal/edit timings, complete the native ASAG catalog and engineering, ecology and civilization progression, produce final original art and qualify PC/Android.
+
+Coast & Contact v08: [native evidence and scope](COAST_CONTACT_V08.md). No production gate promoted to certified.

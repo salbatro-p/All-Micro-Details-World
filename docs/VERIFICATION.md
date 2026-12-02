@@ -59,3 +59,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ## Solid World v07
 194 Windows checks across chapter, motor, actual world object collision and ocean; F8/F9 inputs and real GPU captures verified. [Audit, evidence and limits](SOLID_WORLD_V07.md).
+
+### Coast & Contact v08
+222 native Windows checks; GPU captures compare the same dry and sea-connected cut. Windows PCK export and boot passed. See [evidence and known limits](COAST_CONTACT_V08.md). Drive unchanged; no full Chapter I or production-gate certification.
