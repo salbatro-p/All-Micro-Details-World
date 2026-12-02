@@ -17,12 +17,14 @@ float mark(vec3 p) {
 void fragment() {
 	if(camera_clearance) {
 		float distance_to_camera = distance(world,CAMERA_POSITION_WORLD);
-		float coverage = smoothstep(0.65,1.65,distance_to_camera);
+		float coverage = smoothstep(.59,1.10,distance_to_camera);
 		float dither = fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(0.06711056,0.00583715))));
 		if(coverage<dither) { discard; }
 	}
 	vec3 p=floor(world*vec3(35.0,58.0,35.0));
-	float strokes=0.89+mark(p)*0.15;
+	float strokes=0.89+mark(p)*0.09;
+	float wash=0.92+0.15*sin(world.x*4.2+world.y*5.7+world.z*1.9)*sin(world.z*2.7-world.y*1.5);
+	strokes *= wash;
 	float lit=clamp(blade*0.67,0.0,1.0);
 	ALBEDO=COLOR.rgb*strokes*mix(vec3(0.63,0.84,0.82),vec3(1.21,1.13,0.80),lit);
 	EMISSION=COLOR.rgb*(0.014+0.035*lit);

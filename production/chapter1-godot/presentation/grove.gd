@@ -24,20 +24,26 @@ static func leaves(cedar: bool) -> ArrayMesh:
 		var t := float(tier)
 		var spread := (0.77-t*0.137) if cedar else (0.63 if tier==1 else 0.41)
 		var level := (0.31+t*0.35) if cedar else (-0.23+t*0.25)
-		var tip := Vector3(0,level+(0.88 if cedar else 0.51),0)
+		var tip := Vector3(.06*sin(t*2.1),level+(0.74 if cedar else 0.45),.08*cos(t*2.0))
 		var bottom := Vector3(0,level-0.25,0)
 		for i in range(20):
 			var p := edge_point(i,tier,spread,level)
 			var q := edge_point(i+1,tier,spread,level)
 			var c := Color.WHITE.darkened(0.09*(0.5+0.5*sin(float(i)*2.1+t)))
-			face(st,tip,p,q,c)
-			face(st,bottom,q,p,c.darkened(0.22))
+			# Break the umbrella silhouette into convex, asymmetric shelves.
+			var bias := 0.53+0.10*sin(float(i)*1.66+t*1.35)
+			var shoulder_a := tip.lerp(p,bias)+Vector3.UP*(.09+.06*sin(float(i)*.83+t))
+			var shoulder_b := tip.lerp(q,0.53+0.10*sin(float((i+1)%20)*1.66+t*1.35))+Vector3.UP*(.09+.06*sin(float((i+1)%20)*.83+t))
+			face(st,tip,shoulder_a,shoulder_b,c.lightened(.05))
+			face(st,shoulder_a,p,q,c.darkened(.05))
+			face(st,shoulder_a,q,shoulder_b,c)
+			face(st,bottom,q,p,c.darkened(.19))
 	st.generate_normals()
 	return st.commit()
 
 static func edge_point(i: int,tier: int,radius: float,y: float) -> Vector3:
 	var a := float(i%20)*TAU/20.0+float(tier)*0.27
-	var r := radius*(1.0 if i%2==0 else 0.64)*(1.0+0.12*sin(a*3.0+float(tier)))
+	var r := radius*(0.93+0.14*sin(a*5.0+tier*1.84)+0.17*cos(a*3.0+tier*.72))
 	return Vector3(cos(a)*r+sin(tier*2.2)*0.045,y+0.075*cos(a*4.0)+0.09*sin(a*7.0+tier),sin(a)*r)
 
 static func grasses() -> ArrayMesh:
@@ -107,15 +113,28 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int) -> vo
 			stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
 		var evergreen := sin(x*0.21+z*0.18+float(index))>0.05
 		var variance := 0.5+0.5*sin(x*2.8+z*0.5)
+		# Preserve every trunk and its collider; clear just the sightline under the crown.
+		var lift := 0.0
+		if game.state.occupied=="overworld" and p.x>10.5 and p.x<24.5 and p.y>0.7 and p.y<15.2:
+			var path_distance := absf(p.y-(p.x*0.53+.1))
+			lift=1.55*(1.0-smoothstep(2.4,6.2,path_distance))
+			var foreground := (1.0-smoothstep(2.85,5.3,absf(p.x-18.0)))*smoothstep(0.7,2.1,p.y)*(1.0-smoothstep(8.2,11.0,p.y))
+			lift=maxf(lift,2.72*foreground)
+			if not stalks.is_empty() and not removed:
+				var tr: Transform3D = stalks[-1]
+				var extension := (tr.basis.y.normalized()*lift)/1.85
+				tr.basis.y+=extension
+				tr.origin+=extension*.925
+				stalks[-1]=tr
 		if evergreen and not removed:
-			needles.append(Transform3D(Basis(Vector3.UP,index*0.43).scaled_local(Vector3(height*1.37,height*1.13,height*1.29)),base+Vector3(0,height*1.18,0)))
+			needles.append(Transform3D(Basis(Vector3.UP,index*0.43).scaled_local(Vector3(height*1.37,height*1.13,height*1.29)),base+Vector3(0,height*1.18+lift,0)))
 			needle_colors.append(Color("#245344").lerp(Color("#657d47"),variance*0.72))
 		for lobe in range(3):
 			var heading := lobe*TAU/3.0+index*0.35
 			var depth := random.randf_range(0.77,1.20)*height
 			if evergreen or removed:
 				continue
-			var where := base+Vector3(cos(heading)*height*0.52,height*(1.50+lobe*0.20),sin(heading)*height*0.49)
+			var where := base+Vector3(cos(heading)*height*0.52,height*(1.50+lobe*0.20)+lift,sin(heading)*height*0.49)
 			var wings := Vector3(depth*1.28,depth*0.92,depth*1.16)
 			crowns.append(Transform3D(Basis(Vector3.UP,heading).scaled_local(wings),where))
 			crown_colors.append(Color("#355f49").lerp(Color("#70824a"),variance))

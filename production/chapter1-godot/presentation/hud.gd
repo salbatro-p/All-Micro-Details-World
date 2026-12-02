@@ -18,6 +18,7 @@ var inventory: Label
 var status_labels: Array[Label] = []
 var meters: Array[ProgressBar] = []
 var compass: Label
+var bearing: Label
 var controls: Label
 var screen_status: HBoxContainer
 var controls_group: PanelContainer
@@ -101,8 +102,14 @@ func _ready() -> void:
 	build_line.hide()
 	var nav := panel(self,Vector4(-124,29,124,63),Vector4(0.5,0,0.5,0))
 	nav.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.74),Color("#4e5b57"),7))
-	compass = label(nav,"W    ·    N    ·    E",14,GOLD)
+	var navigation := VBoxContainer.new()
+	navigation.add_theme_constant_override("separation",2)
+	nav.add_child(navigation)
+	compass = label(navigation,"W    ·    N    ·    E",14,GOLD)
 	compass.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bearing = label(navigation,"",13,Look.WARM)
+	bearing.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bearing.hide()
 	var bottom := panel(self,Vector4(34,-104,408,-32),Vector4(0,1,0,1))
 	screen_status = HBoxContainer.new()
 	screen_status.add_theme_constant_override("separation",20)
@@ -161,6 +168,11 @@ func _ready() -> void:
 	resized.connect(reflow)
 	reflow()
 
+func set_bearing(reading: String) -> void:
+	if bearing.text!=reading:
+		bearing.text=reading
+		bearing.visible=not reading.is_empty()
+
 func set_survey_line(value: String) -> void:
 	survey_line.text = value
 	survey_line.visible = not value.is_empty()
@@ -199,9 +211,9 @@ func reflow() -> void:
 	breath_panel.offset_top = -180.0 if tight else -109.0
 	controls_group.visible = not tight
 	if tight:
-		compass.get_parent().hide()
+		compass.get_parent().get_parent().hide()
 	else:
-		compass.get_parent().show()
+		compass.get_parent().get_parent().show()
 
 func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false) -> void:
 	if reading:
@@ -228,7 +240,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	notice.visible = not interior and not event_text.is_empty()
 	screen_status.get_parent().visible = not interior
 	kit_panel.visible = not interior and size.x >= 690.0
-	compass.get_parent().visible = not interior and size.x >= 900.0
+	compass.get_parent().get_parent().visible = not interior and size.x >= 900.0
 	finish_card.visible = not interior
 	if interior:
 		controls.text = "LS  Move      X  Inspect      Y  Notebook" if pad else "WASD  Move      E  Inspect      J  Notebook"

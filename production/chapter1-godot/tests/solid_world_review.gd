@@ -106,7 +106,7 @@ func run() -> void:
 	var controls := ReviewControls.new()
 	controls.game = game
 	root.add_child(controls)
-	root.title = "WILDHAVEN - Field Builder v13 Playtest (no saves)"
+	root.title = "WILDHAVEN - First Light v14 Playtest (no saves)"
 	if "--qa-tour-test" in OS.get_cmdline_user_args():
 		await process_frame
 		emit_key(KEY_F8,true)
@@ -145,6 +145,6 @@ func run() -> void:
 		await process_frame
 		emit_key(KEY_F4,false)
 		var construction: bool = is_instance_valid(game.builder) and game.builder.active and game.state.count("wood")>=18
-		print("WILDHAVEN v13 live keys: F4=",construction," F2=",works," F6=",fauna," F7=",survey," F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
+		print("WILDHAVEN v14 live keys: F4=",construction," F2=",works," F6=",fauna," F7=",survey," F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
 		quit(0 if construction and works and fauna and survey and gate and sea and dry and wet and sealed else 1)
 

@@ -1,0 +1,41 @@
+extends RefCounted
+## A field compass points to known fixed work sites, never a route through terrain.
+const Survey = preload("res://expedition/wind_survey.gd")
+const Works = preload("res://settlement/works_ledger.gd")
+
+static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vector2) -> Dictionary:
+	if state.occupied != "overworld":
+		return {"title":"Return arch","at":arch}
+	var survey: Dictionary = state.world().get("field_survey",{})
+	if survey.get("started",false) and not survey.get("returned",false) and here.distance_to(Survey.STATION)<27.0:
+		if survey.read:
+			return {"title":"Survey: field station","at":Survey.STATION}
+		if not str(survey.route).is_empty():
+			return {"title":"Survey: glass gauge","at":Survey.GAUGE}
+		# Before a route is chosen, keep the normal objective and leave both options open.
+	var built: Dictionary = state.world().buildings
+	if built.has("beacon"):
+		var site: Dictionary = state.world().get("island_works",{})
+		if site.get("filed",false):
+			return {}
+		if int(site.get("flow",0))>=8 and int(site.get("harvests",0))>=1:
+			return {"title":"Stone arch","at":arch}
+		return {"title":"Foundation Works","at":Works.STATION}
+	if built.has("bench") and not state.knowledge.get("quartz_observed",false):
+		return {"title":"Quartz outcrop","at":quartz}
+	return {}
+
+static func reading(here: Vector2, facing: float, waypoint: Dictionary) -> String:
+	if waypoint.is_empty():
+		return ""
+	var delta: Vector2 = waypoint.at-here
+	var d := delta.length()
+	var relative := wrapf(atan2(-delta.x,-delta.y)-facing,-PI,PI)
+	var side := "AHEAD"
+	if absf(relative)>deg_to_rad(150):
+		side="BEHIND"
+	elif absf(relative)>deg_to_rad(16):
+		side="LEFT" if relative>0.0 else "RIGHT"
+	if d<2.0:
+		return "%s  /  NEARBY" % waypoint.title
+	return "%s  /  %dm  %s" % [waypoint.title,ceili(d),side]

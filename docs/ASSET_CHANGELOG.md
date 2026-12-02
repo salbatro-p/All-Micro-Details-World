@@ -75,3 +75,6 @@ Original procedural source, QA and three small actual Windows viewport captures 
 
 ### Field Builder v13
 Source-native models/animation, QA code and three small Windows viewport captures in private GitHub. Drive unchanged; asset registry unchanged.
+
+## 2026-12-02 — Godot First Light v14
+Original procedural masonry, sky and grove changes in source. Matched small JPEG render evidence in private GitHub. Drive, permissions, external IDs/versions, reference art and registry unchanged. [Evidence and rollback](FIRST_LIGHT_V14_REVIEW.md).

@@ -59,6 +59,6 @@ func run() -> void:
 	game.hud.size = Vector2(650.0,450.0)
 	game.hud.reflow()
 	game._refresh_ui()
-	check(not game.hud.kit_panel.visible and not game.hud.controls_group.visible and not game.hud.compass.get_parent().visible,"compact HUD prioritizes mission and survival instead of panel overlap")
+	check(not game.hud.kit_panel.visible and not game.hud.controls_group.visible and not game.hud.compass.is_visible_in_tree(),"compact HUD prioritizes mission and survival instead of panel overlap")
 	print("WILDHAVEN PRESENTATION: %d checks, %d failures %s" % [total,errors,groups])
 	quit(1 if errors else 0)

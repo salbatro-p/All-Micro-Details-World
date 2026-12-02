@@ -2,6 +2,7 @@ extends Node3D
 ## Physical frame is always solid. Only the visibly sealed center can open.
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
+const Shore = preload("res://presentation/first_shore.gd")
 var center: CollisionShape3D
 var seal: Node3D
 var frame: StaticBody3D
@@ -17,7 +18,10 @@ func build(at: Vector3,detailed: bool,available: bool) -> void:
 		Solid.box(frame,Vector3(side*0.94,1.02,0),Vector3(pillar_width,2.06,pillar_depth))
 		if detailed:
 			Solid.box(frame,Vector3(side*1.02,0.13,0),Vector3(1.13,0.27,1.16))
-	Solid.box(frame,Vector3(0,2.48,0),Vector3(2.20,0.43,0.65))
+	if detailed:
+		Shore.install_cap_collisions(frame)
+	else:
+		Solid.box(frame,Vector3(0,2.48,0),Vector3(2.20,0.43,0.65))
 	seal = Node3D.new()
 	seal.name = "VisibleSeal"
 	add_child(seal)

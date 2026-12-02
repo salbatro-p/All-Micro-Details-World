@@ -19,6 +19,7 @@ const State = preload("res://state.gd")
 const Checkpoint = preload("res://checkpoint.gd")
 const Prologue = preload("res://prologue.gd")
 const Notebook = preload("res://asag_ui.gd")
+const Bearing = preload("res://expedition/field_bearing.gd")
 const Survey = preload("res://expedition/wind_survey.gd")
 const Animal = preload("res://wildlife/woodland_animal.gd")
 const TrackLog = preload("res://wildlife/track_ledger.gd")
@@ -118,25 +119,24 @@ func create_lighting() -> void:
 	var values := Environment.new()
 	world_environment = values
 	var sky := Sky.new()
-	var sky_material := ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color("#234455")
-	sky_material.sky_horizon_color = Color("#95b1ac")
-	sky_material.ground_horizon_color = Color("#394b56")
+	var sky_material := ShaderMaterial.new()
+	sky_material.shader = preload("res://presentation/first_light_sky.gdshader")
 	sky.sky_material = sky_material
 	values.background_mode = Environment.BG_SKY
 	values.sky = sky
 	values.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	values.ambient_light_color = Color("#acb9ca")
-	values.ambient_light_energy = 0.57
+	values.ambient_light_color = Color("#aebfd3")
+	values.ambient_light_energy = 0.66
 	values.fog_enabled = true
-	values.fog_light_color = Color("#829ca1")
-	values.fog_density = 0.007
+	values.fog_light_color = Color("#9caeae")
+	values.fog_density = 0.0058
+	values.fog_sky_affect = 0.12
 	env.environment = values
 	add_child(env)
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-27, -48, 0)
-	sun.light_color = Color("#ffd19d")
-	sun.light_energy = 1.65
+	sun.light_color = Color("#ffcf9e")
+	sun.light_energy = 1.42
 	sun.shadow_enabled = true
 	add_child(sun)
 
@@ -258,9 +258,9 @@ func load_world() -> void:
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
-	world_environment.ambient_light_energy = 0.59
-	world_environment.fog_light_color = Color("#829ca1")
-	world_environment.fog_density = 0.007
+	world_environment.ambient_light_energy = 0.66
+	world_environment.fog_light_color = Color("#9caeae")
+	world_environment.fog_density = 0.0058
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
 		scene_world.queue_free()
@@ -787,6 +787,12 @@ func _refresh_ui() -> void:
 		local_action = "Place "+part if builder.hint()=="" else ""
 		var keys := "X Place · LB Turn · D-pad tools · B Exit" if using_pad else "E Place · R Turn · Q Height · 1–3 Type · X Reclaim"
 		build_hint="BUILD | %s · %.1fm lift\n%s" % [part,builder.offset*0.5,keys if builder.hint()=="" else builder.hint()]
+	var bearing_text := ""
+	if not inside_shelter and build_hint.is_empty():
+		var here := Vector2(player.position.x,player.position.z)
+		var outcrop := Vector2(STARTER[5][0],STARTER[5][1])
+		bearing_text = Bearing.reading(here,yaw.rotation.y,Bearing.target(state,here,GATE,outcrop))
+	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
 	hud.set_survey_line(field_survey.objective(player.position) if build_hint.is_empty() and is_instance_valid(field_survey) else "")
@@ -973,8 +979,9 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		var now_under := camera.global_position.y<SEA-0.02 and water_at(camera.global_position)
 		if now_under != under_camera:
 			under_camera = now_under
-			world_environment.fog_light_color = Color("#3e8d90") if under_camera else Color("#829ca1")
-			world_environment.fog_density = 0.15 if under_camera else 0.007
+			world_environment.fog_light_color = Color("#3e8d90") if under_camera else Color("#9caeae")
+			world_environment.fog_sky_affect = 1.0 if under_camera else 0.12
+			world_environment.fog_density = 0.15 if under_camera else 0.0058
 
 func store_position() -> void:
 	if not inside_shelter:

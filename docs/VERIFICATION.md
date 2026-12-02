@@ -77,3 +77,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ### Field Builder v13
 405 Windows native checks, actual GPU captures/footwork sample, and independently booted pack. [Comprehensive scoped review](FIELD_BUILDER_V13_REVIEW.md). No Chapter I release gate was promoted.
+
+## Godot Chapter I — First Light v14
+Windows Godot 4.7.2: 431 native checks, 0 failures; QA key tour plus three live GPU screenshots; export and independent PCK boot. Authored coastline, state-driven field bearings and matching collision at the stone arch. See [v14 review](FIRST_LIGHT_V14_REVIEW.md) for the independent findings, before/after, frame timings, and scope. GO playtest / NO-GO release. The 39 Chapter I gates do not change.

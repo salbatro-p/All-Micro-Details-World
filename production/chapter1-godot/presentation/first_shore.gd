@@ -1,43 +1,137 @@
 extends RefCounted
-## An authored line of sight from shelter to the trial arch. Gameplay IDs are unchanged.
+## Authored wind-worn coast. No gameplay IDs, paths, prop collision or gateway clearances move.
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
 const GUIDE := [Vector2(-1,0),Vector2(2,2),Vector2(6,2.6),Vector2(9,5.7),Vector2(13,7.4),Vector2(18,10)]
 const ARC_POS := Vector2(18,10)
-static var hill_colors := ["#4e6968","#4b6064","#61716a","#5c6f66","#566f68"]
+static var ashlar_mesh: ArrayMesh
+const CAP_STONES := [
+	[Vector3(-.84,2.20,0),Vector3(.72,.37,.72),"#817d76",Vector3(0,-.02,-.26)],
+	[Vector3(.84,2.20,0),Vector3(.72,.37,.72),"#817d76",Vector3(0,.02,.26)],
+	[Vector3(-.50,2.48,0),Vector3(.72,.42,.76),"#929081",Vector3(0,0,-.41)],
+	[Vector3(.50,2.48,0),Vector3(.72,.42,.76),"#929081",Vector3(0,0,.41)],
+	[Vector3(0,2.58,0),Vector3(.49,.57,.84),"#ad9d83",Vector3.ZERO],
+]
+static var cap_shapes: Array[ConvexPolygonShape3D] = []
+
+static func ring(radius: Vector3, y: float) -> Array[Vector3]:
+	var x := radius.x
+	var z := radius.z
+	var clip := 0.18
+	return [Vector3(-x+clip,y,-z),Vector3(x-clip,y,-z),Vector3(x,y,-z+clip),Vector3(x,y,z-clip),
+		Vector3(x-clip,y,z),Vector3(-x+clip,y,z),Vector3(-x,y,z-clip),Vector3(-x,y,-z+clip)]
+
+static func tri(st: SurfaceTool,a: Vector3,b: Vector3,c: Vector3,outward: Vector3) -> void:
+	# Godot clockwise front faces. Compare the geometric normal to the desired exposed face.
+	if (c-a).cross(b-a).dot(outward)<0.0:
+		st.add_vertex(a)
+		st.add_vertex(c)
+		st.add_vertex(b)
+	else:
+		st.add_vertex(a)
+		st.add_vertex(b)
+		st.add_vertex(c)
+
+static func stone_mesh() -> ArrayMesh:
+	if ashlar_mesh != null:
+		return ashlar_mesh
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var rings := [ring(Vector3(.39,0,.39),-.5),ring(Vector3(.5,0,.5),-.39),
+		ring(Vector3(.5,0,.5),.39),ring(Vector3(.39,0,.39),.5)]
+	for layer in range(3):
+		for j in range(8):
+			var k := (j+1)%8
+			var a: Vector3 = rings[layer][j]
+			var b: Vector3 = rings[layer][k]
+			var c: Vector3 = rings[layer+1][k]
+			var d: Vector3 = rings[layer+1][j]
+			var adjust := (a+b+c+d)*.25
+			adjust.y = -.30 if layer==0 else (.30 if layer==2 else 0.0)
+			tri(st,a,b,c,adjust)
+			tri(st,a,c,d,adjust)
+	for j in range(1,7):
+		tri(st,rings[0][0],rings[0][j],rings[0][j+1],Vector3.DOWN)
+		tri(st,rings[3][0],rings[3][j],rings[3][j+1],Vector3.UP)
+	st.generate_normals()
+	ashlar_mesh = st.commit()
+	return ashlar_mesh
+
+static func rock(stage: Node3D, p: Vector3,size: Vector3,tint: String,rot := Vector3.ZERO) -> void:
+	var shape := Art.attach(stage,stone_mesh(),p,size,Art.surface(Color(tint),3.7,.23))
+	shape.rotation = rot
+
+static func install_cap_collisions(body: StaticBody3D) -> void:
+	if cap_shapes.is_empty():
+		var verts: PackedVector3Array = stone_mesh().surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		for piece in CAP_STONES:
+			var points := PackedVector3Array()
+			var basis := Basis.from_euler(piece[3]).scaled_local(piece[1])
+			for v in verts:
+				points.append(basis*v)
+			var hull := ConvexPolygonShape3D.new()
+			hull.points=points
+			cap_shapes.append(hull)
+	for i in range(CAP_STONES.size()):
+		var shape := CollisionShape3D.new()
+		shape.position=CAP_STONES[i][0]
+		shape.shape=cap_shapes[i]
+		body.add_child(shape)
+
+static func arch(stage: Node3D,origin: Vector3) -> void:
+	for s in [-1.0,1.0]:
+		rock(stage,origin+Vector3(s*1.02,.14,0),Vector3(1.14,.28,1.15),"#4d5962")
+		for step in range(5):
+			var shift := (sin(float(step)*2.3+s)*.030)
+			var tone: String = ["#686c72","#687678","#76817a","#6a737b","#7c7c74"][step]
+			rock(stage,origin+Vector3(s*.945+shift,.29+.365*step+.178,0),Vector3(.76-.012*step,.366,.72),tone,Vector3(0,shift,shift*.31))
+
+		for face in [-1.0,1.0]:
+			# Patinated bronze strips are recessed into the visible stone faces.
+			Art.box(stage,origin+Vector3(s*.963,1.24,face*.365),Vector3(.076,1.43,.024),"#6a5946",.67)
+			for pin in [0.76,1.39,1.93]:
+				Art.box(stage,origin+Vector3(s*.963,pin,face*.381),Vector3(.105,.056,.012),"#ba9861",.49)
+	for piece in CAP_STONES:
+		rock(stage,origin+piece[0],piece[1],piece[2],piece[3])
+	for face in [-1.0,1.0]:
+		Art.box(stage,origin+Vector3(0,2.53,face*.43),Vector3(.21,.21,.032),"#c19a61",.55).rotation.z=PI*.25
+		Art.box(stage,origin+Vector3(0,2.53,face*.45),Vector3(.096,.096,.021),"#446465",.52).rotation.z=PI*.25
+	# Threshold is flush with the path. Decorative only, no phantom step into the seal.
+	rock(stage,origin+Vector3(0,-.075,0.30),Vector3(1.37,.15,1.74),"#726e64")
 
 static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 	var stage := Node3D.new()
 	stage.name = "FirstShore_Art"
 	scene.add_child(stage)
-	for i in range(5):
+	for i in range(GUIDE.size()-1):
 		var a: Vector2 = GUIDE[i]
 		var b: Vector2 = GUIDE[i+1]
-		var across := (b-a).normalized().orthogonal()
+		var side := (b-a).normalized().orthogonal()
 		for j in range(3):
-			var offset := (0.20 + j*0.29)
-			var point := a.lerp(b,offset) + across*(1.34 if (i+j)%2==0 else -1.34)
-			var depth: float = game.ground(point.x,point.y)
-			var rock := Art.sphere(stage,Vector3(point.x,depth+0.06,point.y),Vector3(0.56+j*0.04,0.30,0.41),hill_colors[(i+j)%5],true)
-			rock.rotation = Vector3(0.03*j,0.56*j+i,0.04*i)
+			var f := .24+j*.241+sin(i*1.4+j*2.1)*.067
+			var p := a.lerp(b,f)+side*((1.27+.28*sin(j+i*2.0))*(1.0 if (i+j)%2==0 else -1.0))
+			var y: float = game.ground(p.x,p.y)
+			rock(stage,Vector3(p.x,y+.038,p.y),Vector3(.30+j*.12,.19,.30),["#6c7474","#83816e","#595f68"][(i+j)%3],Vector3(.08*j,i+j*.42,.06*i))
+	# Bronze waymarks at the turns: chevrons indicate the next leg, not colour alone.
+	for index in [1,3,4]:
+		var at: Vector2 = GUIDE[index]
+		var leg: Vector2 = (GUIDE[index+1]-at).normalized()
+		var p := at+leg.orthogonal()*1.37
+		var y: float = game.ground(p.x,p.y)
+		var sign_root := Node3D.new()
+		sign_root.position=Vector3(p.x,y,p.y)
+		sign_root.rotation.y=atan2(-leg.x,-leg.y)
+		stage.add_child(sign_root)
+		rock(sign_root,Vector3(0,.10,0),Vector3(.42,.25,.38),"#5f6867")
+		Art.box(sign_root,Vector3(0,.23,0),Vector3(.26,.031,.26),"#506c67",.44)
+		for s in [-1.0,1.0]:
+			Art.box(sign_root,Vector3(s*.042,.251,-.031),Vector3(.023,.012,.122),"#d2ae70",.38).rotation.y=s*.63
 	var ridge_rocks := Solid.body(stage,"RidgeBoulders")
-	for pos in [Vector2(4.5,7.2),Vector2(11,2.8),Vector2(13,9.9),Vector2(16.0,10.7),Vector2(19.0,8.0)]:
-		var y: float = game.ground(pos.x,pos.y)
-		var rim := Art.sphere(stage,Vector3(pos.x,y+0.7,pos.y),Vector3(1.46,1.38,1.25),"#536661",true)
-		rim.rotation = Vector3(0.17,pos.x,0.36)
-		Solid.box(ridge_rocks,Vector3(pos.x,y+0.51,pos.y),Vector3(0.81,1.02,0.78))
-		Art.sphere(stage,Vector3(pos.x-0.39,y+0.20,pos.y+0.2),Vector3(.89,.53,.94),"#6f8171",true)
-	var root_y: float = game.ground(ARC_POS.x,ARC_POS.y)
-	var origin := Vector3(ARC_POS.x,root_y,ARC_POS.y)
-	for s in [-1.0,1.0]:
-		Art.box(stage,origin+Vector3(s*1.01,0.14,0.0),Vector3(1.23,0.28,1.23),"#50666a")
-		for step in range(5):
-			var mark := Art.box(stage,origin+Vector3(s*(0.97-step*.027),0.46+0.36*step,0),Vector3(0.78-step*0.05,0.35,0.76),"#556b6d")
-			mark.rotation.y = 0.035*(step%3-1)
-		Art.box(stage,origin+Vector3(s*0.78,2.20,0),Vector3(0.60,0.31,0.70),"#6b7b78").rotation.z = s*0.31
-		Art.box(stage,origin+Vector3(s*0.48,2.43,0),Vector3(0.62,0.26,0.71),"#7b8778").rotation.z = s*0.52
-		Art.box(stage,origin+Vector3(s*1.07,1.30,0.39),Vector3(0.038,1.1,0.023),"#a08c65")
-	Art.box(stage,origin+Vector3(0,2.62,0),Vector3(0.63,0.36,0.81),"#86938a")
-	Art.box(stage,origin+Vector3(0,0.12,0.20),Vector3(1.45,0.24,1.67),"#596b6c")
-	Art.box(stage,origin+Vector3(0,0.045,1.26),Vector3(1.72,0.09,0.67),"#596b6c")
+	for p in [Vector2(4.5,7.2),Vector2(11,2.8),Vector2(13,9.9),Vector2(16.0,10.7),Vector2(19.0,8.0)]:
+		var y: float = game.ground(p.x,p.y)
+		rock(stage,Vector3(p.x,y+.49,p.y),Vector3(1.28,1.16,1.19),"#596970",Vector3(.12,p.x,.19))
+		rock(stage,Vector3(p.x-.34,y+.16,p.y+.27),Vector3(.75,.44,.66),"#718170",Vector3(-.18,p.x*.31,.06))
+		Solid.box(ridge_rocks,Vector3(p.x,y+.51,p.y),Vector3(.81,1.02,.78))
+	arch(stage,Vector3(ARC_POS.x,game.ground(ARC_POS.x,ARC_POS.y),ARC_POS.y))
 	return stage
