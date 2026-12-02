@@ -59,3 +59,6 @@ The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitiv
 
 ### Chapter I spike 0.3
 [Client and controls](chapter1/README.md) · [Acceptance audit](docs/CHAPTER_I_ACCEPTANCE.md). Modular irrigation, glass quality, live underground edits and renewable resource lifecycle implemented experimentally. Not full Chapter I.
+
+## Native Chapter I project (Godot 4)
+[Run the separate Godot project](production/chapter1-godot/README.md) · [Native verification and all 39 gates](docs/GODOT_CHAPTER_I_ACCEPTANCE.md). First integrated segment, not full chapter, release or replacement for the browser archives.

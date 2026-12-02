@@ -38,3 +38,6 @@ Follow-up: six seed scripted routes failed initially (iron bottleneck), correcte
 
 ## Spike 0.3
 1458 isolated JS assertions across 8 suites, additional wildlife fixture and mocked UI interactions passed. Mesh source mismatch and target marker fixed; foundation guard added. 35 partial, 4 pending, 0 certified production gates. No actual browser, PC/Android build or visual/performance QA.
+
+## Native Godot project — 2026-12-02
+Headless Godot 4.7.2 editor import and main scene run; 52 native test checks with zero failures. See [39-gate disposition and limitations](GODOT_CHAPTER_I_ACCEPTANCE.md). No production gate certified. Legacy unchanged; Drive unchanged.
