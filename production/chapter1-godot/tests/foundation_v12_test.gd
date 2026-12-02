@@ -1,0 +1,158 @@
+extends SceneTree
+const Rules = preload("res://settlement/works_ledger.gd")
+const State = preload("res://state.gd")
+const Asag = preload("res://asag.gd")
+const Survey = preload("res://expedition/survey_ledger.gd")
+const Checkpoint = preload("res://checkpoint.gd")
+var game: Node3D
+var pass_count := 0
+var failed := 0
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(ok: bool,what: String) -> void:
+	pass_count+=1
+	if not ok:
+		failed+=1
+		printerr("FAIL: ",what)
+
+func place(x: float,z: float) -> void:
+	game.player.position=Vector3(x,game.ground(x,z)+0.08,z)
+	game.player.velocity=Vector3.ZERO
+	game.player.force_update_transform()
+	game.refresh_window()
+
+func settle(n: int) -> void:
+	for i in range(n):
+		await physics_frame
+
+func move_to(x:float,z:float) -> bool:
+	for i in range(280):
+		await physics_frame
+		var delta := Vector2(x-game.player.position.x,z-game.player.position.z)
+		if game.works_view.near(game.player.position):
+			return true
+		game.step_traversal(delta.normalized(),false,false,false,1.0/60.0)
+	return false
+
+func ui_button(id: String) -> bool:
+	var b: Button=game.shell.actions.get(id)
+	if b==null or b.disabled:
+		return false
+	b.pressed.emit()
+	return true
+
+func run() -> void:
+	game=preload("res://main.tscn").instantiate()
+	root.add_child(game)
+	game.lock_input=true
+	game.start_intro()
+	await settle(6)
+	game.player.position=Vector3(-2.4,-15.0,-1.7)
+	game.handle_key(KEY_E)
+	game.player.position=Vector3(2.65,-15.0,-2.4)
+	game.handle_key(KEY_E)
+	check(not game.inside_shelter and game.state.intro_complete,"actual book and hatch interactions start the expedition")
+	await settle(32)
+	check(Rules.place_status(game.state,"rotor").contains("workbench"),"foundation mechanics cannot bypass earlier progression")
+	for index in range(game.STARTER.size()):
+		var r: Array=game.STARTER[index]
+		place(float(r[0]),float(r[1]))
+		game.handle_key(KEY_E)
+	for key in [KEY_1,KEY_3,KEY_4,KEY_T,KEY_5,KEY_6]:
+		game.handle_key(key)
+	check(game.state.world().buildings.has("bench") and game.state.world().buildings.has("beacon") and game.state.world().buildings.has("kiln") and game.state.knowledge.get("optics_tested",false),"earned gathers, crafting and manual experiment make real prerequisites")
+	var gate: Node3D=game.gateway_collision
+	var before_stone: int=game.state.count("stone")
+	place(7.0,-8.0)
+	game.avatar.rotation.y=0.0
+	game.handle_key(KEY_X)
+	check(game.state.count("stone")>before_stone,"native digging provides extra kiln ore and construction stone")
+	check(game.gateway_collision==gate and gate.get_parent()==game.scene_world,"terrain edits no longer allocate duplicate solid arch frames")
+	game.state.advance(160)
+	game.build_markers()
+	place(4.0,3.0)
+	game.handle_key(KEY_E)
+	check(game.state.count("wood")>=10,"earned-world regrowth supplies later builds after depletion")
+	place(4.0,1.0)
+	for key in [KEY_7,KEY_8,KEY_9]:
+		game.handle_key(key)
+	game.state.advance(11)
+	game.handle_key(KEY_0)
+	check(game.state.count("ceramic")>=3,"real kiln actions yield the ceramics used by pump and buffer")
+
+	place(-3.1,2.9)
+	check(not game.works_view.near(game.player.position) and await move_to(Rules.STATION.x,Rules.STATION.y),"production capsule reaches works without a fixture wall or soft lock")
+	game.handle_key(KEY_E)
+	check(game.shell.current=="works","console opens foundations using normal interact")
+	check(ui_button("works-install-rotor") and ui_button("works-install-pump") and ui_button("works-install-bed"),"actual UI installs rotor, pump and bed")
+	var e:=Rules.record(game.state)
+	check(e.built.has("rotor") and e.built.has("pump") and e.built.has("bed") and not e.built.has("accumulator"),"direct route remains buildable without an optional buffer")
+	check(game.works_view.kit.has_node("Works_pump") and game.works_view.kit.has_node("Works_bed"),"installed modules create native colliders")
+	check(Rules.network_valid(e.built,Rules.DIRECT) and not Rules.network_valid(e.built,[["rotor","bed"]]),"typed circuit rejects a power-to-water mismatch")
+	check(ui_button("works-ops") and ui_button("works-enable"),"real Operations menu starts the valid network")
+	game.state.advance(16)
+	check(e.flow==0 and e.produce==0,"dry intake cannot produce water or food")
+	for n in range(3):
+		ui_button("works-water")
+	ui_button("works-seed")
+	check(game.state.count("water")==1 and e.seeds==1,"manual supply and seed withdraw actual stuff from pack")
+	game.state.advance(34)
+	check(e.flow>=8 and e.produce==3 and e.crop==0,"earned ticks turn bounded source, wind and seed into one crop")
+	ui_button("works-harvest")
+	var inventory: int=game.state.count("berries")
+	ui_button("works-harvest")
+	check(e.harvests==1 and game.state.count("berries")==inventory and Rules.qualified(e),"harvest pays once and qualifies actual commissioning")
+
+	check(ui_button("works-page") and ui_button("works-install-accumulator") and ui_button("works-ops") and ui_button("works-route"),"optional buffered route can be built and switched in the UI")
+	check(e.buffered and Rules.network_valid(e.built,Rules.BUFFERED) and not Rules.network_valid(e.built,[["rotor","accumulator"],["accumulator","rotor"]]),"buffer chain is valid; cycle/backfeed is rejected")
+	game.state.advance(7)
+	check(e.stored>0 and e.stored<=10,"working accumulator charges but cannot exceed capacity")
+	game.resume_game()
+
+	place(18.0,9.35)
+	game.handle_key(KEY_E)
+	check(game.shell.current=="foundation-finale" and e.filed and game.state.occupied=="overworld","real arch interaction grants the trial end screen without jumping chapters")
+	var book:=Asag.new()
+	check(book.entries.has("gateway") and not str(book.page(game.state,"gateway",0,0).locked).is_empty(),"prototype capstone is not the final advanced ASAG page")
+	var snap: Dictionary=game.state.snapshot()
+	var fresh:=State.new()
+	check(fresh.restore(JSON.parse_string(JSON.stringify(snap))) and Rules.record(fresh).filed and Rules.record(fresh).buffered,"real checkpoint validation retains capstone, inventory and network")
+	var bad:Dictionary=snap.duplicate(true)
+	bad.worlds.overworld.island_works.flow=1
+	check(not fresh.restore(bad),"corruption cannot manufacture proof from an unqualified stay")
+	bad=snap.duplicate(true)
+	bad.worlds.overworld.island_works.stored=999
+	check(not fresh.restore(bad),"invalid accumulator stock is rejected")
+	var old:Dictionary=snap.duplicate(true)
+	old.worlds.overworld.erase("island_works")
+	check(fresh.restore(old) and Rules.read(fresh).is_empty(),"older save remains compatible without free progress")
+
+	var game_a:=State.new()
+	game_a.start(54321)
+	game_a.world().buildings.beacon=true
+	var w:=Rules.record(game_a)
+	w.built={"rotor":true,"pump":true,"bed":true,"accumulator":true}
+	w.enabled=true
+	w.buffered=true
+	w.intake=true
+	w.seeds=2
+	var field:=Survey.record(game_a)
+	field.started=true
+	field.route="ridge"
+	field.read=true
+	field.returned=true
+	field.next_water=0
+	var game_b:=State.new()
+	check(game_b.restore(game_a.snapshot()),"valid buffered fixture checkpoints")
+	check(game_a.cross(),"legacy validation crossing still available without granting canonical completion")
+	game_a.advance(152)
+	for i in range(152):
+		game_b.advance(1)
+	check(Rules.record(game_a)==Rules.record(game_b),"absent-world production equals detailed-side one-tick accounting")
+	check(Survey.record(game_a).next_water==Survey.record(game_b).next_water and Survey.record(game_a).next_water==261,"shared cistern replenishes once per 130 earned ticks, not twice")
+	game_b.advance(0)
+	check(Rules.record(game_a).cursor==game_a.tick and Rules.record(game_b).cursor==game_b.tick,"settlement and PMWS cursors remain synchronized")
+	print("WILDHAVEN FOUNDATION: %d checks, %d failures | real flow=%d harvests=%d" % [pass_count,failed,e.flow,e.harvests])
+	quit(1 if failed else 0)

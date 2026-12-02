@@ -4,6 +4,7 @@ const Dependency = preload("res://dependency.gd")
 const Industry = preload("res://industry.gd")
 const FieldLedger = preload("res://expedition/survey_ledger.gd")
 const TrackLedger = preload("res://wildlife/track_ledger.gd")
+const Works = preload("res://settlement/works_ledger.gd")
 const BUILD := 6
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
@@ -189,7 +190,7 @@ func volume_chunks() -> Dictionary:
 	return ids
 
 func survey_protected(at: Vector2) -> bool:
-	return occupied=="overworld" and FieldLedger.protected_foot(at,world().get("field_survey",{}).get("line",false))
+	return occupied=="overworld" and (FieldLedger.protected_foot(at,world().get("field_survey",{}).get("line",false)) or Works.supports(at))
 
 func carve(center: Vector3i, fill: bool) -> int:
 	if not world().buildings.has("axe") or center.y < 0 or center.y > 12:
@@ -282,6 +283,8 @@ func advance(steps: int) -> void:
 		farm.water -= growth
 		farm.harvest += growth * 2
 		Industry.advance(entry.factory,next_tick)
+		if key=="overworld" and entry.has("island_works"):
+			Works.advance(entry.island_works,next_tick,entry.get("field_survey",{}))
 		entry.cursor = next_tick
 	tick = next_tick
 
@@ -335,6 +338,8 @@ func restore(d: Variant) -> bool:
 		for field in ["removed", "terrain", "buildings", "farm"]:
 			if not w.get(field) is Dictionary:
 				return false
+		if w.has("island_works") and (key!="overworld" or not Works.valid(w.island_works,int(d.tick)) or (w.island_works.filed and not w.get("buildings",{}).has("beacon")) or (w.island_works.intake and not w.get("field_survey",{}).get("returned",false))):
+			return false
 		if w.removed.size() > 100000 or w.terrain.size() > 8192:
 			return false
 		var volume: Variant = w.get("volume",{})

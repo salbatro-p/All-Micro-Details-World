@@ -69,3 +69,6 @@ Native source, procedural art/audio and tests only. Drive unchanged — no asset
 
 ### Wildlife & Contact v11
 Original source-native wildlife art/audio and two small original GPU evidence images in private GitHub only. Drive and registry unchanged. Pack excluded from GitHub.
+
+### Foundation Works v12
+Original procedural source, QA and three small actual Windows viewport captures in the private repo. Drive and registry unchanged; no large binary or public access change.

@@ -160,6 +160,14 @@ func page(id: String, available_save: bool) -> void:
 		"saves":
 			headline.text = "Expeditions"
 			standfirst.text = "Choose a recovered checkpoint. New expeditions keep the older saves."
+		"works","works-ops":
+			headline.text = "Foundation Works" if id=="works" else "Operations"
+			standfirst.text = "Connect working modules using game-unit power and water."
+		"foundation-finale":
+			headline.text = "Trial complete"
+			standfirst.text = "A working shore settlement. The gateway’s purpose is still unknown."
+			badge.text = "FOUNDATION PROOF FILED  /  ADVANCED ASAG PAGE STILL SEALED"
+			button("resume","Keep exploring","›",true)
 		"wildlife":
 			headline.text = "Wildlife notes"
 			standfirst.text = "Observations from this island, kept with your expedition."

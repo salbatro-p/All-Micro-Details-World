@@ -71,3 +71,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ### Wildlife & Contact v11
 339 native Windows checks, short 720p GPU sample and independent release review. See [cross-discipline review](CHAPTER_I_V11_COMPREHENSIVE_REVIEW.md). No production gate certified.
+
+### Foundation Works v12
+371 native Windows checks, two-process checkpoint fallback, real GPU evidence, and separate pack boot. [Scope and independent review](FOUNDATION_WORKS_V12_REVIEW.md). No production gate certified.

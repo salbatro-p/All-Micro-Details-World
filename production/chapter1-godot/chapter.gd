@@ -22,6 +22,9 @@ const Notebook = preload("res://asag_ui.gd")
 const Survey = preload("res://expedition/wind_survey.gd")
 const Animal = preload("res://wildlife/woodland_animal.gd")
 const TrackLog = preload("res://wildlife/track_ledger.gd")
+const Works = preload("res://settlement/works_ledger.gd")
+const WorksView = preload("res://settlement/works_view.gd")
+var works_view: Node3D
 var fauna: Array[CharacterBody3D] = []
 var quiet := false
 var field_survey: Node3D
@@ -185,6 +188,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	works_view=null
 	fauna.clear()
 	quiet=false
 	field_survey = null
@@ -236,6 +240,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	works_view=null
 	fauna.clear()
 	quiet=false
 	field_survey = null
@@ -292,6 +297,9 @@ func load_world() -> void:
 		field_survey = Survey.new()
 		scene_world.add_child(field_survey)
 		field_survey.setup(self)
+		works_view=WorksView.new()
+		scene_world.add_child(works_view)
+		works_view.setup(self)
 	if state.occupied=="overworld":
 		for species in [true,false]:
 			var creature := Animal.new()
@@ -414,6 +422,9 @@ func is_gateway_open() -> bool:
 	return state.occupied != "overworld" or state.world().buildings.has("beacon")
 
 func build_gateway() -> void:
+	if is_instance_valid(gateway_collision) and gateway_collision.get_parent()==scene_world:
+		gateway_collision.set_access(is_gateway_open())
+		return
 	gateway_collision = Gateway.new()
 	scene_world.add_child(gateway_collision)
 	gateway_collision.build(Vector3(GATE.x,ground(GATE.x,GATE.y),GATE.y),state.occupied=="overworld",is_gateway_open())
@@ -555,6 +566,8 @@ func show_shell(page: String) -> void:
 	shell.page(page,profile_has_save)
 	unlock_mouse()
 	_refresh_ui()
+	if page in ["works","works-ops"]:
+		fill_works_menu(page)
 	if page == "saves":
 		for id in ([] if is_test else prefs.profiles()):
 			var candidate := Checkpoint.new()
@@ -594,6 +607,30 @@ func show_shell(page: String) -> void:
 		shell.button("wildlife","Wildlife notes","•")
 		shell.button("resume","Back to expedition","↩")
 		shell.restore_focus.call_deferred()
+
+func fill_works_menu(page: String) -> void:
+	var e := Works.read(state)
+	var banner: String=Works.status(e)
+	shell.standfirst.text=("%s | Source %d/16 | Pump cycles %d/8 | Harvests %d" % ["Buffer" if e.get("buffered",false) else "Direct",e.get("source",0),e.get("flow",0),e.get("harvests",0)]) if page=="works-ops" else "Fit real modules, then route the circuit from Operations."
+	if page=="works":
+		for id: String in Works.MODULES:
+			var bill := PackedStringArray()
+			for material in Works.COST[id]:
+				bill.append("%s %d/%d" % [material,state.count(material),Works.COST[id][material]])
+			var row: Button = shell.button("works-install-"+id,"%s   %s" % [Works.NAMES[id]," • ".join(bill)],"+")
+			row.custom_minimum_size.y=38
+			row.disabled=e.get("built",{}).has(id)
+			var reason := Works.place_status(state,id)
+			row.tooltip_text="Ready to install." if reason.is_empty() else reason
+		shell.button("works-ops","Operations and circuit","›",true)
+	else:
+		for pair: Array in [["route","Switch direct / buffered circuit"],["enable","Stop works" if e.get("enabled",false) else "Start works"],["water","Load packed water"],["intake","Toggle field cistern feed"],["seed","Plant berry seed"],["harvest","Collect produce"]]:
+			var row: Button=shell.button("works-"+str(pair[0]),pair[1],"·")
+			row.custom_minimum_size.y=38
+		shell.button("works-page","Back to foundations","‹")
+	shell.button("resume","Return to the shore","↩")
+	shell.badge.text=banner
+	shell.restore_focus.call_deferred()
 
 func unlock_mouse() -> void:
 	if DisplayServer.get_name() != "headless":
@@ -640,6 +677,8 @@ func route_menu(action: String) -> void:
 		"continue","resume": resume_game()
 		"wildlife": show_shell("wildlife")
 		"back-kit": show_shell("kit")
+		"works-ops": show_shell("works-ops")
+		"works-page": show_shell("works")
 		"settings","controls":
 			shell.return_page = "pause" if expedition_started else "title"
 			show_shell(action)
@@ -658,6 +697,18 @@ func route_menu(action: String) -> void:
 		"quit":
 			get_tree().quit()
 		_:
+			if action.begins_with("works-") and is_instance_valid(works_view) and works_view.near(player.position):
+				var page: String=shell.current
+				var e:=Works.read(state)
+				var had: int=e.get("built",{}).size()
+				var previous_route: bool=e.get("buffered",false)
+				var detail := Works.act(state,action.trim_prefix("works-"))
+				e=Works.read(state)
+				if had!=e.get("built",{}).size() or previous_route!=e.get("buffered",false):
+					works_view.refresh()
+				show_shell(page)
+				shell.badge.text=detail
+				return
 			if action.begins_with("craft-"):
 				var id := action.substr(6)
 				if not inside_shelter and state.craft(id):
@@ -677,6 +728,8 @@ func back_or_pause() -> void:
 		match shell.current:
 			"pause","kit": resume_game()
 			"wildlife": show_shell("kit")
+			"works","foundation-finale": resume_game()
+			"works-ops": show_shell("works")
 			"settings","controls","saves": show_shell(shell.return_page)
 		return
 	show_shell("pause")
@@ -698,12 +751,16 @@ func _refresh_ui() -> void:
 			local_action = "Inspect the library"
 		elif here.distance_to(Prologue.DOOR) < 1.8:
 			local_action = "Open the bulkhead" if read_shelf else "Read the books first"
+	elif is_instance_valid(works_view) and works_view.near(player.position):
+		local_action="Open Foundation Works"
 	elif not survey_action.is_empty():
 		local_action = survey_action
 	elif not target.is_empty():
 		local_action = "Gather " + target
 	elif subject!=null:
 		local_action = "Record wildlife observation"
+	elif near_gateway() and can_file_trial():
+		local_action="File the foundation trial"
 	elif near_gateway():
 		local_action = ("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
 	hud.set_wildlife_line(wildlife_status())
@@ -729,6 +786,22 @@ func wildlife_status() -> String:
 		if quiet and animal.observation>0.04 and not TrackLog.seen(state,animal.id):
 			return "Watching wildlife  %d%%" % mini(100,roundi(animal.observation/1.3*100.0))
 	return ""
+
+func can_file_trial() -> bool:
+	return state.occupied=="overworld" and state.world().buildings.has("beacon") and Works.qualified(Works.read(state)) and not Works.read(state).get("filed",false)
+
+func file_trial() -> void:
+	if not near_gateway() or not can_file_trial():
+		return
+	store_position()
+	var before: Dictionary=state.snapshot()
+	var detail:=Works.act(state,"file")
+	if not is_test and not save_store.save_data(state):
+		state.restore(before)
+		set_message("Trial not filed. Checkpoint write failed; retry at the arch.")
+		return
+	set_message(detail)
+	show_shell("foundation-finale")
 
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
@@ -757,6 +830,8 @@ func _physics_process(delta: float) -> void:
 			loose_props.recover_outside()
 	if is_instance_valid(field_survey):
 		field_survey.tick_visual(float(state.tick)+task_elapsed)
+	if is_instance_valid(works_view):
+		works_view.update_world(delta)
 	var actual := player.get_real_velocity()
 	var feet_speed := Vector2(actual.x,actual.z).length()
 	if tide.zone != Tide.Zone.SWIM:
@@ -989,6 +1064,12 @@ func handle_key(key: int) -> void:
 		return
 	match key:
 		KEY_E:
+			if is_instance_valid(works_view) and works_view.near(player.position):
+				show_shell("works")
+				return
+			if near_gateway() and can_file_trial():
+				file_trial()
+				return
 			if is_instance_valid(field_survey):
 				var field_result: String = field_survey.interact(player.position)
 				if not field_result.is_empty():

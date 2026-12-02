@@ -260,5 +260,10 @@ static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) 
 		return ["Run the optics experiment","Use the ASAG notebook with one spare quartz." if pad else "Press T or use ASAG with one spare quartz."]
 	if not built.has("beacon"):
 		return ["Power the gateway","Build the beacon using the glass from your optics test."]
-	return ["The stone gateway","Follow the trail to the arch and cross the threshold."]
+	var e: Dictionary=state.world().get("island_works",{})
+	if e.get("filed",false):
+		return ["Foundation trial complete","Keep exploring. The final ASAG page is still sealed."]
+	if int(e.get("flow",0))>=8 and int(e.get("harvests",0))>=1:
+		return ["File the foundation trial","Bring your working results to the stone arch."]
+	return ["Commission the Foundation Works","At the teal console northwest of camp: sustain pump cycles and collect a crop."]
 

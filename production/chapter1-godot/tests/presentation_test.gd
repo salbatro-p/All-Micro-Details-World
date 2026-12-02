@@ -30,7 +30,7 @@ func run() -> void:
 	check(story.collect("starter-5","quartz",4) and Hud.next_step(story,false,false,false)[0]=="Build a lens","sample unlocks lens direction")
 	check(story.craft("lens") and Hud.next_step(story,false,false,false)[0]=="Run the optics experiment","lens enables evidence step")
 	check(story.experiment_optics() and Hud.next_step(story,false,false,false)[0]=="Power the gateway","experiment advances objective")
-	check(story.craft("beacon") and Hud.next_step(story,false,false,false)[0]=="The stone gateway","beacon completes first-shore guidance")
+	check(story.craft("beacon") and Hud.next_step(story,false,false,false)[0]=="Commission the Foundation Works","beacon reveals the foundation commissioning objective")
 	var game: Node3D = preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input = true
