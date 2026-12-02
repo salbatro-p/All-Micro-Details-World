@@ -17,3 +17,6 @@ Next acceptance: test uncoached with five experienced Minecraft/Palworld players
 
 ## Preservation
 Private production branch only. Source/QA/docs, no new Drive assets or permissions. v09 and main preserved; rollback by using v09 or reverting this commit. Additive survey data has no new external save file.
+
+### Windows follow-up
+The v10 native no-save playtest opened on Windows with Godot 4.7.2 / Quadro P1000 (OpenGL Compatibility). The 59-case expedition suite also passed on Windows (exit 0). This is a live engine launch plus a native scripted run, not a human gameplay review.
