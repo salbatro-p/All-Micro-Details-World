@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "provenance": "Private repository chapter1/asag.js, approved design sources; sample content, not full encyclopedia.",
+  "catalog": [
+    {
+      "id": "MIN_QUARTZ",
+      "category": "Materials",
+      "name": "Quartz · SiO₂",
+      "summary": "A common crystalline silica mineral. Identify a sample, then explore distinct applications.",
+      "gate": null,
+      "links": [
+        "glass",
+        "optics"
+      ],
+      "eng": "Silica feedstock, controlled-quality crystals and purified silicon have separate processing routes.",
+      "sci": "Alpha-quartz: trigonal, Mohs 7, approximately 2650 kg/m³; piezoelectric response depends on orientation.",
+      "ref": "quartz"
+    },
+    {
+      "id": "wood",
+      "category": "Materials",
+      "name": "Wood",
+      "summary": "Biological structural and fuel resource.",
+      "gate": null,
+      "links": [
+        "camp",
+        "axe",
+        "workshop"
+      ],
+      "eng": "Grain direction, moisture and joints affect suitability.",
+      "sci": "Cellulose-rich biological composite; material properties vary by species and moisture.",
+      "ref": "world"
+    },
+    {
+      "id": "ironOre",
+      "category": "Materials",
+      "name": "Iron ore",
+      "summary": "Iron-bearing rock, distinct from refined iron.",
+      "gate": null,
+      "links": [
+        "kiln",
+        "iron"
+      ],
+      "eng": "Ore, refining equipment and energy precede metal products.",
+      "sci": "Ore grade is not elemental purity; slag and losses must be accounted for.",
+      "ref": "world"
+    },
+    {
+      "id": "motion",
+      "category": "Physics",
+      "name": "Motion and work",
+      "summary": "Mechanical systems transfer energy through force and displacement.",
+      "gate": null,
+      "links": [
+        "pump",
+        "motor"
+      ],
+      "eng": "Rotating shafts transmit torque and speed.",
+      "sci": "For aligned torque and angular velocity, mechanical power P = τω.",
+      "ref": "hybrid"
+    },
+    {
+      "id": "heat",
+      "category": "Physics",
+      "name": "Heat transfer",
+      "summary": "Energy moves through thermal processes.",
+      "gate": null,
+      "links": [
+        "kiln",
+        "factory"
+      ],
+      "eng": "Insulation and controlled temperature matter.",
+      "sci": "Game processing durations are compressed; they do not remove energy requirements.",
+      "ref": "world"
+    },
+    {
+      "id": "glass",
+      "category": "Chemistry",
+      "name": "Glass processing",
+      "summary": "Silica-rich feedstock requires appropriate constituents and processing.",
+      "gate": "kiln",
+      "links": [
+        "glass",
+        "optics"
+      ],
+      "eng": "Preparation, forming, controlled cooling and inspection are distinct stages.",
+      "sci": "Ordinary glass is not automatically optical-grade. The spike recipe is an abstract gameplay unit, not a complete real composition.",
+      "ref": "quartz"
+    },
+    {
+      "id": "iron",
+      "category": "Chemistry",
+      "name": "Ore transformation",
+      "summary": "Metal extraction and material recovery are distinct from raw ore collection.",
+      "gate": "kiln",
+      "links": [
+        "iron",
+        "copper"
+      ],
+      "eng": "Use compatible processing equipment, energy and material inputs.",
+      "sci": "The game records byproducts in abstract units; it does not establish a real chemical yield.",
+      "ref": "world"
+    },
+    {
+      "id": "pump",
+      "category": "Mechanics",
+      "name": "Mechanical pump",
+      "summary": "Transfer liquid using mechanical work.",
+      "gate": "workshop",
+      "links": [
+        "pump",
+        "factory"
+      ],
+      "eng": "Requires a drive, fluid path, compatible fittings and support.",
+      "sci": "Actual flow, pressure and efficiency depend on pump type and system resistance.",
+      "ref": "hybrid"
+    },
+    {
+      "id": "motor",
+      "category": "Electronics",
+      "name": "Electric motor",
+      "summary": "Electrical-to-mechanical energy conversion.",
+      "gate": "generator",
+      "links": [
+        "motor",
+        "automation"
+      ],
+      "eng": "Stator, rotor, windings, bearings and insulation are common components; exact designs differ.",
+      "sci": "P_mech = τω for aligned vectors; η = P_out/P_in for nonzero input.",
+      "ref": "hybrid"
+    },
+    {
+      "id": "ohm",
+      "category": "Electronics",
+      "name": "Ohmic resistor",
+      "summary": "Current depends on voltage and resistance in the ideal model.",
+      "gate": "generator",
+      "links": [
+        "motor",
+        "controller"
+      ],
+      "eng": "Laboratory model uses a voltage source, fixed resistor and ammeter.",
+      "sci": "I = V/R; P = V²/R for a fixed ohmic resistor. Component heating and ratings are not modeled.",
+      "ref": "ohm"
+    },
+    {
+      "id": "ecology",
+      "category": "Biology",
+      "name": "Ecology",
+      "summary": "Wild populations depend on habitats and resources.",
+      "gate": null,
+      "links": [],
+      "eng": "Local wildlife behavior is a simple prototype; regional populations are not yet simulated.",
+      "sci": "Predator-prey and carrying capacity are design concepts, not calibrated ecology.",
+      "ref": "world"
+    },
+    {
+      "id": "farm",
+      "category": "Agriculture",
+      "name": "Crop growth",
+      "summary": "Crops need seed, water and suitable conditions.",
+      "gate": null,
+      "links": [
+        "farm",
+        "pump"
+      ],
+      "eng": "Spike farms consume seeds and water, produce berries in compressed cycles.",
+      "sci": "The cycle is a gameplay abstraction, not an agricultural yield or real growth duration.",
+      "ref": "world"
+    },
+    {
+      "id": "camp",
+      "category": "Architecture",
+      "name": "Shelter and camp",
+      "summary": "A safe place for survival and preparation.",
+      "gate": null,
+      "links": [
+        "camp"
+      ],
+      "eng": "Support, weather exposure and construction materials matter.",
+      "sci": "Structural analysis and weather protection remain unmodeled in the spike.",
+      "ref": "world"
+    },
+    {
+      "id": "generator",
+      "category": "Energy",
+      "name": "Generator and storage",
+      "summary": "Energy conversion requires a source.",
+      "gate": "factory",
+      "links": [
+        "generator",
+        "motor"
+      ],
+      "eng": "A local generator converts abstract fuel units to limited stored energy.",
+      "sci": "Conservation is represented by a discrete game ledger, not measured fuel energy density.",
+      "ref": "hybrid"
+    },
+    {
+      "id": "factory",
+      "category": "Manufacturing",
+      "name": "Factory and processing",
+      "summary": "Transform stock into products with equipment and energy.",
+      "gate": "pump",
+      "links": [
+        "factory",
+        "generator"
+      ],
+      "eng": "Authorized jobs consume inputs and energy and stop on shortage or wear.",
+      "sci": "Storage capacity and shared stock constrain production. Game quantities are illustrative.",
+      "ref": "hybrid"
+    },
+    {
+      "id": "automation",
+      "category": "Automation",
+      "name": "Automated production",
+      "summary": "Repeat mastered processes with equipment and a supply chain.",
+      "gate": "controller",
+      "links": [
+        "automation",
+        "optics"
+      ],
+      "eng": "A local installed automation module authorizes supported industrial jobs.",
+      "sci": "Manual observations are never earned from background production alone.",
+      "ref": "hybrid"
+    },
+    {
+      "id": "gateway",
+      "category": "Unknown Science",
+      "name": "The last page",
+      "summary": "A sealed index entry for the final Chapter I project.",
+      "gate": "optics",
+      "links": [
+        "gateway"
+      ],
+      "eng": "Details are unlocked only after the actual gateway prerequisites.",
+      "sci": "Its nature is unresolved. No physical mechanism is asserted.",
+      "ref": "world"
+    }
+  ]
+}

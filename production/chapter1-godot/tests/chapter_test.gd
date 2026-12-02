@@ -1,4 +1,6 @@
 extends SceneTree
+const Book = preload("res://asag.gd")
+const D = preload("res://dependency.gd")
 const S = preload("res://state.gd")
 const I = preload("res://industry.gd")
 const Save = preload("res://checkpoint.gd")
@@ -26,10 +28,26 @@ func run() -> void:
 	check(batch == single and batch.ore == 40 and batch.energy == 0, "batch equals per-tick reference and conserves stock")
 	I.advance(batch,100)
 	check(batch == single, "same cursor cannot duplicate factory output")
+	check(D.audit(D.GRAPH).valid and D.closure(D.GRAPH).has("beacon"),"native recipe graph validates and reaches beacon")
+	check(not D.audit({"a":[["b"]],"b":[["a"]]}).valid and not D.audit({"a":[["missing"]]}).valid, "reject circular and missing prerequisites")
+	check(D.satisfied("goal",{"goal":[["a","b"],["c"]]},{"c":true}) and not D.satisfied("goal",{"goal":[["a","b"],["c"]]},{"a":true}),"AND/OR supports alternative completed groups")
+	var ohm := Book.ohm(12,100)
+	check(ohm.milliamps == 120.0 and is_equal_approx(ohm.watts,1.44),"ideal resistor fixture")
+	check(Book.ohm(12,0).is_empty() and Book.ohm(25,100).is_empty(),"reject invalid resistor conditions")
+	var composition := Book.composition(100)
+	check(is_equal_approx(composition.silicon,46.74) and is_equal_approx(composition.oxygen,53.26),"quartz composition fixture")
+	var motor := Book.motor(2,30,80)
+	check(motor.output_w == 60.0 and motor.efficiency == 0.75 and Book.motor(2,30,10).is_empty(),"motor power and efficiency fixture")
 	var a := S.new()
 	var b := S.new()
 	a.start(54321)
 	b.start(54321)
+	var book := Book.new()
+	check(book.entries.size() == 17 and Book.CATEGORIES.size() == 12,"17 starting index entries across 12 categories")
+	check(book.find_entries("quartz","Materials").size() == 1 and book.find_entries("quartz","Energy").is_empty(),"combined search and filter")
+	for i in range(8):
+		for j in range(3):
+			check(not book.page(a,"MIN_QUARTZ",i,j).is_empty(),"one data source renders all quartz tabs and depths")
 	for p in [Vector2i(-17,-16),Vector2i(16,0),Vector2i(32,48),Vector2i(-517,280)]:
 		check(a.baseline(p.x,p.y,"overworld") == b.baseline(p.x,p.y,"overworld"), "same seed at chunk edge")
 	b.start(99)
@@ -55,6 +73,9 @@ func run() -> void:
 	check(not a.craft("beacon"), "beacon still locked")
 	check(a.experiment_optics() and not a.experiment_optics(), "manual optics, not repeatable reward")
 	check(a.craft("beacon"), "beacon")
+	var branches: Dictionary = book.page(a,"MIN_QUARTZ",7,2).evidence
+	check("verified" in branches["quartz.glass"] and branches["quartz.piezo"] == ["theoretical"], "distinct quartz property evidence")
+	check(not book.page(a,"gateway",0,2).locked.is_empty() and book.page(a,"gateway",0,2).extra.is_empty(),"validation crossing does not disclose final ASAG page")
 	check(a.plant(), "bounded farm")
 	check(a.craft("kiln"), "native kiln craft")
 	check(a.industry_action("feed") and a.industry_action("charge") and a.industry_action("authorize"), "finite stock and explicit production authority")
@@ -128,6 +149,13 @@ func run() -> void:
 		game.handle_key(key)
 	check(game.state.world().buildings.has("beacon"), "scene action route builds beacon with collected materials")
 	check(not game.asag.visible and game.state.knowledge.has("optics_tested"), "in-scene ASAG toggle and experiment")
+	game.handle_key(KEY_J)
+	game.asag.search.text = "Quartz"
+	game.asag.refresh_index()
+	check(game.asag.entries.item_count > 0 and game.asag.body.text.contains("SiO₂"),"scene journal search builds a real data page")
+	game.asag.volts.value = 10
+	check(game.asag.lab.text.contains("100.0 mA"),"numeric spinbox recalculates ideal result")
+	game.handle_key(KEY_J)
 	game.player.position = Vector3(18,game.ground(18,10),10)
 	game.handle_key(KEY_G)
 	check(game.state.occupied == "far_shore", "scene transition and one detailed scene")
@@ -177,5 +205,20 @@ func run() -> void:
 	for i in range(33):
 		await physics_frame
 	check(game.chunks.size() <= 25 and not game.chunks.has(Vector2i(0,0)), "far move evicts initial chunks")
+	var intro = load("res://main.tscn").instantiate()
+	root.add_child(intro)
+	intro.start_intro()
+	for i in range(30):
+		await physics_frame
+	check(intro.inside_shelter and intro.player.is_on_floor(),"local 3D opening room and collision")
+	check(intro.state.tick == 0,"shelter passage grants no simulation time")
+	intro.player.position = Vector3(2.65,-15.0,-2.4)
+	intro.handle_key(KEY_E)
+	check(intro.inside_shelter and not intro.state.intro_complete,"cannot leave before story beat")
+	intro.player.position = Vector3(-2.4,-15.0,-1.7)
+	intro.handle_key(KEY_E)
+	intro.player.position = Vector3(2.65,-15.0,-2.4)
+	intro.handle_key(KEY_E)
+	check(not intro.inside_shelter and intro.state.intro_complete,"read shelf then leave, no human NPCs")
 	print("WILDHAVEN: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)

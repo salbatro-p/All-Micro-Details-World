@@ -42,3 +42,6 @@ Code and docs only. No large binaries; private Drive, permissions and registry u
 
 ## 2026-12-02 — native volume and industry
 Source, QA and export preset only. PCK generated in ignored build directory, not added to GitHub/Drive. No private asset or permission changes.
+
+## 2026-12-02 — native prologue and ASAG
+Added two small, in-engine Windows screenshots as GitHub verification evidence, not production assets. The existing private Drive, permission settings and registry remain unchanged; no large files were added or overwritten.

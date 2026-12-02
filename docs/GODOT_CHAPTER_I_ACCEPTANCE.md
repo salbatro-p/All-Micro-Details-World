@@ -8,12 +8,15 @@ Selected Godot 4, GDScript and the Compatibility renderer: installed and executa
 
 ## Executed evidence
 
-- Godot 4.7.2: native Linux editor import/runtime and Windows 11 headless test suite; 74 checks, zero failures on each. Visible Windows game launch on NVIDIA Quadro P1000 (OpenGL 3.3 / driver 555.99). A 40,392-byte PCK exported and booted headless from outside the source tree (SHA-256 `3b57e19056095b407e60ebb5a785815f1bf1c9178fde76ebbfe20db0dc9c4018`). No standalone EXE or APK yet.
+- Godot 4.7.2: native Linux editor import/runtime and Windows headless test suite; 115 checks, zero failures on each (Linux before the final Windows-verified HUD spacing fix). Visible Windows game launch on NVIDIA Quadro P1000 (OpenGL 3.3 / driver 555.99). A 65,216-byte PCK including native ASAG data and opening scene exported and booted headless from outside the source tree before the final HUD spacing fix (SHA-256 `9dc62f0b372c7ba941443b097299caa92ca164c65d8284b0f7f00b862378191e`). No standalone EXE or APK yet.
 - Real engine scene/physics tests verified floor collision, active third-person camera, bounded build/eviction of 25 chunks, resource collection and action handlers from an empty inventory, optics evidence and two scene transitions.
 - Core tests verified deterministic point samples including chunk edges, reversible surface accounting and protected edit refusal, bounded offscreen farm growth, finite ore, renewable reappearance, checkpoint validation/fallback, replaced-world state and absence of wall-time accrual in loaded state. Route tests move the character by fixture and invoke actions directly; they are not a manual playthrough or input performance test.
-- Windows native window and GPU startup were observed; no pixel-level visual review, sustained frame-time profile, Android export, controller or touchscreen tests. Placeholder native geometry only; rights-restricted assets are not packaged.
+- Windows native GPU capture visually verified on an intro view and an ASAG view; first capture exposed HUD overlap, then both captures were repeated after the fix. No sustained frame-time profile, Android export, controller or touchscreen tests. Placeholder native geometry only; rights-restricted assets are not packaged.
 
 - Follow-up: first Windows test run produced 51/52 because a random remote chunk fixture could land in the sea; the revised fixture selects dry land and uses a fixed QA seed. Native mesh edit/collision tests cover a synthetic underground passage at a chunk boundary, including capsule travel, exact sampled material accounting, v1 checkpoint migration and corruption fallback. Industry covers the 40-unit reference limit, zero-input/energy/storage, equal batched and tick-by-tick updates, and a native kiln advancing in the inactive world. This does not prove open-world access or general fault recovery.
+
+- Native 3D library opening includes physical collision, first story interaction and gated exit, with no human NPCs. The ASAG notebook loads 17 existing sample entries, 12 categories, eight tabs, three depths, search and filters. The final page stays sealed even after the validation crossing. Scientific fixtures exercise ideal Ohm, quartz composition and aligned motor work; the small actual crafting graph rejects missing and circular prerequisites and supports OR groups. Still not a complete curriculum or final chapter progression.
+- Windows GPU evidence: [opening](evidence/godot/windows-opening.jpg), [ASAG UI](evidence/godot/windows-asag.jpg). Both show placeholder art and actual game rendering, not final visual quality.
 
 ## All 39 production gates
 
@@ -44,19 +47,19 @@ Selected Godot 4, GDScript and the Compatibility renderer: installed and executa
 | PMWS-T06 | Partial | No wall-time in native time advancement; OS and process restart matrix pending. |
 | PMWS-T07 | Pending | No many-world workload/profile. |
 | PMWS-T08 | Partial | Sample destination initializes at earned tick; full later-world policy pending. |
-| ASAG-T01 | Partial | Native starter index and evidence requirements; complete reviewed predicates pending. |
-| ASAG-T02 | Partial | Quartz observation and optics separate; general six-state property model pending. |
+| ASAG-T01 | Partial | Native searchable 17-entry index, locks explain conditions, final page remains sealed; complete reviewed predicates pending. |
+| ASAG-T02 | Partial | Shows independent Quartz/optics and piezo evidence; full measured quality and application/mastery records pending. |
 | ASAG-T03 | Partial | Manual optics experiment; reviewed experiment catalog and equipment/mastery automation pending. |
-| ASAG-T04 | Partial | Prior JS breadth and native starter notebook; full native structure and accessibility pending. |
-| ASAG-T05 | Partial | Prior JS evidence only; native quantitative fixtures and source audit pending. |
-| ASAG-T06 | Partial | Native short recipe chain; alternative-path/cycle verifier pending. |
+| ASAG-T04 | Partial | Native 12 categories, eight tabs, three depths, search/filter and real Windows pixels; complete authored content, localization and mobile accessibility pending. |
+| ASAG-T05 | Partial | Native ideal Ohm, Quartz composition and aligned motor torque/velocity/power fixtures pass; broader scientific review pending. |
+| ASAG-T06 | Partial | Native short recipe chain uses checked AND/OR graph; missing nodes/cycles rejected. Full mandatory route and real seed proof pending. |
 | ASAG-T07 | Partial | Prior JS limited editor and ports only; native editor not yet ported. |
 | ASAG-T08 | Partial | Prior JS separate glass properties; native quality matrix not ported. |
 | ASAG-T09 | Partial | Native kiln wear, supply/capacity diagnostic and repair actions; wider faults and end-to-end retest coverage pending. |
 | ASAG-T10 | Partial | Prior JS draft BOM; native installation/reservation planner pending. |
 | ASAG-T11 | Partial | Prior JS shared energy/stock; native capacity graph pending. |
 | ASAG-T12 | Partial | Native manual evidence and crop offscreen test; journaled automatic laboratory not yet ported. |
-| ASAG-T13 | Partial | Native schema v3 with additive v1/v2 migration and validated Quartz/optics/terrain/kiln persistence; blueprint versions pending. |
+| ASAG-T13 | Partial | Native schema v4 with additive earlier-version migration and validated Quartz/optics/terrain/kiln persistence; blueprint versions pending. |
 | ASAG-T14 | Partial | Scientific facts versus game abstractions labeled, no private references bundled; full review pending. |
 | ASAG-T15 | Pending | No native mobile/Windows performance/accessibility evidence. |
 | ASAG-T16 | Partial | Native nature-only, gate depends on optics, sample route starts with empty inventory; full seed and story acceptance pending. |

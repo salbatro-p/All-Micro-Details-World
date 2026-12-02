@@ -2,6 +2,8 @@ extends Node3D
 
 const State = preload("res://state.gd")
 const Checkpoint = preload("res://checkpoint.gd")
+const Prologue = preload("res://prologue.gd")
+const Notebook = preload("res://asag_ui.gd")
 const Volume = preload("res://volume.gd")
 const CHUNK := 16
 const RADIUS := 2
@@ -27,7 +29,6 @@ var center_chunk := Vector2i(999,999)
 var hud: Label
 var notice: Label
 var asag: PanelContainer
-var asag_text: Label
 var wildlife: Node3D
 var task_elapsed := 0.0
 var wildlife_phase := 0.0
@@ -40,6 +41,8 @@ var ocean: MeshInstance3D
 var is_test := false
 var depth_adjust := 0
 var volume_window: Dictionary = {}
+var inside_shelter := false
+var read_shelf := false
 
 func _ready() -> void:
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
@@ -52,10 +55,14 @@ func _ready() -> void:
 	create_lighting()
 	create_player()
 	create_ui()
-	load_world()
+	if not is_test and not state.intro_complete:
+		start_intro()
+	else:
+		load_world()
 	if not is_test and DisplayServer.get_name() != "headless":
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	set_message("Anfa • The shelter is behind you. Explore, gather and rebuild.")
+	if not inside_shelter:
+		set_message("Anfa • The shelter is behind you. Explore, gather and rebuild.")
 	_refresh_ui()
 
 func create_lighting() -> void:
@@ -134,6 +141,40 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	instance.position = at
 	parent.add_child(instance)
 	return instance
+
+func start_intro() -> void:
+	if is_instance_valid(scene_world):
+		remove_child(scene_world)
+		scene_world.queue_free()
+	chunks.clear()
+	wanted.clear()
+	inside_shelter = true
+	read_shelf = false
+	scene_world = Node3D.new()
+	scene_world.name = "FathersLibrary"
+	add_child(scene_world)
+	Prologue.build(self,scene_world)
+	player.position = Prologue.SPAWN
+	player.velocity = Vector3.ZERO
+	set_message("Ten years underground. Inspect your father's books with E.")
+	_refresh_ui()
+
+func intro_interact() -> void:
+	var here := Vector2(player.position.x,player.position.z)
+	if here.distance_to(Prologue.BOOKS) < 1.8:
+		read_shelf = true
+		set_message("His books taught you the theory. Now open the hatch and put it to work.")
+	elif here.distance_to(Prologue.DOOR) < 1.8:
+		if not read_shelf:
+			set_message("Take one last look at your father's library first.")
+			return
+		inside_shelter = false
+		state.intro_complete = true
+		load_world()
+		set_message("Chapter I • First light. Gather nearby wood, stone and fiber.")
+	else:
+		set_message("Approach the library shelf or the pale hatch.")
+	_refresh_ui()
 
 func load_world() -> void:
 	if is_instance_valid(scene_world):
@@ -313,7 +354,7 @@ func create_ui() -> void:
 	var backdrop := ColorRect.new()
 	backdrop.color = Color(0.06,0.09,0.12,0.82)
 	backdrop.position = Vector2(14,14)
-	backdrop.size = Vector2(760,109)
+	backdrop.size = Vector2(800,129)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	screen.add_child(backdrop)
 	hud = Label.new()
@@ -321,18 +362,15 @@ func create_ui() -> void:
 	hud.add_theme_font_size_override("font_size", 17)
 	screen.add_child(hud)
 	notice = Label.new()
-	notice.position = Vector2(26,102)
+	notice.position = Vector2(26,120)
 	notice.add_theme_color_override("font_color", Color("#f2c981"))
 	screen.add_child(notice)
-	asag = PanelContainer.new()
-	asag.position = Vector2(24,139)
-	asag.custom_minimum_size = Vector2(650,256)
+	asag = Notebook.new()
+	asag.position = Vector2(24,154)
 	asag.visible = false
 	screen.add_child(asag)
-	asag_text = Label.new()
-	asag_text.add_theme_font_size_override("font_size",18)
-	asag_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	asag.add_child(asag_text)
+	asag.configure(state)
+	asag.observe_optics.connect(func() -> void: handle_key(KEY_T))
 
 func set_message(value: String) -> void:
 	message = value
@@ -340,6 +378,9 @@ func set_message(value: String) -> void:
 		notice.text = value
 
 func _refresh_ui() -> void:
+	if inside_shelter:
+		hud.text = "WILDHAVEN  /  BEFORE FIRST LIGHT\nThe library and the last hatch\nWASD move • E inspect / open • J ASAG • Esc mouse"
+		return
 	var items: PackedStringArray = []
 	for item in State.ITEMS:
 		if state.count(item) > 0:
@@ -349,16 +390,6 @@ func _refresh_ui() -> void:
 	hud.text = "WILDHAVEN  /  CHAPTER I     •     %s     •     Tick %d\nFood %d    Water %d    Health %d   |   %s%s\nWASD move • E gather • 1–6 craft • H drink • R eat • P plant • J ASAG • G gateway\nShift sprint • Space jump • X excavate • C refill • Q/Z depth • F5 save • Esc mouse" % [
 		state.occupied.capitalize(),state.tick,state.food,state.water,state.health,
 		" / ".join(items) if not items.is_empty() else "Empty pack",hint]
-	asag_text.text = ("ASAG / FIELD NOTEBOOK\n" +
-		"Index: Materials · Optics · Ecology · Engineering\n\n" +
-		"Quartz: observed %s  |  optics evidence %s\n" +
-		"Quartz is crystalline silicon dioxide. The lens experiment and its yield are game abstractions.\n" +
-		"Build a bench (3), observe quartz, craft a lens (4), then run the sample experiment (T).\n" +
-		"Gateway note: %s.\nSample kiln: 6 build · 7 feed · 8 fuel · 9 toggle · 0 unload · U repair.\nPress J to close.") % [
-		"yes" if state.knowledge.has("quartz_observed") else "not yet",
-		"verified in game" if state.knowledge.has("optics_tested") else "not yet",
-		"available; mechanism unknown" if state.knowledge.has("optics_tested") else "locked"]
-
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player):
 		return
@@ -377,6 +408,8 @@ func _physics_process(delta: float) -> void:
 	if not player.is_on_floor():
 		player.velocity.y -= 18.0 * delta
 	player.move_and_slide()
+	if inside_shelter:
+		return
 	if player.position.y < SEA - 2.0 or absf(player.position.x) > State.MAX_COORD - 100 or absf(player.position.z) > State.MAX_COORD - 100:
 		player.position = Vector3(0,ground(0,0)+0.2,0)
 		player.velocity = Vector3.ZERO
@@ -399,7 +432,8 @@ func _physics_process(delta: float) -> void:
 	_refresh_ui()
 
 func store_position() -> void:
-	state.world().position = [player.position.x,player.position.y,player.position.z]
+	if not inside_shelter:
+		state.world().position = [player.position.x,player.position.y,player.position.z]
 
 func request_save() -> bool:
 	store_position()
@@ -419,7 +453,7 @@ func travel() -> void:
 		set_message("Gateway aborted: checkpoint could not be written.")
 		return
 	load_world()
-	set_message("Crossed. The nature of the gateway is still unknown.")
+	set_message("Crossed the validation route. The final ASAG page remains sealed.")
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
@@ -448,10 +482,16 @@ func handle_key(key: int) -> void:
 		return
 	if key == KEY_J:
 		asag.visible = not asag.visible
+		if asag.visible:
+			asag.refresh_index()
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		_refresh_ui()
 		return
 	if asag.visible and key != KEY_T:
+		return
+	if inside_shelter and key != KEY_F5:
+		if key == KEY_E and not asag.visible:
+			intro_interact()
 		return
 	match key:
 		KEY_SPACE:
@@ -487,6 +527,7 @@ func handle_key(key: int) -> void:
 					set_message("Cannot operate kiln: check construction, supply, or repair cost.")
 		KEY_T:
 			set_message("Optics evidence recorded." if state.experiment_optics() else "Optics lab needs a lens and one quartz sample.")
+			asag.refresh_page()
 		KEY_H:
 			if state.spend({"water": 1}):
 				state.water = mini(100,state.water + 35)

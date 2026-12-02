@@ -1,7 +1,8 @@
 extends RefCounted
 ## Stable IDs and integer earned ticks. Quantities in this edition are game units.
+const Dependency = preload("res://dependency.gd")
 const Industry = preload("res://industry.gd")
-const BUILD := 3
+const BUILD := 4
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
 const ITEMS := ["wood", "stone", "fiber", "quartz", "berries", "water", "glass", "ceramic"]
@@ -22,6 +23,7 @@ var worlds: Dictionary = {}
 var food := 100
 var water := 100
 var health := 100
+var intro_complete := false
 
 func start(seed_id: int) -> void:
 	seed_value = seed_id
@@ -33,6 +35,7 @@ func start(seed_id: int) -> void:
 	food = 100
 	water = 100
 	health = 100
+	intro_complete = false
 
 func new_world(at_tick: int) -> Dictionary:
 	return {"cursor": at_tick, "removed": {}, "terrain": {}, "volume": {}, "buildings": {},
@@ -90,11 +93,10 @@ func collect(key: String, item: String, amount: int) -> bool:
 func craft(key: String) -> bool:
 	if not RECIPES.has(key) or world().buildings.has(key):
 		return false
-	if key in ["lens", "beacon"] and not world().buildings.has("bench"):
-		return false
-	if key == "lens" and not knowledge.get("quartz_observed", false):
-		return false
-	if key == "beacon" and not knowledge.get("optics_tested", false):
+	var completed: Dictionary = world().buildings.duplicate()
+	completed.sample_quartz = knowledge.get("quartz_observed",false)
+	completed.optics = knowledge.get("optics_tested",false)
+	if not Dependency.satisfied(key,Dependency.GRAPH,completed):
 		return false
 	if not spend(RECIPES[key]):
 		return false
@@ -271,13 +273,15 @@ func cross() -> bool:
 func snapshot() -> Dictionary:
 	return {"version": BUILD, "seed": seed_value, "tick": tick, "occupied": occupied,
 		"bag": bag.duplicate(true), "knowledge": knowledge.duplicate(true),
-		"worlds": worlds.duplicate(true), "food": food, "water": water, "health": health}
+		"worlds": worlds.duplicate(true), "food": food, "water": water, "health": health,"intro_complete":intro_complete}
 
 func natural(v: Variant, maximum: int) -> bool:
 	return (v is int or v is float) and is_finite(float(v)) and float(v) == floorf(float(v)) and v >= 0 and v <= maximum
 
 func restore(d: Variant) -> bool:
-	if not d is Dictionary or (d.get("version") != 1 and d.get("version") != 2 and d.get("version") != BUILD) or not natural(d.get("seed"), 2147483647) or not natural(d.get("tick"), MAX_SAFE_TICK):
+	if not d is Dictionary or not natural(d.get("version"),BUILD) or int(d.version) < 1 or not natural(d.get("seed"), 2147483647) or not natural(d.get("tick"), MAX_SAFE_TICK):
+		return false
+	if int(d.version) == BUILD and not d.get("intro_complete") is bool:
 		return false
 	if not d.get("bag") is Dictionary or not d.get("knowledge") is Dictionary or not d.get("worlds") is Dictionary:
 		return false
@@ -357,4 +361,5 @@ func restore(d: Variant) -> bool:
 	food = int(d.food)
 	water = int(d.water)
 	health = int(d.health)
+	intro_complete = d.get("intro_complete",true)
 	return true

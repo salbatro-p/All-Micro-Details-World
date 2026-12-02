@@ -44,3 +44,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ## Native Godot: volume, kiln and Windows verification
 74/74 in Godot 4.7.2 on Linux and Windows. Windows OpenGL NVIDIA Quadro P1000 game launch. Exported and booted a local, untracked PCK. Native collision test crosses an underground chunk seam; full terrain, production art, systems and release gate verification remain outstanding. See the native review.
+
+## Native Godot: opening, ASAG and final HUD verification
+115 checks passed on Linux; 115/115 on Windows after final HUD fix. Real Quadro P1000 viewport inspected for both scenes. Metadata and 39-gate status in the native review. No final art or public release. Midpoint archive and private Drive preserved.
