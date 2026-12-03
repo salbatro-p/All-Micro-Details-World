@@ -209,3 +209,7 @@ func toggle() -> void:
 			if is_instance_valid(breath_player): breath_player.stop()
 		else:
 			bed.play()
+
+# Compatibility entry point for historic scenes; canonical client uses movement().
+func leg_step(delta:float,moving:bool,grounded:bool,running:bool) -> void:
+	movement(delta,0,false,grounded,moving,6.15 if running else 4.1)

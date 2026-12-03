@@ -261,7 +261,7 @@ func settle_shoulder(delta: float) -> void:
 		var allowed: float=width_live*safe_live
 		if absf(current)>.006:
 			current*=contact.shoulder_limit(player,yaw.global_position,yaw.global_basis.x*current)
-		camera_shoulder.position.x=allowed if prefs.values.reduced_motion else lerpf(current,allowed,1.0-exp(-13.0*delta))
+		camera_shoulder.position.x=camera_return.shoulder_step(current,allowed,delta,prefs.values.reduced_motion)
 		return
 	var width:=.26 if inside_shelter else .73
 	var from:=yaw.global_position
@@ -808,7 +808,15 @@ func update_preference(key: String,value: Variant) -> void:
 	if not is_test and not prefs.write():
 		shell.badge.text = "Setting applied for this session. Could not write it to disk."
 
+func cancel_deferred_controls() -> void:
+	# Do not reset actual velocity or an already-started collision-swept mantle.
+	pending_mantle=false
+	recenter_time=0.0
+	motion.queue=0.0
+	if is_instance_valid(fieldcraft): fieldcraft.clear_input()
+
 func show_shell(page: String) -> void:
+	cancel_deferred_controls()
 	asag.hide()
 	shell.page(page,profile_has_save)
 	unlock_mouse()
@@ -1456,27 +1464,31 @@ func _physics_process(delta: float) -> void:
 		create_chunk(wanted.pop_front())
 	if is_instance_valid(builder):
 		builder.tick(delta)
-	settle_shoulder(delta)
 	if asag.visible or shell.visible or lock_input:
+		settle_shoulder(delta)
 		if not lock_input:
 			fieldcraft.clear_input()
 		return
-	if integrated and recenter_time>0.0:
-		recenter_time=maxf(0.0,recenter_time-delta)
-		yaw.rotation.y=lerp_angle(yaw.rotation.y,avatar.rotation.y,1.0-exp(-15.5*delta))
-		pitch.rotation.x=lerpf(pitch.rotation.x,-.22,1.0-exp(-12.0*delta))
 	var m := Input.get_vector("wild_left","wild_right","wild_forward","wild_back",0.16)
 	var look := Bindings.look_curve(Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down",0.14))
 	if look.length_squared() > 0.000001:
 		using_pad = true
+		recenter_time=0.0
 		yaw.rotate_y(-look.x*delta*2.8*prefs.values.look_speed)
 		pitch.rotation.x = clampf(pitch.rotation.x-look.y*delta*2.4*prefs.values.look_speed*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
+	elif integrated and recenter_time>0.0:
+		recenter_time=maxf(0.0,recenter_time-delta)
+		yaw.rotation.y=lerp_angle(yaw.rotation.y,avatar.rotation.y,camera_return.recenter_weight(15.5,delta,prefs.values.reduced_motion))
+		pitch.rotation.x=lerpf(pitch.rotation.x,-.22,camera_return.recenter_weight(12.0,delta,prefs.values.reduced_motion))
+		if prefs.values.reduced_motion: recenter_time=0.0
 	var heading := yaw.global_basis * Vector3(m.x,0,m.y)
 	var sprinting := Input.is_action_pressed("wild_sprint") and not inside_shelter and not Input.is_action_pressed("wild_dive")
 	var move_aim := Vector2(heading.x,heading.z)
 	if heading.length_squared() > 0.1:
 		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z),1.0-exp(-19.0*delta))
 	step_traversal(move_aim,sprinting,Input.is_action_pressed("wild_jump"),Input.is_action_pressed("wild_dive"),delta)
+	# Sweep from the current pose after collision/stance changes, not the preceding position.
+	settle_shoulder(delta)
 	if not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
 		if Input.is_action_just_pressed("wild_gather"):
 			var picked:=aimed_resource()
@@ -1705,6 +1717,8 @@ func travel() -> void:
 	set_message("Crossed the validation route. The final ASAG page remains sealed.")
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		cancel_deferred_controls()
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		if terrain_job!=null:
 			set_message("Resume briefly and let the terrain edit finish before closing.")
@@ -1808,8 +1822,11 @@ func handle_key(key: int) -> void:
 	if key == KEY_J:
 		asag.visible = not asag.visible
 		if asag.visible:
+			cancel_deferred_controls()
 			asag.refresh_index()
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			unlock_mouse()
+		elif expedition_started and not shell.visible and DisplayServer.get_name()!="headless" and not using_pad and not is_test:
+			Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 		_refresh_ui()
 		return
 	if asag.visible and key != KEY_T:

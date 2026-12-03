@@ -20,7 +20,11 @@ func run() -> void:
 	game.screen_story.finish()
 	game.lock_input=true
 	for i in range(35): await physics_frame
+	game.pending_mantle=true
+	game.recenter_time=.32
+	game.motion.request_jump()
 	game.handle_key(KEY_I)
+	check(not game.pending_mantle and game.recenter_time==0.0 and game.motion.queue==0.0,"opening kit discards deferred controls")
 	check(game.shell.actions.has("opening-routes"),"optional choice available outdoors")
 	game.shell.actions["opening-routes"].pressed.emit()
 	check(game.shell.actions.has("opening-tools") and game.shell.actions.has("opening-food") and game.shell.actions.has("opening-coast"),"three routes, no forced choice")
