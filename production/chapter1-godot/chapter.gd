@@ -840,6 +840,7 @@ func show_shell(page: String) -> void:
 	if page=="camp-garden":
 		fill_camp_garden()
 	if page == "kit":
+		shell.stock_summary(state)
 		if integrated and FieldChart.known(state):
 			shell.button("relay-chart","Field chart | Wind Survey","+")
 		if is_instance_valid(builder) and state.world().buildings.has("bench"):
@@ -850,14 +851,17 @@ func show_shell(page: String) -> void:
 			var bill: PackedStringArray = []
 			for item in State.RECIPES[recipe]:
 				bill.append("%s %d/%d" % [item,state.count(item),State.RECIPES[recipe][item]])
-			var part: Button = shell.button("craft-"+recipe,"%s    %s" % [recipe.capitalize(),", ".join(bill)],"◇")
+			var part: Button = shell.button("craft-"+recipe,"%s    %s" % [recipe.capitalize(),", ".join(bill)],"")
 			var reason: String = "Leave the shelter before crafting." if inside_shelter else state.craft_status(recipe)
-			part.custom_minimum_size.y = 61
+			shell.style_recipe(part,recipe,reason.is_empty())
 			part.text += "\n"+("Ready to craft" if reason.is_empty() else reason)
 			if not reason.is_empty():
 				part.add_theme_color_override("font_color",Color("#e1c29b"))
+			var caution:String=""
+			if not state.world().buildings.has("axe") and recipe in ["camp","bench","kiln"] and reason.is_empty():
+				caution=" · Uses first-tool supplies; recover more on foot if needed."
 			part.focus_entered.connect(func() -> void:
-				shell.badge.text = ("Ready to craft." if reason.is_empty() else reason))
+				shell.badge.text = ("Ready to craft."+caution if reason.is_empty() else reason))
 			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
 		shell.button("wildlife","Wildlife notes","•")
 		shell.button("resume","Back to expedition","↩")
@@ -1138,6 +1142,70 @@ func set_message(value: String) -> void:
 	if is_instance_valid(hud):
 		_refresh_ui()
 
+# One resolved action is used by both the prompt and the E/X/right-click handler.
+func interaction_choice(aimed:int) -> Dictionary:
+	if inside_shelter:
+		var here:=Vector2(player.position.x,player.position.z)
+		if here.distance_to(Prologue.BOOKS)<1.8:
+			return {"kind":"intro","text":"Inspect the library"}
+		if here.distance_to(Prologue.DOOR)<1.8:
+			return {"kind":"intro","text":"Open the bulkhead" if read_shelf else "Read the books first"}
+		return {}
+	if aimed>=0:
+		return {"kind":"resource","index":aimed,"text":fieldcraft.prompt(aimed,using_pad,true)}
+	if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
+		return {"kind":"lookout","text":"Look from the survey stand"}
+	if is_instance_valid(quartz_lookout) and quartz_lookout.at_marker(player.position):
+		return {"kind":"shore-mark","text":"Inspect the old shore mark"}
+	if is_instance_valid(shore_span) and shore_span.in_range(player.position) and not shore_span.installed():
+		return {"kind":"bridge","text":shore_span.prompt(using_pad)}
+	if is_instance_valid(stone_relay) and stone_relay.visible and not stone_relay.taken() and stone_relay.at_cache(player.position):
+		return {"kind":"relay","text":"Recover field supplies"}
+	if is_instance_valid(works_view) and works_view.near(player.position):
+		return {"kind":"works","text":"Open Foundation Works"}
+	if is_instance_valid(garden) and garden.near(player.position):
+		return {"kind":"garden","text":"Tend berry bed"}
+	if near_gateway() and can_file_trial():
+		return {"kind":"trial","text":"File the foundation trial"}
+	if is_instance_valid(field_survey):
+		var survey_action:String=field_survey.prompt(player.position)
+		if not survey_action.is_empty():
+			return {"kind":"survey","text":survey_action}
+	var subject:=nearest_observable()
+	if subject!=null:
+		return {"kind":"wildlife","subject":subject,"text":"Record wildlife observation"}
+	var nearby:=near_resource()
+	if nearby>=0:
+		return {"kind":"resource","index":nearby,"text":fieldcraft.prompt(nearby,using_pad,false)}
+	if state.world().farm.harvest>0 and Vector2(player.position.x-2,player.position.z-1).length()<3.0:
+		return {"kind":"harvest","text":"Collect harvest"}
+	return {}
+
+func execute_interaction(choice:Dictionary) -> void:
+	match str(choice.get("kind","")):
+		"intro": intro_interact()
+		"resource": fieldcraft.request(int(choice.index))
+		"lookout": show_shell("shore-view")
+		"shore-mark": set_message("A wave scratched into the old sill. The entry faces away from the wind; whoever built it knew the coast.")
+		"bridge": set_message(shore_span.repair(player.position))
+		"relay":
+			var recovered:String=stone_relay.interact(player.position)
+			if not recovered.is_empty(): set_message(recovered)
+		"works": show_shell("works")
+		"garden": show_shell("camp-garden")
+		"trial": file_trial()
+		"survey":
+			var detail:String=field_survey.interact(player.position)
+			if not detail.is_empty(): set_message(detail)
+		"wildlife":
+			if is_instance_valid(choice.subject):
+				var note:String=choice.subject.observe()
+				if not note.is_empty(): set_message(note)
+		"harvest":
+			state.add("berries",int(state.world().farm.harvest))
+			state.world().farm.harvest=0
+			set_message("Harvest collected.")
+
 func _refresh_ui() -> void:
 	var aimed:=aimed_resource() if not inside_shelter else -1
 	contact_marker.visible=aimed>=0 and not shell.visible and not asag.visible and (not is_instance_valid(builder) or not builder.active)
@@ -1162,39 +1230,17 @@ func _refresh_ui() -> void:
 	var show_gear:bool=not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active)
 	avatar.carry(gear if show_gear else "")
 	hud.show_tools(owned,gear if show_gear else "",not inside_shelter and not shell.visible and not asag.visible)
-	var nearby:=aimed if aimed>=0 else near_resource()
-	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
-	var local_action := ""
-	var survey_action: String = field_survey.prompt(player.position) if is_instance_valid(field_survey) else ""
-	var subject := nearest_observable()
-	if inside_shelter:
-		var here := Vector2(player.position.x,player.position.z)
-		if here.distance_to(Prologue.BOOKS) < 1.8:
-			local_action = "Inspect the library"
-		elif here.distance_to(Prologue.DOOR) < 1.8:
-			local_action = "Open the bulkhead" if read_shelf else "Read the books first"
-	elif is_instance_valid(works_view) and works_view.near(player.position):
-		local_action="Open Foundation Works"
-	elif is_instance_valid(garden) and garden.near(player.position):
-		local_action="Tend berry bed"
-	elif not survey_action.is_empty():
-		local_action = survey_action
-	elif not target.is_empty():
-		local_action = fieldcraft.prompt(nearby,using_pad,aimed==nearby)
-	elif subject!=null:
-		local_action = "Record wildlife observation"
-	elif near_gateway() and can_file_trial():
-		local_action="File the foundation trial"
-	elif near_gateway():
-		local_action = ("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
-	if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
-		local_action="Look from the survey stand"
-	elif is_instance_valid(quartz_lookout) and quartz_lookout.at_marker(player.position):
-		local_action="Inspect the old shore mark"
-	if is_instance_valid(shore_span) and not inside_shelter and shore_span.in_range(player.position):
-		local_action=shore_span.prompt(using_pad)
-	if local_action.is_empty() and is_instance_valid(stone_relay):
-		local_action=stone_relay.prompt(player.position)
+	var choice:=interaction_choice(aimed)
+	var nearby:int=int(choice.get("index",-1))
+	var target:String=str(STARTER[nearby][2]).capitalize() if nearby>=0 else ""
+	var local_action:String=str(choice.get("text",""))
+	if local_action.is_empty() and not inside_shelter:
+		if near_gateway():
+			local_action=("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
+		elif is_instance_valid(shore_span) and shore_span.in_range(player.position) and shore_span.installed():
+			local_action=shore_span.prompt(using_pad)
+		elif is_instance_valid(stone_relay):
+			local_action=stone_relay.prompt(player.position)
 	var build_hint := ""
 	if is_instance_valid(builder) and builder.active:
 		var part: String=BuildData.NAME[BuildData.PIECES[builder.selected]]
@@ -1212,6 +1258,10 @@ func _refresh_ui() -> void:
 			var pin:=FieldChart.waypoint(state,relay_course,here) if integrated and not relay_course.is_empty() else {}
 			if pin.is_empty() and prefs.values.exploration_hints:
 				pin=Bearing.target(state,here,GATE,outcrop,STARTER)
+				if (pin.is_empty() or str(pin.get("title","")).contains("regrows")) and is_instance_valid(stone_relay) and stone_relay.visible and not stone_relay.taken():
+					var needed:String="axe" if not owned.has("axe") else ("bench" if not owned.has("bench") else ("hammer" if not owned.has("hammer") else ""))
+					if not needed.is_empty() and not state.craft_status(needed).is_empty() and (state.count("wood")<int(State.RECIPES[needed].get("wood",0)) or state.count("stone")<int(State.RECIPES[needed].get("stone",0))):
+						pin={"title":"Stone Relay • free supplies via east walkway","at":StoneRelay.SIDE_END}
 			bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
@@ -1624,51 +1674,7 @@ func handle_key(key: int) -> void:
 		return
 	match key:
 		KEY_E:
-			if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
-				show_shell("shore-view")
-				return
-			if is_instance_valid(quartz_lookout) and quartz_lookout.at_marker(player.position):
-				set_message("A wave scratched into the old sill. The entry faces away from the wind; whoever built it knew the coast.")
-				return
-			if is_instance_valid(shore_span) and shore_span.in_range(player.position) and not shore_span.installed():
-				set_message(shore_span.repair(player.position))
-				_refresh_ui()
-				return
-			if is_instance_valid(stone_relay):
-				var recovered: String=stone_relay.interact(player.position)
-				if not recovered.is_empty():
-					set_message(recovered)
-					_refresh_ui()
-					return
-			if is_instance_valid(works_view) and works_view.near(player.position):
-				show_shell("works")
-				return
-			if is_instance_valid(garden) and garden.near(player.position):
-				show_shell("camp-garden")
-				return
-			if near_gateway() and can_file_trial():
-				file_trial()
-				return
-			if is_instance_valid(field_survey):
-				var field_result: String = field_survey.interact(player.position)
-				if not field_result.is_empty():
-					set_message(field_result)
-					return
-			var subject := nearest_observable()
-			if subject!=null:
-				var note: String = subject.observe()
-				if not note.is_empty():
-					set_message(note)
-					return
-			# Interact is a proximity action; deliberate aim belongs to LMB / RT.
-			var i := near_resource()
-			if i >= 0:
-				fieldcraft.request(i)
-				return
-			elif state.world().farm.harvest > 0 and Vector2(player.position.x-2,player.position.z-1).length() < 3.0:
-				state.add("berries",int(state.world().farm.harvest))
-				state.world().farm.harvest = 0
-				set_message("Harvest collected.")
+			execute_interaction(interaction_choice(aimed_resource()))
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6:
 			var recipe: String = ["axe","camp","bench","lens","beacon","kiln"][key - KEY_1]
 			if state.craft(recipe):
@@ -1676,7 +1682,7 @@ func handle_key(key: int) -> void:
 				set_message("Crafted " + recipe)
 				build_markers()
 			else:
-				set_message("Cannot craft %s: check materials, evidence, bench or existing build." % recipe)
+				set_message(state.craft_status(recipe))
 		KEY_7, KEY_8, KEY_9, KEY_0, KEY_U:
 			if Vector2(player.position.x-4,player.position.z-1).length() > 3.0:
 				set_message("Operate the kiln next to the workbench.")

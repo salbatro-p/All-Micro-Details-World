@@ -29,6 +29,9 @@ func setup(host: Node3D) -> void:
 		add_child(impact_audio)
 
 func clear_input() -> void:
+	if pending>=0 and is_instance_valid(game) and is_instance_valid(game.avatar):
+		game.avatar.harvest_motion=0.0
+		game.avatar.refresh_tool()
 	pending=-1
 	queued=-1
 	repeat_target=-1
@@ -64,7 +67,7 @@ func prompt(i: int,pad: bool,aimed: bool = true) -> String:
 	var type := kind(i)
 	if type=="":
 		var entry: Array=game.STARTER[i]
-		var gather_key := ("RT" if pad else "Left click") if aimed else ("X" if pad else "Right click / E")
+		var gather_key := ("RT / X" if pad else "LMB / E") if aimed else ("X" if pad else "Right click / E")
 		return "%s  ·  Pick up %s" % [gather_key,str(entry[4] if entry.size()>4 else entry[2])]
 	var rule: Array=HARD[type]
 	if not game.state.world().buildings.has(rule[0]):
@@ -72,7 +75,7 @@ func prompt(i: int,pad: bool,aimed: bool = true) -> String:
 	if not aimed:
 		return "%s  |  Aim at the %s" % [rule[2],"contact point"]
 	var count:=int(marks.get(i,0))
-	return "%s  %d/%d  ·  %s %s" % [rule[3],count,rule[1],"Tap" if game.prefs.values.toggle_gather else "Hold","RT" if pad else "Left click"]
+	return "%s  %d/%d  ·  %s %s / %s once" % [rule[3],count,rule[1],"Tap" if game.prefs.values.toggle_gather else "Hold","RT" if pad else "LMB","X" if pad else "E"]
 
 func gather(i: int) -> void:
 	var entry: Array=game.STARTER[i]
@@ -88,8 +91,10 @@ func can_reach(i: int,aim: bool) -> bool:
 	return game.resource_reachable(i) and (not aim or game.aimed_resource()==i)
 
 func request(i: int) -> void:
-	if i<0:
+	if i<0 or not game.resource_reachable(i):
 		return
+	if pending>=0 and pending!=i:
+		return # Never redirect an in-flight swing to another resource.
 	var type:=kind(i)
 	if type=="":
 		game.avatar.place_gesture()
@@ -118,6 +123,8 @@ func tick(dt: float,held: bool) -> void:
 	impact_flash=maxf(0.0,impact_flash-dt)
 	if pending>=0:
 		if not can_reach(pending,aim_only):
+			game.avatar.harvest_motion=0.0
+			game.avatar.refresh_tool()
 			pending=-1
 			recovery=0.10
 			queued=-1
@@ -142,12 +149,13 @@ func tick(dt: float,held: bool) -> void:
 						mark_cut(crown,index)
 			return
 	if pending<0 and recovery<=0.0 and (held or queued>=0):
-		var candidate: int=game.aimed_resource() if held else queued
+		var explicit:bool=queued>=0
+		var candidate:int=queued if explicit else game.aimed_resource()
 		queued=-1
 		if candidate>=0:
 			var type:=kind(candidate)
 			if type!="" and game.state.world().buildings.has(HARD[type][0]):
-				start(candidate,held)
+				start(candidate,held and not explicit)
 
 func mark_cut(crown: Node3D,i: int) -> void:
 	var old:=crown.get_node_or_null("FreshCuts")

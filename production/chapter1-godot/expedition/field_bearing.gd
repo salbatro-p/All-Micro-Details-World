@@ -29,6 +29,26 @@ static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vect
 			var resource: Array = supplies[n]
 			if resource.size()>4 and state.RECIPES.axe.has(resource[2]) and state.count(resource[2])<state.RECIPES.axe[resource[2]] and state.tick>=int(state.world().removed.get("starter-%d" % n,-1)):
 				return {"title":str(resource[4]).capitalize(),"at":Vector2(resource[0],resource[1])}
+	if not built.has("axe") or not built.has("hammer"):
+		var goal:String="axe" if not built.has("axe") else ("bench" if not built.has("bench") else "hammer")
+		var need:Dictionary=state.RECIPES[goal]
+		var best:Dictionary={}
+		var distance:float=INF
+		var renew:Dictionary={}
+		var remaining:int=2147483647
+		for n in range(supplies.size()):
+			var resource:Array=supplies[n]
+			if resource.size()<=4 or not need.has(resource[2]) or state.count(resource[2])>=int(need[resource[2]]): continue
+			var at:=Vector2(resource[0],resource[1])
+			var expiry:int=int(state.world().removed.get("starter-%d"%n,-1))
+			if state.tick>=expiry and here.distance_to(at)<distance:
+				distance=here.distance_to(at)
+				best={"title":str(resource[4]).capitalize(),"at":at}
+			elif expiry>state.tick and expiry<=state.MAX_SAFE_TICK and expiry-state.tick<remaining:
+				remaining=expiry-state.tick
+				renew={"title":"%s regrows in %ds"%[resource[4],remaining],"at":at}
+		if not best.is_empty(): return best
+		if not renew.is_empty(): return renew
 	if built.has("hammer") and not state.knowledge.get("quartz_observed",false):
 		return {"title":"Quartz outcrop","at":quartz}
 	return {}

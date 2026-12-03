@@ -88,7 +88,7 @@ func _ready() -> void:
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
 	var top:=25. if size.y<750. else 44.
-	var width:=minf(size.x-left-20.,660. if current=="controls" else 550.)
+	var width:=minf(size.x-left-20.,680. if current=="kit" else (660. if current=="controls" else 550.))
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
@@ -118,6 +118,36 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 		last_action = id
 		command.emit(id))
 	return item
+
+func stock_summary(state:RefCounted) -> void:
+	var grid:=GridContainer.new()
+	grid.columns=4 if size.x>=780 else 2
+	grid.add_theme_constant_override("h_separation",5)
+	grid.add_theme_constant_override("v_separation",5)
+	body.add_child(grid)
+	for id in state.ITEMS:
+		var cell:=PanelContainer.new()
+		cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		cell.add_theme_stylebox_override("panel",Look.panel(Look.SURFACE,Look.EDGE,7,4))
+		grid.add_child(cell)
+		var line:=HBoxContainer.new()
+		cell.add_child(line)
+		var pic:=TextureRect.new()
+		pic.texture=load("res://presentation/icons/%s.svg"%id)
+		pic.custom_minimum_size=Vector2(27,27)
+		pic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		line.add_child(pic)
+		var amount:int=state.count(id)
+		Look.label(line,"%s %d"%[id.capitalize(),amount],14,Look.PAPER if amount>0 else Look.MUTED)
+
+func style_recipe(item:Button,id:String,ready:bool) -> void:
+	item.icon=load("res://presentation/icons/%s.svg"%id)
+	item.expand_icon=true
+	item.add_theme_constant_override("icon_max_width",46)
+	item.add_theme_constant_override("h_separation",10)
+	Look.button_style(item,ready)
+	item.custom_minimum_size.y=66
 
 func restore_focus() -> void:
 	var retained:BaseButton=actions.get(last_action) if current=="kit" else null
