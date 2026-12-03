@@ -14,6 +14,7 @@ const RECIPES := {
 	"axe": {"wood": 2, "stone": 2, "fiber": 1},
 	"camp": {"wood": 3, "stone": 2},
 	"bench": {"wood": 4, "stone": 2},
+	"hammer": {"wood": 2, "stone": 2},
 	"lens": {"quartz": 2, "wood": 2},
 	"beacon": {"wood": 8, "stone": 5, "glass": 1},
 	"kiln": {"stone": 6, "wood": 4},
@@ -370,6 +371,8 @@ func restore(d: Variant) -> bool:
 		for v in w.removed.values():
 			if not natural(v, MAX_SAFE_TICK + 160):
 				return false
+		if w.buildings.has("hammer") and not w.buildings.has("bench"):
+			return false
 		for id in w.buildings:
 			if not RECIPES.has(id) or w.buildings[id] != true:
 				return false

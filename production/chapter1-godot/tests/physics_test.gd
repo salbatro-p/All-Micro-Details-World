@@ -109,14 +109,14 @@ func run() -> void:
 		if i==0:
 			first = flat.velocity.x
 	var walk_distance := flat.position.x
-	check(first>0.18 and first<0.30,"first tick accelerates, no speed snap")
+	check(first>0.30 and first<0.43,"first tick accelerates, no speed snap")
 	check(absf(flat.velocity.x-Motor.WALK)<0.025 and walk_distance>3.0 and walk_distance<4.1,"walk reaches bounded 4.1 m/s")
 	var stop_pos := flat.position.x
 	for i in range(60):
 		await physics_frame
 		motors[0].simulate(flat,Vector2.ZERO,false,false,DT)
 	var coast := flat.position.x-stop_pos
-	check(coast > 0.34 and coast < 0.67 and absf(flat.velocity.x) < 0.03,"controlled braking and finite coast")
+	check(coast > 0.24 and coast < 0.38 and absf(flat.velocity.x) < 0.03,"controlled braking and finite coast")
 	var measure := flat.position.y
 	var apex := measure
 	var impact := 0.0

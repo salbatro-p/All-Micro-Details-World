@@ -3,6 +3,8 @@ extends Node3D
 const Tide = preload("res://physics/ocean_motion.gd")
 const CoastalFlow = preload("res://physics/coastal_flow.gd")
 const Motion = preload("res://physics/player_motion.gd")
+const Gathering = preload("res://fieldcraft/gather_actions.gd")
+var fieldcraft: Node3D
 const Props = preload("res://physics/loose_props.gd")
 const Bindings = preload("res://presentation/input_bindings.gd")
 const Prefs = preload("res://presentation/preferences.gd")
@@ -42,6 +44,9 @@ const STARTER := [
 	[5, -3, "stone", 6], [9, 5, "stone", 7], [9, 1, "quartz", 4],
 	[4, -1, "fiber", 3], [3, 7, "berries", 4], [0, 7, "water", 4],
 	[-3, 3, "wood", 6], [-5, 1, "stone", 6],
+	[-2, -4, "wood", 4, "driftwood"],
+	[3, -2, "stone", 6, "loose flint"],
+	[0, 3, "fiber", 3, "reed fiber"],
 ]
 var state := State.new()
 var save_store := Checkpoint.new()
@@ -100,6 +105,9 @@ func _ready() -> void:
 	create_lighting()
 	add_child(soundscape)
 	create_player()
+	fieldcraft=Gathering.new()
+	add_child(fieldcraft)
+	fieldcraft.setup(self)
 	create_ui()
 	if (not is_test or "--qa-menu" in OS.get_cmdline_user_args()) and not state.intro_complete:
 		start_intro()
@@ -244,6 +252,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	fieldcraft.reset()
 	builder=null
 	works_view=null
 	fauna.clear()
@@ -474,6 +483,23 @@ func build_markers() -> void:
 		if state.tick < int(state.world().removed.get(key, -1)):
 			continue
 		var p := Vector3(entry[0], ground(entry[0],entry[1]), entry[1])
+		if entry.size()>4:
+			match entry[2]:
+				"wood":
+					for n in range(4):
+						var t := Vector3((n-1.5)*.072,.075,(n%2)*.086)
+						Art.tube(local_markers,p+t+Vector3(-.31,0,-.11),p+t+Vector3(.33,.055,.20-n*.12),.025+n*.003,"#ab8662")
+				"stone":
+					for n in range(6):
+						var angle := n*2.399
+						var t := Vector3(cos(angle)*.21,.038,sin(angle)*.18)
+						Art.sphere(local_markers,p+t,Vector3(.19,.13,.20),"#bfae94",true).rotation.y=angle
+				"fiber":
+					for n in range(6):
+						var angle := n*2.399
+						var t := Vector3(cos(angle),0,sin(angle))*.17
+						Art.tube(local_markers,p+t,p+t*1.9+Vector3.UP*(.29+.055*(n%3)),.015,"#c3af70")
+			continue
 		match entry[2]:
 			"wood":
 				var top := p+Vector3(0.20,2.25,0.20)
@@ -500,6 +526,44 @@ func build_markers() -> void:
 				var color := Color("#a35667") if entry[2] == "berries" else (Color("#567a9e") if entry[2] == "water" else Color("#898c5d"))
 				Art.sphere(local_markers,p+Vector3(0,0.20,0),Vector3(0.53,0.34,0.47),color.to_html(),true)
 
+func resource_foot(i: int) -> Vector3:
+	var entry: Array=STARTER[i]
+	return Vector3(entry[0],ground(entry[0],entry[1]),entry[1])
+
+func resource_contact(i: int) -> Vector3:
+	var entry: Array=STARTER[i]
+	return resource_foot(i)+Vector3.UP*(.97 if entry[2]=="wood" and entry.size()==4 else .24)
+
+func resource_reachable(i: int) -> bool:
+	if inside_shelter or not is_instance_valid(scene_world) or i<0 or i>=STARTER.size():
+		return false
+	if state.tick<int(state.world().removed.get("starter-%d" % i,-1)):
+		return false
+	var actor:=player.global_position
+	var foot:=resource_foot(i)
+	if actor.distance_to(foot)>=2.25 or absf(actor.y-foot.y)>1.05:
+		return false
+	var ray:=PhysicsRayQueryParameters3D.create(actor+Vector3.UP*1.25,resource_contact(i),1)
+	var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+	return hit.is_empty() or str(hit.collider.name) in ["ResourceTrunk_%d" % i,"ResourceRock_%d" % i]
+
+func aimed_resource() -> int:
+	var center:=get_viewport().get_visible_rect().size*.5
+	var best:=.128
+	var selected:=-1
+	for i in range(STARTER.size()):
+		if not resource_reachable(i):
+			continue
+		var spot:=resource_contact(i)
+		if camera.is_position_behind(spot):
+			continue
+		var screen:=camera.unproject_position(spot)
+		var distance: float=(screen-center).length()/maxf(center.y*2.0,1.0)
+		if distance<best:
+			best=distance
+			selected=i
+	return selected
+
 func near_resource() -> int:
 	if inside_shelter or not is_instance_valid(scene_world):
 		return -1
@@ -507,19 +571,8 @@ func near_resource() -> int:
 	var result := -1
 	var actor := player.global_position
 	for i in range(STARTER.size()):
-		if state.tick < int(state.world().removed.get("starter-%d" % i, -1)):
-			continue
-		var e: Array = STARTER[i]
-		var x := float(e[0])
-		var z := float(e[1])
-		var foot := Vector3(x,ground(x,z),z)
-		var dist := actor.distance_to(foot)
-		if dist >= best or absf(actor.y-foot.y)>1.05:
-			continue
-		var target := foot+Vector3.UP*(1.0 if e[2]=="wood" else 0.32)
-		var sight := PhysicsRayQueryParameters3D.create(actor+Vector3.UP*1.25,target,1)
-		var hit := get_world_3d().direct_space_state.intersect_ray(sight)
-		if not hit.is_empty() and str(hit.collider.name) not in ["ResourceTrunk_%d" % i,"ResourceRock_%d" % i]:
+		var dist:=actor.distance_to(resource_foot(i))
+		if dist>=best or not resource_reachable(i):
 			continue
 		best = dist
 		result = i
@@ -758,7 +811,8 @@ func set_message(value: String) -> void:
 		_refresh_ui()
 
 func _refresh_ui() -> void:
-	var nearby := near_resource() if not inside_shelter else -1
+	var aimed:=aimed_resource() if not inside_shelter else -1
+	var nearby:=aimed if aimed>=0 else near_resource()
 	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
 	var local_action := ""
 	var survey_action: String = field_survey.prompt(player.position) if is_instance_valid(field_survey) else ""
@@ -774,7 +828,7 @@ func _refresh_ui() -> void:
 	elif not survey_action.is_empty():
 		local_action = survey_action
 	elif not target.is_empty():
-		local_action = "Gather " + target
+		local_action = fieldcraft.prompt(nearby,using_pad)
 	elif subject!=null:
 		local_action = "Record wildlife observation"
 	elif near_gateway() and can_file_trial():
@@ -795,7 +849,7 @@ func _refresh_ui() -> void:
 		var here := Vector2(player.position.x,player.position.z)
 		var outcrop := Vector2(STARTER[5][0],STARTER[5][1])
 		if calibration_title.is_empty() or calibration_title=="File the calibration":
-			bearing_text = Bearing.reading(here,yaw.rotation.y,Bearing.target(state,here,GATE,outcrop))
+			bearing_text = Bearing.reading(here,yaw.rotation.y,Bearing.target(state,here,GATE,outcrop,STARTER))
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
@@ -846,10 +900,12 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(builder):
 		builder.tick(delta)
 	if asag.visible or shell.visible or lock_input:
+		if not lock_input:
+			fieldcraft.clear_input()
 		return
-	var m := Input.get_vector("wild_left","wild_right","wild_forward","wild_back")
-	var look := Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down")
-	if look.length_squared() > 0.01:
+	var m := Input.get_vector("wild_left","wild_right","wild_forward","wild_back",0.16)
+	var look := Bindings.look_curve(Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down",0.14))
+	if look.length_squared() > 0.000001:
 		using_pad = true
 		yaw.rotate_y(-look.x*delta*2.8*prefs.values.look_speed)
 		pitch.rotation.x = clampf(pitch.rotation.x-look.y*delta*2.4*prefs.values.look_speed*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
@@ -857,8 +913,12 @@ func _physics_process(delta: float) -> void:
 	var sprinting := Input.is_action_pressed("wild_sprint") and not inside_shelter and not Input.is_action_pressed("wild_dive")
 	var move_aim := Vector2(heading.x,heading.z)
 	if heading.length_squared() > 0.1:
-		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z),minf(delta*12.0,1.0))
+		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z),1.0-exp(-19.0*delta))
 	step_traversal(move_aim,sprinting,Input.is_action_pressed("wild_jump"),Input.is_action_pressed("wild_dive"),delta)
+	if not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
+		fieldcraft.tick(delta,fieldcraft.continuous())
+	else:
+		fieldcraft.clear_input()
 	if is_instance_valid(loose_props):
 		synchronize_prop_pause()
 		Props.transfer(player,heading*(Motion.RUN if sprinting else Motion.WALK),delta)
@@ -1063,6 +1123,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not asag.visible and DisplayServer.get_name() != "headless":
 		using_pad = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventJoypadMotion and absf(event.axis_value)>.29:
+		using_pad=true
 	if event is InputEventJoypadButton and event.pressed:
 		using_pad = true
 		var mapped := Bindings.key_from_pad(event.button_index)
@@ -1131,12 +1193,12 @@ func handle_key(key: int) -> void:
 				if not note.is_empty():
 					set_message(note)
 					return
-			var i := near_resource()
+			var i := aimed_resource()
+			if i<0:
+				i=near_resource()
 			if i >= 0:
-				var e: Array = STARTER[i]
-				if state.collect("starter-%d" % i,e[2],e[3]):
-					set_message("Gathered %s × %s" % [e[2],e[3]])
-					build_markers()
+				fieldcraft.request(i)
+				return
 			elif state.world().farm.harvest > 0 and Vector2(player.position.x-2,player.position.z-1).length() < 3.0:
 				state.add("berries",int(state.world().farm.harvest))
 				state.world().farm.harvest = 0

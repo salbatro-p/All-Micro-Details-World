@@ -3,8 +3,8 @@ extends RefCounted
 const GRAVITY := 9.81
 const WALK := 4.1
 const RUN := 6.15
-const GROUND_ACCEL := 14.5
-const GROUND_BRAKE := 17.0
+const GROUND_ACCEL := 23.0
+const GROUND_BRAKE := 25.0
 const AIR_ACCEL := 5.0
 const JUMP_VELOCITY := 4.0
 const RELEASE_SPEED := 2.05

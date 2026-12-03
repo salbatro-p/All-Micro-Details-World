@@ -36,6 +36,17 @@ func move_to(x:float,z:float) -> bool:
 		game.step_traversal(delta.normalized(),false,false,false,1.0/60.0)
 	return false
 
+func collect_by_interact(index: int) -> void:
+	var r: Array=game.STARTER[index]
+	place(float(r[0]),float(r[1]))
+	await settle(3)
+	var swings:=3 if game.fieldcraft.kind(index)!="" else 1
+	for strike in range(swings):
+		game.handle_key(KEY_E)
+		for frame in range(29):
+			game.fieldcraft.tick(1.0/60.0,false)
+			await physics_frame
+
 func ui_button(id: String) -> bool:
 	var b: Button=game.shell.actions.get(id)
 	if b==null or b.disabled:
@@ -56,11 +67,17 @@ func run() -> void:
 	check(not game.inside_shelter and game.state.intro_complete,"actual book and hatch interactions start the expedition")
 	await settle(32)
 	check(Rules.place_status(game.state,"rotor").contains("workbench"),"foundation mechanics cannot bypass earlier progression")
-	for index in range(game.STARTER.size()):
-		var r: Array=game.STARTER[index]
-		place(float(r[0]),float(r[1]))
-		game.handle_key(KEY_E)
-	for key in [KEY_1,KEY_3,KEY_4,KEY_T,KEY_5,KEY_6]:
+	for index in [11,12,13]:
+		await collect_by_interact(index)
+	game.handle_key(KEY_1)
+	await collect_by_interact(0)
+	game.handle_key(KEY_3)
+	game.handle_key(KEY_I)
+	check(ui_button("craft-hammer"),"real Field Kit crafts the stone hammer")
+	game.resume_game()
+	for index in [1,2,3,4,5,6,7,8,9,10]:
+		await collect_by_interact(index)
+	for key in [KEY_4,KEY_T,KEY_5,KEY_6]:
 		game.handle_key(key)
 	check(game.state.world().buildings.has("bench") and game.state.world().buildings.has("beacon") and game.state.world().buildings.has("kiln") and game.state.knowledge.get("optics_tested",false),"earned gathers, crafting and manual experiment make real prerequisites")
 	var gate: Node3D=game.gateway_collision
@@ -72,8 +89,7 @@ func run() -> void:
 	check(game.gateway_collision==gate and gate.get_parent()==game.scene_world,"terrain edits no longer allocate duplicate solid arch frames")
 	game.state.advance(160)
 	game.build_markers()
-	place(4.0,3.0)
-	game.handle_key(KEY_E)
+	await collect_by_interact(0)
 	check(game.state.count("wood")>=10,"earned-world regrowth supplies later builds after depletion")
 	place(4.0,1.0)
 	for key in [KEY_7,KEY_8,KEY_9]:

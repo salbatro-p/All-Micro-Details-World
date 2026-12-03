@@ -3,7 +3,7 @@ extends RefCounted
 const Survey = preload("res://expedition/wind_survey.gd")
 const Works = preload("res://settlement/works_ledger.gd")
 
-static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vector2) -> Dictionary:
+static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vector2, supplies: Array=[]) -> Dictionary:
 	if state.occupied != "overworld":
 		return {"title":"Return arch","at":arch}
 	var survey: Dictionary = state.world().get("field_survey",{})
@@ -24,7 +24,12 @@ static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vect
 		if int(site.get("flow",0))>=8 and int(site.get("harvests",0))>=1:
 			return {"title":"Stone arch","at":arch}
 		return {"title":"Foundation Works","at":Works.STATION}
-	if built.has("bench") and not state.knowledge.get("quartz_observed",false):
+	if not built.has("axe"):
+		for n in range(supplies.size()):
+			var resource: Array = supplies[n]
+			if resource.size()>4 and state.RECIPES.axe.has(resource[2]) and state.count(resource[2])<state.RECIPES.axe[resource[2]] and state.tick>=int(state.world().removed.get("starter-%d" % n,-1)):
+				return {"title":str(resource[4]).capitalize(),"at":Vector2(resource[0],resource[1])}
+	if built.has("hammer") and not state.knowledge.get("quartz_observed",false):
 		return {"title":"Quartz outcrop","at":quartz}
 	return {}
 

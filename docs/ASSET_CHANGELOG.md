@@ -81,3 +81,6 @@ Original procedural masonry, sky and grove changes in source. Matched small JPEG
 
 ## 2026-12-03 — Godot Windworks v15
 New original procedural site instruments, guide marks and animated rotor authored in source, plus two private GitHub JPEG evidence frames. No external assets, new asset IDs or Drive versions. Drive, registry and permissions unchanged. [Review and rollback](WINDWORKS_V15_REVIEW.md).
+
+## 2026-12-03 — Godot Fieldcraft v16
+Original procedural loose-resource and hand tool meshes, material chips/audio from source, two small native GPU screenshots. No competitor assets or large binaries used; private Drive, registry and sharing unchanged. [Evidence and rollback](FIELDCRAFT_V16_REVIEW.md).

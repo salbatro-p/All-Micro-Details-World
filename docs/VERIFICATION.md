@@ -83,3 +83,6 @@ Windows Godot 4.7.2: 431 native checks, 0 failures; QA key tour plus three live 
 
 ## Godot Chapter I — Windworks v15
 Windows 4.7.2: 469 native checks, zero failures across 16 suites, F3 tour, two GPU stills and separate pack boot. Tested native ramp ascent and active shelter under a simulated wind cycle, once-only reward and saved outcomes. See [v15 review](WINDWORKS_V15_REVIEW.md). GO for playtest only; 39-gate status unchanged.
+
+## Godot Chapter I — Fieldcraft v16
+500 native checks passed across 17 suites on Windows Godot 4.7.2. Real input exercises hand pickup, axe and hammer, aim, obstruction, optional toggle mode and persistence. Existing actual Foundation production still passes after crafting through new resource flow. See the [first-party competitor analysis, measurements and limits](FIELDCRAFT_V16_REVIEW.md). GO only for playtest.

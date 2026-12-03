@@ -37,7 +37,14 @@ func run() -> void:
 	for i in range(3):
 		await physics_frame
 	game.handle_key(KEY_E)
-	check(game.state.count("wood")==6,"unobstructed Interact still gathers the real item")
+	check(game.state.count("wood")==0 and game.message.contains("Field axe"),"mature timber offers a clear tool prerequisite")
+	game.state.world().buildings.axe=true
+	for strike in range(3):
+		game.handle_key(KEY_E)
+		for frame in range(29):
+			game.fieldcraft.tick(1.0/60.0,false)
+			await physics_frame
+	check(game.state.count("wood")==6,"three connected axe impacts harvest timber once")
 	game.handle_key(KEY_E)
 	check(game.state.count("wood")==6,"resource cannot be duplicated by repeated Interact")
 	var state := State.new()

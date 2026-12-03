@@ -59,5 +59,20 @@ static func install() -> void:
 		trigger.button_index = JOY_BUTTON_RIGHT_SHOULDER
 		InputMap.action_add_event("wild_dive",trigger)
 
+	if not InputMap.has_action("wild_gather"):
+		InputMap.add_action("wild_gather",0.26)
+		var mouse := InputEventMouseButton.new()
+		mouse.button_index=MOUSE_BUTTON_LEFT
+		InputMap.action_add_event("wild_gather",mouse)
+		var trigger := InputEventJoypadMotion.new()
+		trigger.device=-1
+		trigger.axis=JOY_AXIS_TRIGGER_RIGHT
+		trigger.axis_value=1.0
+		InputMap.action_add_event("wild_gather",trigger)
+
+static func look_curve(input: Vector2) -> Vector2:
+	var amount:=minf(1.0,input.length())
+	return input.normalized()*(.38*amount+.62*amount*amount) if amount>.0001 else Vector2.ZERO
+
 static func key_from_pad(button: int) -> int:
 	return PAD_KEYS.get(button,0)

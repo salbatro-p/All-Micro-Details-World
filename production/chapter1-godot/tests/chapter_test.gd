@@ -19,6 +19,20 @@ func check(ok: bool, title: String) -> void:
 func _initialize() -> void:
 	call_deferred("run")
 
+func field_take(game: Node3D,i: int) -> void:
+	var e: Array=game.STARTER[i]
+	game.player.position=Vector3(e[0],game.ground(e[0],e[1])+.04,e[1])
+	game.player.velocity=Vector3.ZERO
+	game.player.force_update_transform()
+	for n in range(4):
+		await physics_frame
+	var swings:=3 if game.fieldcraft.kind(i)!="" else 1
+	for strike in range(swings):
+		game.handle_key(KEY_E)
+		for frame in range(29):
+			game.fieldcraft.tick(1.0/60.0,false)
+			await physics_frame
+
 func run() -> void:
 	check(I.produced(10,80,120,100) == 40, "reference factory: energy limits output to 40")
 	check(I.produced(10,80,0,100) == 0 and I.produced(10,0,120,100) == 0 and I.produced(10,80,120,0) == 0, "no energy, material or storage means no production")
@@ -153,11 +167,19 @@ func run() -> void:
 	check(game.avatar.locomotion > 0.0 and game.avatar.arms[0].rotation.x != game.avatar.arms[1].rotation.x, "procedural walk counter-swings paired joints")
 	check(game.hud.visible and game.hud.meters.size() == 3, "separate mission HUD and survival meters")
 	check(game.state.bag.is_empty(), "empty starter inventory")
-	for i in [0,1,2,3,4,5,6,7,8]:
-		var e: Array = game.STARTER[i]
-		game.player.position = Vector3(e[0],game.ground(e[0],e[1]),e[1])
-		game.handle_key(KEY_E)
-	for key in [KEY_1,KEY_2,KEY_3,KEY_4,KEY_J,KEY_T,KEY_J,KEY_5]:
+	for i in [11,12,13]:
+		await field_take(game,i)
+	game.handle_key(KEY_1)
+	await field_take(game,0)
+	game.handle_key(KEY_3)
+	game.handle_key(KEY_I)
+	var tool_button: Button=game.shell.actions.get("craft-hammer")
+	if is_instance_valid(tool_button):
+		tool_button.pressed.emit()
+	game.resume_game()
+	for i in [1,2,3,4,5,6,7,8]:
+		await field_take(game,i)
+	for key in [KEY_2,KEY_4,KEY_J,KEY_T,KEY_J,KEY_5]:
 		game.handle_key(key)
 	check(game.state.world().buildings.has("beacon"), "scene action route builds beacon with collected materials")
 	check(not game.asag.visible and game.state.knowledge.has("optics_tested"), "in-scene ASAG toggle and experiment")

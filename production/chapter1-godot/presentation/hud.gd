@@ -231,7 +231,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		for stat_label in status_labels:
 			stat_label.add_theme_font_size_override("font_size",roundi(12*base_scale))
 	action_panel.visible = not local_action.is_empty()
-	action_label.text = ("X    " if pad else "E    ") + local_action if not local_action.begins_with("Gateway") else local_action
+	action_label.text = ("X    " if pad else "E    ") + local_action if not local_action.begins_with("Gateway") and not local_action.contains("Hold ") and not local_action.contains("Tap ") and not local_action.contains(" | ") else local_action
 	chapter.text = " /  PROLOGUE" if interior else " /  CHAPTER I"
 	var next := next_step(state,interior,studied,pad)
 	objective.text = "Field construction" if build_line.visible else next[0]
@@ -258,7 +258,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		if state.count(name_of_item) > 0:
 			packed.append("%s %d" % [name_of_item.capitalize(),state.count(name_of_item)])
 	inventory.text = "PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
-	controls.text = "X  Interact    Y  ASAG    RB  Quiet    LB  Gate    Menu  Pause" if pad else "E  Interact    J  ASAG    Ctrl  Quiet    I  Kit    Esc  Pause"
+	controls.text = "RT  Gather    X  Interact    View  Kit    Y  ASAG" if pad else "LMB  Gather    E  Interact    I  Kit    J  ASAG    Esc  Pause"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]
 	var mid := posmod(roundi(facing / TAU * 8.0),8)
 	compass.text = "%s      ·      %s      ·      %s" % [directions[posmod(mid-1,8)],directions[mid],directions[posmod(mid+1,8)]]
@@ -276,8 +276,10 @@ static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) 
 		return ["Make your first tool",("Open Kit to craft the axe." if pad else "Press 1 or open Kit to craft the axe.") if enough else "Wood %d/%d   Stone %d/%d   Fiber %d/%d" % [state.count("wood"),needs.wood,state.count("stone"),needs.stone,state.count("fiber"),needs.fiber]]
 	if not built.has("bench"):
 		return ["Set up a workbench","Gather wood and stone, then craft it in Kit."]
+	if not state.knowledge.get("quartz_observed",false) and not built.has("hammer"):
+		return ["Craft a stone hammer","Open Field Kit to craft it at your bench tier."]
 	if not state.knowledge.get("quartz_observed",false):
-		return ["Find quartz","Look for pale crystals beside the trail."]
+		return ["Find quartz","Look for pale crystals. Aim and hold the gather control."]
 	if not built.has("lens"):
 		return ["Build a lens","Craft a lens from quartz and wood in Kit."]
 	if not state.knowledge.get("optics_tested",false):

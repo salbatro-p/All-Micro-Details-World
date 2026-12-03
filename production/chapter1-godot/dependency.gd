@@ -4,6 +4,7 @@ const GRAPH := {
 	"axe":[[]],
 	"camp":[[]],
 	"bench":[[]],
+	"hammer":[["bench"]],
 	"sample_quartz":[[]],
 	"lens":[["bench","sample_quartz"]],
 	"optics":[["lens","sample_quartz"]],

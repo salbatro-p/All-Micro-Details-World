@@ -31,7 +31,7 @@ func run() -> void:
 	check(Bearing.reading(Vector2.ZERO,0,{}).is_empty(),"no objective produces no compass line")
 	check(Bearing.target(sample,Vector2.ZERO,arch,quartz).is_empty(),"no spoiler before tool phase")
 	check(not sample.world().has("field_survey") and not sample.world().has("island_works"),"bearing lookup is read-only")
-	sample.world().buildings.merge({"axe":true,"bench":true})
+	sample.world().buildings.merge({"axe":true,"bench":true,"hammer":true})
 	check(Bearing.target(sample,Vector2.ZERO,arch,quartz).at==quartz,"quartz target comes from real starter site")
 	Survey.act(sample,"start")
 	check(Bearing.target(sample,station,arch,quartz).at==quartz,"optional route choice cannot hide the main objective")
@@ -59,7 +59,7 @@ func run() -> void:
 	var game: Node3D = preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input=true
-	game.state.world().buildings.merge({"axe":true,"bench":true},true)
+	game.state.world().buildings.merge({"axe":true,"bench":true,"hammer":true},true)
 	game._refresh_ui()
 	check(game.hud.bearing.visible and game.hud.bearing.text.begins_with("Quartz outcrop"),"runtime HUD reads actual world")
 	var gate_at: Vector3=game.gateway_collision.position

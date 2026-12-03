@@ -1,5 +1,5 @@
 extends RefCounted
-const OPTIONS := {"field_of_view":60.0,"look_speed":1.0,"volume":0.7,"hud_scale":1.0,"invert_y":false,"reduced_motion":false}
+const OPTIONS := {"field_of_view":60.0,"look_speed":1.0,"volume":0.7,"hud_scale":1.0,"invert_y":false,"reduced_motion":false,"toggle_gather":false}
 const PROFILES := "user://chapter-one/expeditions"
 var values: Dictionary = OPTIONS.duplicate()
 var active_profile := "legacy"
@@ -8,7 +8,7 @@ var path := "user://wildhaven-settings-v1.cfg"
 func make_value(key: String, value: Variant) -> Variant:
 	if not OPTIONS.has(key):
 		return null
-	if key in ["invert_y","reduced_motion"]:
+	if key in ["invert_y","reduced_motion","toggle_gather"]:
 		return value if value is bool else OPTIONS[key]
 	if not (value is int or value is float) or not is_finite(float(value)):
 		return OPTIONS[key]
