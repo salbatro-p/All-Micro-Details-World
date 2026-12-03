@@ -117,3 +117,6 @@ Code and test profiling only; no runtime art, asset IDs, registry or private Dri
 
 ## 2026-12-03 — Staged terrain installation
 Code, QA and documentation only on `chapter-i/godot-production`, following `fe80030`. Drive unchanged; no new or replaced assets; registry unchanged. [Implementation and evidence](STAGED_TERRAIN_INSTALL.md). Rollback requires no Drive changes.
+
+## 2026-12-03 — Stone Relay, Field Chart, and Camp Berry Bed
+Runtime objects constructed with existing materials in code; no new external runtime files or asset IDs. Small rendered QA images are kept with [Stone Relay](STONE_RELAY.md), [the Field Chart](RELAY_FIELD_CHART.md), and [the camp loop](CAMP_WATER_TO_FOOD.md) in the private GitHub branch. Drive, permissions, and asset registry unchanged.

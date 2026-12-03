@@ -8,6 +8,8 @@ const Film=preload("res://campaign/first_light_cinematic.gd")
 const Trailwork=preload("res://campaign/trailwork.gd")
 const StoneRelay=preload("res://campaign/stone_relay.gd")
 const FieldChart=preload("res://expedition/relay_field_chart.gd")
+const CampGarden=preload("res://campaign/camp_garden.gd")
+var garden: Node3D
 var relay_course: String=""
 var stone_relay: Node3D
 const Gathering = preload("res://fieldcraft/gather_actions.gd")
@@ -276,6 +278,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	garden=null
 	stone_relay=null
 	terrain_epoch+=1
 	reset_contact()
@@ -542,6 +545,7 @@ func build_gateway() -> void:
 	gateway_collision.build(Vector3(GATE.x,ground(GATE.x,GATE.y),GATE.y),state.occupied=="overworld",is_gateway_open())
 
 func build_markers() -> void:
+	garden=null
 	if is_instance_valid(gateway_collision):
 		gateway_collision.set_access(is_gateway_open())
 	if is_instance_valid(local_markers) and local_markers.get_parent() == scene_world:
@@ -563,6 +567,11 @@ func build_markers() -> void:
 	if state.world().buildings.has("camp"):
 		block(local_markers, origin + Vector3(0,0.24,0), Vector3(0.72,0.48,0.72), Color("#be6949"))
 		Solid.box(Solid.body(local_markers,"CampSolid"),origin+Vector3(0,0.24,0),Vector3(0.70,0.48,0.70))
+		if integrated and state.occupied=="overworld":
+			garden=CampGarden.new()
+			garden.name="CampGarden"
+			local_markers.add_child(garden)
+			garden.setup(self)
 	if state.world().buildings.has("kiln"):
 		block(local_markers, origin + Vector3(2,0.58,0), Vector3(0.9,1.1,0.9), Color("#805348"))
 		Solid.box(Solid.body(local_markers,"KilnSolid"),origin+Vector3(2,0.58,0),Vector3(0.90,1.10,0.90))
@@ -763,6 +772,8 @@ func show_shell(page: String) -> void:
 		shell.restore_focus.call_deferred()
 	if page=="relay-chart":
 		fill_relay_chart()
+	if page=="camp-garden":
+		fill_camp_garden()
 	if page == "kit":
 		if integrated and FieldChart.known(state):
 			shell.button("relay-chart","Field chart | Wind Survey","+")
@@ -791,6 +802,8 @@ func fill_relay_chart() -> void:
 		var seconds:=maxi(0,int(work.get("next_water",0))-state.tick)
 		shell.badge.text="Water ready to collect" if seconds==0 else "Refilling: %d active seconds" % seconds
 		shell.button("relay-water","Pin the survey cistern",">",true)
+		if state.world().buildings.has("camp"):
+			shell.button("relay-garden","Pin the camp berry bed",">")
 	elif work.get("read",false) or not str(work.get("route","")).is_empty():
 		var read: bool=work.get("read",false)
 		shell.standfirst.text="Return the reading to the field station." if read else "Bearing recorded. Follow the remaining stakes to the glass gauge."
@@ -804,6 +817,38 @@ func fill_relay_chart() -> void:
 		shell.button("relay-unpin","Clear the compass pin","-")
 	shell.button("back-kit","Back to Field Kit","<")
 	shell.restore_focus.call_deferred()
+
+func fill_camp_garden() -> void:
+	var farm: Dictionary=state.world().farm
+	shell.standfirst.text="Drink from your pack, or use a water and a berry to grow food."
+	shell.badge.text="Pack: %d water / %d berries  |  Thirst: %d/100" % [state.count("water"),state.count("berries"),state.water]
+	if int(farm.seeds)>0 and int(farm.water)>0:
+		shell.badge.text+="  |  Growing: %d active sec to next crop" % (20-posmod(state.tick,20))
+	var plant_btn: Button=shell.button("garden-plant","Plant | 1 berry + 1 water","+",true)
+	plant_btn.disabled=state.count("berries")<1 or state.count("water")<1
+	var harvest_btn: Button=shell.button("garden-harvest","Collect harvest | %d ready" % int(farm.harvest),">")
+	harvest_btn.disabled=int(farm.harvest)==0
+	var drink_btn: Button=shell.button("garden-drink","Drink | 1 water",">")
+	drink_btn.disabled=state.count("water")<1 or state.water>=100
+	shell.button("resume","Back to expedition","<")
+	shell.restore_focus.call_deferred()
+
+func camp_garden_action(action: String) -> void:
+	if shell.current!="camp-garden" or not is_instance_valid(garden) or not garden.near(player.position):
+		return
+	match action:
+		"garden-plant":
+			if state.plant():
+				set_message("Berry bed watered. One berry and one water planted.")
+		"garden-harvest":
+			var amount:=CampGarden.collect(state)
+			if amount>0:
+				set_message("Harvested %d berries." % amount)
+		"garden-drink":
+			if CampGarden.drink(state):
+				set_message("Drank one water.")
+	garden.refresh()
+	resume_game()
 
 func fill_works_menu(page: String) -> void:
 	var e := Works.read(state)
@@ -922,11 +967,12 @@ func route_menu(action: String) -> void:
 		"relay-chart":
 			if integrated and FieldChart.known(state):
 				show_shell("relay-chart")
-		"relay-ridge","relay-wind","relay-water","relay-survey":
+		"relay-ridge","relay-wind","relay-water","relay-survey","relay-garden":
 			var course:=action.trim_prefix("relay-")
 			if integrated and FieldChart.can_pin(state,course):
 				relay_course=course
 				resume_game()
+		"garden-plant","garden-harvest","garden-drink": camp_garden_action(action)
 		"relay-unpin":
 			relay_course=""
 			resume_game()
@@ -1027,6 +1073,8 @@ func _refresh_ui() -> void:
 			local_action = "Open the bulkhead" if read_shelf else "Read the books first"
 	elif is_instance_valid(works_view) and works_view.near(player.position):
 		local_action="Open Foundation Works"
+	elif is_instance_valid(garden) and garden.near(player.position):
+		local_action="Tend berry bed"
 	elif not survey_action.is_empty():
 		local_action = survey_action
 	elif not target.is_empty():
@@ -1184,6 +1232,8 @@ func _physics_process(delta: float) -> void:
 	if task_elapsed >= 1.0:
 		task_elapsed -= 1.0
 		state.advance(1)
+		if is_instance_valid(garden):
+			garden.refresh()
 		if recover_exhausted():
 			return
 		if state.tick >= 160:
@@ -1459,6 +1509,9 @@ func handle_key(key: int) -> void:
 			if is_instance_valid(works_view) and works_view.near(player.position):
 				show_shell("works")
 				return
+			if is_instance_valid(garden) and garden.near(player.position):
+				show_shell("camp-garden")
+				return
 			if near_gateway() and can_file_trial():
 				file_trial()
 				return
@@ -1503,13 +1556,15 @@ func handle_key(key: int) -> void:
 			set_message("Optics evidence recorded." if state.experiment_optics() else "Optics lab needs a lens and one quartz sample.")
 			asag.refresh_page()
 		KEY_H:
-			if state.spend({"water": 1}):
-				state.water = mini(100,state.water + 35)
+			if CampGarden.drink(state):
+				set_message("Drank one water.")
 		KEY_R:
 			if state.spend({"berries": 1}):
 				state.food = mini(100,state.food + 20)
 		KEY_P:
 			if Vector2(player.position.x-2,player.position.z-1).length() < 3.0 and state.plant():
+				if is_instance_valid(garden):
+					garden.refresh()
 				set_message("Planted a berry plot. Growth uses earned gameplay time.")
 			else:
 				set_message("Plant near camp with berries and water.")

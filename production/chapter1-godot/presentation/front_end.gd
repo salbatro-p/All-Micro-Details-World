@@ -169,6 +169,9 @@ func page(id: String, available_save: bool) -> void:
 			standfirst.text = "A working shore settlement. The gateway’s purpose is still unknown."
 			badge.text = "FOUNDATION PROOF FILED  /  ADVANCED ASAG PAGE STILL SEALED"
 			button("resume","Keep exploring","›",true)
+		"camp-garden":
+			headline.text = "Camp Berry Bed"
+			standfirst.text = "Food grows when time passes in the expedition."
 		"relay-chart":
 			headline.text = "Relay Field Chart"
 			standfirst.text = "A route note recovered from Stone Relay."

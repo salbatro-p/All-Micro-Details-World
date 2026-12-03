@@ -131,3 +131,6 @@ Optional native resource stop with a built shortcut and a no-build east approach
 
 ## Relay Field Chart and continued survey
 The optional route notes connect actual salvage stock to a physical Wind Survey and water return. Final native replay 28/28 and renderer replay 30/30, plus 815 other native and 39 campaign checks during integration. [Evidence and behavior](RELAY_FIELD_CHART.md). Drive and release gate status unchanged.
+
+## Camp water-to-food loop
+The native relay-to-camp replay delivered real cistern water, verified use, growth, and one-time harvest, and preserved checkpoint compatibility. 48 target native checks, 52 rendered checks, 863 native checks across 28 suites, and 39 additional campaign checks passed. [Flow and captures](CAMP_WATER_TO_FOOD.md). Drive and gate status unchanged.

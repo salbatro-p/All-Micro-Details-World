@@ -120,6 +120,53 @@ func run() -> void:
 	game.handle_key(KEY_I)
 	click("relay-chart")
 	check(click("relay-unpin") and game.relay_course.is_empty() and not game.hud.bearing.text.contains("Survey cistern"),"player can clear the optional pin")
+	check(await walk([Vector2(-6,-7.5),Vector2(2,-7.5),Vector2(1.1,-3.7),Vector2(-1.10,-3.7)]),"native walk back to loose driftwood")
+	game.handle_key(KEY_E)
+	check(game.state.count("wood")>=3,"gather additional wood to build camp")
+	game.handle_key(KEY_2)
+	check(game.state.world().buildings.has("camp") and is_instance_valid(game.garden),"normal craft creates a visible camp garden")
+	game.handle_key(KEY_I)
+	check(click("relay-chart") and click("relay-garden") and game.hud.bearing.text.contains("Camp berry bed"),"completed chart pins the actual camp bed")
+	check(await walk([Vector2(.7,-3.6),Vector2(1.25,0),Vector2(1.25,4.7),Vector2(2.8,6.8)]),"can walk to wild berries before using camp water")
+	game.handle_key(KEY_E)
+	check(game.state.count("berries")>0 and game.state.count("water")==1,"wild fruit and survey water both earned")
+	check(await walk([Vector2(1.4,5.1),Vector2(1.5,2.85)]),"return on foot to the garden")
+	game.handle_key(KEY_E)
+	check(game.shell.current=="camp-garden" and game.shell.actions["garden-drink"].disabled,"garden offers a choice and won't waste water at full thirst")
+	var start_tick: int=game.state.tick
+	game.lock_input=false
+	await ticks(65)
+	check(game.state.tick==start_tick,"garden menu freezes the expedition clock")
+	var drinking:=preload("res://state.gd").new()
+	check(drinking.restore(JSON.parse_string(JSON.stringify(game.state.snapshot()))),"camp checkpoint is schema-compatible before using the water")
+	var Garden=preload("res://campaign/camp_garden.gd")
+	check(not Garden.drink(drinking) and drinking.count("water")==1,"drinking refuses to waste the only water when full")
+	drinking.water=65
+	check(Garden.drink(drinking) and drinking.water==100 and drinking.count("water")==0 and drinking.world().farm.seeds==0,"the same carried water can restore thirst instead of feeding the bed")
+	var berries_before: int=game.state.count("berries")
+	await photo("camp-garden-choice")
+	check(click("garden-plant") and game.state.count("water")==0 and game.state.count("berries")==berries_before-1,"plant pays one authentic survey water and one berry once")
+	check(game.garden.last_stage==1 and game.state.world().farm.harvest==0,"seedlings show and no mature crop appears early")
+	var growing:=preload("res://state.gd").new()
+	check(growing.restore(JSON.parse_string(JSON.stringify(game.state.snapshot()))) and growing.world().farm.seeds==1 and growing.world().farm.water==1,"the planted crop and its water survive checkpoint validation")
+	game.handle_key(KEY_ESCAPE)
+	var frozen: int=game.state.tick
+	await ticks(68)
+	check(game.state.tick==frozen and game.state.world().farm.harvest==0,"paused time does not grow the planted bed")
+	game.resume_game()
+	for i in range(1280):
+		await physics_frame
+		if game.state.world().farm.harvest>0:
+			break
+	game.lock_input=true
+	check(game.state.tick>frozen and game.state.world().farm.harvest==2 and game.garden.last_stage==2,"two berries grow on earned gameplay time and show on the bed")
+	await photo("camp-garden-ready")
+	check(await walk([Vector2(1.5,2.85)]),"grown bed is reachable")
+	game.handle_key(KEY_E)
+	check(click("garden-harvest") and game.state.count("berries")==berries_before+1 and game.state.world().farm.harvest==0 and game.garden.last_stage==0,"harvest credits exactly two and clears the bed")
+	game.handle_key(KEY_E)
+	check(game.shell.actions["garden-harvest"].disabled and game.shell.actions["garden-plant"].disabled,"empty and already-collected states cannot repeat payouts")
+	game.resume_game()
 	var copy:=preload("res://state.gd").new()
 	check(copy.restore(JSON.parse_string(JSON.stringify(game.state.snapshot()))) and Chart.known(copy) and Chart.can_pin(copy,"water"),"discovery and completed outcome restore without a new save field")
 	game.start_new_expedition()
