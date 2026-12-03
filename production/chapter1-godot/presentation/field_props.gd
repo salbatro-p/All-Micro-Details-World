@@ -11,6 +11,15 @@ static func camp(parent:Node3D,p:Vector3) -> void:
 		Art.tube(parent,p+Vector3.UP*.10-side,p+Vector3.UP*.15+side,.065,"#79573d")
 	Art.sphere(parent,p+Vector3.UP*.20,Vector3(.26,.29,.25),"#e28c50",true)
 	Art.emissive(parent,p+Vector3.UP*.29,Vector3(.095,.19,.10),Color("#ffd48f"))
+	var glow:=OmniLight3D.new()
+	glow.name="CampWarmthVisual"
+	glow.position=p+Vector3.UP*.55
+	glow.light_color=Color("#ffb36e")
+	glow.light_energy=.85
+	glow.omni_range=3.8
+	glow.omni_attenuation=1.8
+	glow.shadow_enabled=false
+	parent.add_child(glow)
 static func bench(parent:Node3D,p:Vector3) -> void:
 	for x:float in [-.34,.34]:
 		for z:float in [-.19,.19]:

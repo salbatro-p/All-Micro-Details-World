@@ -40,6 +40,7 @@ var notice_remaining:float=0.0
 var finish_card: PanelContainer
 var action_label: Label
 var action_panel: PanelContainer
+var last_action_text:String=""
 var breath_panel: PanelContainer
 var breath_meter: ProgressBar
 var breath_hint: Label
@@ -198,6 +199,8 @@ func _ready() -> void:
 	action_panel.add_theme_stylebox_override("panel",Look.panel(Color(0.06,0.11,0.14,0.9),Look.MINT,5,8))
 	action_label = label(action_panel,"",16,Look.PAPER)
 	action_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	action_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	action_label.custom_minimum_size.x=250
 	action_panel.hide()
 	var damage := panel(self,Vector4(-160,119,160,157),Vector4(0.5,0.5,0.5,0.5))
 	damage.add_theme_stylebox_override("panel",Look.panel(Color(0.10,0.065,0.065,0.91),Color("#bc756a"),5,7))
@@ -328,7 +331,10 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		for stat_label in status_labels:
 			stat_label.add_theme_font_size_override("font_size",roundi(12*base_scale))
 	action_panel.visible = not local_action.is_empty()
-	action_label.text = ("X  ·  " if pad else "Right click / E  ·  ") + local_action if not local_action.begins_with("Gateway") and not local_action.contains("Hold ") and not local_action.contains("Tap ") and not local_action.contains(" | ") and not local_action.contains("  ·  ") else local_action
+	var action_text:String=("X  ·  " if pad else "Right click / E  ·  ") + local_action if not local_action.begins_with("Gateway") and not local_action.contains("Hold ") and not local_action.contains("Tap ") and not local_action.contains(" | ") and not local_action.contains("  ·  ") else local_action
+	if last_action_text!=action_text:
+		last_action_text=action_text
+		action_label.text=action_text
 	chapter.text = " /  PROLOGUE" if interior else " /  CHAPTER I"
 	var next := next_step(state,interior,studied,pad)
 	objective.text = "Field construction" if build_line.visible else next[0]

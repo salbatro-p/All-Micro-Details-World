@@ -1,9 +1,13 @@
 extends RefCounted
 ## Optional guidance only. No rewards, save fields or clock changes.
-static func route(course:String,has_food:bool,has_water:bool,bridge_missing:bool) -> Array:
+static func route(course:String,has_food:bool,has_water:bool,bridge_missing:bool,has_camp:bool=false,planted:bool=false,harvest_ready:bool=false) -> Array:
 	match course:
 		"food":
-			return ["Find food & water","Tend the berry bed near camp." if has_food and has_water else "Forage berries and collect water; return to the berry bed."]
+			if harvest_ready and has_camp: return ["Collect your harvest","Return to the berry bed and collect the ripe crop."]
+			if planted and has_camp: return ["Let the berry bed grow","Explore nearby while the watered crop grows in gameplay time."]
+			if not has_food or not has_water: return ["Find food & water","Forage berries and collect water."]
+			if not has_camp: return ["Establish a camp","Use the Field Kit (I) to build camp before planting."]
+			return ["Plant your first crop","Tend the berry bed near camp."]
 		"coast":
 			return ["Explore the coast","Repair the crossing or take the lower path." if bridge_missing else "Follow the coast to a viewpoint. Look for old shore marks."]
 	return ["",""]

@@ -933,15 +933,17 @@ func camp_garden_action(action: String) -> void:
 		"garden-plant":
 			if state.plant():
 				set_message("Berry bed watered. One berry and one water planted.")
+				soundscape.reward(true)
 		"garden-harvest":
 			var amount:=CampGarden.collect(state)
 			if amount>0:
 				set_message("Harvested %d berries." % amount)
+				soundscape.reward(false)
 		"garden-drink":
 			if CampGarden.drink(state):
 				set_message("Drank one water.")
 			else:
-				set_message("No water in the pack.")
+				set_message("Hydration already full." if state.water>=100 else "No water in the pack.")
 	garden.refresh()
 	resume_game()
 
@@ -1256,8 +1258,11 @@ func opening_waypoint(here:Vector2) -> Dictionary:
 		if state.world().buildings.has("hammer"): return {}
 		return Bearing.target(state,here,GATE,Vector2(STARTER[5][0],STARTER[5][1]),STARTER)
 	if opening_course=="food":
-		if is_instance_valid(garden) and state.count("water")>0 and state.count("berries")>0:
+		var farm:Dictionary=state.world().farm
+		if is_instance_valid(garden) and (int(farm.harvest)>0 or (int(farm.seeds)==0 and state.count("water")>0 and state.count("berries")>0)):
 			return {"title":"Camp berry bed","at":CampGarden.SITE}
+		if int(farm.seeds)>0 and int(farm.water)>0: return {}
+		if not state.world().buildings.has("camp") and state.count("water")>0 and state.count("berries")>0: return {}
 		var best:Dictionary={}
 		var dist:float=INF
 		for i in [7,8]:
@@ -1341,7 +1346,9 @@ func _refresh_ui() -> void:
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
 	hud.set_survey_line(field_survey.objective(player.position) if prefs.values.exploration_hints and build_hint.is_empty() and is_instance_valid(field_survey) else "")
-	var route_copy:Array=CourseGuide.route(opening_course,state.count("berries")>0,state.count("water")>0,is_instance_valid(shore_span) and shore_span.live and not shore_span.installed())
+	var farm:Dictionary=state.world().farm
+	var route_copy:Array=CourseGuide.route(opening_course,state.count("berries")>0,state.count("water")>0,is_instance_valid(shore_span) and shore_span.live and not shore_span.installed(),owned.has("camp"),int(farm.seeds)>0 and int(farm.water)>0,int(farm.harvest)>0)
+	if opening_course=="tools": route_copy=FieldHud.next_step(state,inside_shelter,read_shelf,using_pad)
 	if not opening_course.is_empty(): calibration_title=""
 	var focused:String=calibration_title if prefs.values.exploration_hints else ""
 	if not relay_course.is_empty(): route_copy=["Field expedition","Follow your selected field-chart bearing."]
@@ -1778,7 +1785,9 @@ func handle_key(key: int) -> void:
 			if CampGarden.drink(state):
 				set_message("Drank one water.")
 		KEY_R:
-			if state.spend({"berries": 1}):
+			if state.food>=100:
+				set_message("Nourishment already full.")
+			elif state.spend({"berries": 1}):
 				state.food = mini(100,state.food + 20)
 				set_message("Ate berries · nourishment restored.")
 			else:
