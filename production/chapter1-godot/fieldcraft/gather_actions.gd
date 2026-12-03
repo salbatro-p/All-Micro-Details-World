@@ -93,8 +93,8 @@ func can_reach(i: int,aim: bool) -> bool:
 func request(i: int) -> void:
 	if i<0 or not game.resource_reachable(i):
 		return
-	if pending>=0 and pending!=i:
-		return # Never redirect an in-flight swing to another resource.
+	if pending>=0:
+		return # A committed strike may not be replaced by another request.
 	var type:=kind(i)
 	if type=="":
 		game.avatar.place_gesture()

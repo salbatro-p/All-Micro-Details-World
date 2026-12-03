@@ -30,3 +30,6 @@ Tap or hold **Space/A** for different jump heights. Push the small trail crate b
 
 ## Solid World v07
 Ocean controls: **Ctrl / RB** to dive and **Space / A** to rise. Approach the gate: its visible seal is solid until the existing beacon condition. [World collision/ocean audit and optional no-save playtest](../../docs/SOLID_WORLD_V07.md).
+
+## Player Pass v24 (review candidate)
+[Details and validation](../../docs/PLAYER_PASS_V24_REVIEW.md). `PLAY-PLAYER-PASS.cmd` opens a fresh isolated campaign, not the v23 traversal pilot. Title identifies the candidate. Actual Godot run pending; normal saves and the previous branch are preserved.

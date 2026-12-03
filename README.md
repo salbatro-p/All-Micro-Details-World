@@ -62,3 +62,6 @@ The repo name is retained. WILDHAVEN is a working game title. v0.3 is a primitiv
 
 ## Native Chapter I project (Godot 4)
 [Run the separate Godot project](production/chapter1-godot/README.md) · [Native verification and all 39 gates](docs/GODOT_CHAPTER_I_ACCEPTANCE.md). First integrated segment, not full chapter, release or replacement for the browser archives.
+
+## Player Pass v24 review candidate
+[Review and controls](docs/PLAYER_PASS_V24_REVIEW.md). Native campaign source only; do not confuse with verified v23 or the older main branch. Test isolated using `production/chapter1-godot/PLAY-PLAYER-PASS.cmd`.

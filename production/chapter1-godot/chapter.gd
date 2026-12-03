@@ -726,14 +726,21 @@ func near_resource() -> int:
 		return -1
 	var best := 2.25
 	var result := -1
+	var usable_best:=2.25
+	var usable:=-1
 	var actor := player.global_position
 	for i in range(STARTER.size()):
 		var dist:=actor.distance_to(resource_foot(i))
-		if dist>=best or not resource_reachable(i):
+		if not resource_reachable(i):
 			continue
-		best = dist
-		result = i
-	return result
+		if dist<best:
+			best=dist
+			result=i
+		var kind:String=fieldcraft.kind(i)
+		if dist<usable_best and (kind=="" or state.world().buildings.has(Gathering.HARD[kind][0])):
+			usable_best=dist
+			usable=i
+	return usable if usable>=0 else result
 
 func create_ui() -> void:
 	contact_marker=Label3D.new()
@@ -1151,7 +1158,7 @@ func interaction_choice(aimed:int) -> Dictionary:
 		if here.distance_to(Prologue.DOOR)<1.8:
 			return {"kind":"intro","text":"Open the bulkhead" if read_shelf else "Read the books first"}
 		return {}
-	if aimed>=0:
+	if aimed>=0 and resource_reachable(aimed):
 		return {"kind":"resource","index":aimed,"text":fieldcraft.prompt(aimed,using_pad,true)}
 	if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
 		return {"kind":"lookout","text":"Look from the survey stand"}
@@ -1676,6 +1683,7 @@ func handle_key(key: int) -> void:
 		return
 	match key:
 		KEY_E:
+			if fieldcraft.pending>=0: return
 			execute_interaction(interaction_choice(aimed_resource()))
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6:
 			var recipe: String = ["axe","camp","bench","lens","beacon","kiln"][key - KEY_1]

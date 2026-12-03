@@ -146,3 +146,6 @@ Runtime objects constructed with existing materials in code; no new external run
 
 ## 2026-12-03 — Field tools visibility
 - Original Godot geometry, two small SVG pictograms and Windows QA evidence; no new large, external, or Drive asset transaction.
+
+## 2026-12-04 — Player Pass v24 candidate
+15 original small SVG icons and original procedural geometry source only. No large binaries, private Drive assets or registry changes. Candidate branch isolated, no public publishing or save deletion.
