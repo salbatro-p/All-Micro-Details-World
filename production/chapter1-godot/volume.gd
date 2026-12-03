@@ -6,21 +6,73 @@ const CORNERS := [Vector3i(0,0,0),Vector3i(1,0,0),Vector3i(1,1,0),Vector3i(0,1,0
 	Vector3i(0,0,1),Vector3i(1,0,1),Vector3i(1,1,1),Vector3i(0,1,1)]
 const TETS := [[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6],[0,5,1,6]]
 
-static func mesh_for(state: RefCounted, start: Vector2i, width: int) -> ArrayMesh:
-	var world: String = state.occupied
+## Large edited worlds avoid a full dictionary scan for every loaded chunk.
+const MAX_SPARSE_SCAN:=4096
+
+static func mesh_samples(state: RefCounted,start: Vector2i,width: int) -> Dictionary:
+	var world: String=state.occupied
 	var side:=width+1
 	var layers:=MAX_Y-MIN_Y+1
 	var row:=side*layers
 	var grid:=PackedFloat64Array()
 	grid.resize(side*row)
+	var solid:=PackedInt64Array()
+	solid.resize(side*side)
+	var edits: Dictionary=state.world().volume
+	var use_sparse:=edits.size()<=MAX_SPARSE_SCAN
 	for z in range(side):
 		for x in range(side):
 			var wx:=start.x+x
 			var wz:=start.y+z
 			var surface: float=state.height(wx,wz,world)
-			var index:=z*row+x*layers
-			for y in range(layers):
-				grid[index+y]=state.volume_value(Vector3i(wx,MIN_Y+y,wz),surface)
+			var col:=z*side+x
+			var first:=col*layers
+			var flags:=0
+			for k in range(layers):
+				var y:=MIN_Y+k
+				var density: float
+				if use_sparse:
+					density=surface-float(y)
+					if absf(density)<.0001:
+						density=-.0001
+				else:
+					density=state.volume_value(Vector3i(wx,y,wz),surface)
+				grid[first+k]=density
+				if density>0.0:
+					flags|=1<<k
+			solid[col]=flags
+	if use_sparse:
+		for key: String in edits:
+			var part:=key.split(":")
+			if part.size()!=3:
+				continue
+			var wx:=int(part[0])
+			var y:=int(part[1])
+			var wz:=int(part[2])
+			var x:=wx-start.x
+			var z:=wz-start.y
+			if x<0 or x>=side or z<0 or z>=side or y<MIN_Y or y>MAX_Y:
+				continue
+			# Same canonical keys as volume_value; malformed aliases never override.
+			if key!=state.voxel_id(Vector3i(wx,y,wz)):
+				continue
+			var col:=z*side+x
+			var k:=y-MIN_Y
+			var v:=float(edits[key])
+			grid[col*layers+k]=v
+			if v>0.0:
+				solid[col]|=1<<k
+			else:
+				solid[col]&=~(1<<k)
+	return {"grid":grid,"solid":solid}
+
+static func mesh_for(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
+	var side:=width+1
+	var layers:=MAX_Y-MIN_Y+1
+	var row:=side*layers
+	var samples:=mesh_samples(state,start,width)
+	var grid: PackedFloat64Array=samples.grid
+	var solid: PackedInt64Array=samples.solid
 	var offsets:=PackedInt32Array([0,layers,layers+1,1,row,row+layers,row+layers+1,row+1])
 	var tool:=SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -29,21 +81,27 @@ static func mesh_for(state: RefCounted, start: Vector2i, width: int) -> ArrayMes
 	ps.resize(8)
 	var ds: Array[float]=[]
 	ds.resize(8)
+	var layer_mask: int=(1<<(layers-1))-1
 	for z in range(width):
 		for x in range(width):
-			var column:=z*row+x*layers
+			var col:=z*side+x
+			var a:=solid[col]
+			var b:=solid[col+1]
+			var c:=solid[col+side]
+			var d:=solid[col+side+1]
+			var some:=a|b|c|d
+			var all:=a&b&c&d
+			# Each bit is a cube: some corner solid, but not all eight.
+			var mixed: int=(some|(some>>1)) & ~(all&(all>>1)) & layer_mask
+			if mixed==0:
+				continue
 			for y in range(layers-1):
-				var index:=column+y
-				var mask:=0
-				for j in range(8):
-					var density: float=grid[index+offsets[j]]
-					ds[j]=density
-					if density>0.0:
-						mask|=1<<j
-				if mask==0 or mask==255:
+				if (mixed&(1<<y))==0:
 					continue
+				var index:=col*layers+y
 				var origin:=Vector3i(start.x+x,MIN_Y+y,start.y+z)
 				for j in range(8):
+					ds[j]=grid[index+offsets[j]]
 					ps[j]=Vector3(origin+CORNERS[j])
 				for tet in TETS:
 					cut(tool,ps,ds,tet)
@@ -93,9 +151,9 @@ static func triangle(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, outw
 		return
 	# Godot treats clockwise as front facing.
 	var points := [a,c,b] if normal.dot(outward)>0 else [a,b,c]
+	var rock := Color("#5b5651").lerp(Color("#6c7956"),clampf(outward.normalized().y,0,1))
 	for point in points:
 		var p: Vector3 = point
-		var rock := Color("#5b5651").lerp(Color("#6c7956"),clampf(outward.normalized().y,0,1))
 		var shade := 0.035 * (1.0+sin(p.x*0.56+p.z*0.71))
 		tool.set_color(rock.darkened(shade))
 		tool.add_vertex(p)

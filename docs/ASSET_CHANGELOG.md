@@ -111,3 +111,6 @@ Re-used original scene art and source-built gameplay features. No new external r
 
 ## 2026-12-03 — Main campaign terrain performance
 Code and test-only profiling; no runtime assets, asset IDs, or private Drive revisions changed. [Method and rollback](MAIN_CAMPAIGN_PERFORMANCE.md).
+
+## 2026-12-03 — Dig pipeline latency
+Code and test profiling only; no runtime art, asset IDs, registry or private Drive changes. [Evidence and rollback](DIG_PIPELINE_PERFORMANCE.md).

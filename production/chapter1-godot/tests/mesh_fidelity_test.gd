@@ -67,8 +67,52 @@ func run() -> void:
 		state.start(s)
 		state.world().buildings.axe=true
 		check_seed(state)
+	# Dense global edits trigger local canonical lookups; out-of-chunk records are not scanned here.
+	var dense:=State.new()
+	dense.start(54321)
+	dense.world().buildings.axe=true
+	ok(dense.carve(Vector3i(-16,roundi(dense.height(-16,12,"overworld")),12),false)>0,"negative-coordinate seam cut")
+	for i in range(4110):
+		dense.world().volume[dense.voxel_id(Vector3i(140+int(i/48),-3+(i%12),210+i%48))]=-1.15
+	ok(dense.world().volume.size()>Volume.MAX_SPARSE_SCAN,"dense fallback really exercised")
+	volume_case(dense,Vector2i(-16,0))
+	volume_case(dense,Vector2i(-32,0))
+	var sparse:=State.new()
+	sparse.start(54321)
+	sparse.world().volume["-0:3:0"]=-8.0
+	volume_case(sparse,Vector2i.ZERO)
+	var edits:=State.new()
+	edits.start(54321)
+	edits.world().buildings.axe=true
+	for p in [Vector2i(13,-18),Vector2i(16,31),Vector2i(-16,12),Vector2i(16,-15)]:
+		var at:=Vector3i(p.x,roundi(edits.height(p.x,p.y,"overworld")),p.y)
+		check_receipt(edits,at,false)
+		check_receipt(edits,at,true)
+	var rejected: Dictionary={Vector2i(999,999):true}
+	ok(edits.carve(Vector3i.ZERO,false,rejected)==0 and rejected.is_empty(),"declined edit cannot leak a previous receipt")
 	print("WILDHAVEN MESH FIDELITY: %d checks, %d failures" % [total,errors])
 	quit(1 if errors else 0)
+
+func check_receipt(state: RefCounted,at: Vector3i,fill: bool) -> void:
+	var before: Dictionary=state.world().volume.duplicate()
+	var receipt: Dictionary={}
+	var n: int=state.carve(at,fill,receipt)
+	var after: Dictionary=state.world().volume
+	var verified: Dictionary={}
+	var diff:=0
+	var keys: Dictionary=before.duplicate()
+	keys.merge(after)
+	for key: String in keys:
+		if before.get(key)==after.get(key):
+			continue
+		diff+=1
+		var p:=key.split(":")
+		var x:=int(p[0])
+		var z:=int(p[2])
+		for cell_x in [x-1,x]:
+			for cell_z in [z-1,z]:
+				verified[Vector2i(floori(cell_x/16.0),floori(cell_z/16.0))]=true
+	ok(n>0 and diff==n and receipt==verified,"dig/fill rebuild receipt is exactly the changed density owners %s fill=%s count=%d diff=%d" % [at,fill,n,diff])
 
 func check_seed(state: RefCounted) -> void:
 	for p in [Vector2i(0,0),Vector2i(-16,-16),Vector2i(16,-16)]:

@@ -463,15 +463,16 @@ func install_surface(id: Vector2i, mesh: ArrayMesh) -> void:
 	Grove.visual_for(self,surface,id,CHUNK)
 	chunks[id] = surface
 
-func render_edits(x: int, z: int) -> void:
+func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
 	coastal.rebuild(state,true)
 	refresh_sea_mask()
-	var dirty: Dictionary = {}
-	volume_window = state.volume_chunks()
-	for dz in range(-3,4):
-		for dx in range(-3,4):
-			var id := Vector2i(floori(float(x+dx) / CHUNK),floori(float(z+dz) / CHUNK))
-			dirty[id] = true
+	var dirty: Dictionary=changed_chunks if changed_chunks is Dictionary else {}
+	volume_window=state.volume_chunks()
+	if dirty.is_empty():
+		for dz in range(-3,4):
+			for dx in range(-3,4):
+				var id:=Vector2i(floori(float(x+dx)/CHUNK),floori(float(z+dz)/CHUNK))
+				dirty[id]=true
 	for id in dirty:
 		if chunks.has(id):
 			scene_world.remove_child(chunks[id])
@@ -1426,9 +1427,10 @@ func handle_key(key: int) -> void:
 			if key==KEY_C and not can_backfill(at):
 				set_message("Backfill blocked: move clear of the brush and make room around bodies.")
 				return
-			var samples := state.carve(at,key == KEY_C)
-			if samples > 0:
-				render_edits(at.x,at.z)
+			var dirty: Dictionary={}
+			var samples:=state.carve(at,key==KEY_C,dirty)
+			if samples>0:
+				render_edits(at.x,at.z,dirty)
 				set_message("Changed %d solid samples (game units)." % samples)
 			else:
 				set_message("Edit denied: tool, materials, height, empty brush or protected approach.")

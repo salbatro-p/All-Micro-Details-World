@@ -19,7 +19,7 @@ func install_surface(id: Vector2i,mesh: ArrayMesh) -> void:
 	super.install_surface(id,mesh)
 	span_attach.append(float(Time.get_ticks_usec()-began)*.001)
 
-func render_edits(x: int,z: int) -> void:
+func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
 	var began:=Time.get_ticks_usec()
-	super.render_edits(x,z)
+	super.render_edits(x,z,changed_chunks)
 	span_edit.append(float(Time.get_ticks_usec()-began)*.001)

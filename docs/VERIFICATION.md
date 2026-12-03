@@ -113,3 +113,6 @@ Windows Godot 4.7.2: 707 native assertions across 23 suites, zero failures. GPU 
 
 ## Main campaign profiling and terrain optimization
 Two paired Windows renderer runs before/after. Stream stress p95 35.1 → 10.9–11.2 ms, normal chunk median 29.3 → 5.0–5.1 ms. 33 fidelity + 729 earlier native checks and 39 two-process campaign checks passed. [Benchmarks, raw data and limits](MAIN_CAMPAIGN_PERFORMANCE.md). The production gate is not certified by this short diagnostic.
+
+## Main campaign dig/collision latency follow-up
+Two Windows runs per stage, 44 accepted digs in each. Synchronous edit p95 fell from 163–171 ms to 58–80 ms, with 65 instead of 82 chunk rebuilds. Shape and collision traces preserved; 779 native assertions and 39 independent campaign assertions passed. [Breakdown and raw data](DIG_PIPELINE_PERFORMANCE.md). No production gate certified.

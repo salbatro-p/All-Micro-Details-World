@@ -186,10 +186,13 @@ func volume_chunks() -> Dictionary:
 		var parts: PackedStringArray = key.split(":")
 		var x := int(parts[0])
 		var z := int(parts[2])
-		for vx in [x-1,x]:
-			for vz in [z-1,z]:
-				ids[Vector2i(floori(float(vx)/16),floori(float(vz)/16))] = true
+		mark_voxel_chunks(ids,x,z)
 	return ids
+
+static func mark_voxel_chunks(target: Dictionary,x: int,z: int) -> void:
+	for vx in [x-1,x]:
+		for vz in [z-1,z]:
+			target[Vector2i(floori(float(vx)/16),floori(float(vz)/16))]=true
 
 func survey_protected(at: Vector2) -> bool:
 	return occupied=="overworld" and (FieldLedger.protected_foot(at,world().get("field_survey",{}).get("line",false)) or Works.supports(at))
@@ -197,7 +200,9 @@ func survey_protected(at: Vector2) -> bool:
 func terrain_build_protected(at: Vector2) -> bool:
 	return survey_protected(at) or Build.protected_ground(world().get("construction",{}),at)
 
-func carve(center: Vector3i, fill: bool) -> int:
+func carve(center: Vector3i,fill: bool,changed_chunks: Variant=null) -> int:
+	if changed_chunks is Dictionary:
+		changed_chunks.clear()
 	if not world().buildings.has("axe") or center.y < 0 or center.y > 12:
 		return 0
 	if absi(center.x) >= MAX_COORD-3 or absi(center.z) >= MAX_COORD-3:
@@ -228,6 +233,9 @@ func carve(center: Vector3i, fill: bool) -> int:
 			edits.erase(key)
 		else:
 			edits[key] = changes[key]
+		if changed_chunks is Dictionary:
+			var parts: PackedStringArray=key.split(":")
+			mark_voxel_chunks(changed_chunks,int(parts[0]),int(parts[2]))
 	if not fill:
 		add("stone",changes.size())
 	return changes.size()
