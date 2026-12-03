@@ -84,6 +84,7 @@
     "wrapper_self_test": "10 local Python checks passed",
     "native_run": "blocked",
     "graphical_review": "pending",
-    "player_review": "pending"
+    "player_review": "pending",
+    "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)"
   }
 }

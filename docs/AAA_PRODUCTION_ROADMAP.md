@@ -28,3 +28,5 @@ Choose minimum/recommended hardware after P00 measurement (historical Quadro P10
 P01: complete optional first expedition in one zone, including a visible cause-and-effect from water/crossing/crop, then reuse at another site. No extra content just to inflate counts. Integrate feedback with camera, art and ASAG. Start P02/P03 professional asset production concurrently only once blockout motion and composition are validated. Final quality is demonstrated by real frames and people, not check counts.
 ## Current limitations
 The previous 336 native checks on axe/fieldcraft/chapter/player/expedition relate to prior code, not this baseline or its new shader/feedback changes. No claim of final gameplay/visual quality or chapter completion. Review notes are proposed production ordering; canon, material costs, saves, art rights and original scope remain unchanged. No paid services or public publishing.
+
+Wrapper evidence: 10 unit checks and two fake-engine end-to-end scenarios passed. Exact source blob verified against the local file. Native results remain blocked, not inferred from simulation.
