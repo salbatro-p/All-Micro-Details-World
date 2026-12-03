@@ -52,6 +52,10 @@ const STARTER := [
 	[3, -2, "stone", 6, "loose flint"],
 	[0, 3, "fiber", 3, "reed fiber"],
 ]
+const TerrainCook=preload("res://physics/terrain_cook.gd")
+var terrain_job: TerrainCook
+var terrain_epoch:=0
+var prepared_surfaces: Dictionary={}
 var state := State.new()
 var save_store := Checkpoint.new()
 var scene_world: Node3D
@@ -265,6 +269,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	terrain_epoch+=1
 	reset_contact()
 	camera_return.reset()
 	shoulder_return.reset()
@@ -321,6 +326,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	terrain_epoch+=1
 	reset_contact()
 	camera_return.reset()
 	shoulder_return.reset()
@@ -478,7 +484,10 @@ func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
 			scene_world.remove_child(chunks[id])
 			chunks[id].queue_free()
 			chunks.erase(id)
-			create_chunk(id)
+			if prepared_surfaces.has(id):
+				install_surface(id,Volume.mesh_from_arrays(prepared_surfaces[id]))
+			else:
+				create_chunk(id)
 	if x >= -4 and x <= 22 and z >= -4 and z <= 14:
 		refresh_shore()
 	build_gateway()
@@ -872,14 +881,18 @@ func route_menu(action: String) -> void:
 			show_shell("saves")
 		"back": show_shell(shell.return_page)
 		"save":
-			if request_save():
+			if terrain_job!=null:
+				shell.badge.text="Resume briefly to finish the terrain edit before saving."
+			elif request_save():
 				shell.badge.text="Checkpoint saved."
 			elif integrated and not save_pose_clear():
 				shell.badge.text="Stand clear of the low roof or finish climbing before saving."
 			else:
 				shell.badge.text="Could not write checkpoint."
 		"title":
-			if request_save():
+			if terrain_job!=null:
+				shell.badge.text="Resume briefly to finish the terrain edit before saving."
+			elif request_save():
 				expedition_started = false
 				show_shell("title")
 			else:
@@ -1015,6 +1028,7 @@ func file_trial() -> void:
 	show_shell("foundation-finale")
 
 func _physics_process(delta: float) -> void:
+	poll_terrain_edit()
 	if not is_instance_valid(player) or story_playing():
 		return
 	if not wanted.is_empty():
@@ -1214,7 +1228,7 @@ func save_pose_clear() -> bool:
 	return not story_playing() and (not integrated or (contact.path.is_empty() and (not contact.ducked or contact.can_stand(player))))
 
 func request_save() -> bool:
-	if not save_pose_clear():
+	if terrain_job!=null or not save_pose_clear():
 		return false
 	store_position()
 	if is_test and (not integrated or qa_campaign_folder.is_empty()):
@@ -1258,6 +1272,9 @@ func travel() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if terrain_job!=null:
+			set_message("Resume briefly and let the terrain edit finish before closing.")
+			return
 		if is_instance_valid(player) and expedition_started:
 			if not request_save():
 				set_message("Checkpoint write failed. Retry F5 before closing.")
@@ -1424,19 +1441,65 @@ func handle_key(key: int) -> void:
 		KEY_X, KEY_C:
 			var target := player.position + avatar.global_basis * Vector3(0,0,-3.5)
 			var at := Vector3i(roundi(target.x), roundi(player.position.y)+depth_adjust, roundi(target.z))
-			if key==KEY_C and not can_backfill(at):
-				set_message("Backfill blocked: move clear of the brush and make room around bodies.")
-				return
-			var dirty: Dictionary={}
-			var samples:=state.carve(at,key==KEY_C,dirty)
-			if samples>0:
-				render_edits(at.x,at.z,dirty)
-				set_message("Changed %d solid samples (game units)." % samples)
-			else:
-				set_message("Edit denied: tool, materials, height, empty brush or protected approach.")
+			request_terrain_edit(at,key==KEY_C)
 		KEY_G:
 			travel()
 		KEY_F5:
-			set_message("Checkpoint saved." if request_save() else "Checkpoint failed.")
+			set_message("Wait for the terrain edit before saving." if terrain_job!=null else ("Checkpoint saved." if request_save() else "Checkpoint failed."))
 	_refresh_ui()
+
+
+# At most one pending edit; state, material accounting and collision all remain old until commit.
+func request_terrain_edit(at: Vector3i,fill: bool) -> bool:
+	if terrain_job!=null:
+		set_message("Finishing the previous terrain edit.")
+		return false
+	if fill and not can_backfill(at):
+		set_message("Backfill blocked: move clear of the brush and make room around bodies.")
+		return false
+	var x_local:=posmod(at.x,CHUNK)
+	var z_local:=posmod(at.z,CHUNK)
+	var on_seam:=x_local<=2 or x_local>=CHUNK-2 or z_local<=2 or z_local>=CHUNK-2
+	if integrated and on_seam and not (is_test and "--qa-sync-dig" in OS.get_cmdline_user_args()):
+		var candidate:=TerrainCook.new()
+		if candidate.start(state,at,fill,CHUNK,terrain_epoch):
+			terrain_job=candidate
+			set_message("Preparing terrain edit…")
+			return true
+	return commit_terrain_edit(at,fill)
+
+func commit_terrain_edit(at: Vector3i,fill: bool) -> bool:
+	var dirty: Dictionary={}
+	var changed:=state.carve(at,fill,dirty)
+	if changed<=0:
+		set_message("Edit denied: tool, materials, height, empty brush or protected approach.")
+		return false
+	render_edits(at.x,at.z,dirty)
+	set_message("Changed %d solid samples (game units)." % changed)
+	return true
+
+func poll_terrain_edit() -> void:
+	if terrain_job==null or terrain_job.thread.is_alive():
+		return
+	var current:=terrain_job.matches(state,terrain_epoch)
+	if current and (shell.visible or asag.visible or story_playing()):
+		return
+	var job:=terrain_job
+	terrain_job=null
+	var arrays: Variant=job.thread.wait_to_finish()
+	if not current:
+		return
+	if job.fill and not can_backfill(job.at):
+		set_message("Backfill cancelled: the brush is no longer clear.")
+		return
+	if arrays is Dictionary:
+		prepared_surfaces=arrays
+	commit_terrain_edit(job.at,job.fill)
+	prepared_surfaces.clear()
+	_refresh_ui()
+
+func _exit_tree() -> void:
+	if terrain_job!=null:
+		terrain_job.thread.wait_to_finish()
+		terrain_job=null
 

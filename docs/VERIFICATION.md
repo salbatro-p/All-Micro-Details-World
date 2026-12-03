@@ -119,3 +119,6 @@ Two Windows runs per stage, 44 accepted digs in each. Synchronous edit p95 fell 
 
 ## Sea-connected excavation and four-chunk timing
 Two Windows runs per revision, 49 successful edits each. Flood-rebuild median for the sea-connected cuts dropped from 7.3 ms to 2.6–2.7 ms. Four-chunk dig median fell from 87–93 ms to 77–82 ms; large stalls remain visible. 779 native and 39 campaign checks passed, and the exported pack booted independently. [Method, raw results and limitations](COASTAL_DIG_PERFORMANCE.md). Drive and gate status unchanged.
+
+## Background cross-chunk terrain preparation
+Four Windows renderer runs; same changed mesh array hashes and coastal behavior. Four-chunk dig median longest frame interval dropped from 83–86 ms to 33 ms without an early collision or accounting change. 794 native and 39 campaign checks passed; independent Windows pack boot passed. [Timing, behavior and limitations](ASYNC_TERRAIN_EDITS.md). No Drive changes or certified gates.

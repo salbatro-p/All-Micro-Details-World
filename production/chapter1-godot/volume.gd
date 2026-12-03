@@ -89,10 +89,20 @@ static func mesh_samples(state: RefCounted,start: Vector2i,width: int) -> Dictio
 	return {"grid":grid,"solid":solid}
 
 static func mesh_for(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
+	prepare_cases()
+	return mesh_from_arrays(build_arrays(state,start,width))
+
+static func mesh_from_arrays(arrays: Array) -> ArrayMesh:
+	var mesh:=ArrayMesh.new()
+	if arrays[Mesh.ARRAY_VERTEX]!=null and not arrays[Mesh.ARRAY_VERTEX].is_empty():
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	return mesh
+
+## Worker-safe only after prepare_cases() has initialized the shared read-only lookup.
+static func build_arrays(state: RefCounted,start: Vector2i,width: int) -> Array:
 	var side:=width+1
 	var layers:=MAX_Y-MIN_Y+1
 	var row:=side*layers
-	prepare_cases()
 	var samples:=mesh_samples(state,start,width)
 	var grid: PackedFloat64Array=samples.grid
 	var solid: PackedInt64Array=samples.solid
@@ -133,7 +143,7 @@ static func mesh_for(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
 					cut(tool,ps,ds,split[0],split[1])
 	tool.index()
 	tool.generate_normals()
-	return tool.commit()
+	return tool.commit_to_arrays()
 
 
 static func edge(a: Vector3, b: Vector3, da: float, db: float) -> Vector3:

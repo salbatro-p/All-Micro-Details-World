@@ -1,6 +1,11 @@
 extends RefCounted
 ## Reuse the exact height function; one evaluation per lattice point plus normal stencil.
 static func build(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
+	var mesh:=ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,build_arrays(state,start,width))
+	return mesh
+
+static func build_arrays(state: RefCounted,start: Vector2i,width: int) -> Array:
 	var stride:=width+3
 	var samples:=PackedFloat64Array()
 	samples.resize(stride*stride)
@@ -49,6 +54,4 @@ static func build(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
 	arrays[Mesh.ARRAY_NORMAL]=normals
 	arrays[Mesh.ARRAY_COLOR]=colors
 	arrays[Mesh.ARRAY_INDEX]=indices
-	var mesh:=ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	return mesh
+	return arrays
