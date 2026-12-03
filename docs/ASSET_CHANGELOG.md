@@ -152,3 +152,6 @@ Runtime objects constructed with existing materials in code; no new external run
 
 ## 2026-12-04 — canonical main / opening experience
 Code and documentation only. Existing 15 small source SVG icons retained; no new large binaries, no Drive or registry change. Original references, save schema and history retained. Rollback via reviewed Git revert; no force push.
+
+## 2026-12-04 — first expedition focus
+Source-only UI, code-synthesized audio, camp light and shader color changes. No large binary assets, Drive and registry unchanged. Main canonical project only. Rollback by reverting pass commits, keep existing saves.

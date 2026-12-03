@@ -20,3 +20,6 @@ No scripted time gating or compulsory objectives. Existing director-review thres
 3. Deepen coastal water/bridge and farm choice into one ten-minute systemic loop: observation -> explanation -> meaningful build or walk -> visible outcome -> reuse. Preserve free exploration. Prioritize risk readability, texture/lighting and sound, then independent player test.
 4. Expand only after first slice demonstrates engagement; all 39 chapter acceptance gates remain binding. Android and performance still pending.
 Source tests alone cannot establish quality, and native v23 evidence applies to its original commit only.
+
+## First expedition focus pass
+[Current source changes and verification limits](EXPEDITION_FOCUS_REVIEW.md): coherent optional course objective, arch clue, nearest missing loose supplies, feedback audio/HUD, camp light and terrain contrast. Run native regression and fresh player captures before further expanding. No new branch/project or release promotion.

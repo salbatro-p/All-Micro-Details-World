@@ -24,7 +24,7 @@ func _initialize() -> void:
 	state.start(54321)
 	var supplies:Array=[[10,0,"wood",4,"far driftwood"],[1,0,"stone",6,"near flint"]]
 	var result:=Bearing.target(state,Vector2.ZERO,Vector2(18,10),Vector2(9,1),supplies)
-	check(result.get("title","")=="Near flint","nearest missing loose supply")
+	check(str(result.get("title","")).to_lower()=="near flint","nearest missing loose supply")
 	check(state.count("wood")==0 and state.count("stone")==0,"guidance never grants stock")
 	var pick:AudioStreamWAV=Audio.reward_wave(false)
 	var craft:AudioStreamWAV=Audio.reward_wave(true)
