@@ -116,3 +116,6 @@ Two paired Windows renderer runs before/after. Stream stress p95 35.1 → 10.9�
 
 ## Main campaign dig/collision latency follow-up
 Two Windows runs per stage, 44 accepted digs in each. Synchronous edit p95 fell from 163–171 ms to 58–80 ms, with 65 instead of 82 chunk rebuilds. Shape and collision traces preserved; 779 native assertions and 39 independent campaign assertions passed. [Breakdown and raw data](DIG_PIPELINE_PERFORMANCE.md). No production gate certified.
+
+## Sea-connected excavation and four-chunk timing
+Two Windows runs per revision, 49 successful edits each. Flood-rebuild median for the sea-connected cuts dropped from 7.3 ms to 2.6–2.7 ms. Four-chunk dig median fell from 87–93 ms to 77–82 ms; large stalls remain visible. 779 native and 39 campaign checks passed, and the exported pack booted independently. [Method, raw results and limitations](COASTAL_DIG_PERFORMANCE.md). Drive and gate status unchanged.

@@ -11,12 +11,21 @@ var flooded: Dictionary = {}
 var surge: Dictionary = {}
 var columns: Dictionary = {}
 var age := 10.0
+# Transaction-local lattice cache. Runtime probes always sample live density.
+var vertex_cache: Dictionary = {}
+var caching_vertices := false
 
 func point(cell: Vector3i) -> Vector3:
 	return Vector3(cell)+Vector3(0.5,0.10 if cell.y==0 else 0.5,0.5)
 
 func sample_vertex(p: Vector3i) -> float:
-	return state.volume_value(p,state.height(p.x,p.z,state.occupied))
+	if not caching_vertices:
+		return state.volume_value(p,state.height(p.x,p.z,state.occupied))
+	if vertex_cache.has(p):
+		return vertex_cache[p]
+	var value: float=state.volume_value(p,state.height(p.x,p.z,state.occupied))
+	vertex_cache[p]=value
+	return value
 
 func density(p: Vector3) -> float:
 	# Same six tetrahedra/diagonal as Volume.mesh_for, not trilinear interpolation.
@@ -74,6 +83,7 @@ func rebuild(source: RefCounted, animate: bool) -> void:
 		var p := key.split(":")
 		for y in range(BOTTOM,2):
 			add_vertex(Vector3i(int(p[0]),y,int(p[1])))
+	caching_vertices = true
 	var open_cells: Dictionary = {}
 	var queue: Array[Vector3i] = []
 	for cell: Vector3i in domain:
@@ -107,6 +117,9 @@ func rebuild(source: RefCounted, animate: bool) -> void:
 			queue.append(next)
 			if animate and not old.has(next):
 				surge[next] = Vector3(direction)
+
+	caching_vertices = false
+	vertex_cache.clear()
 
 func add_vertex(p: Vector3i) -> void:
 	for dy in [-1,0]:

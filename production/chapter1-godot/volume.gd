@@ -5,6 +5,28 @@ const MAX_Y := 17
 const CORNERS := [Vector3i(0,0,0),Vector3i(1,0,0),Vector3i(1,1,0),Vector3i(0,1,0),
 	Vector3i(0,0,1),Vector3i(1,0,1),Vector3i(1,1,1),Vector3i(0,1,1)]
 const TETS := [[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6],[0,5,1,6]]
+const ROCK := Color("#5b5651")
+const MOSS := Color("#6c7956")
+# Lazily initialized by the main-thread mesher. Each case preserves TETS order.
+static var cube_cases: Array = []
+
+static func prepare_cases() -> void:
+	if not cube_cases.is_empty():
+		return
+	cube_cases.resize(256)
+	for mask in range(256):
+		var intersecting: Array = []
+		for tet: Array in TETS:
+			var inside: Array[int] = []
+			var outside: Array[int] = []
+			for id: int in tet:
+				if mask&(1<<id):
+					inside.append(id)
+				else:
+					outside.append(id)
+			if not inside.is_empty() and not outside.is_empty():
+				intersecting.append([inside,outside])
+		cube_cases[mask]=intersecting
 
 ## Large edited worlds avoid a full dictionary scan for every loaded chunk.
 const MAX_SPARSE_SCAN:=4096
@@ -70,6 +92,7 @@ static func mesh_for(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
 	var side:=width+1
 	var layers:=MAX_Y-MIN_Y+1
 	var row:=side*layers
+	prepare_cases()
 	var samples:=mesh_samples(state,start,width)
 	var grid: PackedFloat64Array=samples.grid
 	var solid: PackedInt64Array=samples.solid
@@ -100,11 +123,14 @@ static func mesh_for(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
 					continue
 				var index:=col*layers+y
 				var origin:=Vector3i(start.x+x,MIN_Y+y,start.y+z)
+				var flags:=0
 				for j in range(8):
 					ds[j]=grid[index+offsets[j]]
 					ps[j]=Vector3(origin+CORNERS[j])
-				for tet in TETS:
-					cut(tool,ps,ds,tet)
+					if ds[j]>0.0:
+						flags|=1<<j
+				for split: Array in cube_cases[flags]:
+					cut(tool,ps,ds,split[0],split[1])
 	tool.index()
 	tool.generate_normals()
 	return tool.commit()
@@ -113,16 +139,7 @@ static func mesh_for(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
 static func edge(a: Vector3, b: Vector3, da: float, db: float) -> Vector3:
 	return a.lerp(b,da/(da-db))
 
-static func cut(tool: SurfaceTool, p: Array[Vector3], d: Array[float], tet: Array) -> void:
-	var solid: Array[int] = []
-	var air: Array[int] = []
-	for id in tet:
-		if d[id] > 0.0:
-			solid.append(id)
-		else:
-			air.append(id)
-	if air.is_empty() or solid.is_empty():
-		return
+static func cut(tool: SurfaceTool, p: Array[Vector3], d: Array[float], solid: Array[int], air: Array[int]) -> void:
 	var empty_center := Vector3.ZERO
 	var solid_center := Vector3.ZERO
 	for i in air:
@@ -133,10 +150,10 @@ static func cut(tool: SurfaceTool, p: Array[Vector3], d: Array[float], tet: Arra
 	if solid.size() == 1 or air.size() == 1:
 		var one := solid[0] if solid.size() == 1 else air[0]
 		var others := air if solid.size() == 1 else solid
-		var points: Array[Vector3] = []
-		for other in others:
-			points.append(edge(p[one],p[other],d[one],d[other]))
-		triangle(tool,points[0],points[1],points[2],outward)
+		var q := edge(p[one],p[others[0]],d[one],d[others[0]])
+		var r := edge(p[one],p[others[1]],d[one],d[others[1]])
+		var s := edge(p[one],p[others[2]],d[one],d[others[2]])
+		triangle(tool,q,r,s,outward)
 	else:
 		var a := edge(p[solid[0]],p[air[0]],d[solid[0]],d[air[0]])
 		var b := edge(p[solid[0]],p[air[1]],d[solid[0]],d[air[1]])
@@ -151,7 +168,7 @@ static func triangle(tool: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, outw
 		return
 	# Godot treats clockwise as front facing.
 	var points := [a,c,b] if normal.dot(outward)>0 else [a,b,c]
-	var rock := Color("#5b5651").lerp(Color("#6c7956"),clampf(outward.normalized().y,0,1))
+	var rock := ROCK.lerp(MOSS,clampf(outward.normalized().y,0,1))
 	for point in points:
 		var p: Vector3 = point
 		var shade := 0.035 * (1.0+sin(p.x*0.56+p.z*0.71))
