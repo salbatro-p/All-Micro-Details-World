@@ -113,7 +113,7 @@ func run() -> void:
 		await physics_frame
 	check(game.fieldcraft.pending==0 and not game.fieldcraft.marks.has(0),"tool here winds up before the impact")
 	check(game.avatar.axe_model.visible,"equipped tool is shown mid-swing")
-	await snap("v16-chop-windup")
+	await snap("v17-chop-contact")
 	var blocker:=Solid.body(game.scene_world,"HarvestLineBlock")
 	var base:float=game.ground(3.3,3.0)
 	Solid.box(blocker,Vector3(3.3,base+.78,3),Vector3(.13,1.6,1.1))
@@ -146,7 +146,7 @@ func run() -> void:
 	held_trigger(.88)
 	await tick(19)
 	check(game.state.count("quartz")==0 and int(game.fieldcraft.marks.get(5,0))==1,"first hammer hit leaves visible partial progress, not whole vein loot")
-	await snap("v16-quartz-progress")
+	await snap("v17-quartz-contact")
 	await tick(35)
 	held_trigger(0.0)
 	game.lock_input=true

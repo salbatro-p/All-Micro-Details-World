@@ -4,6 +4,7 @@ const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
 const GUIDE := [Vector2(-1,0),Vector2(2,2),Vector2(6,2.6),Vector2(9,5.7),Vector2(13,7.4),Vector2(18,10)]
 const ARC_POS := Vector2(18,10)
+const SPLIT_RIDGE := [Vector2(-11.0,-17.8),Vector2(-8.63,-18.23)]
 static var ashlar_mesh: ArrayMesh
 const CAP_STONES := [
 	[Vector3(-.84,2.20,0),Vector3(.72,.37,.72),"#817d76",Vector3(0,-.02,-.26)],
@@ -100,6 +101,30 @@ static func arch(stage: Node3D,origin: Vector3) -> void:
 	# Threshold is flush with the path. Decorative only, no phantom step into the seal.
 	rock(stage,origin+Vector3(0,-.075,0.30),Vector3(1.37,.15,1.74),"#726e64")
 
+static func split_ridge(game: Node3D,stage: Node3D) -> void:
+	var terrain := Solid.body(stage,"SplitRidgeStone")
+	var verts: PackedVector3Array=stone_mesh().surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	for j in range(SPLIT_RIDGE.size()):
+		var p: Vector2=SPLIT_RIDGE[j]
+		var y: float=game.ground(p.x,p.y)
+		var foot:=Vector3(p.x,y,p.y)
+		for i in range(3):
+			var h := float(i)
+			var size := Vector3(2.70-h*.61,1.41-h*.12,2.40-h*.43)*(1.0 if j==0 else .76)
+			var rot := Vector3(.12+.065*h,.36+.44*j,.09-h*.105)
+			var pos := foot+Vector3(h*(.12 if j==0 else -.12),.32+h*(1.0 if j==0 else .73),h*.15)
+			rock(stage,pos,size,["#55636b","#727c77","#a1957a"][i],rot)
+			var points:=PackedVector3Array()
+			var shape_basis:=Basis.from_euler(rot).scaled_local(size)
+			for v in verts:
+				points.append(shape_basis*v)
+			var hull:=ConvexPolygonShape3D.new()
+			hull.points=points
+			var collider:=CollisionShape3D.new()
+			collider.position=pos
+			collider.shape=hull
+			terrain.add_child(collider)
+
 static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 	var stage := Node3D.new()
 	stage.name = "FirstShore_Art"
@@ -133,5 +158,6 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 		rock(stage,Vector3(p.x,y+.49,p.y),Vector3(1.28,1.16,1.19),"#596970",Vector3(.12,p.x,.19))
 		rock(stage,Vector3(p.x-.34,y+.16,p.y+.27),Vector3(.75,.44,.66),"#718170",Vector3(-.18,p.x*.31,.06))
 		Solid.box(ridge_rocks,Vector3(p.x,y+.51,p.y),Vector3(.81,1.02,.78))
+	split_ridge(game,stage)
 	arch(stage,Vector3(ARC_POS.x,game.ground(ARC_POS.x,ARC_POS.y),ARC_POS.y))
 	return stage

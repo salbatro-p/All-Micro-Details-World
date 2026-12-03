@@ -118,7 +118,7 @@ func tick(dt: float,held: bool) -> void:
 			recovery=RECOVERY
 			var type:=kind(index)
 			var count:=int(marks.get(index,0))+1
-			burst(game.resource_foot(index),type)
+			burst(game.resource_contact(index),type)
 			if count>=int(HARD[type][1]):
 				gather(index)
 			else:
@@ -135,7 +135,7 @@ func tick(dt: float,held: bool) -> void:
 func burst(foot: Vector3,type: String) -> void:
 	if DisplayServer.get_name()=="headless":
 		return
-	var hit:=foot+Vector3.UP*(.93 if type=="wood" else .38)
+	var hit:=foot
 	fx=Node3D.new()
 	add_child(fx)
 	fx.global_position=hit

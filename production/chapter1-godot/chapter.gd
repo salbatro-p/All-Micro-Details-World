@@ -61,6 +61,12 @@ var avatar: Node3D
 var yaw: Node3D
 var pitch: Node3D
 var boom: SpringArm3D
+var camera_mount: Node3D
+var camera_shoulder: Node3D
+var shoulder_return := preload("res://presentation/boom_recovery.gd").new()
+var camera_return := preload("res://presentation/boom_recovery.gd").new()
+const ContactArt = preload("res://fieldcraft/contact_art.gd")
+var contact_marker: Label3D
 var chunks: Dictionary = {}
 var wanted: Array[Vector2i] = []
 var center_chunk := Vector2i(999,999)
@@ -165,11 +171,14 @@ func create_player() -> void:
 	avatar = Anfa.new()
 	player.add_child(avatar)
 	yaw = Node3D.new()
-	yaw.position = Vector3(0.36,1.46,0)
+	yaw.position = Vector3(0,1.46,0)
 	player.add_child(yaw)
+	camera_shoulder=Node3D.new()
+	camera_shoulder.position.x=.73
+	yaw.add_child(camera_shoulder)
 	pitch = Node3D.new()
 	pitch.rotation.x = -0.27
-	yaw.add_child(pitch)
+	camera_shoulder.add_child(pitch)
 	boom = SpringArm3D.new()
 	boom.spring_length = 5.3
 	boom.margin = 0.13
@@ -182,8 +191,27 @@ func create_player() -> void:
 	camera = Camera3D.new()
 	camera.fov = 59
 	camera.far = 250.0
-	boom.add_child(camera)
+	camera_mount=Node3D.new()
+	boom.add_child(camera_mount)
+	pitch.add_child(camera)
 	camera.make_current()
+
+func settle_shoulder(delta: float) -> void:
+	var width:=.26 if inside_shelter else .73
+	var from:=yaw.global_position
+	var reach:=yaw.global_basis.x*width
+	var q:=PhysicsRayQueryParameters3D.create(from,from+reach,5)
+	q.hit_from_inside=true
+	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
+	var safe:=width if hit.is_empty() else maxf(0.0,from.distance_to(hit.position)-.18)
+	camera_shoulder.position.x=shoulder_return.step(safe,delta,prefs.values.reduced_motion)
+
+func _process(delta: float) -> void:
+	if not is_instance_valid(camera_mount):
+		return
+	# SpringArm places its mount from the native sweep. The render camera only moves toward the pivot.
+	var safe:=maxf(0.0,camera_mount.position.z)
+	camera.position.z=camera_return.step(safe,delta,prefs.values.reduced_motion)
 
 func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
 	var instance := MeshInstance3D.new()
@@ -199,6 +227,8 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	camera_return.reset()
+	shoulder_return.reset()
 	builder=null
 	works_view=null
 	fauna.clear()
@@ -252,6 +282,8 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	camera_return.reset()
+	shoulder_return.reset()
 	fieldcraft.reset()
 	builder=null
 	works_view=null
@@ -516,12 +548,9 @@ func build_markers() -> void:
 					Art.sphere(local_markers,p+offset,Vector3(1.38,1.15,1.26),["#426c54","#51745c","#315848","#547557"][lobe],true)
 				Art.sphere(local_markers,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true)
 			"stone":
-				Art.sphere(local_markers,p+Vector3(0,0.22,0),Vector3(0.74,0.53,0.60),"#797b71",true).rotation.z = float(i)
-				Solid.box(Solid.body(local_markers,"ResourceRock_%d" % i),p+Vector3(0,0.17,0),Vector3(0.49,0.31,0.44))
+				ContactArt.seam(local_markers,p,i)
 			"quartz":
-				for crystal in range(3):
-					var offset := Vector3((crystal-1)*0.14,0.26+(crystal%2)*0.15,(crystal%2)*0.07)
-					Art.sphere(local_markers,p+offset,Vector3(0.23,0.59,0.23),"#aacdc4",true).rotation.z = (crystal-1)*0.30
+				ContactArt.quartz(local_markers,p,i)
 			_:
 				var color := Color("#a35667") if entry[2] == "berries" else (Color("#567a9e") if entry[2] == "water" else Color("#898c5d"))
 				Art.sphere(local_markers,p+Vector3(0,0.20,0),Vector3(0.53,0.34,0.47),color.to_html(),true)
@@ -532,7 +561,10 @@ func resource_foot(i: int) -> Vector3:
 
 func resource_contact(i: int) -> Vector3:
 	var entry: Array=STARTER[i]
-	return resource_foot(i)+Vector3.UP*(.97 if entry[2]=="wood" and entry.size()==4 else .24)
+	var h := .24
+	if entry.size()==4:
+		h=float({"wood":.97,"quartz":.61,"stone":.31}.get(entry[2],.24))
+	return resource_foot(i)+Vector3.UP*h
 
 func resource_reachable(i: int) -> bool:
 	if inside_shelter or not is_instance_valid(scene_world) or i<0 or i>=STARTER.size():
@@ -560,6 +592,10 @@ func aimed_resource() -> int:
 		var screen:=camera.unproject_position(spot)
 		var distance: float=(screen-center).length()/maxf(center.y*2.0,1.0)
 		if distance<best:
+			var sight:=PhysicsRayQueryParameters3D.create(camera.global_position,spot,1)
+			var hit:=get_world_3d().direct_space_state.intersect_ray(sight)
+			if not hit.is_empty() and str(hit.collider.name) not in ["ResourceTrunk_%d" % i,"ResourceRock_%d" % i]:
+				continue
 			best=distance
 			selected=i
 	return selected
@@ -579,6 +615,16 @@ func near_resource() -> int:
 	return result
 
 func create_ui() -> void:
+	contact_marker=Label3D.new()
+	contact_marker.name="ResourceContactCue"
+	contact_marker.text="◆"
+	contact_marker.font_size=30
+	contact_marker.outline_size=7
+	contact_marker.pixel_size=.003
+	contact_marker.modulate=Color("#dbf5da")
+	contact_marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	contact_marker.hide()
+	add_child(contact_marker)
 	var screen := CanvasLayer.new()
 	add_child(screen)
 	hud = FieldHud.new()
@@ -812,6 +858,9 @@ func set_message(value: String) -> void:
 
 func _refresh_ui() -> void:
 	var aimed:=aimed_resource() if not inside_shelter else -1
+	contact_marker.visible=aimed>=0 and not shell.visible and not asag.visible and (not is_instance_valid(builder) or not builder.active)
+	if contact_marker.visible:
+		contact_marker.global_position=resource_contact(aimed)+Vector3.UP*.23
 	var nearby:=aimed if aimed>=0 else near_resource()
 	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
 	var local_action := ""
@@ -899,6 +948,7 @@ func _physics_process(delta: float) -> void:
 		create_chunk(wanted.pop_front())
 	if is_instance_valid(builder):
 		builder.tick(delta)
+	settle_shoulder(delta)
 	if asag.visible or shell.visible or lock_input:
 		if not lock_input:
 			fieldcraft.clear_input()
@@ -1193,9 +1243,8 @@ func handle_key(key: int) -> void:
 				if not note.is_empty():
 					set_message(note)
 					return
-			var i := aimed_resource()
-			if i<0:
-				i=near_resource()
+			# Interact is a proximity action; deliberate aim belongs to LMB / RT.
+			var i := near_resource()
 			if i >= 0:
 				fieldcraft.request(i)
 				return

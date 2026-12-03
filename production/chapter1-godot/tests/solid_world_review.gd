@@ -8,7 +8,7 @@ class ReviewControls extends Node:
 		if not is_instance_valid(game) or not event is InputEventKey or not event.pressed or event.echo:
 			return
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if key in [KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F10,KEY_F11]:
+		if key in [KEY_F1,KEY_F2,KEY_F3,KEY_F4,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F10,KEY_F11,KEY_F12]:
 			preview(key)
 			get_viewport().set_input_as_handled()
 
@@ -25,6 +25,16 @@ class ReviewControls extends Node:
 			game.pitch.rotation.x=-.26
 			game.resume_game()
 			game.set_message("F1 first tool trial | Follow the loose supplies. E to pick up; LMB or RT to work.")
+			return
+		if key==KEY_F12:
+			var at := Vector2(-4.2,-12.8)
+			game.state.world().position=[at.x,game.ground(at.x,at.y)+.08,at.y]
+			game.load_world()
+			game.yaw.rotation.y=.94
+			game.pitch.rotation.x=-.12
+			game.avatar.rotation.y=.94
+			game.resume_game()
+			game.set_message("Split Ridge | A natural stone landmark above the Survey coast.")
 			return
 		if key==KEY_F3:
 			var at := Vector2(-8.9,-6.62)
@@ -90,7 +100,7 @@ class ReviewControls extends Node:
 			game.resume_game()
 			game.set_message("F7 playtest: approach the teal station, then use Interact.")
 			return
-		if key in [KEY_F10,KEY_F11]:
+		if key in [KEY_F10,KEY_F11,KEY_F12]:
 			var start := Vector2(-62.4,-5.45)
 			game.state.world().position = [start.x,game.ground(start.x,start.y)+0.1,start.y]
 			game.load_world()
@@ -131,7 +141,7 @@ func run() -> void:
 	var controls := ReviewControls.new()
 	controls.game = game
 	root.add_child(controls)
-	root.title = "WILDHAVEN - Fieldcraft v16 Playtest (no saves)"
+	root.title = "WILDHAVEN - Contact v17 Playtest (no saves)"
 	if "--qa-tour-test" in OS.get_cmdline_user_args():
 		await process_frame
 		emit_key(KEY_F8,true)
@@ -178,6 +188,10 @@ func run() -> void:
 		await process_frame
 		emit_key(KEY_F1,false)
 		var early: bool=not game.inside_shelter and game.state.count("wood")==0 and not game.state.world().buildings.has("axe")
-		print("WILDHAVEN v16 live keys: F1=",early," F3=",job," F4=",construction," F2=",works," F6=",fauna," F7=",survey," F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
-		quit(0 if early and job and construction and works and fauna and survey and gate and sea and dry and wet and sealed else 1)
+		emit_key(KEY_F12,true)
+		await process_frame
+		emit_key(KEY_F12,false)
+		var ridge: bool=game.shore_art.has_node("SplitRidgeStone") and game.player.position.z<-12.0
+		print("WILDHAVEN v17 live keys: F12=",ridge," F1=",early," F3=",job," F4=",construction," F2=",works," F6=",fauna," F7=",survey," F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
+		quit(0 if ridge and early and job and construction and works and fauna and survey and gate and sea and dry and wet and sealed else 1)
 

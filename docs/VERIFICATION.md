@@ -86,3 +86,6 @@ Windows 4.7.2: 469 native checks, zero failures across 16 suites, F3 tour, two G
 
 ## Godot Chapter I — Fieldcraft v16
 500 native checks passed across 17 suites on Windows Godot 4.7.2. Real input exercises hand pickup, axe and hammer, aim, obstruction, optional toggle mode and persistence. Existing actual Foundation production still passes after crafting through new resource flow. See the [first-party competitor analysis, measurements and limits](FIELDCRAFT_V16_REVIEW.md). GO only for playtest.
+
+## Godot Chapter I — Contact v17
+513 native checks across 18 suites, no failures. Verified native collision-driven camera/shoulder recovery, reachable contact marking, the first-tool/Foundation chain, v17 key tour, two GPU stills, and independent Windows pack boot. [Scope, comparative review and evidence](CONTACT_V17_REVIEW.md). GO for playtest, not release.

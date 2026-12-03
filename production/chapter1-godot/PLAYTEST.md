@@ -1,14 +1,10 @@
-# WILDHAVEN — Wind Survey v10
+# WILDHAVEN Chapter I — Contact v17 Windows playtest
 
-This is a playable Chapter I milestone, not the whole chapter. No private artwork, account information or saves are required or included.
+Run PLAY-TEST-WINDOWS.cmd. The window says “Contact v17 Playtest (no saves)”. It does not read or write your actual campaign save. The previous v16 window can stay open.
 
-**Windows no-save playtest:** extract the ZIP and open `PLAY-TEST-WINDOWS.cmd`. If Godot is installed elsewhere, drag the Godot executable onto the script or use this command with your installed Godot:
-
-```powershell
-godot --path . --script res://tests/solid_world_review.gd -- --qa-fresh --qa-menu
-```
-
-Press **F7** to start near the teal field station. Approach and press **E** (gamepad **X**) to read the survey. Follow teal stakes for the sheltered ridge, or amber stakes for the Wind Cut. Watch for a lull, or use the amber trailhead to install a handline for 2 wood and 1 fiber. Record the bearing, read the gauge, and return to the station. The station's drip cistern then refills in earned play time.
-
-F8 previews the gateway; F9 the ocean; F10/F11 the closed/open inlet. The `--qa-fresh` playtest does not use normal checkpoints. Remove QA flags only if you intend to use normal saves from the Godot project.
-
+- F1 starts on the coast without gear. The compass points to loose first-tool supplies. E picks up driftwood, flint and fiber by hand.
+- With materials: press 1 to make an axe. Aim at standing timber and hold LMB (RT on a controller); three contacts harvest it. E can also queue one swing at a reachable node.
+- Press 3 for the workbench. Open Field Kit (I / View) to craft the stone hammer. At the pale faceted quartz deposit, aim and hold to extract. A small world diamond marks an actual selectable resource.
+- Settings has “Tap again to stop gathering” as an alternative to holding. Aiming away, swimming, entering build mode, or opening menus cancels active gathering.
+- F2 stages Foundation Works, F3 calibration, F4 construction, F6 wildlife, F7 Wind Survey, F8 arch, F9 ocean, F10/F11 closed/open coast, F12 Split Ridge. New Expedition starts in the library.
+- This remains a playtest. Native smoke/tests do not establish platform coverage, full chapter content or player retention.

@@ -143,7 +143,7 @@ func _ready() -> void:
 	finish_card.add_theme_stylebox_override("panel",box(Color(0.01,0.015,0.02,0.6),Color("#8dac9e"),0,50))
 	var aim := label(finish_card,"·",16,GOLD)
 	aim.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	action_panel = panel(self,Vector4(-164,70,164,112),Vector4(0.5,0.5,0.5,0.5))
+	action_panel = panel(self,Vector4(-164,108,164,148),Vector4(0.5,0.5,0.5,0.5))
 	action_panel.add_theme_stylebox_override("panel",Look.panel(Color(0.06,0.11,0.14,0.9),Look.MINT,5,8))
 	action_label = label(action_panel,"",16,Look.PAPER)
 	action_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

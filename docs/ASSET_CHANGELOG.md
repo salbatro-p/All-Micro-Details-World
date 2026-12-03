@@ -84,3 +84,6 @@ New original procedural site instruments, guide marks and animated rotor authore
 
 ## 2026-12-03 — Godot Fieldcraft v16
 Original procedural loose-resource and hand tool meshes, material chips/audio from source, two small native GPU screenshots. No competitor assets or large binaries used; private Drive, registry and sharing unchanged. [Evidence and rollback](FIELDCRAFT_V16_REVIEW.md).
+
+## 2026-12-03 — Godot Contact v17
+Original procedural quartz, seam and Split Ridge meshes/collision and terrain apron plus two private render stills. No Drive transactions, registry changes, external IDs, or imported competitor assets. [Review and rollback](CONTACT_V17_REVIEW.md).

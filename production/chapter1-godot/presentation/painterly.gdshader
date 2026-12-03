@@ -52,6 +52,12 @@ void fragment(){
 		base=mix(base,vec3(0.28,0.31,0.28)*grit,pebble*(1.0-coast)*0.60);
 		float moss=smoothstep(0.44,0.74,n(position_ws*vec3(3.9,2.8,3.9)));
 		base=mix(base,vec3(0.27,0.34,0.16),moss*coast*0.28);
+		// Uneven, cool shale at the rock ridge; a lighter apron makes the split silhouette readable.
+		if (first_shore) {
+			float approach=1.0-smoothstep(1.7,7.5,length((position_ws.xz-vec2(-10.1,-17.8))*vec2(1.08,.82))+(broad-.5)*2.0);
+			float bands=smoothstep(.25,.72,marks);
+			base=mix(base,mix(vec3(.155,.196,.203),vec3(.365,.36,.298),bands),approach*.66);
+		}
 	}
 	if(first_shore && position_ws.x > -4.0 && position_ws.x < 21.0 && position_ws.z > -3.0 && position_ws.z < 13.0 && normal_ws.y > .45){
 		vec2 r=position_ws.xz;
