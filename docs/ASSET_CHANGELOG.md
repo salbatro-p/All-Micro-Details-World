@@ -155,3 +155,6 @@ Code and documentation only. Existing 15 small source SVG icons retained; no new
 
 ## 2026-12-04 — first expedition focus
 Source-only UI, code-synthesized audio, camp light and shader color changes. No large binary assets, Drive and registry unchanged. Main canonical project only. Rollback by reverting pass commits, keep existing saves.
+
+## 2026-12-04 — P00 production roadmap and regression entry point
+Code/test/docs only, no new binary assets. Drive and registry unchanged. Main only, rollback by reviewed revert, no saves deleted.

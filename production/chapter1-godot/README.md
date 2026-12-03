@@ -36,3 +36,6 @@ Ocean controls: **Ctrl / RB** to dive and **Space / A** to rise. Approach the ga
 
 ## Canonical game (2026-12-04)
 This is the only active game project on main. Run the root `PLAY-WILDHAVEN.cmd` or import this project.godot. Older version-named launchers and scenes are QA fixtures, not alternative releases. Current integrated source awaits native regression. [Active work](../../docs/ACTIVE_WORK.md). First-expedition test: `godot --headless --path . --script res://tests/first_expedition_test.gd -- --qa-fresh --qa-campaign`.
+
+## Native quality gate (P00)
+Run `python tools/native_qa.py --godot "C:/path/to/Godot_console.exe"` from this project (or pass `--suite expedition_focus_test` to select a single fixture). If Godot is in PATH or GODOT_EXE is set, omit --godot. `python tools/native_qa.py --self-test` tests only the wrapper. The runner creates an isolated temporary project copy with a unique application name; never launches a regular save. Logs and JSON are under `.godot/qa-reports/`. The default 11 suites are a focused regression, not the entire chapter or graphical/player QA. Unique test user-data namespaces may remain on disk; do not delete normal saves. A failure or missing positive assertion summary is not green. See [production roadmap](../../docs/AAA_PRODUCTION_ROADMAP.md).

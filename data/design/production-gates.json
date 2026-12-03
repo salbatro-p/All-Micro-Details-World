@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "baseline": "a51ff212c74da3578db69fa5c2749d4a511aed76",
+  "official_branch": "main",
+  "official_project": "production/chapter1-godot/project.godot",
+  "quality_target": "AAA-level aspiration, not certification",
+  "phases": [
+    {
+      "id": "P00",
+      "title": "Production foundation",
+      "work": "Baseline, test harness, fail-closed gate, save isolation, profile and native evidence",
+      "acceptance": "Native import and critical regression; reproducible crash/save tests; fresh PC captures and frame metrics; identify exact commit.",
+      "status": "blocked_native"
+    },
+    {
+      "id": "P01",
+      "title": "First ten minutes",
+      "work": "One complete optional expedition: shelter exit, tool/camp or coast, meaningful risk, visible payoff and return with a useful rule.",
+      "acceptance": "8/10 new players craft first tool within 5 min unaided; >=2 viable routes; 6/10 reuse a rule elsewhere; observe voluntary continuation without coaching.",
+      "status": "planned"
+    },
+    {
+      "id": "P02",
+      "title": "Anfa and player feel",
+      "work": "Approved original character turnaround -> sculpt, retopo, UV, hand-painted PBR, rig, animation, LOD; camera and locomotion; contact, traversal, accessibility.",
+      "acceptance": "Approved front/rear/side model at play distance, no serious clipping, measurable tool contact <=3.5 cm in defined fixtures, controller/mouse, actual video and user review.",
+      "status": "planned"
+    },
+    {
+      "id": "P03",
+      "title": "World art and atmosphere",
+      "work": "One polished coastal region: authored silhouettes, terrain layers, foliage, rocks, weather, lighting, sound and landmark sightlines; measured rendering cost.",
+      "acceptance": "Fresh gameplay frames at 720p/1080p day/night/weather; readable resource shapes and risk; no path/collision conflict; device budgets met.",
+      "status": "planned"
+    },
+    {
+      "id": "P04",
+      "title": "Survival and wildlife",
+      "work": "Deepen deer/boar behavior before predators and more species; readable warnings, avoidance, escape, food/water/shelter, meaningful recovery.",
+      "acceptance": "Predictable risk and multiple responses, no unfair hits or resource duplication, actual playtests and AI navigation/streaming tests.",
+      "status": "planned"
+    },
+    {
+      "id": "P05",
+      "title": "UI/UX excellence",
+      "work": "Illustrated inventory, craft and build preview, ASAG quick/engineering/science views; progressive disclosure; accessibility, AR/EN/TR localization planning.",
+      "acceptance": "Mouse/controller navigation, 720/900/1080p no overlap, text scaling, icon+text/audio redundancy, usability tests without explanations; Arabic RTL review before certification.",
+      "status": "planned"
+    },
+    {
+      "id": "P06",
+      "title": "Science and civilization",
+      "work": "Nine approved ages, real science/evidence, modular ports, quality, diagnostics, energy, factory scheduling and automation; integration with actual exploration.",
+      "acceptance": "No impossible physical claims, independently reviewed scientific sources, no free materials/energy, working alternate recipes, approved ASAG tests and deterministic ledger.",
+      "status": "planned"
+    },
+    {
+      "id": "P07",
+      "title": "Living open world",
+      "work": "Seed-solvable islands, geology, climate, ecosystems, volumetric edits, hydrology/structural limits, LOD/streaming and PMWS bounded reconciliation.",
+      "acceptance": "200m slice then 1km² pilot then regional alpha; all unlocked worlds progress only earned gameplay time, one detailed resident scene, cross-seed routes and measured memory/time.",
+      "status": "planned"
+    },
+    {
+      "id": "P08",
+      "title": "Chapter I completion",
+      "work": "Complete required content across all nine ages; final ASAG page and mysterious gateway only after civilization proof. No other humans in Chapter I.",
+      "acceptance": "Complete start-to-gateway routes without debug grants, alternate orders/seeds, saved return and full 39 binding gates reviewed with evidence.",
+      "status": "planned"
+    },
+    {
+      "id": "P09",
+      "title": "Release quality",
+      "work": "Independent playtest, stability, platform builds, localization, asset rights, save migrations, performance and distribution.",
+      "acceptance": "No known critical/high severity release defects; PC/Android target device matrix, measured frame times, release candidate approval and private versioned assets; no automatic public release.",
+      "status": "planned"
+    }
+  ],
+  "binding_gate_count": 39,
+  "certified": 0,
+  "first_packet": {
+    "baseline": "verified",
+    "runner": "implemented",
+    "wrapper_self_test": "10 local Python checks passed",
+    "native_run": "blocked",
+    "graphical_review": "pending",
+    "player_review": "pending"
+  }
+}

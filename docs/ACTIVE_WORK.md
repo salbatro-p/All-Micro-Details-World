@@ -23,3 +23,6 @@ Source tests alone cannot establish quality, and native v23 evidence applies to 
 
 ## First expedition focus pass
 [Current source changes and verification limits](EXPEDITION_FOCUS_REVIEW.md): coherent optional course objective, arch clue, nearest missing loose supplies, feedback audio/HUD, camp light and terrain contrast. Run native regression and fresh player captures before further expanding. No new branch/project or release promotion.
+
+## AAA production roadmap / P00
+[Roadmap and exit gates](AAA_PRODUCTION_ROADMAP.md) · [machine-readable tracker](../data/design/production-gates.json). First packet: baseline and native QA runner implemented, 10 wrapper tests run locally; native regression blocked in this environment, fresh render/player evidence pending. Do not promote P00 or add competing projects. This roadmap supersedes older proposed sequencing, not binding canon.

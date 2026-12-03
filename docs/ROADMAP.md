@@ -31,3 +31,6 @@ Before broad asset production or multi-island scale, prove the 15 pending World 
 
 ## Spike 0.3 status
 [Acceptance audit](CHAPTER_I_ACCEPTANCE.md): 35 partial, 4 pending, 0 certified. Production engine/device feasibility, art pipeline, live cave traversal and collision, full content and scientific validation remain blockers. Do not reduce approved scope.
+
+## Current production sequence (2026-12-04)
+[AAA production roadmap](AAA_PRODUCTION_ROADMAP.md) defines P00–P09 and current work. Older browser and engine-choice plans above are historical. One Godot project, main only. P00 is not signed off.

@@ -168,3 +168,6 @@ Consolidation readback: 44 source/tree assertions passed (single project.godot, 
 
 ## 2026-12-04 — first expedition focus pass
 [Review](EXPEDITION_FOCUS_REVIEW.md). New Godot fixtures authored, unexecuted in current chat (engine absent); prior run evidence not transferable. Source/data consistency review only. No current screenshots or performance claim.
+
+## P00 quality infrastructure
+A portable Python native regression runner was authored and its 10 wrapper self-tests ran successfully in Python 3.13.5 in the authoring container. It checks summary/error/exit/timeout/flags, not Godot. Eleven focused Godot suites selected, none run here (engine absent). Updated outdated first-tool bearing assertion to expected nearest reed fiber at seed 54321 spawn, pending native verification. Fresh screenshots/performance/human tests pending; no production gate certified. No gameplay source, save schema or asset changes.

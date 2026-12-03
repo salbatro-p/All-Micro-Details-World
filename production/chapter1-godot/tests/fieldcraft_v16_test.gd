@@ -86,7 +86,7 @@ func run() -> void:
 	game.lock_input=true
 	await tick(33)
 	game._refresh_ui()
-	check(game.hud.bearing.text.contains("Driftwood"),"first-tool compass names an available hand resource")
+	check(game.hud.bearing.text.contains("Reed fiber"),"first-tool compass selects the nearest available missing hand resource at spawn")
 	check(not game.state.craft("hammer"),"hammer cannot skip the bench")
 	await pose(-1.10,-3.7,PI*.5,-.34)
 	interact()
