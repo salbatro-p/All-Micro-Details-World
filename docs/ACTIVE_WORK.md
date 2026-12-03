@@ -32,3 +32,6 @@ Source tests alone cannot establish quality, and native v23 evidence applies to 
 
 ## P01 packet 2 — cause and effect
 [Scope and evidence](P01_FIRST_EXPEDITION_PACKET_2.md). Wind, crop visual status and optional reuse clue now implemented at source level. Focused native QA expanded to 14 suites. No promotion before real engine/visual/player verification.
+
+## P01 packet 3 — wildlife readability
+[Scope and evidence](P01_FIRST_EXPEDITION_PACKET_3.md). Threat ordering, guarded observation and feedback source implemented. Native run pending; no promotion of P00/P01 or P04.

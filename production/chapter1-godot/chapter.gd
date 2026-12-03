@@ -1393,6 +1393,7 @@ func _refresh_ui() -> void:
 	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad,focused,route_copy)
 
 func nearest_observable() -> CharacterBody3D:
+	if inside_shelter or tide.zone==Tide.Zone.SWIM: return null
 	var best: CharacterBody3D
 	var closest := INF
 	for animal in fauna:

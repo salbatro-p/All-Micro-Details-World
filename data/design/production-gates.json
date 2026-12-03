@@ -86,7 +86,7 @@
     "graphical_review": "pending",
     "player_review": "pending",
     "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)",
-    "native_suites_selected": 14
+    "native_suites_selected": 15
   },
   "p01_packet_1": {
     "base": "37a3433d5221ef66449a328044a3ec2788639a1e",
@@ -103,5 +103,13 @@
     "native": "not run",
     "playtest": "pending",
     "scope": "wind feedback, visible crop state, optional scientific reuse clue, HUD write reduction, expanded native runner"
+  },
+  "p01_packet_3": {
+    "base": "b70b1fb5b1e8740dcd8aacadf00fc00670523ced",
+    "source": "implemented",
+    "static_checks": 95,
+    "native": "not run",
+    "playtest": "pending",
+    "scope": "wildlife warning priority, observation validation and feedback"
   }
 }

@@ -36,3 +36,6 @@ Wrapper evidence: 10 unit checks and two fake-engine end-to-end scenarios passed
 
 ## P01 packet 2
 [Readable cause and effect](P01_FIRST_EXPEDITION_PACKET_2.md): source implemented; P00 and P01 blocked on native evidence, independent learning and real visual quality not demonstrated.
+
+## P01 packet 3
+[Wildlife readability](P01_FIRST_EXPEDITION_PACKET_3.md): source implementation and fixtures, native/player evidence pending. Not P04 completion.

@@ -279,7 +279,7 @@ func set_wildlife_line(value: String) -> void:
 	wildlife_line.visible=not value.is_empty()
 	var danger:bool=value.contains("CHARGE") or value.contains("WARNING")
 	var tone:Color=Color("#ffad92") if danger else (Look.MINT if value.contains("Observ") else Look.WARM)
-	if wildlife_line.modulate!=tone: wildlife_line.modulate=tone
+	if wildlife_line.get_theme_color("font_color")!=tone: wildlife_line.add_theme_color_override("font_color",tone)
 
 func water_status(swimming: bool,air: float,under: bool,pad: bool) -> void:
 	breath_panel.visible = swimming or air < 99.9

@@ -41,3 +41,5 @@ This is the only active game project on main. Run the root `PLAY-WILDHAVEN.cmd` 
 Run `python tools/native_qa.py --godot "C:/path/to/Godot_console.exe"` from this project (or pass `--suite expedition_focus_test` to select a single fixture). If Godot is in PATH or GODOT_EXE is set, omit --godot. `python tools/native_qa.py --self-test` tests only the wrapper. The runner creates an isolated temporary project copy with a unique application name; never launches a regular save. Logs and JSON are under `.godot/qa-reports/`. The default 11 suites are a focused regression, not the entire chapter or graphical/player QA. Unique test user-data namespaces may remain on disk; do not delete normal saves. A failure or missing positive assertion summary is not green. See [production roadmap](../../docs/AAA_PRODUCTION_ROADMAP.md).
 
 P01 packet 2 expands the default focused native QA suite list from 11 to 14, adding quartz lookout, shore span and wind survey tests. These do not replace fresh visual and independent player QA.
+
+P01 packet 3 adds the existing wildlife regression to the default focused native QA list (15 suites). Native validation remains required.

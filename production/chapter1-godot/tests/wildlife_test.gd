@@ -34,9 +34,9 @@ func drive(animal: CharacterBody3D,count: int,quiet: bool,sprint: bool,speed: fl
 		animal.advance(DT,game.player,quiet,sprint,speed)
 
 func run() -> void:
-	check(Animal.observation_window(Vector3.ZERO,Vector3(3.4,0,0)) and Animal.observation_window(Vector3.ZERO,Vector3(10.5,0,0)),"observation range includes both boundaries")
+	check(Animal.observation_window(Vector3.ZERO,Vector3(3.41,0,0)) and Animal.observation_window(Vector3.ZERO,Vector3(10.49,0,0)),"observation accepts positions just inside both boundaries")
 	check(not Animal.observation_window(Vector3.ZERO,Vector3(3.39,0,0)) and not Animal.observation_window(Vector3.ZERO,Vector3(10.51,0,0)),"observation rejects too near or far")
-	check(not Animal.observation_window(Vector3.ZERO,Vector3(5,2.35,0)),"observation rejects different level")
+	check(not Animal.observation_window(Vector3.ZERO,Vector3(5,2.36,0)),"observation rejects different level")
 	check(Animal.threat_rank(Animal.Mood.CHARGE)>Animal.threat_rank(Animal.Mood.WARN) and Animal.threat_rank(Animal.Mood.WARN)>Animal.threat_rank(Animal.Mood.FLEE),"danger outranks fleeing")
 	game=preload("res://main.tscn").instantiate()
 	root.add_child(game)

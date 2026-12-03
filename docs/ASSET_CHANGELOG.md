@@ -164,3 +164,6 @@ Code/test/docs only; existing synthesized feedback reused. No binary or Drive/re
 
 ## 2026-12-04 — P01 packet 2
 Source-only changes to procedural flags, crop status labels and HUD. No binaries, registry or Drive changes; preserve saves; revert pass if native regression.
+
+## 2026-12-04 — P01 packet 3
+Source-only wildlife and HUD changes, no binary assets. Drive and registry unchanged. Main only; preserve saves.
