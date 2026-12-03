@@ -38,6 +38,7 @@ var fauna: Array[CharacterBody3D] = []
 var quiet := false
 var field_survey: Node3D
 const Volume = preload("res://volume.gd")
+const HeightMesh=preload("res://physics/height_mesh.gd")
 const CHUNK := 16
 const RADIUS := 2
 const SEA := Tide.SURFACE
@@ -447,28 +448,7 @@ func create_chunk(id: Vector2i) -> void:
 	if volume_window.has(id):
 		install_surface(id,Volume.mesh_for(state,id*CHUNK,CHUNK))
 		return
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for z in range(id.y * CHUNK, (id.y + 1) * CHUNK):
-		for x in range(id.x * CHUNK, (id.x + 1) * CHUNK):
-			var a := terrain_point(x,z)
-			var b := terrain_point(x+1,z)
-			var c := terrain_point(x,z+1)
-			var d := terrain_point(x+1,z+1)
-			for pos in [a,b,c,b,d,c]:
-				var height: float = pos.y
-				var color := Color("#2f554c").lerp(Color("#728964"), clampf((height - 1.0) / 7.0, 0, 1))
-				if height < 1.1:
-					color = Color("#9c9174").lerp(color, clampf(height - 0.1, 0, 1))
-				st.set_color(color.darkened(0.045 * (1.0 + sin(pos.x * 0.56 + pos.z * 0.71))))
-				var px := int(pos.x)
-				var pz := int(pos.z)
-				st.set_normal(Vector3(
-					state.height(px-1,pz,state.occupied) - state.height(px+1,pz,state.occupied),
-					2.0, state.height(px,pz-1,state.occupied) - state.height(px,pz+1,state.occupied)).normalized())
-				st.add_vertex(pos)
-	st.index()
-	install_surface(id,st.commit())
+	install_surface(id,HeightMesh.build(state,id*CHUNK,CHUNK))
 
 func install_surface(id: Vector2i, mesh: ArrayMesh) -> void:
 	var surface := MeshInstance3D.new()

@@ -110,3 +110,6 @@ Windows Godot 4.7.2: 707 native assertions across 23 suites, zero failures. GPU 
 
 ## Main Chapter I campaign integration
 729 prior native assertions, 39 new New/Save/Continue checks across independent Windows processes, 44 GPU replay checks with five captures, and exported default-scene boot. See [the bundled workflow and limits](MAIN_CAMPAIGN_INTEGRATION.md). No acceptance gate certified or Drive changes.
+
+## Main campaign profiling and terrain optimization
+Two paired Windows renderer runs before/after. Stream stress p95 35.1 → 10.9–11.2 ms, normal chunk median 29.3 → 5.0–5.1 ms. 33 fidelity + 729 earlier native checks and 39 two-process campaign checks passed. [Benchmarks, raw data and limits](MAIN_CAMPAIGN_PERFORMANCE.md). The production gate is not certified by this short diagnostic.

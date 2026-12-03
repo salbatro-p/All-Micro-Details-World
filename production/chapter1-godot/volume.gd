@@ -7,40 +7,50 @@ const CORNERS := [Vector3i(0,0,0),Vector3i(1,0,0),Vector3i(1,1,0),Vector3i(0,1,0
 const TETS := [[0,1,2,6],[0,2,3,6],[0,3,7,6],[0,7,4,6],[0,4,5,6],[0,5,1,6]]
 
 static func mesh_for(state: RefCounted, start: Vector2i, width: int) -> ArrayMesh:
-	var grid: Dictionary = {}
 	var world: String = state.occupied
-	var base := Vector3i(start.x,MIN_Y,start.y)
-	for z in range(width+1):
-		for x in range(width+1):
-			var col := Vector2i(start.x+x,start.y+z)
-			var surface: float = state.height(col.x,col.y,world)
-			for y in range(MIN_Y,MAX_Y+1):
-				var p := Vector3i(col.x,y,col.y)
-				grid[p] = state.volume_value(p,surface)
-	var tool := SurfaceTool.new()
+	var side:=width+1
+	var layers:=MAX_Y-MIN_Y+1
+	var row:=side*layers
+	var grid:=PackedFloat64Array()
+	grid.resize(side*row)
+	for z in range(side):
+		for x in range(side):
+			var wx:=start.x+x
+			var wz:=start.y+z
+			var surface: float=state.height(wx,wz,world)
+			var index:=z*row+x*layers
+			for y in range(layers):
+				grid[index+y]=state.volume_value(Vector3i(wx,MIN_Y+y,wz),surface)
+	var offsets:=PackedInt32Array([0,layers,layers+1,1,row,row+layers,row+layers+1,row+1])
+	var tool:=SurfaceTool.new()
 	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
 	tool.set_smooth_group(0)
+	var ps: Array[Vector3]=[]
+	ps.resize(8)
+	var ds: Array[float]=[]
+	ds.resize(8)
 	for z in range(width):
 		for x in range(width):
-			for y in range(MAX_Y-MIN_Y):
-				var from := base+Vector3i(x,y,z)
-				var ps: Array[Vector3] = []
-				var ds: Array[float] = []
-				var mask := 0
+			var column:=z*row+x*layers
+			for y in range(layers-1):
+				var index:=column+y
+				var mask:=0
 				for j in range(8):
-					var p: Vector3i = from+CORNERS[j]
-					var density: float = grid[p]
-					ps.append(Vector3(p))
-					ds.append(density)
-					if density > 0.0:
-						mask |= 1 << j
-				if mask == 0 or mask == 255:
+					var density: float=grid[index+offsets[j]]
+					ds[j]=density
+					if density>0.0:
+						mask|=1<<j
+				if mask==0 or mask==255:
 					continue
+				var origin:=Vector3i(start.x+x,MIN_Y+y,start.y+z)
+				for j in range(8):
+					ps[j]=Vector3(origin+CORNERS[j])
 				for tet in TETS:
 					cut(tool,ps,ds,tet)
 	tool.index()
 	tool.generate_normals()
 	return tool.commit()
+
 
 static func edge(a: Vector3, b: Vector3, da: float, db: float) -> Vector3:
 	return a.lerp(b,da/(da-db))

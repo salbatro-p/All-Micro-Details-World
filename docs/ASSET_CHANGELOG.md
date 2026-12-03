@@ -108,3 +108,6 @@ Original Godot geometry and articulated existing avatar. No imported runtime fil
 
 ## 2026-12-03 — Main campaign integration
 Re-used original scene art and source-built gameplay features. No new external runtime assets, registry entries, or Drive changes. Five render captures are documentation evidence. [Reproduction and rollback](MAIN_CAMPAIGN_INTEGRATION.md).
+
+## 2026-12-03 — Main campaign terrain performance
+Code and test-only profiling; no runtime assets, asset IDs, or private Drive revisions changed. [Method and rollback](MAIN_CAMPAIGN_PERFORMANCE.md).
