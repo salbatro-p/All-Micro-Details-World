@@ -45,6 +45,11 @@ func run() -> void:
 	s.world().removed["starter-11"]=160
 	s.world().removed["starter-12"]=State.MAX_SAFE_TICK+1
 	s.add("fiber",1)
+	var flint: Dictionary=Bearing.target(s,Vector2.ZERO,Vector2(18,10),Vector2(9,1),game.STARTER)
+	check(str(flint.get("title","")).to_lower().contains("flint"),"prefer available finite flint to waiting for driftwood")
+	# Main added two alternate hand-flint sites. Exhaust them for the renewal case.
+	s.world().removed["starter-15"]=State.MAX_SAFE_TICK+1
+	s.world().removed["starter-16"]=State.MAX_SAFE_TICK+1
 	var pin:Dictionary=Bearing.target(s,Vector2.ZERO,Vector2(18,10),Vector2(9,1),game.STARTER)
 	check(str(pin.get("title","")).contains("160s"),"show earned-time wood renewal rather than a dead resource")
 	s.advance(160)

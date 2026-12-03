@@ -668,8 +668,9 @@ func build_markers() -> void:
 					var offset := Vector3(cos(angle)*0.57,2.1+(lobe%3)*0.26,sin(angle)*0.62)
 					if int(entry[0]) == -3 and int(entry[1]) == 3:
 						offset.y += 0.9
-					Art.sphere(wood,p+offset,Vector3(1.38,1.15,1.26),["#426c54","#51745c","#315848","#547557"][lobe],true)
-				Art.sphere(wood,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true)
+					var leaves: String=["#426c54","#51745c","#315848","#547557"][lobe]
+					Art.sphere(wood,p+offset,Vector3(1.38,1.15,1.26),leaves,true).material_override=Art.canopy(Color(leaves))
+				Art.sphere(wood,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true).material_override=Art.canopy(Color("#507761"))
 			"stone":
 				ContactArt.seam(local_markers,p,i)
 			"quartz":

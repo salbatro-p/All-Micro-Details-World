@@ -99,7 +99,7 @@ func run() -> void:
 	await pose(0.0,3.0)
 	interact()
 	check(game.state.count("fiber")==3,"hand source supplies actual axe rope")
-	await pose(2.50,3.0,-PI/2)
+	await pose(2.72,3.0,-PI/2)
 	check(await aim_for(0),"camera can select standing timber")
 	check(game.fieldcraft.prompt(0,false).contains("Needs Field axe"),"wrong tool readable at target")
 	check(not game.avatar.axe_model.visible and game.hud.tool_labels["axe"].text.contains("NOT CRAFTED"),"no fake owned or visible axe before crafting")

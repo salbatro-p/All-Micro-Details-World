@@ -17,6 +17,14 @@ static func surface(color: Color, size: float = 6.0, wear: float = 0.28, metal: 
 		materials[key] = mat
 	return materials[key]
 
+static func canopy(color: Color) -> ShaderMaterial:
+	var key:="close-camera-canopy/"+color.to_html()
+	if not materials.has(key):
+		var mat:=surface(color).duplicate() as ShaderMaterial
+		mat.set_shader_parameter("camera_clearance",true)
+		materials[key]=mat
+	return materials[key]
+
 static func start_material(terrain: bool) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = Paint if terrain else Water
