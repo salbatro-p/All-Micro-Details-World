@@ -37,6 +37,7 @@ const Anfa = preload("res://presentation/anfa.gd")
 const Grove = preload("res://presentation/grove.gd")
 const Soundscape = preload("res://presentation/soundscape.gd")
 const FieldHud = preload("res://presentation/hud.gd")
+const CourseGuide=preload("res://presentation/course_guide.gd")
 const State = preload("res://state.gd")
 const Checkpoint = preload("res://checkpoint.gd")
 const Prologue = preload("res://prologue.gd")
@@ -939,6 +940,8 @@ func camp_garden_action(action: String) -> void:
 		"garden-drink":
 			if CampGarden.drink(state):
 				set_message("Drank one water.")
+			else:
+				set_message("No water in the pack.")
 	garden.refresh()
 	resume_game()
 
@@ -1142,14 +1145,18 @@ func route_menu(action: String) -> void:
 				if not inside_shelter and state.craft(id):
 					build_markers()
 					show_shell("kit")
-					var earned:String = "Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
-					if id in ["axe","hammer"]:
-						avatar.carry(id)
-					hud.clear_gather_receipt()
-					set_message(earned)
+					var earned:String = craft_feedback(id)
 					shell.badge.text=earned
 				else:
 					shell.badge.text = "Leave the shelter before crafting." if inside_shelter else state.craft_status(id)
+
+func craft_feedback(id:String) -> String:
+	var earned:String="Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
+	if id in ["axe","hammer"]: avatar.carry(id)
+	hud.clear_gather_receipt()
+	set_message(earned)
+	soundscape.reward(true)
+	return earned
 
 func back_or_pause() -> void:
 	if asag.visible:
@@ -1170,6 +1177,7 @@ func back_or_pause() -> void:
 func set_message(value: String) -> void:
 	message = value
 	if is_instance_valid(hud):
+		hud.announce(value)
 		_refresh_ui()
 
 # One resolved action is used by both the prompt and the E/X/right-click handler.
@@ -1209,6 +1217,8 @@ func interaction_choice(aimed:int) -> Dictionary:
 		return {"kind":"resource","index":nearby,"text":fieldcraft.prompt(nearby,using_pad,false)}
 	if state.world().farm.harvest>0 and Vector2(player.position.x-2,player.position.z-1).length()<3.0:
 		return {"kind":"harvest","text":"Collect harvest"}
+	if near_gateway() and not is_gateway_open():
+		return {"kind":"arch-note","text":"Inspect sealed arch"}
 	return {}
 
 func execute_interaction(choice:Dictionary) -> void:
@@ -1224,6 +1234,9 @@ func execute_interaction(choice:Dictionary) -> void:
 		"works": show_shell("works")
 		"garden": show_shell("camp-garden")
 		"trial": file_trial()
+		"arch-note":
+			if near_gateway() and not is_gateway_open():
+				set_message(CourseGuide.arch_note(state.world().buildings.has("lens"),state.knowledge.get("optics_tested",false),state.world().buildings.has("beacon")))
 		"survey":
 			var detail:String=field_survey.interact(player.position)
 			if not detail.is_empty(): set_message(detail)
@@ -1314,7 +1327,7 @@ func _refresh_ui() -> void:
 	if not inside_shelter and build_hint.is_empty():
 		var here := Vector2(player.position.x,player.position.z)
 		var outcrop := Vector2(STARTER[5][0],STARTER[5][1])
-		if calibration_title.is_empty() or calibration_title=="File the calibration":
+		if calibration_title.is_empty() or calibration_title=="File the calibration" or not opening_course.is_empty() or not relay_course.is_empty():
 			var pin:=FieldChart.waypoint(state,relay_course,here) if integrated and not relay_course.is_empty() else {}
 			if pin.is_empty(): pin=opening_waypoint(here)
 			if pin.is_empty() and prefs.values.exploration_hints and opening_course.is_empty():
@@ -1328,7 +1341,11 @@ func _refresh_ui() -> void:
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
 	hud.set_survey_line(field_survey.objective(player.position) if prefs.values.exploration_hints and build_hint.is_empty() and is_instance_valid(field_survey) else "")
-	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad,calibration_title)
+	var route_copy:Array=CourseGuide.route(opening_course,state.count("berries")>0,state.count("water")>0,is_instance_valid(shore_span) and shore_span.live and not shore_span.installed())
+	if not opening_course.is_empty(): calibration_title=""
+	var focused:String=calibration_title if prefs.values.exploration_hints else ""
+	if not relay_course.is_empty(): route_copy=["Field expedition","Follow your selected field-chart bearing."]
+	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad,focused,route_copy)
 
 func nearest_observable() -> CharacterBody3D:
 	var best: CharacterBody3D
@@ -1610,7 +1627,7 @@ func travel() -> void:
 	store_position()
 	var before := state.snapshot()
 	if not state.cross():
-		set_message("The arch is silent. Complete the optics experiment and craft a beacon (5).")
+		set_message(CourseGuide.arch_note(state.world().buildings.has("lens"),state.knowledge.get("optics_tested",false),state.world().buildings.has("beacon")))
 		return
 	if not is_test and not save_store.save_data(state):
 		state.restore(before)
@@ -1740,9 +1757,8 @@ func handle_key(key: int) -> void:
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6:
 			var recipe: String = ["axe","camp","bench","lens","beacon","kiln"][key - KEY_1]
 			if state.craft(recipe):
-				hud.clear_gather_receipt()
-				set_message("Crafted " + recipe)
 				build_markers()
+				craft_feedback(recipe)
 			else:
 				set_message(state.craft_status(recipe))
 		KEY_7, KEY_8, KEY_9, KEY_0, KEY_U:
@@ -1764,6 +1780,9 @@ func handle_key(key: int) -> void:
 		KEY_R:
 			if state.spend({"berries": 1}):
 				state.food = mini(100,state.food + 20)
+				set_message("Ate berries · nourishment restored.")
+			else:
+				set_message("No berries in the pack. Look for low berry shrubs.")
 		KEY_P:
 			if Vector2(player.position.x-2,player.position.z-1).length() < 3.0 and state.plant():
 				if is_instance_valid(garden):

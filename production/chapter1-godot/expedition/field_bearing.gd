@@ -24,11 +24,6 @@ static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vect
 		if int(site.get("flow",0))>=8 and int(site.get("harvests",0))>=1:
 			return {"title":"Stone arch","at":arch}
 		return {"title":"Foundation Works","at":Works.STATION}
-	if not built.has("axe"):
-		for n in range(supplies.size()):
-			var resource: Array = supplies[n]
-			if resource.size()>4 and state.RECIPES.axe.has(resource[2]) and state.count(resource[2])<state.RECIPES.axe[resource[2]] and state.tick>=int(state.world().removed.get("starter-%d" % n,-1)):
-				return {"title":str(resource[4]).capitalize(),"at":Vector2(resource[0],resource[1])}
 	if not built.has("axe") or not built.has("hammer"):
 		var goal:String="axe" if not built.has("axe") else ("bench" if not built.has("bench") else "hammer")
 		var need:Dictionary=state.RECIPES[goal]

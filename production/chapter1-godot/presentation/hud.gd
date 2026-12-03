@@ -36,6 +36,7 @@ var pickup_gain := 0
 var screen_status: HBoxContainer
 var controls_group: PanelContainer
 var last_notice := ""
+var notice_remaining:float=0.0
 var finish_card: PanelContainer
 var action_label: Label
 var action_panel: PanelContainer
@@ -97,13 +98,14 @@ func _ready() -> void:
 	stack.add_child(brand)
 	label(brand,"◆   W I L D H A V E N",16,GOLD)
 	chapter = label(brand," /  I",14,MUTED)
-	objective = label(stack,"",25,PAPER)
+	objective = label(stack,"",23,PAPER)
+	objective.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	interaction = label(stack,"",15,GOLD)
 	interaction.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	interaction.custom_minimum_size.x = 245
 	notice = label(stack,"",13,Look.WARM)
 	notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	notice.max_lines_visible = 2
+	notice.max_lines_visible = 3
 	notice.add_theme_color_override("font_shadow_color",Color("#0b151a"))
 	survey_line = label(stack,"",13,Look.MINT)
 	survey_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -260,7 +262,7 @@ func set_bearing(reading: String) -> void:
 		bearing.visible=not reading.is_empty()
 
 func set_survey_line(value: String) -> void:
-	survey_line.text = value
+	if survey_line.text!=value: survey_line.text=value
 	survey_line.visible = not value.is_empty()
 
 func set_build_line(value: String) -> void:
@@ -302,14 +304,22 @@ func reflow() -> void:
 	else:
 		compass.get_parent().get_parent().show()
 
-func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false, focused_task: String = "") -> void:
+func announce(value:String) -> void:
+	last_notice=value
+	notice_remaining=7.0 if not value.is_empty() else 0.0
+func _process(delta:float) -> void:
+	if visible and notice_remaining>0.0:
+		notice_remaining=maxf(0.0,notice_remaining-delta)
+		if notice_remaining<=0.0 and is_instance_valid(notice): notice.hide()
+
+func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false, focused_task: String = "", course:Array=[]) -> void:
 	if reading:
 		hide()
 		return
 	show()
 	if not is_equal_approx(base_scale,applied_scale):
 		applied_scale = base_scale
-		objective.add_theme_font_size_override("font_size",roundi(25*base_scale))
+		objective.add_theme_font_size_override("font_size",roundi(23*base_scale))
 		interaction.add_theme_font_size_override("font_size",roundi(15*base_scale))
 		action_label.add_theme_font_size_override("font_size",roundi(16*base_scale))
 		inventory.add_theme_font_size_override("font_size",roundi(14*base_scale))
@@ -324,13 +334,18 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	objective.text = "Field construction" if build_line.visible else next[0]
 	interaction.text = "Choose a piece and check its footprint." if build_line.visible else next[1]
 	interaction.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	var guidance:=exploration_hints or interior or build_line.visible
+	var explicit:bool=course.size()==2 and not str(course[0]).is_empty() and not interior and not build_line.visible
+	var guidance:=exploration_hints or interior or build_line.visible or explicit
 	objective.visible=guidance
-	interaction.visible=guidance and (focused_task.is_empty() or build_line.visible)
-	if exploration_hints and not build_line.visible and not focused_task.is_empty():
+	interaction.visible=guidance and (focused_task.is_empty() or build_line.visible or explicit)
+	if explicit:
+		objective.text=str(course[0])
+		interaction.text=str(course[1])
+	elif exploration_hints and not build_line.visible and not focused_task.is_empty():
 		objective.text=focused_task
-	notice.text = event_text
-	notice.visible = not interior and not event_text.is_empty()
+	if event_text!=last_notice: announce(event_text)
+	if notice.text!=event_text: notice.text=event_text
+	notice.visible = not interior and notice_remaining>0.0 and not event_text.is_empty()
 	screen_status.get_parent().visible = not interior
 	kit_panel.visible = not interior and size.x >= 690.0
 	compass.get_parent().get_parent().visible = not interior and size.x >= 900.0

@@ -8,6 +8,9 @@ var room: AudioStreamWAV
 var earth: AudioStreamWAV
 var concrete: AudioStreamWAV
 var impact: AudioStreamPlayer
+var reward_player:AudioStreamPlayer
+var pickup_sound:AudioStreamWAV
+var craft_sound:AudioStreamWAV
 var sheltered := false
 var muted := false
 var step_accum := 0.0
@@ -27,6 +30,10 @@ func _ready() -> void:
 	add_child(step)
 	impact = AudioStreamPlayer.new()
 	add_child(impact)
+	reward_player=AudioStreamPlayer.new()
+	add_child(reward_player)
+	pickup_sound=reward_wave(false)
+	craft_sound=reward_wave(true)
 	set_room(false)
 
 static func pcm(samples: PackedFloat32Array, repeat: bool) -> AudioStreamWAV:
@@ -102,6 +109,24 @@ func land(speed: float) -> void:
 	impact.volume_db = step.volume_db + clampf(speed-4.0,-7.0,5.0)
 	impact.play()
 
+static func reward_wave(crafted:bool) -> AudioStreamWAV:
+	var data:=PackedFloat32Array()
+	var duration:float=.36 if crafted else .16
+	data.resize(roundi(SAMPLE_RATE*duration))
+	for i in range(data.size()):
+		var t:float=float(i)/SAMPLE_RATE
+		var f:float=440.0 if not crafted or t<.13 else 660.0
+		var phase:float=t if not crafted or t<.13 else t-.13
+		var envelope:float=minf(phase*95.0,1.0)*exp(-phase*19.0)
+		data[i]=(sin(TAU*f*phase)*.19+sin(TAU*f*2.0*phase)*.045)*envelope
+	return pcm(data,false)
+
+func reward(crafted:bool) -> void:
+	if muted or not is_instance_valid(reward_player) or not is_instance_valid(bed) or bed.volume_db<-60.0: return
+	reward_player.stream=craft_sound if crafted else pickup_sound
+	reward_player.volume_db=bed.volume_db-3.0
+	reward_player.play()
+
 func toggle() -> void:
 	muted = not muted
 	if is_instance_valid(bed):
@@ -109,5 +134,6 @@ func toggle() -> void:
 			bed.stop()
 			step.stop()
 			impact.stop()
+			if is_instance_valid(reward_player): reward_player.stop()
 		else:
 			bed.play()

@@ -46,12 +46,14 @@ void fragment(){
 	// Derive terrain colors continuously in world space so a remeshed chunk does not introduce a square palette edge.
 	if (vertex_palette) {
 		float high=clamp((position_ws.y-1.0)/7.0,0.0,1.0);
-		vec3 vegetation=mix(vec3(0.108,0.223,0.185),vec3(0.355,0.418,0.272),high);
+		vec3 vegetation=mix(vec3(0.095,0.221,0.184),vec3(0.285,0.375,0.245),high);
+		float meadow=smoothstep(.30,.73,broad);
+		vegetation=mix(vegetation,vec3(.32,.385,.22),meadow*.26);
 		vec3 sand=vec3(0.52,0.435,0.28);
 		float coast=smoothstep(0.12,1.09,position_ws.y+(broad-0.5)*0.24);
 		base=mix(sand,vegetation,coast);
 		float crag=smoothstep(0.63,0.96,1.0-normal_ws.y);
-		vec3 strata=vec3(0.20,0.225,0.200);
+		vec3 strata=mix(vec3(.135,.191,.22),vec3(.285,.29,.265),smoothstep(.25,.72,marks));
 		float split=n(position_ws*vec3(1.8,1.45,1.8)+vec3(11.3,8.2,4.0));
 		float slabs=smoothstep(0.55,0.74,split)*smoothstep(0.1,0.64,1.0-normal_ws.y);
 		base=mix(base,strata,max(crag*0.58,slabs*0.72));
@@ -93,8 +95,8 @@ void fragment(){
 		base=mix(base,mix(vec3(.27,.215,.145),vec3(.39,.315,.22),grain),edge*.90);
 		base=mix(base,mix(vec3(.32,.34,.29),vec3(.53,.49,.36),grain),chalk*.88);
 	}
-	vec3 cool=vec3(0.77,0.86,0.98);
-	vec3 warm=vec3(1.17,1.08,0.89);
+	vec3 cool=vec3(0.79,0.90,1.02);
+	vec3 warm=vec3(1.14,1.065,0.92);
 	ALBEDO=base*mix(cool,warm,stroke)*(1.0+worn*(2.0*tone-1.0));
 	ROUGHNESS=clamp(rough-0.18*stroke,0.22,1.0);
 	METALLIC=metal;
