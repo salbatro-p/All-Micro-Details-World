@@ -104,3 +104,6 @@ Existing 645 native checks passed on the integration, plus 32 final Daybreak che
 
 ## Godot Chapter I — Open Coast v22
 Windows Godot 4.7.2: 707 native assertions across 23 suites, zero failures. GPU fixture 36/36, five real frames, portable pack independently booted. Verified animated-camera introduction and skippable handoff, settings, terrain traversal to both optional destinations, and isolated continue. [Full scope and rollback](OPEN_COAST_V22_REVIEW.md). No acceptance-gate promotion or Drive change.
+
+## Godot Chapter I — Field Motion v23
+729 native checks across 24 suites, 24/24 visual fixture with two captures, independent Windows PCK boot. [Scope, measured behavior and limits](FIELD_MOTION_V23_REVIEW.md). Confirmed both washhouse routes through collision, camera control and dead-zone setting. No production certification or Drive change.

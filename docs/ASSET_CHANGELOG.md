@@ -102,3 +102,6 @@ Original Godot geometry and lighting only. No new external asset IDs; registry a
 
 ## 2026-12-03 — Open Coast v22
 Original Godot terrain and UI, shared prior props, and five rendered evidence stills. Registry and private Drive unchanged, no new external asset IDs. [Evidence and rollback](OPEN_COAST_V22_REVIEW.md).
+
+## 2026-12-03 — Field Motion v23
+Original Godot geometry and articulated existing avatar. No imported runtime files or Drive/registry changes. [Rendered evidence and rollback](FIELD_MOTION_V23_REVIEW.md).

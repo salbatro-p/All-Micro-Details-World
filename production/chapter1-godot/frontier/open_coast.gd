@@ -266,6 +266,7 @@ func open_settings(from: Phase) -> void:
 	hints.button_pressed=show_hints
 	choices.add_child(hints)
 	hints.toggled.connect(func(on: bool): show_hints=on; apply_preferences())
+	settings_extra()
 	button("Back",close_settings,true).grab_focus()
 
 func slider(copy: String,lo: float,hi: float,value: float,step_size: float,changed: Callable) -> void:
@@ -279,13 +280,26 @@ func slider(copy: String,lo: float,hi: float,value: float,step_size: float,chang
 	choices.add_child(s)
 	s.value_changed.connect(changed)
 
+func preference_path() -> String:
+	return SETTINGS_FILE
+
+func settings_extra() -> void:
+	pass
+
+func save_extra(_prefs: ConfigFile) -> void:
+	pass
+
+func load_extra(_prefs: ConfigFile) -> void:
+	pass
+
 func close_settings() -> void:
 	if not "--basin-qa" in OS.get_cmdline_user_args():
 		var prefs:=ConfigFile.new()
 		prefs.set_value("controls","look",sensitivity)
 		prefs.set_value("audio","volume",volume)
 		prefs.set_value("controls","hints",show_hints)
-		prefs.save(SETTINGS_FILE)
+		save_extra(prefs)
+		prefs.save(preference_path())
 	if settings_return==Phase.PAUSE:
 		pause_menu()
 	else:
@@ -294,12 +308,13 @@ func close_settings() -> void:
 func load_preferences() -> void:
 	if not "--basin-qa" in OS.get_cmdline_user_args():
 		var prefs:=ConfigFile.new()
-		if prefs.load(SETTINGS_FILE)==OK:
+		if prefs.load(preference_path())==OK:
 			var v:=float(prefs.get_value("audio","volume",.8))
 			var l:=float(prefs.get_value("controls","look",1.))
 			volume=clampf(v,0.,1.) if is_finite(v) else .80
 			sensitivity=clampf(l,.45,2.0) if is_finite(l) else 1.0
 			show_hints=bool(prefs.get_value("controls","hints",true))
+			load_extra(prefs)
 	apply_preferences()
 
 func apply_preferences() -> void:

@@ -383,6 +383,18 @@ func initial_position() -> Vector3:
 func look_multiplier() -> float:
 	return 1.0
 
+func movement_deadzone() -> float:
+	return .16
+
+func camera_deadzone() -> float:
+	return .14
+
+func drive_player(direction: Vector2,sprint: bool,held: bool,dt: float,pace: float,push: Vector2) -> void:
+	move.simulate(player,direction,sprint,held,dt,pace,push)
+
+func pose_player(dt: float,v: Vector3) -> void:
+	avatar.animate(dt,Vector2(v.x,v.z).length()/Motor.RUN,player.is_on_floor(),false)
+
 func make_player() -> void:
 	player=CharacterBody3D.new()
 	player.collision_layer=2
@@ -577,8 +589,8 @@ func _physics_process(dt: float) -> void:
 	notice_clock=maxf(0.0,notice_clock-dt)
 	if notice_clock==0.0:
 		feedback.hide()
-	var m:=Input.get_vector("wild_left","wild_right","wild_forward","wild_back",.16)
-	var view:=Bindings.look_curve(Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down",.14))
+	var m:=Input.get_vector("wild_left","wild_right","wild_forward","wild_back",movement_deadzone())
+	var view:=Bindings.look_curve(Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down",camera_deadzone()))
 	if view.length_squared()>.0004:
 		pad=true
 		yaw.rotate_y(-view.x*dt*2.8*look_multiplier())
@@ -590,9 +602,8 @@ func _physics_process(dt: float) -> void:
 	var wet:=depth_at(player.position,surface)
 	var traction:=lerpf(1.0,.48,clampf(wet/.20,0,1))
 	var push:=Vector2(.37,0) if wet>.13 else Vector2.ZERO
-	move.simulate(player,Vector2(h.x,h.z),Input.is_action_pressed("wild_sprint") and wet<.07,Input.is_action_pressed("wild_jump"),dt,traction,push)
-	var v:=player.get_real_velocity()
-	avatar.animate(dt,Vector2(v.x,v.z).length()/Motor.RUN,player.is_on_floor(),false)
+	drive_player(Vector2(h.x,h.z),Input.is_action_pressed("wild_sprint") and wet<.07,Input.is_action_pressed("wild_jump"),dt,traction,push)
+	pose_player(dt,player.get_real_velocity())
 	if player.position.y < -3:
 		player.position=initial_position()
 		player.velocity=Vector3.ZERO
