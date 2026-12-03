@@ -1,6 +1,8 @@
 extends Node3D
 ## An optional authored field route. No campaign gates, human encounters, or new science unlocks.
 const Store = preload("res://expedition/survey_ledger.gd")
+const Calibration = preload("res://expedition/field_calibration.gd")
+var calibration: Node3D
 const Art = preload("res://presentation/art.gd")
 const Solids = preload("res://physics/world_solids.gd")
 const STATION := Vector2(-10,-7)
@@ -22,6 +24,8 @@ var line_view: Node3D
 var flag: Node3D
 var water_cover: Node3D
 var signal_label: Label3D
+var ambient_signs: Array[Label3D] = []
+var signs_quiet := false
 var last_cycle_hit := -1
 var exposed_for := 0.0
 var hazard_grace := 1.2
@@ -86,6 +90,12 @@ func setup(host: Node3D) -> void:
 		sound.max_distance=33.0
 		sound.stream=warning_sound()
 		add_child(sound)
+	for child in get_children():
+		if child is Label3D:
+			ambient_signs.append(child)
+	calibration=Calibration.new()
+	add_child(calibration)
+	calibration.setup(game,self)
 	sync()
 
 func point(p: Vector2) -> Vector3:
@@ -147,10 +157,16 @@ func target_action(feet: Vector3) -> String:
 	return ""
 
 func prompt(feet: Vector3) -> String:
+	var planned: String=calibration.prompt(feet)
+	if not planned.is_empty():
+		return planned
 	var action := target_action(feet)
 	return str({"start":"Read field survey","brief":"Read route choices","line":"Rig handline (2 wood, 1 fiber)","status":"Check handline","ridge":"Record ridge bearing","wind":"Record Wind Cut bearing","bearing":"Check route bearing","read":"Read glass gauge","return":"Return readings to field station","water":"Check cistern"}.get(action,""))
 
 func interact(feet: Vector3) -> String:
+	var job: String=calibration.interact(feet)
+	if not job.is_empty():
+		return job
 	var action := target_action(feet)
 	if action=="brief":
 		return "Teal: sheltered ridge. Amber: cross in a lull, rig a handline, or build a screen upwind."
@@ -163,6 +179,9 @@ func interact(feet: Vector3) -> String:
 	return msg
 
 func objective(feet: Vector3) -> String:
+	var current: String=calibration.objective(feet,float(game.state.tick)+game.task_elapsed)
+	if not current.is_empty():
+		return current
 	var d := Store.record(game.state)
 	if Vector2(feet.x,feet.z).distance_to(STATION)>27.0 or d.returned:
 		return ""
@@ -196,6 +215,7 @@ func screen_cover(feet: Vector3) -> bool:
 	return true
 
 func wind_force(feet: Vector3,time: float,dt: float) -> Vector2:
+	calibration.update(feet,time,dt)
 	var d := Store.record(game.state)
 	var stage := phase(time)
 	hazard_grace=maxf(0.0,hazard_grace-dt)
@@ -217,6 +237,12 @@ func wind_force(feet: Vector3,time: float,dt: float) -> Vector2:
 	return Vector2(1.35,-1.65)
 
 func tick_visual(time: float) -> void:
+	calibration.animate(time)
+	var quiet_signs: bool=calibration.mode!=""
+	if signs_quiet!=quiet_signs:
+		signs_quiet=quiet_signs
+		for sign in ambient_signs:
+			sign.visible=not signs_quiet
 	var stage := phase(time)
 	flag.rotation.z=sin(time*(4.8 if stage>0 else 1.4))*(0.52 if stage>0 else 0.13)
 	flag.rotation.y=-0.75 if stage>0 else sin(time)*0.22

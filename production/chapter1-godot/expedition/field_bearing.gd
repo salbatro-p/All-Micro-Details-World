@@ -13,6 +13,9 @@ static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vect
 		if not str(survey.route).is_empty():
 			return {"title":"Survey: glass gauge","at":Survey.GAUGE}
 		# Before a route is chosen, keep the normal objective and leave both options open.
+	var calibration: Dictionary=survey.get("calibration",{})
+	if not calibration.is_empty() and not calibration.filed and calibration.method!="" and here.distance_to(Survey.STATION)<21.0:
+		return {"title":"Calibration: field station","at":Survey.STATION}
 	var built: Dictionary = state.world().buildings
 	if built.has("beacon"):
 		var site: Dictionary = state.world().get("island_works",{})

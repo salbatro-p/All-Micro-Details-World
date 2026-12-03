@@ -8,7 +8,7 @@ class ReviewControls extends Node:
 		if not is_instance_valid(game) or not event is InputEventKey or not event.pressed or event.echo:
 			return
 		var key: int = event.physical_keycode if event.physical_keycode != 0 else event.keycode
-		if key in [KEY_F2,KEY_F4,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F10,KEY_F11]:
+		if key in [KEY_F2,KEY_F3,KEY_F4,KEY_F6,KEY_F7,KEY_F8,KEY_F9,KEY_F10,KEY_F11]:
 			preview(key)
 			get_viewport().set_input_as_handled()
 
@@ -16,6 +16,21 @@ class ReviewControls extends Node:
 		game.asag.hide()
 		game.state.intro_complete = true
 		game.state.occupied = "overworld"
+		if key==KEY_F3:
+			var at := Vector2(-8.9,-6.62)
+			game.state.world().buildings.merge({"axe":true,"bench":true},true)
+			for item: String in ["wood","stone","fiber"]:
+				game.state.add(item,maxi(0,12-game.state.count(item)))
+			var ledger = preload("res://expedition/survey_ledger.gd")
+			for action: String in ["start","ridge","read","return"]:
+				ledger.act(game.state,action)
+			game.state.world().position=[at.x,game.ground(at.x,at.y)+0.08,at.y]
+			game.load_world()
+			game.yaw.rotation.y=1.44
+			game.pitch.rotation.x=-0.14
+			game.resume_game()
+			game.set_message("F3 calibration test | E at the field station; then pick a build solution.")
+			return
 		if key==KEY_F4:
 			var at := Vector2(-17.38,-2.0)
 			game.state.world().buildings.merge({"axe":true,"bench":true},true)
@@ -106,7 +121,7 @@ func run() -> void:
 	var controls := ReviewControls.new()
 	controls.game = game
 	root.add_child(controls)
-	root.title = "WILDHAVEN - First Light v14 Playtest (no saves)"
+	root.title = "WILDHAVEN - Windworks v15 Playtest (no saves)"
 	if "--qa-tour-test" in OS.get_cmdline_user_args():
 		await process_frame
 		emit_key(KEY_F8,true)
@@ -141,10 +156,14 @@ func run() -> void:
 		await process_frame
 		emit_key(KEY_F2,false)
 		var works: bool = is_instance_valid(game.works_view) and game.works_view.near(game.player.position) and game.state.count("ceramic")==12
+		emit_key(KEY_F3,true)
+		await process_frame
+		emit_key(KEY_F3,false)
+		var job: bool=game.field_survey.calibration.prompt(game.player.position).contains("calibration")
 		emit_key(KEY_F4,true)
 		await process_frame
 		emit_key(KEY_F4,false)
 		var construction: bool = is_instance_valid(game.builder) and game.builder.active and game.state.count("wood")>=18
-		print("WILDHAVEN v14 live keys: F4=",construction," F2=",works," F6=",fauna," F7=",survey," F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
-		quit(0 if construction and works and fauna and survey and gate and sea and dry and wet and sealed else 1)
+		print("WILDHAVEN v15 live keys: F3=",job," F4=",construction," F2=",works," F6=",fauna," F7=",survey," F8=",gate," F9=",sea," F10=",dry," F11=",wet," replug=",sealed)
+		quit(0 if job and construction and works and fauna and survey and gate and sea and dry and wet and sealed else 1)
 

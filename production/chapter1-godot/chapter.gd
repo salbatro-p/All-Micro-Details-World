@@ -788,15 +788,19 @@ func _refresh_ui() -> void:
 		var keys := "X Place · LB Turn · D-pad tools · B Exit" if using_pad else "E Place · R Turn · Q Height · 1–3 Type · X Reclaim"
 		build_hint="BUILD | %s · %.1fm lift\n%s" % [part,builder.offset*0.5,keys if builder.hint()=="" else builder.hint()]
 	var bearing_text := ""
+	var calibration_title := ""
+	if is_instance_valid(field_survey) and build_hint.is_empty():
+		calibration_title=field_survey.calibration.focus_title(player.position)
 	if not inside_shelter and build_hint.is_empty():
 		var here := Vector2(player.position.x,player.position.z)
 		var outcrop := Vector2(STARTER[5][0],STARTER[5][1])
-		bearing_text = Bearing.reading(here,yaw.rotation.y,Bearing.target(state,here,GATE,outcrop))
+		if calibration_title.is_empty() or calibration_title=="File the calibration":
+			bearing_text = Bearing.reading(here,yaw.rotation.y,Bearing.target(state,here,GATE,outcrop))
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
 	hud.set_survey_line(field_survey.objective(player.position) if build_hint.is_empty() and is_instance_valid(field_survey) else "")
-	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad)
+	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad,calibration_title)
 
 func nearest_observable() -> CharacterBody3D:
 	var best: CharacterBody3D

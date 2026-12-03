@@ -23,7 +23,7 @@ static func record(state: RefCounted) -> Dictionary:
 	return w.field_survey
 
 static func valid(raw: Variant,tick: int) -> bool:
-	if not raw is Dictionary or raw.size()!=EMPTY.size():
+	if not raw is Dictionary or raw.size()!=EMPTY.size()+int(raw.has("calibration")):
 		return false
 	for id in EMPTY:
 		if not raw.has(id):
@@ -40,6 +40,10 @@ static func valid(raw: Variant,tick: int) -> bool:
 		return false
 	if (raw.read and raw.route=="") or (raw.returned and not raw.read):
 		return false
+	if raw.has("calibration"):
+		var trial: Variant=raw.calibration
+		if not raw.returned or not trial is Dictionary or trial.size()!=2 or not trial.get("filed") is bool or not trial.get("method") is String or trial.method not in ["","high","screen"] or (trial.filed and trial.method==""):
+			return false
 	return raw.returned or refill==0
 
 static func act(state: RefCounted, action: String) -> String:

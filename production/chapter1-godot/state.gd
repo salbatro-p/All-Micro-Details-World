@@ -342,6 +342,8 @@ func restore(d: Variant) -> bool:
 		for field in ["removed", "terrain", "buildings", "farm"]:
 			if not w.get(field) is Dictionary:
 				return false
+		if w.get("field_survey",{}).has("calibration") and not w.buildings.has("bench"):
+			return false
 		if w.has("construction") and (key!="overworld" or not w.buildings.has("bench") or not Build.valid(w.construction)):
 			return false
 		if w.has("island_works") and (key!="overworld" or not Works.valid(w.island_works,int(d.tick)) or (w.island_works.filed and not w.get("buildings",{}).has("beacon")) or (w.island_works.intake and not w.get("field_survey",{}).get("returned",false))):

@@ -215,7 +215,7 @@ func reflow() -> void:
 	else:
 		compass.get_parent().get_parent().show()
 
-func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false) -> void:
+func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false, focused_task: String = "") -> void:
 	if reading:
 		hide()
 		return
@@ -236,6 +236,9 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	var next := next_step(state,interior,studied,pad)
 	objective.text = "Field construction" if build_line.visible else next[0]
 	interaction.text = "Choose a piece and check its footprint." if build_line.visible else next[1]
+	interaction.visible=focused_task.is_empty()
+	if not focused_task.is_empty():
+		objective.text=focused_task
 	notice.text = event_text
 	notice.visible = not interior and not event_text.is_empty()
 	screen_status.get_parent().visible = not interior

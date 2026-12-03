@@ -78,3 +78,6 @@ Source-native models/animation, QA code and three small Windows viewport capture
 
 ## 2026-12-02 — Godot First Light v14
 Original procedural masonry, sky and grove changes in source. Matched small JPEG render evidence in private GitHub. Drive, permissions, external IDs/versions, reference art and registry unchanged. [Evidence and rollback](FIRST_LIGHT_V14_REVIEW.md).
+
+## 2026-12-03 — Godot Windworks v15
+New original procedural site instruments, guide marks and animated rotor authored in source, plus two private GitHub JPEG evidence frames. No external assets, new asset IDs or Drive versions. Drive, registry and permissions unchanged. [Review and rollback](WINDWORKS_V15_REVIEW.md).

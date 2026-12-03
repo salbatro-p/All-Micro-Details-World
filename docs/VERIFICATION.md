@@ -80,3 +80,6 @@ Headless Godot 4.7.2 editor import and main scene run; 52 native test checks wit
 
 ## Godot Chapter I — First Light v14
 Windows Godot 4.7.2: 431 native checks, 0 failures; QA key tour plus three live GPU screenshots; export and independent PCK boot. Authored coastline, state-driven field bearings and matching collision at the stone arch. See [v14 review](FIRST_LIGHT_V14_REVIEW.md) for the independent findings, before/after, frame timings, and scope. GO playtest / NO-GO release. The 39 Chapter I gates do not change.
+
+## Godot Chapter I — Windworks v15
+Windows 4.7.2: 469 native checks, zero failures across 16 suites, F3 tour, two GPU stills and separate pack boot. Tested native ramp ascent and active shelter under a simulated wind cycle, once-only reward and saved outcomes. See [v15 review](WINDWORKS_V15_REVIEW.md). GO for playtest only; 39-gate status unchanged.
