@@ -8,6 +8,8 @@ const Film=preload("res://campaign/first_light_cinematic.gd")
 const Trailwork=preload("res://campaign/trailwork.gd")
 const Headland=preload("res://campaign/lantern_headland.gd")
 var headland_available:=false
+const ShoreSpan=preload("res://campaign/shore_span.gd")
+var shore_span: Node3D
 const StoneRelay=preload("res://campaign/stone_relay.gd")
 const FieldChart=preload("res://expedition/relay_field_chart.gd")
 const CampGarden=preload("res://campaign/camp_garden.gd")
@@ -293,6 +295,7 @@ func start_intro() -> void:
 	field_survey = null
 	gateway_collision = null
 	loose_props = null
+	shore_span=null
 	motion.reset()
 	tide.reset()
 	under_camera = false
@@ -353,6 +356,7 @@ func load_world() -> void:
 	field_survey = null
 	gateway_collision = null
 	loose_props = null
+	shore_span=null
 	motion.reset()
 	tide.reset()
 	under_camera = false
@@ -421,6 +425,10 @@ func load_world() -> void:
 		if integrated:
 			Trailwork.place(self,scene_world)
 			Headland.place(self,scene_world)
+			if headland_available:
+				shore_span=ShoreSpan.new()
+				scene_world.add_child(shore_span)
+				shore_span.setup(self)
 	if state.occupied=="overworld":
 		for species in [true,false]:
 			var creature := Animal.new()
@@ -1112,6 +1120,8 @@ func _refresh_ui() -> void:
 		local_action="File the foundation trial"
 	elif near_gateway():
 		local_action = ("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
+	if is_instance_valid(shore_span) and not inside_shelter and shore_span.in_range(player.position):
+		local_action=shore_span.prompt(using_pad)
 	if local_action.is_empty() and is_instance_valid(stone_relay):
 		local_action=stone_relay.prompt(player.position)
 	var build_hint := ""
@@ -1539,6 +1549,10 @@ func handle_key(key: int) -> void:
 		return
 	match key:
 		KEY_E:
+			if is_instance_valid(shore_span) and shore_span.in_range(player.position) and not shore_span.installed():
+				set_message(shore_span.repair(player.position))
+				_refresh_ui()
+				return
 			if is_instance_valid(stone_relay):
 				var recovered: String=stone_relay.interact(player.position)
 				if not recovered.is_empty():

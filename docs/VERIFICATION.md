@@ -143,3 +143,6 @@ The native relay-to-camp replay delivered real cistern water, verified use, grow
 
 ## 2026-12-03 — Lantern Headland and visual opening audit
 [Evidence and fixture](LANTERN_HEADLAND.md). Default camera and native walk verified with guidance off. 10 rendered checks and 201 existing regressions. Windows pack cold boot passed; no user save or Drive change.
+
+## 2026-12-03 — Lantern Crossing
+[Before/after images and tests](LANTERN_CROSSING.md). 14 native, 16 rendered, 160 other checks and Windows PCK cold boot. No new external assets or acceptance promotion.

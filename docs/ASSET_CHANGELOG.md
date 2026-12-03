@@ -132,3 +132,7 @@ Runtime objects constructed with existing materials in code; no new external run
 ## 2026-12-03 — Lantern Headland
 - GitHub: Godot-native procedural architecture, painterly terrain changes, and two small QA screenshots. [Comparison and verification](LANTERN_HEADLAND.md).
 - Drive and private asset registry unchanged. No source footage or external assets in the game.
+
+## 2026-12-03 — Lantern Crossing
+- GitHub: procedural stone and timber architecture, bridge gameplay code, native test, and two QA JPEGs. [Evidence](LANTERN_CROSSING.md).
+- Private Drive and asset registry unchanged.
