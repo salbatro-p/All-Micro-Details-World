@@ -1,6 +1,8 @@
 extends SceneTree
 const Tide = preload("res://physics/ocean_motion.gd")
 const State = preload("res://state.gd")
+const Audio = preload("res://presentation/soundscape.gd")
+const Hud = preload("res://presentation/hud.gd")
 const DT := 1.0/60.0
 var game: Node3D
 var total := 0
@@ -29,6 +31,19 @@ func frames(count: int,wish: Vector2,up: bool,down: bool) -> void:
 		game.step_traversal(wish,false,up,down,DT)
 
 func run() -> void:
+	check(Audio.movement_profile(Tide.Zone.DRY,false,true,true,4.1).kind=="walk","grounded walk profile")
+	check(Audio.movement_profile(Tide.Zone.DRY,true,true,true,1.8).offset<-10.0,"quiet steps are quieter, not absent")
+	check(Audio.movement_profile(Tide.Zone.WADE,false,true,true,2.0).kind=="wade","wade splash profile")
+	check(Audio.movement_profile(Tide.Zone.SWIM,false,false,true,2.75).kind=="swim","swim stroke profile")
+	check(Audio.movement_profile(Tide.Zone.SWIM,false,false,false,2.75).is_empty(),"passive water drift is not a stroke")
+	check(Audio.movement_profile(Tide.Zone.DRY,false,false,true,4.1).is_empty(),"airborne is not a footstep")
+	check(Audio.water_wave(false).data.size()==3520 and Audio.water_wave(true).data.size()==5120,"bounded water one-shots")
+	check(Audio.air_wave().data.size()==7360,"bounded oxygen cue")
+	var warning:Dictionary=Audio.oxygen_warning(false,25.0,true)
+	check(warning.trigger and warning.latched,"early oxygen warning")
+	check(not Audio.oxygen_warning(true,10.0,true).trigger,"low air does not repeat cue")
+	check(Audio.oxygen_warning(true,30.0,false).latched and not Audio.oxygen_warning(true,45.0,false).latched,"reset only after air recovery")
+	check(Hud.air_copy(true,20.0,true,false).contains("SURFACE (Space)") and Hud.air_copy(true,20.0,true,true).contains("SURFACE (A)"),"critical air action fits current device")
 	game = preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input = true

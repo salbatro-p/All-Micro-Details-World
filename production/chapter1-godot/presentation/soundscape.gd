@@ -11,6 +11,12 @@ var impact: AudioStreamPlayer
 var reward_player:AudioStreamPlayer
 var pickup_sound:AudioStreamWAV
 var craft_sound:AudioStreamWAV
+var splash_sound:AudioStreamWAV
+var swim_sound:AudioStreamWAV
+var breath_sound:AudioStreamWAV
+var breath_player:AudioStreamPlayer
+var air_warned:bool=false
+var movement_kind:String=""
 var sheltered := false
 var muted := false
 var step_accum := 0.0
@@ -34,6 +40,11 @@ func _ready() -> void:
 	add_child(reward_player)
 	pickup_sound=reward_wave(false)
 	craft_sound=reward_wave(true)
+	splash_sound=water_wave(false)
+	swim_sound=water_wave(true)
+	breath_sound=air_wave()
+	breath_player=AudioStreamPlayer.new()
+	add_child(breath_player)
 	set_room(false)
 
 static func pcm(samples: PackedFloat32Array, repeat: bool) -> AudioStreamWAV:
@@ -81,24 +92,84 @@ static func foot(inside: bool) -> AudioStreamWAV:
 func set_room(inside: bool) -> void:
 	sheltered = inside
 	step_accum = 0.0
+	movement_kind=""
+	air_warned=false
+	if is_instance_valid(step): step.stop()
+	if is_instance_valid(breath_player): breath_player.stop()
 	if not is_instance_valid(bed):
 		return
 	bed.stream = room if inside else wind
 	if not muted:
 		bed.play()
 
-func leg_step(delta: float, moving: bool, grounded: bool, running: bool) -> void:
-	if not moving or not grounded:
-		step_accum = 0.0
+## Distinguish actual locomotion, not button presses. No gameplay or AI changes.
+static func movement_profile(zone:int,quiet:bool,grounded:bool,driven:bool,speed:float) -> Dictionary:
+	if not driven or speed<=.36: return {}
+	if zone==2: return {"kind":"swim","period":.78,"offset":-4.0}
+	if not grounded: return {}
+	if zone==1: return {"kind":"wade","period":clampf(1.65/speed,.42,.90),"offset":-1.0}
+	if quiet: return {"kind":"quiet","period":clampf(1.35/speed,.55,1.15),"offset":-13.0}
+	return {"kind":"walk","period":clampf(2.05/speed,.34,.75),"offset":0.0}
+
+static func water_wave(swimming:bool) -> AudioStreamWAV:
+	var samples:=PackedFloat32Array()
+	var duration:float=.32 if swimming else .22
+	samples.resize(roundi(SAMPLE_RATE*duration))
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=9617 if swimming else 5127
+	var water:float=0.0
+	for n in range(samples.size()):
+		var t:float=float(n)/SAMPLE_RATE
+		water=lerpf(water,rng.randf_range(-1.0,1.0),.24 if swimming else .48)
+		var envelope:float=pow(sin(PI*float(n)/samples.size()),2.0)*exp(-t*3.0)
+		samples[n]=(water*.55+sin(TAU*(85.0*t+72.0*t*t))*.09)*envelope
+	return pcm(samples,false)
+
+static func air_wave() -> AudioStreamWAV:
+	var samples:=PackedFloat32Array()
+	samples.resize(roundi(SAMPLE_RATE*.46))
+	for n in range(samples.size()):
+		var t:float=float(n)/SAMPLE_RATE
+		var pulse:float=fmod(t,.23)
+		var envelope:float=sin(PI*clampf(pulse/.16,0.0,1.0))
+		samples[n]=sin(TAU*196.0*pulse)*envelope*.24
+	return pcm(samples,false)
+
+# Hysteresis avoids repeated alerts when bobbing near the air threshold.
+static func oxygen_warning(previous:bool,air:float,submerged:bool) -> Dictionary:
+	if not submerged and air>=45.0: return {"latched":false,"trigger":false}
+	var trigger:bool=submerged and air<=25.0 and not previous
+	return {"latched":previous or trigger,"trigger":trigger}
+
+func update_breath(air:float,submerged:bool) -> void:
+	var cue:=oxygen_warning(air_warned,air,submerged)
+	air_warned=cue.latched
+	if not cue.trigger or muted or not is_instance_valid(breath_player) or not is_instance_valid(bed) or bed.volume_db<-60.0: return
+	breath_player.stream=breath_sound
+	breath_player.volume_db=bed.volume_db-2.0
+	breath_player.play()
+
+func movement(delta:float,zone:int,quiet:bool,grounded:bool,driven:bool,speed:float) -> void:
+	var profile:=movement_profile(zone,quiet,grounded,driven,speed)
+	if profile.is_empty():
+		step_accum=0.0
+		movement_kind=""
 		return
-	if not is_instance_valid(step) or muted:
-		return
-	step_accum += delta
-	var period := 0.36 if running else 0.48
-	if step_accum >= period:
-		step_accum = fmod(step_accum,period)
-		step.stream = concrete if sheltered else earth
-		step.pitch_scale = 0.98 + randf_range(-0.07,0.075)
+	var kind:String=profile.kind
+	if movement_kind!=kind:
+		movement_kind=kind
+		step_accum=0.0
+	if not is_instance_valid(step) or muted or not is_instance_valid(bed) or bed.volume_db<-60.0: return
+	step_accum+=delta
+	var period:float=profile.period
+	if step_accum>=period:
+		step_accum=fmod(step_accum,period)
+		match kind:
+			"swim": step.stream=swim_sound
+			"wade": step.stream=splash_sound
+			_: step.stream=concrete if sheltered else earth
+		step.volume_db=bed.volume_db-.5+float(profile.offset)
+		step.pitch_scale=.98+randf_range(-.07,.075)
 		step.play()
 
 func land(speed: float) -> void:
@@ -106,7 +177,7 @@ func land(speed: float) -> void:
 		return
 	impact.stream = concrete if sheltered else earth
 	impact.pitch_scale = clampf(1.05 - speed*0.039,0.54,0.98)
-	impact.volume_db = step.volume_db + clampf(speed-4.0,-7.0,5.0)
+	impact.volume_db = bed.volume_db-.5+clampf(speed-4.0,-7.0,5.0)
 	impact.play()
 
 static func reward_wave(crafted:bool) -> AudioStreamWAV:
@@ -135,5 +206,6 @@ func toggle() -> void:
 			step.stop()
 			impact.stop()
 			if is_instance_valid(reward_player): reward_player.stop()
+			if is_instance_valid(breath_player): breath_player.stop()
 		else:
 			bed.play()

@@ -1511,7 +1511,7 @@ func _physics_process(delta: float) -> void:
 			avatar.torso.rotation.x=-.41
 			avatar.arms[0].rotation.x=1.64
 			avatar.arms[1].rotation.x=1.49
-	soundscape.leg_step(delta,tide.zone != Tide.Zone.SWIM and feet_speed>0.36 and not quiet,player.is_on_floor(),feet_speed>5.0)
+	soundscape.movement(delta,tide.zone,quiet,player.is_on_floor(),move_aim.length_squared()>.04,feet_speed)
 	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
 		soundscape.land(motion.last_landing_speed)
@@ -1638,6 +1638,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		state.health = maxi(0,state.health-int(respiration.damage))
 		hud.impact_feedback("Depleted air · surface to breathe")
 	hud.water_status(tide.zone == Tide.Zone.SWIM,state.breath,submerged,using_pad)
+	soundscape.update_breath(state.breath,submerged)
 	if not inside_shelter and is_instance_valid(ocean):
 		var material := ocean.material_override as ShaderMaterial
 		var amount := 0.0 if tide.zone == Tide.Zone.DRY else clampf(player.velocity.length()*0.45+0.18,0.0,1.0)

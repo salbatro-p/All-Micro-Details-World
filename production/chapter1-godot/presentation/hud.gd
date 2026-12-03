@@ -284,9 +284,16 @@ func set_wildlife_line(value: String) -> void:
 func water_status(swimming: bool,air: float,under: bool,pad: bool) -> void:
 	breath_panel.visible = swimming or air < 99.9
 	breath_meter.value = air
-	var binding := "A surface  ·  RB dive" if pad else "Space surface  ·  Ctrl dive"
-	breath_hint.text = ("AIR %d%%   " % roundi(air)) + (binding if swimming else "recovering")
-	breath_hint.modulate = Color("#ff9390") if under and air<25.0 else Color.WHITE
+	var copy:String=air_copy(swimming,air,under,pad)
+	if breath_hint.text!=copy: breath_hint.text=copy
+	var tone:Color=Color("#ffad92") if under and air<=25.0 else (Look.MINT if not under else Color.WHITE)
+	if breath_hint.get_theme_color("font_color")!=tone: breath_hint.add_theme_color_override("font_color",tone)
+
+static func air_copy(swimming:bool,air:float,under:bool,pad:bool) -> String:
+	var surface:String="A" if pad else "Space"
+	if under and air<=25.0: return "AIR %d%% · SURFACE (%s)"%[roundi(air),surface]
+	var binding:String="A surface · RB dive" if pad else "Space surface · Ctrl dive"
+	return "AIR %d%% · %s"%[roundi(air),binding if swimming else "recovering"]
 
 func impact_feedback(value: String) -> void:
 	if impact_tween != null and impact_tween.is_valid():

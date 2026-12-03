@@ -20,7 +20,7 @@ SUITES = {
     'clear_controls_test': True, 'field_kit_layout_test': True,
     'fieldcraft_v16_test': False, 'axe_contact_test': True,
     'quartz_lookout_test': True, 'shore_span_test': True, 'wind_survey_test': False,
-    'wildlife_test': False,
+    'wildlife_test': False, 'ocean_test': False,
 }
 SUMMARY = re.compile(r'\b(\d+)\s+checks,\s*(\d+)\s+failures\b', re.I)
 ERROR = re.compile(r'(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|Parse Error:)')
