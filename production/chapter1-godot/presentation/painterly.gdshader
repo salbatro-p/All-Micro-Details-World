@@ -7,6 +7,7 @@ uniform float metal = 0.0;
 uniform float rough = 0.84;
 uniform bool vertex_palette = false;
 uniform bool first_shore = false;
+uniform bool headland_trail = false;
 varying vec3 position_ws;
 varying vec3 normal_ws;
 void vertex(){
@@ -65,6 +66,12 @@ void fragment(){
 			min(min(trace(r,vec2(6,2.6),vec2(9,5.7)),trace(r,vec2(9,5.7),vec2(13,7.4))),trace(r,vec2(13,7.4),vec2(18,10))));
 		float blend=1.0-smoothstep(.55,1.4,route+(marks-.5)*.48);
 		base=mix(base,vec3(.29,.229,.156)*(0.88+grain*.27),blend*.82);
+	}
+	if(headland_trail && normal_ws.y>.60 && position_ws.x>8. && position_ws.x<29. && abs(position_ws.z-4.)<3.){
+		vec2 t=position_ws.xz;
+		float d=min(trace(t,vec2(9.,5.7),vec2(14.,3.4)),min(trace(t,vec2(14.,3.4),vec2(19.,2.8)),trace(t,vec2(19.,2.8),vec2(27.,4.))));
+		float edge=1.-smoothstep(.39,1.14,d+(marks-.5)*.52);
+		base=mix(base,mix(vec3(.22,.27,.25),vec3(.38,.34,.25),grain),edge*.83);
 	}
 	vec3 cool=vec3(0.77,0.86,0.98);
 	vec3 warm=vec3(1.17,1.08,0.89);

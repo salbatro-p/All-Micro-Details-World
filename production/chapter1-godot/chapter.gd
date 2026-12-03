@@ -6,6 +6,8 @@ const Motion = preload("res://physics/player_motion.gd")
 const ContactMotion=preload("res://traversal/contact_motion.gd")
 const Film=preload("res://campaign/first_light_cinematic.gd")
 const Trailwork=preload("res://campaign/trailwork.gd")
+const Headland=preload("res://campaign/lantern_headland.gd")
+var headland_available:=false
 const StoneRelay=preload("res://campaign/stone_relay.gd")
 const FieldChart=preload("res://expedition/relay_field_chart.gd")
 const CampGarden=preload("res://campaign/camp_garden.gd")
@@ -301,6 +303,7 @@ func start_intro() -> void:
 	wanted.clear()
 	inside_shelter = true
 	terrain_material.set_shader_parameter("first_shore",false)
+	terrain_material.set_shader_parameter("headland_trail",false)
 	read_shelf = false
 	yaw.rotation.y = 0.18
 	pitch.rotation.x = -0.19
@@ -355,6 +358,8 @@ func load_world() -> void:
 	under_camera = false
 	inside_shelter = false
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
+	headland_available=integrated and state.occupied=="overworld" and Headland.site_clear(state)
+	terrain_material.set_shader_parameter("headland_trail",headland_available)
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
 	world_environment.ambient_light_energy = 0.66
@@ -415,6 +420,7 @@ func load_world() -> void:
 		builder.setup(self)
 		if integrated:
 			Trailwork.place(self,scene_world)
+			Headland.place(self,scene_world)
 	if state.occupied=="overworld":
 		for species in [true,false]:
 			var creature := Animal.new()
@@ -926,9 +932,9 @@ func complete_opening() -> void:
 		return
 	inside_shelter=false
 	state.intro_complete=true
-	yaw.rotation.y=-1.97
-	avatar.rotation.y=-1.97
-	pitch.rotation.x=-.19
+	yaw.rotation.y=-1.80
+	avatar.rotation.y=-1.80
+	pitch.rotation.x=-.095
 	load_world()
 	camera.make_current()
 	hud.show()

@@ -128,3 +128,7 @@ Runtime objects constructed with existing materials in code; no new external run
 ## 2026-12-03 — Harvest feedback
 - GitHub: original in-engine visuals, code and two native QA captures ([verification](HARVEST_FEEDBACK.md)).
 - Private Drive and asset registry unchanged; no new large or external runtime asset.
+
+## 2026-12-03 — Lantern Headland
+- GitHub: Godot-native procedural architecture, painterly terrain changes, and two small QA screenshots. [Comparison and verification](LANTERN_HEADLAND.md).
+- Drive and private asset registry unchanged. No source footage or external assets in the game.

@@ -95,6 +95,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 	var needle_colors: Array[Color] = []
 	var edits: bool = game.volume_window.has(id) if draft==null else edited
 	var sample: RefCounted = game.coastal if draft==null else draft
+	var coast_path: bool=game.headland_available and game.state.occupied=="overworld"
 	for index in range(13):
 		var x := float(id.x*width)+random.randf_range(0.5,width-0.5)
 		var z := float(id.y*width)+random.randf_range(0.5,width-0.5)
@@ -110,7 +111,9 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 		var tilt := random.randf_range(-0.20,0.20)
 		var base := Vector3(x,y,z)
 		var relay_clear: bool=is_instance_valid(game.stone_relay) and game.stone_relay.clearance(p)
-		var removed: bool = relay_clear or (edits and sample.density(base-Vector3.UP*0.26)<0.0)
+		var path_clear:=coast_path and p.x>15.5 and p.x<29.0 and absf(p.y-(2.8+maxf(0.0,p.x-19.0)*.147))<1.55
+		var shore_view:=coast_path and p.x>10.3 and p.x<26.0 and absf(p.y-(p.x*.15-.25))<2.15
+		var removed: bool = relay_clear or path_clear or shore_view or (edits and sample.density(base-Vector3.UP*0.26)<0.0)
 		if not removed:
 			stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
 		var evergreen := sin(x*0.21+z*0.18+float(index))>0.05

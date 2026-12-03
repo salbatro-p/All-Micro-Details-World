@@ -8,3 +8,5 @@ Owner direction, 2026-12-03. The target is Minecraft-like freedom with God of Wa
 - Future acceptance: enter the world, hide hints, follow two different routes to useful outcomes, build or make a tool without accepting a mission, then return to a story beat without losing progress. Ask an uncoached player to explain why Anfa left and why they chose their route. A screenshot, passing input checks, or the presence of a cinematic does not prove that narrative clarity.
 
 [Current controls implementation and evidence](../CLEAR_CONTROLS.md). This change does not add new story scenes or alter canon.
+
+[Timestamped Minecraft and Palworld opening comparison, and the optional Lantern Headland implementation](../LANTERN_HEADLAND.md).

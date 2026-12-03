@@ -140,3 +140,6 @@ The native relay-to-camp replay delivered real cistern water, verified use, grow
 
 ## 2026-12-03 — Harvest feedback
 [Render shots, actual native results and limits](HARVEST_FEEDBACK.md). Changed Chapter I, harvest actions, HUD and native fieldcraft test. Existing save schema and private Drive unchanged.
+
+## 2026-12-03 — Lantern Headland and visual opening audit
+[Evidence and fixture](LANTERN_HEADLAND.md). Default camera and native walk verified with guidance off. 10 rendered checks and 201 existing regressions. Windows pack cold boot passed; no user save or Drive change.
