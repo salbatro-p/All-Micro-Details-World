@@ -182,3 +182,6 @@ P00 additional wrapper-only evidence: exact committed Python blob ba8367f71a5228
 
 ## P01 packet 3
 95 source checks passed, six new native fixture assertions authored but not executed. QA runner selects 15 suites. No native import/render or player verification. [Review](P01_FIRST_EXPEDITION_PACKET_3.md).
+
+## P01 packet 4
+94 source/reference/invariance checks passed; 12 additional native checks authored, not run. 16 focused suites selected. No native audio/visual/player evidence. [Review](P01_FIRST_EXPEDITION_PACKET_4.md).

@@ -39,3 +39,6 @@ Wrapper evidence: 10 unit checks and two fake-engine end-to-end scenarios passed
 
 ## P01 packet 3
 [Wildlife readability](P01_FIRST_EXPEDITION_PACKET_3.md): source implementation and fixtures, native/player evidence pending. Not P04 completion.
+
+## P01 packet 4
+[Sensory survival feedback](P01_FIRST_EXPEDITION_PACKET_4.md): grounded movement cues and early oxygen warning source implemented. Actual engine/audio/playtest required. P00/P01 remain unapproved.

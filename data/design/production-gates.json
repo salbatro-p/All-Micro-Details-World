@@ -86,7 +86,7 @@
     "graphical_review": "pending",
     "player_review": "pending",
     "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)",
-    "native_suites_selected": 15
+    "native_suites_selected": 16
   },
   "p01_packet_1": {
     "base": "37a3433d5221ef66449a328044a3ec2788639a1e",
@@ -111,5 +111,13 @@
     "native": "not run",
     "playtest": "pending",
     "scope": "wildlife warning priority, observation validation and feedback"
+  },
+  "p01_packet_4": {
+    "base": "abe4f8dcdd66cc43c6bf5cd7b2f676ed4e927315",
+    "source": "implemented",
+    "static_checks": 94,
+    "native": "not run",
+    "playtest": "pending",
+    "scope": "locomotion audio and oxygen warning, linked to native simulation"
   }
 }

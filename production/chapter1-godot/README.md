@@ -43,3 +43,5 @@ Run `python tools/native_qa.py --godot "C:/path/to/Godot_console.exe"` from this
 P01 packet 2 expands the default focused native QA suite list from 11 to 14, adding quartz lookout, shore span and wind survey tests. These do not replace fresh visual and independent player QA.
 
 P01 packet 3 adds the existing wildlife regression to the default focused native QA list (15 suites). Native validation remains required.
+
+P01 packet 4 adds ocean_test to focused QA (16 suites). Real audio audition and accessibility checks are still required.

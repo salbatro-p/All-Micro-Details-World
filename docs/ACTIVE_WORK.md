@@ -35,3 +35,6 @@ Source tests alone cannot establish quality, and native v23 evidence applies to 
 
 ## P01 packet 3 — wildlife readability
 [Scope and evidence](P01_FIRST_EXPEDITION_PACKET_3.md). Threat ordering, guarded observation and feedback source implemented. Native run pending; no promotion of P00/P01 or P04.
+
+## P01 packet 4 — sensory survival feedback
+[Scope and evidence](P01_FIRST_EXPEDITION_PACKET_4.md). Contextual movement sounds and low-air feedback implemented at source level, native audition/verification pending. 16 focused suites; do not promote P00/P01.

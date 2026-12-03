@@ -167,3 +167,6 @@ Source-only changes to procedural flags, crop status labels and HUD. No binaries
 
 ## 2026-12-04 — P01 packet 3
 Source-only wildlife and HUD changes, no binary assets. Drive and registry unchanged. Main only; preserve saves.
+
+## 2026-12-04 — P01 packet 4
+Original procedural audio samples generated in code, HUD source, test and docs; no binary audio or Drive/registry changes. Preserve saves.
