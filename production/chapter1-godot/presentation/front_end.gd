@@ -113,6 +113,23 @@ func restore_focus() -> void:
 			child.grab_focus()
 			return
 
+func control_column(grid: Control, title: String, rows: Array) -> void:
+	var group := PanelContainer.new()
+	group.custom_minimum_size.x = 286.0
+	group.add_theme_stylebox_override("panel",Look.panel(Look.SURFACE,Look.EDGE,8,12))
+	grid.add_child(group)
+	var list := VBoxContainer.new()
+	list.add_theme_constant_override("separation",4)
+	group.add_child(list)
+	Look.label(list,title,14,Look.MINT)
+	for row: Array in rows:
+		var line := HBoxContainer.new()
+		line.add_theme_constant_override("separation",10)
+		list.add_child(line)
+		var action := Look.label(line,row[0],14,Look.PAPER)
+		action.custom_minimum_size.x = 97
+		Look.label(line,row[1],14,Look.WARM)
+
 func page(id: String, available_save: bool) -> void:
 	current = id
 	game_has_save = available_save
@@ -137,6 +154,7 @@ func page(id: String, available_save: bool) -> void:
 			standfirst.text = "World time is frozen. Your expedition stays where you left it."
 			button("resume","Resume expedition","▶",true)
 			button("save","Save checkpoint","◇")
+			button("toggle-guidance","Exploration hints: "+("On" if preferences.get("exploration_hints",true) else "Off"),"?")
 			button("settings","Settings","≡")
 			button("controls","Controls","⌁")
 			button("title","Save & return to title","↩")
@@ -153,10 +171,20 @@ func page(id: String, available_save: bool) -> void:
 			button("back","Back","↩")
 		"controls":
 			headline.text = "Controls"
-			standfirst.text = "KEYBOARD & MOUSE    /    GAMEPAD"
-			for row in ["WASD / Left stick       Move","Mouse / Right stick     Look","Left mouse / Right trigger    Gather","E / X                         Interact","Space / A                   Jump","Ctrl / RB                    Quiet step or dive","G / LB                         Cross gateway","X,C / D-pad left,right    Dig or refill","B / B                         Field construction","Shift / L3                   Sprint","J / Y                         Field notebook","I / View                     Field kit","Esc / Menu                 Pause","M / D-pad down          Mute","F5 / D-pad up            Save"]:
-				var item := Look.label(body,row,17,Look.PAPER)
-				item.custom_minimum_size.y = 22
+			standfirst.text = "Aim at what you want to gather. Use the prompt beside the reticle."
+			var grid := HBoxContainer.new()
+			grid.add_theme_constant_override("separation",12)
+			body.add_child(grid)
+			control_column(grid,"KEYBOARD & MOUSE",[
+				["Move / look","WASD / Mouse"],["Jump / climb","Space"],["Sprint / sneak","Shift / Ctrl"],
+				["Gather","Left click"],["Use / place","Right click or E"],["Pack / build","I / B"],
+				["Notebook","J"],["Dig / fill","X / C"],["Cross gateway","G"],["Pause / save","Esc / F5"]])
+			control_column(grid,"GAMEPAD (XBOX)",[
+				["Move / look","Left / Right stick"],["Jump / climb","A"],["Sprint / sneak","L3 / RB"],
+				["Gather","RT"],["Use / place","X"],["Pack / build","View / B"],
+				["Notebook","Y"],["Dig / fill","D-pad Left / Right"],["Cross gateway","LB"],["Pause / save","Menu / D-pad Up"]])
+			badge.text = "CAMERA  V / Home: swap side / center   ·   R3: center    |    Ctrl / RB: dive"
+			hint.text = "In play: F1 opens this guide   ·   Esc / B goes back"
 			button("back","Back","↩")
 		"saves":
 			headline.text = "Expeditions"

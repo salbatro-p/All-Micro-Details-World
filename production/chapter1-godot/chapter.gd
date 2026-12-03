@@ -728,6 +728,7 @@ func apply_settings() -> void:
 		soundscape.step.volume_db = -9.5 + gain
 	if is_instance_valid(hud):
 		hud.base_scale = prefs.values.hud_scale
+		hud.exploration_hints = prefs.values.exploration_hints
 	if is_instance_valid(shell):
 		shell.preferences = prefs.values
 		shell.motion_reduced = prefs.values.reduced_motion
@@ -987,11 +988,15 @@ func route_menu(action: String) -> void:
 		"settings","controls":
 			shell.return_page = "pause" if expedition_started else "title"
 			show_shell(action)
-			if integrated and action=="controls":
-				shell.badge.text="Ctrl / RB: crouch or dive  •  Space / A: jump or mantle  •  V: swap shoulder  •  Home / R3: center camera"
+
 		"saves":
 			shell.return_page = "title"
 			show_shell("saves")
+		"toggle-guidance":
+			update_preference("exploration_hints",not prefs.values.exploration_hints)
+			show_shell("pause")
+			var toggle: Button=shell.actions["toggle-guidance"]
+			toggle.grab_focus.call_deferred()
 		"back": show_shell(shell.return_page)
 		"save":
 			if terrain_job!=null:
@@ -1078,7 +1083,7 @@ func _refresh_ui() -> void:
 	elif not survey_action.is_empty():
 		local_action = survey_action
 	elif not target.is_empty():
-		local_action = fieldcraft.prompt(nearby,using_pad)
+		local_action = fieldcraft.prompt(nearby,using_pad,aimed==nearby)
 	elif subject!=null:
 		local_action = "Record wildlife observation"
 	elif near_gateway() and can_file_trial():
@@ -1091,7 +1096,7 @@ func _refresh_ui() -> void:
 	if is_instance_valid(builder) and builder.active:
 		var part: String=BuildData.NAME[BuildData.PIECES[builder.selected]]
 		local_action = "Place "+part if builder.hint()=="" else ""
-		var keys := "X Place · LB Turn · D-pad tools · B Exit" if using_pad else "E Place · R Turn · Q Height · 1–3 Type · X Reclaim"
+		var keys := "X Place · LB Turn · D-pad tools · B Exit" if using_pad else "Right click / E Place · R Turn · Q Height · 1–3 Type · X Reclaim"
 		build_hint="BUILD | %s · %.1fm lift\n%s" % [part,builder.offset*0.5,keys if builder.hint()=="" else builder.hint()]
 	var bearing_text := ""
 	var calibration_title := ""
@@ -1102,13 +1107,13 @@ func _refresh_ui() -> void:
 		var outcrop := Vector2(STARTER[5][0],STARTER[5][1])
 		if calibration_title.is_empty() or calibration_title=="File the calibration":
 			var pin:=FieldChart.waypoint(state,relay_course,here) if integrated and not relay_course.is_empty() else {}
-			if pin.is_empty():
+			if pin.is_empty() and prefs.values.exploration_hints:
 				pin=Bearing.target(state,here,GATE,outcrop,STARTER)
 			bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
-	hud.set_survey_line(field_survey.objective(player.position) if build_hint.is_empty() and is_instance_valid(field_survey) else "")
+	hud.set_survey_line(field_survey.objective(player.position) if prefs.values.exploration_hints and build_hint.is_empty() and is_instance_valid(field_survey) else "")
 	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad,calibration_title)
 
 func nearest_observable() -> CharacterBody3D:
@@ -1177,6 +1182,10 @@ func _physics_process(delta: float) -> void:
 		avatar.rotation.y = lerp_angle(avatar.rotation.y,atan2(-heading.x,-heading.z),1.0-exp(-19.0*delta))
 	step_traversal(move_aim,sprinting,Input.is_action_pressed("wild_jump"),Input.is_action_pressed("wild_dive"),delta)
 	if not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
+		if Input.is_action_just_pressed("wild_gather"):
+			var picked:=aimed_resource()
+			if picked>=0 and fieldcraft.kind(picked)=="":
+				fieldcraft.request(picked)
 		fieldcraft.tick(delta,fieldcraft.continuous())
 	else:
 		fieldcraft.clear_input()
@@ -1434,6 +1443,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not asag.visible and DisplayServer.get_name() != "headless":
 		using_pad = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_RIGHT and not asag.visible and not lock_input:
+		using_pad=false
+		handle_key(KEY_E)
+		get_viewport().set_input_as_handled()
+		return
 	if event is InputEventJoypadMotion and absf(event.axis_value)>.29:
 		using_pad=true
 	if event is InputEventJoypadButton and event.pressed:
@@ -1476,6 +1490,9 @@ func handle_key(key: int) -> void:
 		if key==KEY_HOME:
 			recenter_time=.32
 			return
+	if key == KEY_F1 and not asag.visible and not shell.visible and not lock_input:
+		route_menu("controls")
+		return
 	if key == KEY_I and not asag.visible and not shell.visible:
 		show_shell("kit")
 		return

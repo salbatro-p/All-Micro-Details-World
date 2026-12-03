@@ -120,3 +120,7 @@ Code, QA and documentation only on `chapter-i/godot-production`, following `fe80
 
 ## 2026-12-03 — Stone Relay, Field Chart, and Camp Berry Bed
 Runtime objects constructed with existing materials in code; no new external runtime files or asset IDs. Small rendered QA images are kept with [Stone Relay](STONE_RELAY.md), [the Field Chart](RELAY_FIELD_CHART.md), and [the camp loop](CAMP_WATER_TO_FOOD.md) in the private GitHub branch. Drive, permissions, and asset registry unchanged.
+
+## 2026-12-03 — Clear controls and optional exploration hints
+- GitHub: source, input regression and two small native QA images; see [Clear Controls](CLEAR_CONTROLS.md).
+- Drive: unchanged. No new large or runtime asset or registry change.

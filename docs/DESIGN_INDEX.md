@@ -19,3 +19,6 @@ The v0.3 browser testbed and historical discussion archive do not override the a
 
 ## Implementation progress (not canon changes)
 [Chapter I spike history](CHAPTER_I_IMPLEMENTATION.md) · [39-gate audit](CHAPTER_I_ACCEPTANCE.md) · [client](../chapter1/README.md). Approved design remains v0.8; experimental client 0.2 does not replace any requirement. Legacy runtime v0.3 remains archived separately.
+
+## Chapter I player experience (owner direction)
+[Authored story, free exploration](design/STORY_AND_FREE_EXPLORATION.md) · [Clear Controls implementation](CLEAR_CONTROLS.md).

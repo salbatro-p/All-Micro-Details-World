@@ -56,16 +56,19 @@ func kind(i: int) -> String:
 	var k: String=item[2]
 	return k if item.size()==4 and HARD.has(k) else ""
 
-func prompt(i: int,pad: bool) -> String:
+func prompt(i: int,pad: bool,aimed: bool = true) -> String:
 	var type := kind(i)
 	if type=="":
 		var entry: Array=game.STARTER[i]
-		return "Pick up "+str(entry[4] if entry.size()>4 else entry[2])
+		var gather_key := ("RT" if pad else "Left click") if aimed else ("X" if pad else "Right click / E")
+		return "%s  ·  Pick up %s" % [gather_key,str(entry[4] if entry.size()>4 else entry[2])]
 	var rule: Array=HARD[type]
 	if not game.state.world().buildings.has(rule[0]):
 		return "%s  |  Needs %s" % [rule[2],TOOL_NAMES[rule[0]]]
+	if not aimed:
+		return "%s  |  Aim at the %s" % [rule[2],"contact point"]
 	var count:=int(marks.get(i,0))
-	return "%s  %d/%d  ·  %s %s" % [rule[3],count,rule[1],"Tap" if game.prefs.values.toggle_gather else "Hold","RT" if pad else "LMB"]
+	return "%s  %d/%d  ·  %s %s" % [rule[3],count,rule[1],"Tap" if game.prefs.values.toggle_gather else "Hold","RT" if pad else "Left click"]
 
 func gather(i: int) -> void:
 	var entry: Array=game.STARTER[i]

@@ -32,6 +32,7 @@ var breath_hint: Label
 var impact_text: Label
 var impact_tween: Tween
 var base_scale := 1.0
+var exploration_hints := true
 var applied_scale := 0.0
 
 func box(bg: Color, edge: Color, margin: int = 13, radius: int = 5) -> StyleBoxFlat:
@@ -231,13 +232,15 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		for stat_label in status_labels:
 			stat_label.add_theme_font_size_override("font_size",roundi(12*base_scale))
 	action_panel.visible = not local_action.is_empty()
-	action_label.text = ("X    " if pad else "E    ") + local_action if not local_action.begins_with("Gateway") and not local_action.contains("Hold ") and not local_action.contains("Tap ") and not local_action.contains(" | ") else local_action
+	action_label.text = ("X  ·  " if pad else "Right click / E  ·  ") + local_action if not local_action.begins_with("Gateway") and not local_action.contains("Hold ") and not local_action.contains("Tap ") and not local_action.contains(" | ") and not local_action.contains("  ·  ") else local_action
 	chapter.text = " /  PROLOGUE" if interior else " /  CHAPTER I"
 	var next := next_step(state,interior,studied,pad)
 	objective.text = "Field construction" if build_line.visible else next[0]
 	interaction.text = "Choose a piece and check its footprint." if build_line.visible else next[1]
-	interaction.visible=focused_task.is_empty()
-	if not focused_task.is_empty():
+	var guidance:=exploration_hints or interior or build_line.visible
+	objective.visible=guidance
+	interaction.visible=guidance and (focused_task.is_empty() or build_line.visible)
+	if exploration_hints and not build_line.visible and not focused_task.is_empty():
 		objective.text=focused_task
 	notice.text = event_text
 	notice.visible = not interior and not event_text.is_empty()
@@ -246,7 +249,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	compass.get_parent().get_parent().visible = not interior and size.x >= 900.0
 	finish_card.visible = not interior
 	if interior:
-		controls.text = "LS  Move      X  Inspect      Y  Notebook" if pad else "WASD  Move      E  Inspect      J  Notebook"
+		controls.text = "LS  Move      X  Inspect      Y  Notebook" if pad else "WASD  Move    Mouse  Look    Right click  Use    F1  Help"
 		return
 	var stats := [state.health,state.food,state.water]
 	for i in range(3):
@@ -258,7 +261,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		if state.count(name_of_item) > 0:
 			packed.append("%s %d" % [name_of_item.capitalize(),state.count(name_of_item)])
 	inventory.text = "PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
-	controls.text = "RT  Gather    X  Interact    View  Kit    Y  ASAG" if pad else "LMB  Gather    E  Interact    I  Kit    J  ASAG    Esc  Pause"
+	controls.text = "RT  Gather    X  Interact    View  Kit    Y  ASAG" if pad else "WASD Move   Space Jump   I Pack   F1 Controls"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]
 	var mid := posmod(roundi(facing / TAU * 8.0),8)
 	compass.text = "%s      ·      %s      ·      %s" % [directions[posmod(mid-1,8)],directions[mid],directions[posmod(mid+1,8)]]
@@ -273,7 +276,7 @@ static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) 
 	if not built.has("axe"):
 		var needs: Dictionary = state.RECIPES.axe
 		var enough: bool = state.count("wood")>=needs.wood and state.count("stone")>=needs.stone and state.count("fiber")>=needs.fiber
-		return ["Make your first tool",("Open Kit to craft the axe." if pad else "Press 1 or open Kit to craft the axe.") if enough else "Wood %d/%d   Stone %d/%d   Fiber %d/%d" % [state.count("wood"),needs.wood,state.count("stone"),needs.stone,state.count("fiber"),needs.fiber]]
+		return ["Make your first tool",("Open Kit to craft the axe." if pad else "Open your pack (I) to craft the axe.") if enough else "Wood %d/%d   Stone %d/%d   Fiber %d/%d" % [state.count("wood"),needs.wood,state.count("stone"),needs.stone,state.count("fiber"),needs.fiber]]
 	if not built.has("bench"):
 		return ["Set up a workbench","Gather wood and stone, then craft it in Kit."]
 	if not state.knowledge.get("quartz_observed",false) and not built.has("hammer"):

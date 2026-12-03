@@ -134,3 +134,6 @@ The optional route notes connect actual salvage stock to a physical Wind Survey 
 
 ## Camp water-to-food loop
 The native relay-to-camp replay delivered real cistern water, verified use, growth, and one-time harvest, and preserved checkpoint compatibility. 48 target native checks, 52 rendered checks, 863 native checks across 28 suites, and 39 additional campaign checks passed. [Flow and captures](CAMP_WATER_TO_FOOD.md). Drive and gate status unchanged.
+
+## 2026-12-03 — Clear controls and optional exploration hints
+[Scope, rendered evidence, and rollback](CLEAR_CONTROLS.md). Changed `chapter.gd`, `fieldcraft/gather_actions.gd`, `presentation/{front_end,hud,preferences}.gd`, and added a native input test. 14 native and 16 rendered checks passed, with 231 independent existing checks, and the Windows PCK cold boot verified. Existing expedition-save schema and private Drive assets unchanged. Android and human usability not measured.

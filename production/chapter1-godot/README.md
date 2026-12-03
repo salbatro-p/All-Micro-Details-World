@@ -2,7 +2,7 @@
 
 This is the separate native production-engine codebase, not the completed chapter. Import this directory's `project.godot` in Godot 4 (verified on 4.7.2) and press **F6** if `main.tscn` is open or **F5** to run the project. No add-ons or private art downloads are required for the current build.
 
-- WASD / mouse camera, Shift / Space, E gather or harvest, 1–6 craft, J field notebook, T optics experiment, P plant, G gateway near the arch, X/C volumetric excavation/refill, Q/Z dig height, F5 in game to checkpoint, Esc release mouse.
+- WASD moves, mouse aims, Space jumps, Shift sprints, Ctrl sneaks/dives. Left click / RT gathers the aimed resource. Right click or E / X uses nearby objects or places in Build mode. I opens the Field Kit; F1 opens Controls. Existing shortcuts remain. Pause > Exploration hints toggles the suggested objectives and automatic bearings without restricting play. [Controls evidence](../../docs/CLEAR_CONTROLS.md).
 - If starting a new save, inspect the books and leave the underground library; then start near the sealed shelter. Gather wood, stone, fiber and quartz; use the HUD keys to make a tool, camp, bench and lens. Perform the manual optics experiment, craft the beacon and approach the stone arch. Return through the arch on the far shore to see the original state intact. Berries and water support the sample farm near camp.
 - After crafting the sample kiln (6), use 7 to feed stone, 8 to charge, 9 to authorize or pause, 0 to unload and U to repair. These are illustrative game units, not real production instructions.
 - J opens ASAG: 17 searchable sample entries, category tabs and detail levels, ideal Ohm and Quartz composition tools. The final page is locked; the short gate crossing only validates scene state.
