@@ -89,3 +89,6 @@ Windows 4.7.2: 469 native checks, zero failures across 16 suites, F3 tour, two G
 
 ## Godot Chapter I — Contact v17
 513 native checks across 18 suites, no failures. Verified native collision-driven camera/shoulder recovery, reachable contact marking, the first-tool/Foundation chain, v17 key tour, two GPU stills, and independent Windows pack boot. [Scope, comparative review and evidence](CONTACT_V17_REVIEW.md). GO for playtest, not release.
+
+## Godot Chapter I — isolated Tidal Basin v18 pilot
+48 basin checks on Windows, plus 513 unchanged campaign checks. Real native west/east crossings, finite water, repair, distinct cost, orchard and overlook, isolated checkpoint fallback, GPU and export boot. See [full pilot evidence](TIDAL_BASIN_V18_REVIEW.md). No acceptance-gate promotion.

@@ -87,3 +87,6 @@ Original procedural loose-resource and hand tool meshes, material chips/audio fr
 
 ## 2026-12-03 — Godot Contact v17
 Original procedural quartz, seam and Split Ridge meshes/collision and terrain apron plus two private render stills. No Drive transactions, registry changes, external IDs, or imported competitor assets. [Review and rollback](CONTACT_V17_REVIEW.md).
+
+## 2026-12-03 — Tidal Basin v18 pilot
+Original Godot-generated scene, procedural rocks, plants, geometry and tide shader. Three private GPU evidence frames only. No external assets, Drive versions, registry edits or sharing changes. [Evidence](TIDAL_BASIN_V18_REVIEW.md).
