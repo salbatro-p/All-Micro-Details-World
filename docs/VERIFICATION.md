@@ -98,3 +98,6 @@ Windows 4.7.2, 612 native checks across 20 suites: 513 campaign, 48 basin regres
 
 ## Godot Chapter I — Rainworks v20
 Windows Godot 4.7.2: 645 native assertions, zero failures across 21 suites; separate GPU/audio fixture 22/22; export and independent boot passed. One bucket plus the finite rainworks completes the same objective as five manual bucketloads. [Sources, evidence and limits](TIDAL_BASIN_V20_REVIEW.md). Existing 39 gates and private Drive unchanged.
+
+## Godot Chapter I — Daybreak v21
+Existing 645 native checks passed on the integration, plus 32 final Daybreak checks and 37/37 GPU fixture assertions. Five actual viewport captures and independent pack boot prove one continuous shelter-to-orchard route. [Scope, controls, evidence and limits](DAYBREAK_V21_REVIEW.md). No gate certification or Drive change.

@@ -96,3 +96,6 @@ Procedural Godot environment, HUD and route cues. No private Drive or registry c
 
 ## 2026-12-03 — Rainworks v20
 Original procedural art and positional audio encoded in Godot source. Private Drive and registry unchanged; no external asset IDs or versions. Two renderer screenshots are evidence only. [Verification and rollback](TIDAL_BASIN_V20_REVIEW.md).
+
+## 2026-12-03 — Daybreak v21
+Original Godot geometry and lighting only. No new external asset IDs; registry and private Drive unchanged. Five renderer captures are documentation evidence. [Verification and rollback](DAYBREAK_V21_REVIEW.md).

@@ -163,7 +163,8 @@ func make_world() -> void:
 	solid("EastFootpath",Vector3(10.3,-.23,0),Vector3(2.04,.89,4.60),"#8c8870")
 	for x in [-14.2,14.2]:
 		solid("BasaltRim",Vector3(x,.40,-.1),Vector3(.61,1.30,28.5),"#515c63")
-	for z in [-16.66,20.30]:
+	var rim_z:=south_rim()
+	for z in [-16.66,rim_z]:
 		solid("EndRim",Vector3(0,.38,z),Vector3(28.4,.42,.62),"#616459")
 	for n in range(12):
 		var z:=1.2+n*.98
@@ -373,11 +374,17 @@ func frame_coast() -> void:
 		var p:=Vector3(x,-.24,-22.0)
 		Art.sphere(forest,p,Vector3(3.40,2.36+(i%3)*.32,2.25),"#496762",true)
 
+func south_rim() -> float:
+	return 20.30
+
+func initial_position() -> Vector3:
+	return START
+
 func make_player() -> void:
 	player=CharacterBody3D.new()
 	player.collision_layer=2
 	player.collision_mask=1
-	player.position=START
+	player.position=initial_position()
 	add_child(player)
 	move.configure(player)
 	var s:=CollisionShape3D.new()
@@ -584,7 +591,7 @@ func _physics_process(dt: float) -> void:
 	var v:=player.get_real_velocity()
 	avatar.animate(dt,Vector2(v.x,v.z).length()/Motor.RUN,player.is_on_floor(),false)
 	if player.position.y < -3:
-		player.position=START
+		player.position=initial_position()
 		player.velocity=Vector3.ZERO
 		move.reset()
 	elapsed+=dt
@@ -597,7 +604,7 @@ func _physics_process(dt: float) -> void:
 	var id:=near_action()
 	action_box.visible=id!=""
 	if id!="":
-		var caption: String=CAPTIONS[id]
+		var caption: String=caption_for(id)
 		if id=="rain_valve" and book.s.rain_key:
 			caption="Check empty reserve" if book.s.rain==0 else ("Close rain valve" if book.s.rain_open else "Open rain valve")
 		action_label.text=("X  " if pad else "E  ")+caption
@@ -619,6 +626,9 @@ func tick_visual(t: float,dt: float) -> void:
 	if last_clock!=int(t):
 		last_clock=int(t)
 		update_model()
+
+func caption_for(id: String) -> String:
+	return CAPTIONS[id]
 
 func _notification(what: int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and not lock and is_instance_valid(feedback):
@@ -653,7 +663,7 @@ func handle(key: int) -> void:
 	elif key==KEY_F2:
 		book=Ledger.new()
 		move.reset()
-		player.position=START
+		player.position=initial_position()
 		player.velocity=Vector3.ZERO
 		elapsed=0.0
 		paused=false
