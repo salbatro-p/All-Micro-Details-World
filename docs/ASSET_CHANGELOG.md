@@ -140,3 +140,6 @@ Runtime objects constructed with existing materials in code; no new external run
 ## 2026-12-03 — Quartz Lookout
 - GitHub: original procedural fixtures, trail/optics code, native regression test, and four small gameplay captures. [Evidence](QUARTZ_LOOKOUT.md).
 - Drive and asset registry unchanged. No large external runtime asset.
+
+## 2026-12-03 — Shore Lookout readability and starter-coast verification
+- Native shader wear, authored route posts and local foliage clearance; private QA captures in Git, no new external or large assets and no Drive transaction.

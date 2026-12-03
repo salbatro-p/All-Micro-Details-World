@@ -149,3 +149,6 @@ The native relay-to-camp replay delivered real cistern water, verified use, grow
 
 ## 2026-12-03 — Quartz Lookout
 [Implementation and actual before/after captures](QUARTZ_LOOKOUT.md). 17 native + 21 rendered checks and 256 independent regression assertions. Windows pack cold boot verified. No save/input schema, private Drive or acceptance-gate change.
+
+## Godot Chapter I — no-hints coast replay
+- [Evidence and scope](SHORE_LOOKOUT_READABILITY.md): 70 assertions over ten continuous route runs in five candidate seeds; 20 rendered checks and 273 regression assertions. Existing save seeds remain unchanged.

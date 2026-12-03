@@ -45,8 +45,8 @@ func setup(host: Node3D) -> void:
 	Art.tube(self,stand+Vector3(-.23,1.98,0),stand+Vector3(.29,1.98,0),.114,"#705e43")
 	Art.tube(self,stand+Vector3(.265,1.98,0),stand+Vector3(.315,1.98,0),.132,"#5faaa1")
 	place_sign("SHORE LOOKOUT",stand+Vector3(0,1.31,-.67),Color("#e0c891"))
-	place_sign("LOWER SHELTERED PATH",ground(Vector2(44,7.52))+Vector3.UP*.91,Color("#a0dfc9"))
-	place_sign("EXPOSED RIDGE  /  WATCH THE FLAGS",ground(Vector2(44,13.5))+Vector3.UP*1.16,Color("#f3c588"))
+	route_post(Vector2(43.1,8.85),"LOWER PATH","SHELTERED","#a0dfc9")
+	route_post(Vector2(43.9,13.42),"RIDGE PATH","EXPOSED TO WIND","#f3c588")
 	for point: Vector2 in SHELTER_ROUTE:
 		marker(point+Vector2(0,.83),"#69a892",false)
 	for point: Vector2 in WIND_ROUTE:
@@ -94,6 +94,24 @@ func place_sign(value: String,p: Vector3,tone: Color) -> void:
 	tip.outline_size=7
 	tip.visibility_range_end=11.
 	add_child(tip)
+
+func route_post(spot: Vector2, title: String, detail: String, tone: String) -> void:
+	var base:=ground(spot)
+	var frame:=base+Vector3.UP*1.12
+	Art.tube(self,base,frame,.058,"#605447")
+	Art.box(self,frame,Vector3(.14,.52,1.53),"#253c36")
+	Art.box(self,frame+Vector3(-.074,.21,0),Vector3(.025,.046,1.43),tone)
+	place_sign(title,frame+Vector3(-.13,.05,0),Color(tone))
+	var note:=Label3D.new()
+	note.text=detail
+	note.position=frame+Vector3(-.13,-.118,0)
+	note.modulate=Color("#e1e0c9")
+	note.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	note.pixel_size=.003
+	note.font_size=29
+	note.outline_size=7
+	note.visibility_range_end=11.
+	add_child(note)
 
 func marker(p: Vector2,tone: String, flag: bool) -> void:
 	var a:=ground(p)

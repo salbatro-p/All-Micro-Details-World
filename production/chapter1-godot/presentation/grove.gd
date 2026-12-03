@@ -115,7 +115,10 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 		var shore_view:=coast_path and p.x>10.3 and p.x<26.0 and absf(p.y-(p.x*.15-.25))<2.15
 		var optics_view: bool=game.lookout_available and p.x>41.5 and p.x<71.1 and absf(p.y-12.5)<2.05
 		var lower_walk: bool=game.lookout_available and p.x>43. and p.x<67.0 and absf(p.y-(7.1+maxf(0.0,p.x-52.3)*.27))<1.95
-		var removed: bool = relay_clear or path_clear or shore_view or optics_view or lower_walk or (edits and sample.density(base-Vector3.UP*0.26)<0.0)
+		# Leave space for the camera behind the player on approach, not just a ray from the scope.
+		var lookout_fork: bool=game.lookout_available and p.x>34.8 and p.x<46.5 and p.y>7.8 and p.y<16.1
+		var bypass: bool=game.lookout_available and p.x>30.2 and p.x<40.4 and absf(p.y-6.95)<1.08
+		var removed: bool = lookout_fork or bypass or relay_clear or path_clear or shore_view or optics_view or lower_walk or (edits and sample.density(base-Vector3.UP*0.26)<0.0)
 		if not removed:
 			stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
 		var evergreen := sin(x*0.21+z*0.18+float(index))>0.05

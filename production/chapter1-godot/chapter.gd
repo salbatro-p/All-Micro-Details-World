@@ -11,6 +11,9 @@ var headland_available:=false
 const ShoreSpan=preload("res://campaign/shore_span.gd")
 var shore_span: Node3D
 const QuartzLookout=preload("res://campaign/quartz_lookout.gd")
+# Chapter I starts on one of the coast layouts validated by shore_replay_test.
+# Existing expeditions keep their saved seed; this is only used for new profiles.
+const FIRST_LIGHT_SEEDS := [54321,100579,29764,8063,29774]
 var quartz_lookout: Node3D
 var lookout_available:=false
 const StoneRelay=preload("res://campaign/stone_relay.gd")
@@ -131,7 +134,7 @@ func _ready() -> void:
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
 	integrated=not is_test or "--qa-campaign" in OS.get_cmdline_user_args()
 	Bindings.install()
-	state.start(54321 if is_test else int(randi() & 0x7fffffff))
+	state.start(54321 if is_test else FIRST_LIGHT_SEEDS.pick_random())
 	if not is_test:
 		prefs.read()
 		save_store.folder = prefs.folder(prefs.active_profile)
@@ -313,6 +316,7 @@ func start_intro() -> void:
 	inside_shelter = true
 	terrain_material.set_shader_parameter("first_shore",false)
 	terrain_material.set_shader_parameter("headland_trail",false)
+	terrain_material.set_shader_parameter("lookout_trails",false)
 	read_shelf = false
 	yaw.rotation.y = 0.18
 	pitch.rotation.x = -0.19
@@ -373,6 +377,7 @@ func load_world() -> void:
 	headland_available=integrated and state.occupied=="overworld" and Headland.site_clear(state)
 	lookout_available=headland_available and QuartzLookout.compatible(state)
 	terrain_material.set_shader_parameter("headland_trail",headland_available)
+	terrain_material.set_shader_parameter("lookout_trails",lookout_available)
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
 	world_environment.ambient_light_energy = 0.66
@@ -799,7 +804,7 @@ func show_shell(page: String) -> void:
 		var lens_button: Button=shell.button("scope-lens","Fit the quartz lens",">")
 		lens_button.disabled=not state.world().buildings.has("lens")
 		if lens_button.disabled:
-			shell.badge.text="A quartz lens from your workbench fits this mount."
+			shell.badge.text="The inlet is open on foot. For a closer look, craft a lens at the workbench (2 quartz + 2 wood)."
 		shell.button("resume","Step away","<")
 		shell.restore_focus.call_deferred()
 	if page in ["works","works-ops"]:
@@ -983,7 +988,7 @@ func start_new_expedition() -> void:
 	save_store = Checkpoint.new()
 	save_store.folder = qa_campaign_folder if is_test and integrated and not qa_campaign_folder.is_empty() else prefs.folder(prefs.active_profile)
 	profile_has_save = false
-	state.start(54321 if is_test else int(randi() & 0x7fffffff))
+	state.start(54321 if is_test else FIRST_LIGHT_SEEDS.pick_random())
 	task_elapsed=0.0
 	start_intro()
 	if integrated:

@@ -8,6 +8,7 @@ uniform float rough = 0.84;
 uniform bool vertex_palette = false;
 uniform bool first_shore = false;
 uniform bool headland_trail = false;
+uniform bool lookout_trails = false;
 varying vec3 position_ws;
 varying vec3 normal_ws;
 void vertex(){
@@ -72,6 +73,19 @@ void fragment(){
 		float d=min(trace(t,vec2(9.,5.7),vec2(14.,3.4)),min(trace(t,vec2(14.,3.4),vec2(19.,2.8)),trace(t,vec2(19.,2.8),vec2(27.,4.))));
 		float edge=1.-smoothstep(.39,1.14,d+(marks-.5)*.52);
 		base=mix(base,mix(vec3(.22,.27,.25),vec3(.38,.34,.25),grain),edge*.83);
+	}
+	if(lookout_trails && normal_ws.y > .55 && position_ws.x > 28. && position_ws.x < 71. && position_ws.z > 4.6 && position_ws.z < 15.5){
+		vec2 t=position_ws.xz;
+		float approach=min(trace(t,vec2(29.,5.5),vec2(31.,6.95)),
+			min(trace(t,vec2(31.,6.95),vec2(40.5,6.95)),trace(t,vec2(40.5,6.95),vec2(40.2,12.1))));
+		float low=min(trace(t,vec2(40.2,12.1),vec2(43.6,9.1)),
+			min(trace(t,vec2(43.6,9.1),vec2(49.,7.5)),min(trace(t,vec2(49.,7.5),vec2(56.,7.65)),
+			min(trace(t,vec2(56.,7.65),vec2(62.,9.)),trace(t,vec2(62.,9.),vec2(67.,12.5))))));
+		float ridge=trace(t,vec2(41.,12.5),vec2(69.5,12.5));
+		float edge=1.-smoothstep(.52,1.32,min(approach,low)+(marks-.5)*.49);
+		float chalk=1.-smoothstep(.36,1.02,ridge+(marks-.5)*.52);
+		base=mix(base,mix(vec3(.27,.215,.145),vec3(.39,.315,.22),grain),edge*.90);
+		base=mix(base,mix(vec3(.32,.34,.29),vec3(.53,.49,.36),grain),chalk*.88);
 	}
 	vec3 cool=vec3(0.77,0.86,0.98);
 	vec3 warm=vec3(1.17,1.08,0.89);
