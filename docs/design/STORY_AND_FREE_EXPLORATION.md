@@ -10,3 +10,5 @@ Owner direction, 2026-12-03. The target is Minecraft-like freedom with God of Wa
 [Current controls implementation and evidence](../CLEAR_CONTROLS.md). This change does not add new story scenes or alter canon.
 
 [Timestamped Minecraft and Palworld opening comparison, and the optional Lantern Headland implementation](../LANTERN_HEADLAND.md).
+
+[مراجعة بصرية من بداية Palworld للنهاية: كيفاش كيتوسّع عالم البقاء](../PALWORLD_SURVIVAL_WORLD_REVIEW_AR.md).
