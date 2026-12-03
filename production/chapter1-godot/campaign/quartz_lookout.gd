@@ -13,6 +13,7 @@ var game: Node3D
 var scope: Camera3D
 var ribbons: Array[Node3D]=[]
 var distant: Vector3
+var ridge_signal: Label3D
 
 static func compatible(state: RefCounted) -> bool:
 	for spot: Vector2 in [OBS,ENTRY,SAMPLE]:
@@ -112,6 +113,7 @@ func route_post(spot: Vector2, title: String, detail: String, tone: String) -> v
 	note.outline_size=7
 	note.visibility_range_end=11.
 	add_child(note)
+	if title=="RIDGE PATH": ridge_signal=note
 
 func marker(p: Vector2,tone: String, flag: bool) -> void:
 	var a:=ground(p)
@@ -126,17 +128,32 @@ func marker(p: Vector2,tone: String, flag: bool) -> void:
 	ribbons.append(pivot)
 
 func signal_wind(time: float) -> void:
+	var strength:float=phase(time)
 	for r in ribbons:
-		r.rotation.y=.35+sin(time*3.1)*.25
-		r.rotation.z=.32*cos(time*4.3)*(.39+phase(time)*.61)
+		# The same strength drives visible ribbon tilt and the movement drift.
+		r.rotation.y=.35+sin(time*3.1)*(.08+.17*strength)
+		r.rotation.z=-.68*strength+sin(time*4.3)*(.06+.12*strength)
+	if is_instance_valid(ridge_signal):
+		var value:String="STRONG WIND / EXPOSED" if strength>=.55 else "LIGHT WIND / EXPOSED"
+		if ridge_signal.text!=value: ridge_signal.text=value
+		ridge_signal.modulate=Color("#f3c588") if strength>=.55 else Color("#e1e0c9")
 
 func phase(time: float) -> float:
 	return smoothstep(.39,.89,sin(time*.77)*.5+.5)
 
+static func exposed(feet:Vector3) -> bool:
+	return feet.x>=44.0 and feet.x<=58.0 and feet.z>=11.27 and feet.z<=13.64
+
 func breeze(feet: Vector3,time: float) -> Vector2:
-	if feet.x<44 or feet.x>58 or feet.z<11.27 or feet.z>13.64:
-		return Vector2.ZERO
+	if not exposed(feet): return Vector2.ZERO
 	return Vector2(-.52,-.64)*phase(time)
+
+func wind_reading(feet:Vector3,time:float) -> String:
+	# No prediction beyond the existing local drift model.
+	if feet.x<43.0 or feet.x>59.0 or feet.z<6.5 or feet.z>14.5: return ""
+	if exposed(feet):
+		return "Ridge · wind pushes sideways. Take the lower trail for shelter." if phase(time)>=.55 else "Ridge · light wind. Watch the ribbons for stronger wind."
+	return "Lower trail · outside the ridge's wind drift." if feet.z<11.27 else ""
 
 func near(p: Vector2,at: Vector3,limit: float) -> bool:
 	return Vector2(at.x,at.z).distance_to(p)<limit and absf(at.y-game.ground(p.x,p.y))<1.18

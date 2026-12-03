@@ -337,18 +337,20 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		action_label.text=action_text
 	chapter.text = " /  PROLOGUE" if interior else " /  CHAPTER I"
 	var next := next_step(state,interior,studied,pad)
-	objective.text = "Field construction" if build_line.visible else next[0]
-	interaction.text = "Choose a piece and check its footprint." if build_line.visible else next[1]
+	var objective_copy:String="Field construction" if build_line.visible else str(next[0])
+	var interaction_copy:String="Choose a piece and check its footprint." if build_line.visible else str(next[1])
 	interaction.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	var explicit:bool=course.size()==2 and not str(course[0]).is_empty() and not interior and not build_line.visible
 	var guidance:=exploration_hints or interior or build_line.visible or explicit
 	objective.visible=guidance
 	interaction.visible=guidance and (focused_task.is_empty() or build_line.visible or explicit)
 	if explicit:
-		objective.text=str(course[0])
-		interaction.text=str(course[1])
+		objective_copy=str(course[0])
+		interaction_copy=str(course[1])
 	elif exploration_hints and not build_line.visible and not focused_task.is_empty():
-		objective.text=focused_task
+		objective_copy=focused_task
+	if objective.text!=objective_copy: objective.text=objective_copy
+	if interaction.text!=interaction_copy: interaction.text=interaction_copy
 	if event_text!=last_notice: announce(event_text)
 	if notice.text!=event_text: notice.text=event_text
 	notice.visible = not interior and notice_remaining>0.0 and not event_text.is_empty()

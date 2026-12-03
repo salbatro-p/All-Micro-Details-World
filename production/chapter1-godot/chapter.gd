@@ -815,6 +815,7 @@ func show_shell(page: String) -> void:
 	_refresh_ui()
 	if page=="shore-view" and is_instance_valid(quartz_lookout):
 		quartz_lookout.view(false)
+		shell.standfirst.text="Compare the exposed ridge and sheltered lower trail. Moving ribbons show the same wind that pushes Anfa sideways."
 		shell.button("scope-eye","Unaided view",">",true)
 		var lens_button: Button=shell.button("scope-lens","Fit the quartz lens",">")
 		lens_button.disabled=not state.world().buildings.has("lens")
@@ -916,7 +917,8 @@ func fill_camp_garden() -> void:
 	shell.standfirst.text="Drink from your pack, or use a water and a berry to grow food."
 	shell.badge.text="Pack: %d water / %d berries  |  Thirst: %d/100" % [state.count("water"),state.count("berries"),state.water]
 	if int(farm.seeds)>0 and int(farm.water)>0:
-		shell.badge.text+="  |  Growing: %d active sec to next crop" % (20-posmod(state.tick,20))
+		shell.badge.text+="  |  "+CampGarden.crop_status(farm,state.tick)+" (expedition time)"
+	if int(farm.harvest)>0: shell.badge.text+="  |  "+CampGarden.crop_status(farm,state.tick)
 	var plant_btn: Button=shell.button("garden-plant","Plant | 1 berry + 1 water","+",true)
 	plant_btn.disabled=state.count("berries")<1 or state.count("water")<1
 	var harvest_btn: Button=shell.button("garden-harvest","Collect harvest | %d ready" % int(farm.harvest),">")
@@ -934,12 +936,16 @@ func camp_garden_action(action: String) -> void:
 			if state.plant():
 				set_message("Berry bed watered. One berry and one water planted.")
 				soundscape.reward(true)
+			else:
+				set_message("Planting needs camp, one berry and one water.")
 		"garden-harvest":
 			var amount:=CampGarden.collect(state)
 			if amount>0:
 				var detail:String="Harvested %d berries. Water and seed produced a new crop." % amount
 				if not finish_opening_course("food",detail): set_message(detail)
 				soundscape.reward(false)
+			else:
+				set_message("No ripe berries yet. Growth uses expedition time.")
 		"garden-drink":
 			if CampGarden.drink(state):
 				set_message("Drank one water.")
@@ -1236,7 +1242,7 @@ func execute_interaction(choice:Dictionary) -> void:
 				show_shell("shore-view")
 				if finish_opening_course("coast","Shore lookout reached. The ridge catches the wind; the lower trail offers shelter. Explore either way."):
 					soundscape.reward(true)
-		"shore-mark": set_message("A wave scratched into the old sill. The entry faces away from the wind; whoever built it knew the coast.")
+		"shore-mark": set_message("A wave scratched into the old sill. The entry faces away from the wind. Try the same shelter principle at the field station west of camp.")
 		"bridge":
 			if is_instance_valid(shore_span):
 				var was_installed:bool=shore_span.installed()
@@ -1366,7 +1372,13 @@ func _refresh_ui() -> void:
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
-	hud.set_survey_line(field_survey.objective(player.position) if prefs.values.exploration_hints and build_hint.is_empty() and is_instance_valid(field_survey) else "")
+	var field_note:String=""
+	if prefs.values.exploration_hints and build_hint.is_empty() and not inside_shelter:
+		if is_instance_valid(quartz_lookout) and tide.zone!=Tide.Zone.SWIM:
+			field_note=quartz_lookout.wind_reading(player.position,float(state.tick)+task_elapsed)
+		if field_note.is_empty() and is_instance_valid(field_survey) and opening_course.is_empty():
+			field_note=field_survey.objective(player.position)
+	hud.set_survey_line(field_note)
 	var farm:Dictionary=state.world().farm
 	var route_copy:Array=CourseGuide.route(opening_course,state.count("berries")>0,state.count("water")>0,crossing_ahead(Vector2(player.position.x,player.position.z)),owned.has("camp"),int(farm.seeds)>0 and int(farm.water)>0,int(farm.harvest)>0)
 	if opening_course=="coast" and not is_instance_valid(quartz_lookout) and not crossing_ahead(Vector2(player.position.x,player.position.z)):

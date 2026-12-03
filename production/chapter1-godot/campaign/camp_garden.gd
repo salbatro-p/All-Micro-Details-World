@@ -7,6 +7,7 @@ var game: Node3D
 var soil_y: float
 var produce: Node3D
 var last_stage: int=-1
+var growth_sign:Label3D
 
 func setup(host: Node3D) -> void:
 	game=host
@@ -21,14 +22,36 @@ func setup(host: Node3D) -> void:
 	produce=Node3D.new()
 	produce.name="BerryFoliage"
 	add_child(produce)
+	growth_sign=Label3D.new()
+	growth_sign.name="CropStatus"
+	growth_sign.position=at+Vector3(0,.82,-.48)
+	growth_sign.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	growth_sign.font_size=32
+	growth_sign.outline_size=8
+	growth_sign.pixel_size=.004
+	growth_sign.visibility_range_end=4.0
+	growth_sign.modulate=Color("#f1dfb9")
+	add_child(growth_sign)
 	refresh()
 
 func near(feet: Vector3) -> bool:
 	return Vector2(feet.x,feet.z).distance_to(SITE)<ACCESS and absf(feet.y-soil_y)<.91
 
+static func crop_stage(farm:Dictionary) -> int:
+	return 2 if int(farm.harvest)>0 else (1 if int(farm.seeds)>0 and int(farm.water)>0 else 0)
+
+static func crop_status(farm:Dictionary,tick:int) -> String:
+	match crop_stage(farm):
+		2: return "%d BERRIES READY"%int(farm.harvest)
+		1: return "GROWING · %ds"%(20-posmod(tick,20))
+	return "EMPTY BED"
+
 func refresh() -> void:
 	var farm: Dictionary=game.state.world().farm
-	var stage:=2 if int(farm.harvest)>0 else (1 if int(farm.seeds)>0 and int(farm.water)>0 else 0)
+	var stage:int=crop_stage(farm)
+	var copy:String=crop_status(farm,game.state.tick)
+	if growth_sign.text!=copy: growth_sign.text=copy
+	growth_sign.modulate=Color("#b4e9ac") if stage==2 else Color("#f1dfb9")
 	if stage==last_stage:
 		return
 	last_stage=stage
