@@ -158,3 +158,6 @@ Source-only UI, code-synthesized audio, camp light and shader color changes. No 
 
 ## 2026-12-04 — P00 production roadmap and regression entry point
 Code/test/docs only, no new binary assets. Drive and registry unchanged. Main only, rollback by reviewed revert, no saves deleted.
+
+## 2026-12-04 — P01 packet 1
+Code/test/docs only; existing synthesized feedback reused. No binary or Drive/registry changes. Main only; revert this pass if native regressions found, preserve saves.

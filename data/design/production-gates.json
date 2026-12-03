@@ -17,7 +17,7 @@
       "title": "First ten minutes",
       "work": "One complete optional expedition: shelter exit, tool/camp or coast, meaningful risk, visible payoff and return with a useful rule.",
       "acceptance": "8/10 new players craft first tool within 5 min unaided; >=2 viable routes; 6/10 reuse a rule elsewhere; observe voluntary continuation without coaching.",
-      "status": "planned"
+      "status": "source_in_progress_blocked_native"
     },
     {
       "id": "P02",
@@ -86,5 +86,13 @@
     "graphical_review": "pending",
     "player_review": "pending",
     "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)"
+  },
+  "p01_packet_1": {
+    "base": "37a3433d5221ef66449a328044a3ec2788639a1e",
+    "source": "implemented",
+    "static_checks": 72,
+    "native": "not run",
+    "playtest": "pending",
+    "scope": "optional route outcomes and resource guidance"
   }
 }

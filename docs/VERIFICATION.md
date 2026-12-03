@@ -173,3 +173,6 @@ Consolidation readback: 44 source/tree assertions passed (single project.godot, 
 A portable Python native regression runner was authored and its 10 wrapper self-tests ran successfully in Python 3.13.5 in the authoring container. It checks summary/error/exit/timeout/flags, not Godot. Eleven focused Godot suites selected, none run here (engine absent). Updated outdated first-tool bearing assertion to expected nearest reed fiber at seed 54321 spawn, pending native verification. Fresh screenshots/performance/human tests pending; no production gate certified. No gameplay source, save schema or asset changes.
 
 P00 additional wrapper-only evidence: exact committed Python blob ba8367f71a5228abc96d2c02aaf406ce53342874 matches locally executed source. Two simulated end-to-end invocations passed: positive summary yields report/pass and source remains untouched; a fake SCRIPT ERROR with exit zero and positive assertion summary yields fail. No native engine was used. All eleven listed test scripts exist in the committed tree.
+
+## P01 packet 1
+72 source/tree consistency checks passed; 25 focused fixture check sites and expanded first expedition native fixture authored, not run. No Godot executable, fresh captures, performance or independent playtest. [Review](P01_FIRST_EXPEDITION_PACKET_1.md).

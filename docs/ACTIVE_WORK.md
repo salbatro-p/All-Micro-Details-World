@@ -26,3 +26,6 @@ Source tests alone cannot establish quality, and native v23 evidence applies to 
 
 ## AAA production roadmap / P00
 [Roadmap and exit gates](AAA_PRODUCTION_ROADMAP.md) · [machine-readable tracker](../data/design/production-gates.json). First packet: baseline and native QA runner implemented, 10 wrapper tests run locally; native regression blocked in this environment, fresh render/player evidence pending. Do not promote P00 or add competing projects. This roadmap supersedes older proposed sequencing, not binding canon.
+
+## P01 packet 1 — route outcomes
+[Scope, implementation and evidence](P01_FIRST_EXPEDITION_PACKET_1.md). Source prepared while P00 native execution is blocked. Coast/food/tool route completion and actual missing supplies now guide choices; no new game or gate certification.

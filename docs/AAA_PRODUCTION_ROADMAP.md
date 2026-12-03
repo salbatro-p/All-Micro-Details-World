@@ -30,3 +30,6 @@ P01: complete optional first expedition in one zone, including a visible cause-a
 The previous 336 native checks on axe/fieldcraft/chapter/player/expedition relate to prior code, not this baseline or its new shader/feedback changes. No claim of final gameplay/visual quality or chapter completion. Review notes are proposed production ordering; canon, material costs, saves, art rights and original scope remain unchanged. No paid services or public publishing.
 
 Wrapper evidence: 10 unit checks and two fake-engine end-to-end scenarios passed. Exact source blob verified against the local file. Native results remain blocked, not inferred from simulation.
+
+## P01 packet 1 preparation
+[Route outcomes](P01_FIRST_EXPEDITION_PACKET_1.md) source implemented without promoting P00 or P01. Complete native regression and graphical/player review before broader production.
