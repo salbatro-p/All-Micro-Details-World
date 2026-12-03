@@ -34,6 +34,11 @@ func run() -> void:
 	game.shell.actions["opening-coast"].pressed.emit()
 	check(game.opening_course=="coast" and not game.opening_waypoint(Vector2.ZERO).is_empty(),"coast target")
 	check(game.hud.objective.text=="Explore the coast","coast route overrides tool objective")
+	if is_instance_valid(game.quartz_lookout):
+		var pin:Dictionary=game.opening_waypoint(Vector2(41,12.5))
+		check(pin.get("at")==game.QuartzLookout.OBS,"lower route points to actual lookout rather than broken bridge")
+		check(not game.finish_opening_course("food","wrong route"),"wrong course cannot clear coast")
+		check(game.opening_course=="coast","wrong route leaves selection intact")
 	game.handle_key(KEY_I)
 	game.shell.actions["opening-routes"].pressed.emit()
 	game.shell.actions["opening-free"].pressed.emit()

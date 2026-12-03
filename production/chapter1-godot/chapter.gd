@@ -937,7 +937,8 @@ func camp_garden_action(action: String) -> void:
 		"garden-harvest":
 			var amount:=CampGarden.collect(state)
 			if amount>0:
-				set_message("Harvested %d berries." % amount)
+				var detail:String="Harvested %d berries. Water and seed produced a new crop." % amount
+				if not finish_opening_course("food",detail): set_message(detail)
 				soundscape.reward(false)
 		"garden-drink":
 			if CampGarden.drink(state):
@@ -1087,7 +1088,10 @@ func route_menu(action: String) -> void:
 			opening_course=action.trim_prefix("opening-")
 			if opening_course=="free": opening_course=""
 			relay_course=""
-			set_message("Custom bearing cleared. Automatic hints follow your settings." if opening_course.is_empty() else "Bearing selected. Change or clear it in your kit.")
+			if opening_course=="tools" and state.world().buildings.has("axe"):
+				finish_opening_course("tools","Your first tool is ready. Use it on timber or choose another expedition.")
+			else:
+				set_message("Custom bearing cleared. Automatic hints follow your settings." if opening_course.is_empty() else "Bearing selected. Change or clear it in your kit.")
 			resume_game()
 		"back-kit": show_shell("kit")
 		"works-ops": show_shell("works-ops")
@@ -1156,7 +1160,9 @@ func craft_feedback(id:String) -> String:
 	var earned:String="Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
 	if id in ["axe","hammer"]: avatar.carry(id)
 	hud.clear_gather_receipt()
-	set_message(earned)
+	if id=="axe" and opening_course=="tools":
+		finish_opening_course("tools",earned)
+	else: set_message(earned)
 	soundscape.reward(true)
 	return earned
 
@@ -1227,9 +1233,18 @@ func execute_interaction(choice:Dictionary) -> void:
 	match str(choice.get("kind","")):
 		"intro": intro_interact()
 		"resource": fieldcraft.request(int(choice.index))
-		"lookout": show_shell("shore-view")
+		"lookout":
+			if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
+				show_shell("shore-view")
+				if finish_opening_course("coast","Shore lookout reached. The ridge catches the wind; the lower trail offers shelter. Explore either way."):
+					soundscape.reward(true)
 		"shore-mark": set_message("A wave scratched into the old sill. The entry faces away from the wind; whoever built it knew the coast.")
-		"bridge": set_message(shore_span.repair(player.position))
+		"bridge":
+			if is_instance_valid(shore_span):
+				var was_installed:bool=shore_span.installed()
+				var result:String=shore_span.repair(player.position)
+				if not result.is_empty(): set_message(result)
+				if not was_installed and shore_span.installed(): soundscape.reward(true)
 		"relay":
 			var recovered:String=stone_relay.interact(player.position)
 			if not recovered.is_empty(): set_message(recovered)
@@ -1238,7 +1253,8 @@ func execute_interaction(choice:Dictionary) -> void:
 		"trial": file_trial()
 		"arch-note":
 			if near_gateway() and not is_gateway_open():
-				set_message(CourseGuide.arch_note(state.world().buildings.has("lens"),state.knowledge.get("optics_tested",false),state.world().buildings.has("beacon")))
+				var clue:String=CourseGuide.arch_note(state.world().buildings.has("lens"),state.knowledge.get("optics_tested",false),state.world().buildings.has("beacon"))
+				if is_instance_valid(quartz_lookout) or not finish_opening_course("coast",clue): set_message(clue)
 		"survey":
 			var detail:String=field_survey.interact(player.position)
 			if not detail.is_empty(): set_message(detail)
@@ -1247,15 +1263,28 @@ func execute_interaction(choice:Dictionary) -> void:
 				var note:String=choice.subject.observe()
 				if not note.is_empty(): set_message(note)
 		"harvest":
-			state.add("berries",int(state.world().farm.harvest))
-			state.world().farm.harvest=0
-			set_message("Harvest collected.")
+			if Vector2(player.position.x-2,player.position.z-1).length()<3.0:
+				var amount:int=CampGarden.collect(state)
+				if amount>0:
+					var detail:String="Harvested %d berries. Water and seed produced a new crop."%amount
+					if not finish_opening_course("food",detail): set_message(detail)
+					soundscape.reward(false)
+
+func crossing_ahead(here:Vector2) -> bool:
+	return is_instance_valid(shore_span) and CourseGuide.crossing_ahead(here,shore_span.live,shore_span.installed(),ShoreSpan.BX)
+
+# Optional route completion changes only session-local guidance; no XP, items or save flags.
+func finish_opening_course(course:String,detail:String) -> bool:
+	if opening_course!=course or state.occupied!="overworld": return false
+	opening_course=""
+	set_message(detail)
+	return true
 
 func opening_waypoint(here:Vector2) -> Dictionary:
 	if state.occupied!="overworld" or opening_course.is_empty():
 		return {}
 	if opening_course=="tools":
-		if state.world().buildings.has("hammer"): return {}
+		if state.world().buildings.has("axe"): return {}
 		return Bearing.target(state,here,GATE,Vector2(STARTER[5][0],STARTER[5][1]),STARTER)
 	if opening_course=="food":
 		var farm:Dictionary=state.world().farm
@@ -1263,22 +1292,12 @@ func opening_waypoint(here:Vector2) -> Dictionary:
 			return {"title":"Camp berry bed","at":CampGarden.SITE}
 		if int(farm.seeds)>0 and int(farm.water)>0: return {}
 		if not state.world().buildings.has("camp") and state.count("water")>0 and state.count("berries")>0: return {}
-		var best:Dictionary={}
-		var dist:float=INF
-		for i in [7,8]:
-			var row:Array=STARTER[i]
-			if state.tick<int(state.world().removed.get("starter-%d"%i,-1)): continue
-			var at:=Vector2(row[0],row[1])
-			var score:float=here.distance_to(at)+(1000.0 if state.count(row[2])>0 else 0.0)
-			if score<dist:
-				dist=score
-				best={"title":"Forage "+str(row[2]),"at":at}
-		return best
+		return CourseGuide.food_target(state,here,STARTER,[7,8])
 	if opening_course=="coast":
-		if is_instance_valid(shore_span) and shore_span.live and not shore_span.installed():
+		if crossing_ahead(here):
 			return {"title":"Broken crossing • lower path or bridge","at":Vector2(ShoreSpan.WEST,ShoreSpan.Z)}
 		if is_instance_valid(quartz_lookout):
-			return {"title":"Explore the headland","at":Vector2(STARTER[14][0],STARTER[14][1])}
+			return {"title":"Shore lookout • observe the coast","at":QuartzLookout.OBS}
 		return {"title":"Old stone arch • explore","at":GATE}
 	return {}
 
@@ -1347,11 +1366,14 @@ func _refresh_ui() -> void:
 	hud.set_wildlife_line(wildlife_status())
 	hud.set_survey_line(field_survey.objective(player.position) if prefs.values.exploration_hints and build_hint.is_empty() and is_instance_valid(field_survey) else "")
 	var farm:Dictionary=state.world().farm
-	var route_copy:Array=CourseGuide.route(opening_course,state.count("berries")>0,state.count("water")>0,is_instance_valid(shore_span) and shore_span.live and not shore_span.installed(),owned.has("camp"),int(farm.seeds)>0 and int(farm.water)>0,int(farm.harvest)>0)
+	var route_copy:Array=CourseGuide.route(opening_course,state.count("berries")>0,state.count("water")>0,crossing_ahead(Vector2(player.position.x,player.position.z)),owned.has("camp"),int(farm.seeds)>0 and int(farm.water)>0,int(farm.harvest)>0)
+	if opening_course=="coast" and not is_instance_valid(quartz_lookout) and not crossing_ahead(Vector2(player.position.x,player.position.z)):
+		route_copy=["Explore the coast","Inspect the old arch or explore freely."]
 	if opening_course=="tools": route_copy=FieldHud.next_step(state,inside_shelter,read_shelf,using_pad)
+	if state.occupied!="overworld": route_copy=[]
 	if not opening_course.is_empty(): calibration_title=""
 	var focused:String=calibration_title if prefs.values.exploration_hints else ""
-	if not relay_course.is_empty(): route_copy=["Field expedition","Follow your selected field-chart bearing."]
+	if state.occupied=="overworld" and not relay_course.is_empty(): route_copy=["Field expedition","Follow your selected field-chart bearing."]
 	hud.show_state(state,inside_shelter,read_shelf,message,target,yaw.rotation.y,asag.visible or (is_instance_valid(shell) and shell.visible),local_action,using_pad,focused,route_copy)
 
 func nearest_observable() -> CharacterBody3D:
@@ -1784,6 +1806,8 @@ func handle_key(key: int) -> void:
 		KEY_H:
 			if CampGarden.drink(state):
 				set_message("Drank one water.")
+			else:
+				set_message("Hydration already full." if state.water>=100 else "No water in the pack.")
 		KEY_R:
 			if state.food>=100:
 				set_message("Nourishment already full.")
