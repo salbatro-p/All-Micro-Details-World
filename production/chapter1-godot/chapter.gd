@@ -1262,9 +1262,12 @@ func execute_interaction(choice:Dictionary) -> void:
 			var detail:String=field_survey.interact(player.position)
 			if not detail.is_empty(): set_message(detail)
 		"wildlife":
-			if is_instance_valid(choice.subject):
+			if is_instance_valid(choice.get("subject")) and choice.subject in fauna and not inside_shelter and tide.zone!=Tide.Zone.SWIM:
 				var note:String=choice.subject.observe()
-				if not note.is_empty(): set_message(note)
+				if not note.is_empty():
+					set_message(note)
+					soundscape.reward(false)
+				else: set_message("Observation interrupted. Keep a quiet distance and a clear view.")
 		"harvest":
 			if Vector2(player.position.x-2,player.position.z-1).length()<3.0:
 				var amount:int=CampGarden.collect(state)
@@ -1401,12 +1404,31 @@ func nearest_observable() -> CharacterBody3D:
 	return best
 
 func wildlife_status() -> String:
+	if inside_shelter or tide.zone==Tide.Zone.SWIM: return ""
+	var threat:CharacterBody3D
+	var rank:int=0
+	var nearest:float=INF
 	for animal in fauna:
-		if player.position.distance_to(animal.position)<11.0 and animal.alert_label.visible:
-			return ("Boar: " if animal.boar else "Deer: ")+animal.alert_label.text
+		if not is_instance_valid(animal) or not animal.alert_label.visible: continue
+		var distance:float=player.position.distance_to(animal.position)
+		var severity:int=Animal.threat_rank(animal.mood)
+		if distance<11.0 and (severity>rank or (severity==rank and severity>0 and distance<nearest)):
+			threat=animal
+			rank=severity
+			nearest=distance
+	if is_instance_valid(threat):
+		var species:String="Boar" if threat.boar else "Deer"
+		return species+": "+threat.alert_label.text
+	if not prefs.values.exploration_hints: return ""
+	var subject:CharacterBody3D
+	var progress:float=0.04
 	for animal in fauna:
-		if quiet and animal.observation>0.04 and not TrackLog.seen(state,animal.id):
-			return "Watching wildlife  %d%%" % mini(100,roundi(animal.observation/1.3*100.0))
+		if quiet and animal.observing_now and Animal.observation_window(animal.position,player.position) and animal.observation>progress and not TrackLog.seen(state,animal.id):
+			subject=animal
+			progress=animal.observation
+	if is_instance_valid(subject):
+		var species:String="Boar" if subject.boar else "Deer"
+		return species+" · Observation ready" if subject.ready_observe() else "%s · Observing %d%%"%[species,mini(99,roundi(progress/Animal.OBSERVE_SECONDS*100.0))]
 	return ""
 
 func can_file_trial() -> bool:

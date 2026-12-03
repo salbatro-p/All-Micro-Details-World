@@ -6,6 +6,10 @@ enum Mood { FORAGE, ALERT, WARN, CHARGE, RECOVER, FLEE }
 const START_BOAR := Vector2(12.6,-9.6)
 const START_DEER := Vector2(-24.3,-19.8)
 const MARKS := ["","DISTURBED","WARNING | BACK AWAY","CHARGE","RECOVERING","FLEEING"]
+const OBSERVE_MIN:=3.4
+const OBSERVE_MAX:=10.5
+const OBSERVE_LEVEL:=2.35
+const OBSERVE_SECONDS:=1.30
 var home := Vector2.ZERO
 var id := ""
 var boar := true
@@ -18,6 +22,7 @@ var nearby := false
 var hit_once := false
 var observation := 0.0
 var last_sensed := false
+var observing_now:=false
 var alert_label: Label3D
 var body: Node3D
 var host: Node3D
@@ -100,13 +105,28 @@ func choose_direction(desired: Vector2) -> Vector2:
 func signal_state(mode: int,duration: float=0.0) -> void:
 	mood=mode
 	phase_left=duration
+	if mood not in [Mood.FORAGE,Mood.ALERT]: observing_now=false
 	if mode==Mood.WARN:
 		alert_label.modulate=Color("#ffe0a0")
 		if is_instance_valid(snort) and not host.soundscape.muted and float(host.prefs.values.volume)>0.01:
 			snort.volume_db=-6.0+linear_to_db(maxf(0.01,host.prefs.values.volume))
 			snort.play()
+	elif mode==Mood.CHARGE:
+		alert_label.modulate=Color("#ffad92")
 	else:
 		alert_label.modulate=Color("#e8dfc7")
+
+static func observation_window(animal_at:Vector3,actor_at:Vector3) -> bool:
+	var distance:float=Vector2(actor_at.x-animal_at.x,actor_at.z-animal_at.z).length()
+	return absf(actor_at.y-animal_at.y)<OBSERVE_LEVEL and distance>=OBSERVE_MIN and distance<=OBSERVE_MAX
+
+static func threat_rank(mode:int) -> int:
+	match mode:
+		Mood.CHARGE: return 4
+		Mood.WARN: return 3
+		Mood.ALERT: return 2
+		Mood.FLEE: return 1
+	return 0
 
 func advance(dt: float,actor: CharacterBody3D,stealth: bool,sprint: bool,move_speed: float) -> void:
 	var p := Vector2(actor.position.x,actor.position.z)
@@ -115,6 +135,7 @@ func advance(dt: float,actor: CharacterBody3D,stealth: bool,sprint: bool,move_sp
 	var dist := toward.length()
 	if dist>31.0:
 		nearby=false
+		observing_now=false
 		observation=0.0
 		mood=Mood.FORAGE
 		awareness=0.0
@@ -129,7 +150,8 @@ func advance(dt: float,actor: CharacterBody3D,stealth: bool,sprint: bool,move_sp
 	var visible := line and dist<(2.35 if stealth else 7.3) and (dist<2.0 or facing.dot(toward.normalized())>-0.18)
 	last_sensed=visible or heard
 	awareness=clampf(awareness+dt*(2.55 if heard and sprint else (1.05 if last_sensed else -1.25)),0.0,1.0)
-	observation=clampf(observation+dt*(1.0 if line and stealth and dist>=3.4 and dist<=10.5 and mood in [Mood.FORAGE,Mood.ALERT] else -2.0),0.0,1.7)
+	observing_now=line and stealth and observation_window(position,actor.position) and mood in [Mood.FORAGE,Mood.ALERT]
+	observation=clampf(observation+dt*(1.0 if observing_now else -2.0),0.0,1.7)
 	phase_left=maxf(0.0,phase_left-dt)
 	wander+=dt
 	var direction:=Vector2.ZERO
@@ -207,9 +229,12 @@ func advance(dt: float,actor: CharacterBody3D,stealth: bool,sprint: bool,move_sp
 		alert_label.text=MARKS[mood]
 
 func ready_observe() -> bool:
-	return nearby and observation>=1.30 and not Log.seen(host.state,id)
+	return nearby and observing_now and mood in [Mood.FORAGE,Mood.ALERT] and observation>=OBSERVE_SECONDS and is_instance_valid(host.player) and observation_window(position,host.player.position) and not Log.seen(host.state,id)
 
 func observe() -> String:
-	if not ready_observe() or not Log.observe(host.state,id):
+	if not ready_observe(): return ""
+	# Input may arrive between physics updates. Recheck the actual current line of sight.
+	if not unobstructed(position+Vector3.UP*.90,host.player.position+Vector3.UP*.92):
 		return ""
+	if not Log.observe(host.state,id): return ""
 	return "Field note: shore boar. Back away at the warning; moving quietly gives you room." if boar else "Field note: ridge deer. Stay quiet to observe; a sprint sends it away."

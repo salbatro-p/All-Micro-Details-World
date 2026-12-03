@@ -34,6 +34,10 @@ func drive(animal: CharacterBody3D,count: int,quiet: bool,sprint: bool,speed: fl
 		animal.advance(DT,game.player,quiet,sprint,speed)
 
 func run() -> void:
+	check(Animal.observation_window(Vector3.ZERO,Vector3(3.4,0,0)) and Animal.observation_window(Vector3.ZERO,Vector3(10.5,0,0)),"observation range includes both boundaries")
+	check(not Animal.observation_window(Vector3.ZERO,Vector3(3.39,0,0)) and not Animal.observation_window(Vector3.ZERO,Vector3(10.51,0,0)),"observation rejects too near or far")
+	check(not Animal.observation_window(Vector3.ZERO,Vector3(5,2.35,0)),"observation rejects different level")
+	check(Animal.threat_rank(Animal.Mood.CHARGE)>Animal.threat_rank(Animal.Mood.WARN) and Animal.threat_rank(Animal.Mood.WARN)>Animal.threat_rank(Animal.Mood.FLEE),"danger outranks fleeing")
 	game=preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input=true
@@ -45,7 +49,15 @@ func run() -> void:
 	await settle(31)
 	await drive(boar,106,true,false,0.0)
 	check(boar.ready_observe() and boar.mood==Animal.Mood.FORAGE,"quiet line-of-sight observation becomes available without aggression")
+	var near_position:Vector3=game.player.position
+	game.player.position=boar.position+Vector3(20,0,0)
+	game.player.force_update_transform()
+	check(not boar.ready_observe() and boar.observe().is_empty(),"stale observation cannot be claimed from far away")
+	game.player.position=near_position
+	game.player.force_update_transform()
+	var before_obs:Dictionary=game.state.bag.duplicate(true)
 	game.handle_key(KEY_E)
+	check(game.state.bag==before_obs,"wildlife note does not grant items")
 	check(Tracks.seen(game.state,"shore_boar") and not boar.ready_observe(),"real interact records one nonduplicable boar observation")
 	var old: Dictionary = game.state.snapshot()
 	var fresh := State.new()
