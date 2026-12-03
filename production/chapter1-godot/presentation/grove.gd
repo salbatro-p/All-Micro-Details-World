@@ -109,7 +109,8 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 		var height := random.randf_range(0.82,2.0)
 		var tilt := random.randf_range(-0.20,0.20)
 		var base := Vector3(x,y,z)
-		var removed: bool = edits and sample.density(base-Vector3.UP*0.26)<0.0
+		var relay_clear: bool=is_instance_valid(game.stone_relay) and game.stone_relay.clearance(p)
+		var removed: bool = relay_clear or (edits and sample.density(base-Vector3.UP*0.26)<0.0)
 		if not removed:
 			stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
 		var evergreen := sin(x*0.21+z*0.18+float(index))>0.05

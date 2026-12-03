@@ -6,6 +6,8 @@ const Motion = preload("res://physics/player_motion.gd")
 const ContactMotion=preload("res://traversal/contact_motion.gd")
 const Film=preload("res://campaign/first_light_cinematic.gd")
 const Trailwork=preload("res://campaign/trailwork.gd")
+const StoneRelay=preload("res://campaign/stone_relay.gd")
+var stone_relay: Node3D
 const Gathering = preload("res://fieldcraft/gather_actions.gd")
 var fieldcraft: Node3D
 const Props = preload("res://physics/loose_props.gd")
@@ -272,6 +274,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	stone_relay=null
 	terrain_epoch+=1
 	reset_contact()
 	camera_return.reset()
@@ -329,6 +332,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	stone_relay=null
 	terrain_epoch+=1
 	reset_contact()
 	camera_return.reset()
@@ -367,6 +371,12 @@ func load_world() -> void:
 		if state.occupied == "far_shore":
 			where = Vector3(16.0, 0.0, 10.0)
 		where.y = ground(where.x, where.z) + 0.2
+	if state.occupied=="overworld" and integrated:
+		stone_relay=StoneRelay.new()
+		stone_relay.name="StoneRelay"
+		scene_world.add_child(stone_relay)
+		stone_relay.setup(self)
+		where=stone_relay.safe_resume(where)
 	player.position = where
 	player.velocity = Vector3.ZERO
 	ocean = MeshInstance3D.new()
@@ -987,6 +997,8 @@ func _refresh_ui() -> void:
 		local_action="File the foundation trial"
 	elif near_gateway():
 		local_action = ("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
+	if local_action.is_empty() and is_instance_valid(stone_relay):
+		local_action=stone_relay.prompt(player.position)
 	var build_hint := ""
 	if is_instance_valid(builder) and builder.active:
 		var part: String=BuildData.NAME[BuildData.PIECES[builder.selected]]
@@ -1395,6 +1407,12 @@ func handle_key(key: int) -> void:
 		return
 	match key:
 		KEY_E:
+			if is_instance_valid(stone_relay):
+				var recovered: String=stone_relay.interact(player.position)
+				if not recovered.is_empty():
+					set_message(recovered)
+					_refresh_ui()
+					return
 			if is_instance_valid(works_view) and works_view.near(player.position):
 				show_shell("works")
 				return

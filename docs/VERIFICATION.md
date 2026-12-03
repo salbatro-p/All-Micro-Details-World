@@ -125,3 +125,6 @@ Four Windows renderer runs; same changed mesh array hashes and coastal behavior.
 
 ## Staged Chapter I terrain installation
 The corner dig's median longest process interval fell from 33–35 ms to 13–14 ms in paired Windows tests. Matched terrain, collision and foliage signatures; the cut itself can appear later. A 65.9-second stress run completed 449 edits, followed by 799 native and 39 campaign assertions and independent Windows pack boot. [Report and raw data](STAGED_TERRAIN_INSTALL.md). Drive, asset registry and acceptance status unchanged.
+
+## Stone Relay
+Optional native resource stop with a built shortcut and a no-build east approach. 16 assertions on each of five seeds and 20 GPU capture assertions passed, plus 815 native and 39 campaign checks and independent Windows pack boot. [Routes, evidence and scope](STONE_RELAY.md). Drive and acceptance status unchanged.

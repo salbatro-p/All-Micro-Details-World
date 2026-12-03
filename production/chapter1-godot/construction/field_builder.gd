@@ -116,6 +116,8 @@ func check(r: Dictionary) -> String:
 		return "Outside supported build range."
 	if game.state.occupied!="overworld" or not game.state.world().buildings.has("bench"):
 		return "First build a workbench in the overworld."
+	if is_instance_valid(game.stone_relay) and not game.stone_relay.permits_build(r):
+		return "Keep the stone relay walkway clear. Put a ramp facing north in the brass slot."
 	var pos:=Data.origin(r)
 	var feet: Vector3=game.player.global_position
 	if feet.distance_to(pos)>5.05 or absf(feet.y-pos.y)>2.55:
