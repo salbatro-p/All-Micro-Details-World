@@ -163,3 +163,5 @@ Source/tree readback: 95 static assertions passed (no deletions, allowed scope, 
 
 ## Main consolidation / first expedition (2026-12-04)
 Owner-approved one active main and one Godot project. Integrated reviewed Player Pass source, optional early bearings and two finite flint scatters. New native first_expedition_test.gd authored, not executed. Prior renderer/runtime tests are historical; no new Godot native run or certification in this environment. See ACTIVE_WORK.md.
+
+Consolidation readback: 44 source/tree assertions passed (single project.godot, preserved files/registry/schemas, stable resource IDs, dry baseline of two flint nodes for all five authored seeds, canonical links, merge ancestry). Additional 25 isolated JS arithmetic assertions on kiln-first resource sequence; this is a ledger model, not GDScript or navigation validation. Native regression and frame capture remain pending.
