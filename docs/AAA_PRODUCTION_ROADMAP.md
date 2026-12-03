@@ -42,3 +42,6 @@ Wrapper evidence: 10 unit checks and two fake-engine end-to-end scenarios passed
 
 ## P01 packet 4
 [Sensory survival feedback](P01_FIRST_EXPEDITION_PACKET_4.md): grounded movement cues and early oxygen warning source implemented. Actual engine/audio/playtest required. P00/P01 remain unapproved.
+
+## P01 packet 5
+[Player control and camera feel](P01_FIRST_EXPEDITION_PACKET_5.md): manual priority and conservative camera easing. Source only; engine verification required before gate promotion.

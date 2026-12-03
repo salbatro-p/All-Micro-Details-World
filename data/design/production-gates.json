@@ -86,7 +86,7 @@
     "graphical_review": "pending",
     "player_review": "pending",
     "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)",
-    "native_suites_selected": 16
+    "native_suites_selected": 17
   },
   "p01_packet_1": {
     "base": "37a3433d5221ef66449a328044a3ec2788639a1e",
@@ -119,5 +119,13 @@
     "native": "not run",
     "playtest": "pending",
     "scope": "locomotion audio and oxygen warning, linked to native simulation"
+  },
+  "p01_packet_5": {
+    "base": "3bdc2f5b2c5bcbe814d618d64ae614bffb20ac69",
+    "source": "implemented",
+    "static_checks": 85,
+    "native": "not run",
+    "playtest": "pending",
+    "scope": "camera control priority, bounded shoulder retreat, menu and focus deferred-input cancellation"
   }
 }

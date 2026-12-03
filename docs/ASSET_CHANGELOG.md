@@ -170,3 +170,6 @@ Source-only wildlife and HUD changes, no binary assets. Drive and registry uncha
 
 ## 2026-12-04 — P01 packet 4
 Original procedural audio samples generated in code, HUD source, test and docs; no binary audio or Drive/registry changes. Preserve saves.
+
+## 2026-12-04 — P01 packet 5
+Camera/input source, compatibility API, tests and docs only. No binaries, Drive or registry changes.

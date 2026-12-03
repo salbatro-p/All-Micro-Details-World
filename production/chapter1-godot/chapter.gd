@@ -95,7 +95,8 @@ var boom: SpringArm3D
 var camera_mount: Node3D
 var camera_shoulder: Node3D
 var shoulder_return := preload("res://presentation/boom_recovery.gd").new()
-var camera_return := preload("res://presentation/boom_recovery.gd").new()
+const CameraRecovery=preload("res://presentation/boom_recovery.gd")
+var camera_return := CameraRecovery.new()
 const ContactArt = preload("res://fieldcraft/contact_art.gd")
 const FieldProps=preload("res://presentation/field_props.gd")
 var contact_marker: Label3D
@@ -261,7 +262,7 @@ func settle_shoulder(delta: float) -> void:
 		var allowed: float=width_live*safe_live
 		if absf(current)>.006:
 			current*=contact.shoulder_limit(player,yaw.global_position,yaw.global_basis.x*current)
-		camera_shoulder.position.x=camera_return.shoulder_step(current,allowed,delta,prefs.values.reduced_motion)
+		camera_shoulder.position.x=CameraRecovery.shoulder_step(current,allowed,delta,prefs.values.reduced_motion)
 		return
 	var width:=.26 if inside_shelter else .73
 	var from:=yaw.global_position
@@ -1478,8 +1479,8 @@ func _physics_process(delta: float) -> void:
 		pitch.rotation.x = clampf(pitch.rotation.x-look.y*delta*2.4*prefs.values.look_speed*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
 	elif integrated and recenter_time>0.0:
 		recenter_time=maxf(0.0,recenter_time-delta)
-		yaw.rotation.y=lerp_angle(yaw.rotation.y,avatar.rotation.y,camera_return.recenter_weight(15.5,delta,prefs.values.reduced_motion))
-		pitch.rotation.x=lerpf(pitch.rotation.x,-.22,camera_return.recenter_weight(12.0,delta,prefs.values.reduced_motion))
+		yaw.rotation.y=lerp_angle(yaw.rotation.y,avatar.rotation.y,CameraRecovery.recenter_weight(15.5,delta,prefs.values.reduced_motion))
+		pitch.rotation.x=lerpf(pitch.rotation.x,-.22,CameraRecovery.recenter_weight(12.0,delta,prefs.values.reduced_motion))
 		if prefs.values.reduced_motion: recenter_time=0.0
 	var heading := yaw.global_basis * Vector3(m.x,0,m.y)
 	var sprinting := Input.is_action_pressed("wild_sprint") and not inside_shelter and not Input.is_action_pressed("wild_dive")

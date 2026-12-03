@@ -15,6 +15,7 @@ func _initialize() -> void:
 	check(is_equal_approx(r.step(5.6,.016,true),5.6),"reduced motion respects cap without easing")
 	check(is_equal_approx(Boom.shoulder_step(.73,.24,.016),.24),"same-side obstruction retracts immediately")
 	check(is_equal_approx(Boom.shoulder_step(-.73,-.24,.016),-.24),"negative shoulder retracts immediately")
+	check(is_equal_approx(Boom.shoulder_step(.73,0.0,.016),0.0),"blocked destination returns to center immediately")
 	var offset:float=Boom.shoulder_step(.15,-.73,.016)
 	check(offset>=-.73 and offset<=.15,"side swap remains inside both swept caps")
 	check(is_equal_approx(Boom.shoulder_step(.1,-.5,.016,true),-.5),"reduced motion side swap")

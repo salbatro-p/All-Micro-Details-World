@@ -38,3 +38,6 @@ Source tests alone cannot establish quality, and native v23 evidence applies to 
 
 ## P01 packet 4 — sensory survival feedback
 [Scope and evidence](P01_FIRST_EXPEDITION_PACKET_4.md). Contextual movement sounds and low-air feedback implemented at source level, native audition/verification pending. 16 focused suites; do not promote P00/P01.
+
+## P01 packet 5 — camera and control
+[Review](P01_FIRST_EXPEDITION_PACKET_5.md). Source changes prepared; native input/collision and player QA pending. 17 focused suites; P00/P01 remain blocked.

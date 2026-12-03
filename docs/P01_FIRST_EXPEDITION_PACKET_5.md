@@ -1,0 +1,10 @@
+# P01 packet 5 — player control and camera feel (2026-12-04)
+Baseline 3bdc2f5b2c5bcbe814d618d64ae614bffb20ac69. One official main / production/chapter1-godot. No new branch or project.
+## Implementation
+- Manual right-stick input cancels automatic camera recenter before rotation; reduced-motion mode uses immediate requested recenter, not animation. The usual mouse cancellation remains. Shoulder camera retreats immediately to the closer swept cap or center and eases only within safe current and destination offsets; the sweep runs after actual movement/stance update in active gameplay. Existing sphere cast, spring arm, collision mask, distance tuning and motor physics retained. This is a conservative source-level improvement, not proof of clipping-free rendering.
+- Opening menus/ASAG and losing window focus cancel queued jump/mantle, recenter and pending fieldcraft input. Does not reset physical velocity or an already-started collision-swept mantle. Closing ASAG via J recaptures mouse for active keyboard expedition under same headless/test exclusions as normal resume.
+- Restore shared leg_step compatibility entry point for historic scenes without altering canonical movement audio.
+## Evidence
+85 source/reference/contract checks passed on proposed source, including exact step_traversal parity, actual suite paths, preserved sweep calls and uniqueness. Thirteen native camera check sites plus one existing first-expedition integration check authored, not executed. 17 focused suites selected. Godot not installed in authoring environment; no new native playtest, screenshots, frame-time or clipping evidence. P00/P01 not signed off; no P02 completion.
+## Native acceptance
+Run full native QA and inspect actual mouse/controller takeover, toggle ASAG, pause with queued jump/strike, focus loss, crouch under roof and side-swap near walls, reduced-motion option, both shore routes; check for regressions in resource aim and axe contact on both shoulders. Record exact engine/commit and real player feedback before expansion. No new binary assets, Drive and registry unchanged; preserve saves. Roll back via reviewed revert on regression.

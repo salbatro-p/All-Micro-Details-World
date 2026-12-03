@@ -185,3 +185,6 @@ P00 additional wrapper-only evidence: exact committed Python blob ba8367f71a5228
 
 ## P01 packet 4
 94 source/reference/invariance checks passed; 12 additional native checks authored, not run. 16 focused suites selected. No native audio/visual/player evidence. [Review](P01_FIRST_EXPEDITION_PACKET_4.md).
+
+## P01 packet 5
+85 source checks passed. 13 camera and one menu-cancellation native check sites authored, not run. No native import, visual or human playtest evidence. [Review](P01_FIRST_EXPEDITION_PACKET_5.md).

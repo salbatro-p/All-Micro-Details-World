@@ -45,3 +45,5 @@ P01 packet 2 expands the default focused native QA suite list from 11 to 14, add
 P01 packet 3 adds the existing wildlife regression to the default focused native QA list (15 suites). Native validation remains required.
 
 P01 packet 4 adds ocean_test to focused QA (16 suites). Real audio audition and accessibility checks are still required.
+
+P01 packet 5 adds camera_feel_test (17 focused suites). Inspect actual camera and controller behavior in a real renderer before accepting the pass.
