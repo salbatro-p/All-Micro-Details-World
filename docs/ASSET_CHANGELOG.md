@@ -136,3 +136,7 @@ Runtime objects constructed with existing materials in code; no new external run
 ## 2026-12-03 — Lantern Crossing
 - GitHub: procedural stone and timber architecture, bridge gameplay code, native test, and two QA JPEGs. [Evidence](LANTERN_CROSSING.md).
 - Private Drive and asset registry unchanged.
+
+## 2026-12-03 — Quartz Lookout
+- GitHub: original procedural fixtures, trail/optics code, native regression test, and four small gameplay captures. [Evidence](QUARTZ_LOOKOUT.md).
+- Drive and asset registry unchanged. No large external runtime asset.

@@ -135,6 +135,7 @@ func page(id: String, available_save: bool) -> void:
 	game_has_save = available_save
 	clear_rows()
 	badge.text = ""
+	shade.modulate.a=.72 if id=="shore-view" else 1.0
 	kicker.text = "◆  W I L D H A V E N"
 	hint.text = "↑  ↓  Navigate    ·    Enter / A  Select    ·    Esc / B  Back"
 	match id:
@@ -200,6 +201,9 @@ func page(id: String, available_save: bool) -> void:
 		"camp-garden":
 			headline.text = "Camp Berry Bed"
 			standfirst.text = "Food grows when time passes in the expedition."
+		"shore-view":
+			headline.text = "Shore Lookout"
+			standfirst.text = "Same viewpoint. Compare what you can see without moving."
 		"relay-chart":
 			headline.text = "Relay Field Chart"
 			standfirst.text = "A route note recovered from Stone Relay."

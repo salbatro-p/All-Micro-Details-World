@@ -1,0 +1,135 @@
+extends Node3D
+## A fixed non-weapon viewing station and an optional coastline discovery.
+const Art=preload("res://presentation/art.gd")
+const Solid=preload("res://physics/world_solids.gd")
+const Build=preload("res://construction/build_ledger.gd")
+const OBS:=Vector2(41.0,12.5)
+const ENTRY:=Vector2(69.0,12.5)
+const SAMPLE:=Vector2(54.0,10.0)
+const SAMPLE_ID:=14
+const SHELTER_ROUTE:=[Vector2(44,8),Vector2(50,7.3),Vector2(54,8.2),Vector2(59,8.7),Vector2(66,10)]
+const WIND_ROUTE:=[Vector2(44,12.5),Vector2(48,12.5),Vector2(52,12.5),Vector2(59,12.5),Vector2(66,12.5)]
+var game: Node3D
+var scope: Camera3D
+var ribbons: Array[Node3D]=[]
+var distant: Vector3
+
+static func compatible(state: RefCounted) -> bool:
+	for spot: Vector2 in [OBS,ENTRY,SAMPLE]:
+		if state.baseline(roundi(spot.x),roundi(spot.y),"overworld")<.44:
+			return false
+	var p: Array=state.world().position
+	var saved:=Vector2(float(p[0]),float(p[2]))
+	for new_solid: Vector2 in [OBS+Vector2(.44,0),ENTRY+Vector2(0,-1.29),ENTRY+Vector2(0,1.29),SAMPLE]:
+		if new_solid.distance_to(saved)<(.48 if new_solid.x<45.0 else .94):
+			return false
+	for r: Dictionary in Build.existing(state).values():
+		var center:=Build.origin(r)
+		for spot: Vector2 in [OBS,ENTRY,SAMPLE]:
+			if spot.distance_to(Vector2(center.x,center.z))<3.1:
+				return false
+	return true
+
+func ground(spot: Vector2) -> Vector3:
+	return Vector3(spot.x,game.ground(spot.x,spot.y),spot.y)
+
+func setup(host: Node3D) -> void:
+	game=host
+	name="QuartzLookout"
+	var stand:=ground(OBS)+Vector3(.44,0,0)
+	var bracket:=Solid.body(self,"EyeStand")
+	beam(bracket,stand+Vector3.UP*.36,Vector3(.42,.72,.56),"#536f68")
+	for a: float in [-1.,1.]:
+		Art.tube(self,stand+Vector3(0,.08,a*.33),stand+Vector3.UP*1.44,.033,"#876146")
+	Art.tube(self,stand+Vector3(0,1.44,0),stand+Vector3(0,1.98,0),.044,"#c19c66")
+	Art.tube(self,stand+Vector3(-.23,1.98,0),stand+Vector3(.29,1.98,0),.114,"#705e43")
+	Art.tube(self,stand+Vector3(.265,1.98,0),stand+Vector3(.315,1.98,0),.132,"#5faaa1")
+	place_sign("SHORE LOOKOUT",stand+Vector3(0,1.31,-.67),Color("#e0c891"))
+	place_sign("LOWER SHELTERED PATH",ground(Vector2(44,7.52))+Vector3.UP*.91,Color("#a0dfc9"))
+	place_sign("EXPOSED RIDGE  /  WATCH THE FLAGS",ground(Vector2(44,13.5))+Vector3.UP*1.16,Color("#f3c588"))
+	for point: Vector2 in SHELTER_ROUTE:
+		marker(point+Vector2(0,.83),"#69a892",false)
+	for point: Vector2 in WIND_ROUTE:
+		marker(point-Vector2(0,.85),"#c49252",true)
+	marker(SAMPLE+Vector2(0,1.24),"#b4dad2",false)
+
+	var wall:=Solid.body(self,"WeatheredInlet")
+	var base:=ground(ENTRY)
+	# Two staggered slates shelter a real open corridor. The central opening has no gate.
+	for side: float in [-1.,1.]:
+		var wall_z:=ENTRY.y+side*1.29
+		var at:=Vector2(ENTRY.x,wall_z)
+		var y:float=game.ground(at.x,at.y)
+		beam(wall,Vector3(at.x,y+.82,at.y),Vector3(1.28,1.72,1.49),"#58646c")
+		beam(wall,Vector3(at.x+.62,y+.33,at.y+side*.35),Vector3(1.46,.77,1.55),"#465759")
+		Art.box(wall,Vector3(at.x-.66,y+1.25,at.y-side*.49),Vector3(.06,.22,.34),"#c8a870")
+	var y: float=maxf(game.ground(ENTRY.x,ENTRY.y-1.29),game.ground(ENTRY.x,ENTRY.y+1.29))
+	beam(wall,Vector3(ENTRY.x,y+1.95,ENTRY.y),Vector3(1.32,.28,3.92),"#647777")
+	Art.box(wall,base+Vector3(-.685,1.88,0),Vector3(.064,.13,.68),"#7cc3b4")
+	var history:=ground(ENTRY+Vector2(1.36,.88))
+	Art.box(self,history+Vector3.UP*.42,Vector3(.64,.77,.49),"#696f61")
+	for k in range(5):
+		Art.box(self,history+Vector3(-.327,.45+sin(k*1.27)*.055,-.19+k*.084),Vector3(.026,.028,.10),"#d2b78b")
+	distant=base+Vector3(0,1.27,0)
+	scope=Camera3D.new()
+	scope.name="ShoreOpticalCamera"
+	add_child(scope)
+	scope.global_position=stand+Vector3(.39,1.98,0)
+	scope.look_at(distant)
+	scope.near=.08
+	scope.far=170.
+
+func beam(body: StaticBody3D,p: Vector3,d: Vector3,tone: String) -> void:
+	Solid.box(body,p,d)
+	Art.box(body,p,d,tone)
+
+func place_sign(value: String,p: Vector3,tone: Color) -> void:
+	var tip:=Label3D.new()
+	tip.text=value
+	tip.position=p
+	tip.modulate=tone
+	tip.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	tip.pixel_size=.0045
+	tip.font_size=32
+	tip.outline_size=7
+	tip.visibility_range_end=11.
+	add_child(tip)
+
+func marker(p: Vector2,tone: String, flag: bool) -> void:
+	var a:=ground(p)
+	Art.tube(self,a,a+Vector3.UP*.80,.043,"#61736b")
+	if not flag:
+		Art.box(self,a+Vector3.UP*.79,Vector3(.21,.093,.19),tone)
+		return
+	var pivot:=Node3D.new()
+	add_child(pivot)
+	pivot.position=a+Vector3.UP*.80
+	Art.box(pivot,Vector3(.15,0,0),Vector3(.29,.20,.027),tone)
+	ribbons.append(pivot)
+
+func signal_wind(time: float) -> void:
+	for r in ribbons:
+		r.rotation.y=.35+sin(time*3.1)*.25
+		r.rotation.z=.32*cos(time*4.3)*(.39+phase(time)*.61)
+
+func phase(time: float) -> float:
+	return smoothstep(.39,.89,sin(time*.77)*.5+.5)
+
+func breeze(feet: Vector3,time: float) -> Vector2:
+	if feet.x<44 or feet.x>58 or feet.z<11.27 or feet.z>13.64:
+		return Vector2.ZERO
+	return Vector2(-.52,-.64)*phase(time)
+
+func near(p: Vector2,at: Vector3,limit: float) -> bool:
+	return Vector2(at.x,at.z).distance_to(p)<limit and absf(at.y-game.ground(p.x,p.y))<1.18
+
+func at_observation(feet: Vector3) -> bool:
+	return near(OBS,feet,1.42)
+
+func at_marker(feet: Vector3) -> bool:
+	return near(ENTRY+Vector2(1.36,.88),feet,1.17)
+
+func view(zoom: bool) -> void:
+	scope.fov=23.0 if zoom else 61.0
+	scope.make_current()
+

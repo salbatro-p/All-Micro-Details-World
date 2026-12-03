@@ -10,6 +10,9 @@ const Headland=preload("res://campaign/lantern_headland.gd")
 var headland_available:=false
 const ShoreSpan=preload("res://campaign/shore_span.gd")
 var shore_span: Node3D
+const QuartzLookout=preload("res://campaign/quartz_lookout.gd")
+var quartz_lookout: Node3D
+var lookout_available:=false
 const StoneRelay=preload("res://campaign/stone_relay.gd")
 const FieldChart=preload("res://expedition/relay_field_chart.gd")
 const CampGarden=preload("res://campaign/camp_garden.gd")
@@ -61,6 +64,7 @@ const STARTER := [
 	[-2, -4, "wood", 4, "driftwood"],
 	[3, -2, "stone", 6, "loose flint"],
 	[0, 3, "fiber", 3, "reed fiber"],
+	[54, 10, "quartz", 4],
 ]
 const TerrainCook=preload("res://physics/terrain_cook.gd")
 var terrain_job: TerrainCook
@@ -296,6 +300,8 @@ func start_intro() -> void:
 	gateway_collision = null
 	loose_props = null
 	shore_span=null
+	quartz_lookout=null
+	lookout_available=false
 	motion.reset()
 	tide.reset()
 	under_camera = false
@@ -357,12 +363,15 @@ func load_world() -> void:
 	gateway_collision = null
 	loose_props = null
 	shore_span=null
+	quartz_lookout=null
+	lookout_available=false
 	motion.reset()
 	tide.reset()
 	under_camera = false
 	inside_shelter = false
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
 	headland_available=integrated and state.occupied=="overworld" and Headland.site_clear(state)
+	lookout_available=headland_available and QuartzLookout.compatible(state)
 	terrain_material.set_shader_parameter("headland_trail",headland_available)
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
@@ -429,6 +438,10 @@ func load_world() -> void:
 				shore_span=ShoreSpan.new()
 				scene_world.add_child(shore_span)
 				shore_span.setup(self)
+			if lookout_available:
+				quartz_lookout=QuartzLookout.new()
+				scene_world.add_child(quartz_lookout)
+				quartz_lookout.setup(self)
 	if state.occupied=="overworld":
 		for species in [true,false]:
 			var creature := Animal.new()
@@ -594,6 +607,8 @@ func build_markers() -> void:
 		Solid.box(Solid.body(local_markers,"BenchSolid"),origin+Vector3(1,0.48,0),Vector3(0.90,0.62,0.52))
 	for i in range(STARTER.size()):
 		var entry: Array = STARTER[i]
+		if i==QuartzLookout.SAMPLE_ID and not lookout_available:
+			continue
 		var key := "starter-%d" % i
 		var p := Vector3(entry[0], ground(entry[0],entry[1]), entry[1])
 		if state.tick < int(state.world().removed.get(key, -1)):
@@ -667,6 +682,8 @@ func resource_contact(i: int) -> Vector3:
 
 func resource_reachable(i: int) -> bool:
 	if inside_shelter or not is_instance_valid(scene_world) or i<0 or i>=STARTER.size():
+		return false
+	if i==QuartzLookout.SAMPLE_ID and not lookout_available:
 		return false
 	if state.tick<int(state.world().removed.get("starter-%d" % i,-1)):
 		return false
@@ -776,6 +793,15 @@ func show_shell(page: String) -> void:
 	shell.page(page,profile_has_save)
 	unlock_mouse()
 	_refresh_ui()
+	if page=="shore-view" and is_instance_valid(quartz_lookout):
+		quartz_lookout.view(false)
+		shell.button("scope-eye","Unaided view",">",true)
+		var lens_button: Button=shell.button("scope-lens","Fit the quartz lens",">")
+		lens_button.disabled=not state.world().buildings.has("lens")
+		if lens_button.disabled:
+			shell.badge.text="A quartz lens from your workbench fits this mount."
+		shell.button("resume","Step away","<")
+		shell.restore_focus.call_deferred()
 	if page in ["works","works-ops"]:
 		fill_works_menu(page)
 	if page == "saves":
@@ -910,6 +936,7 @@ func unlock_mouse() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func resume_game() -> void:
+	camera.make_current()
 	expedition_started = true
 	shell.hide()
 	_refresh_ui()
@@ -1003,6 +1030,11 @@ func route_menu(action: String) -> void:
 			if integrated and FieldChart.can_pin(state,course):
 				relay_course=course
 				resume_game()
+		"scope-eye","scope-lens":
+			if shell.current=="shore-view" and is_instance_valid(quartz_lookout):
+				var zoom: bool=action=="scope-lens" and state.world().buildings.has("lens")
+				quartz_lookout.view(zoom)
+				shell.badge.text="Quartz lens fitted | Same position, narrower field of view." if zoom else "Unaided view | Survey the headland."
 		"garden-plant","garden-harvest","garden-drink": camp_garden_action(action)
 		"relay-unpin":
 			relay_course=""
@@ -1077,7 +1109,7 @@ func back_or_pause() -> void:
 		return
 	if shell.visible:
 		match shell.current:
-			"pause","kit": resume_game()
+			"pause","kit","shore-view": resume_game()
 			"wildlife": show_shell("kit")
 			"works","foundation-finale": resume_game()
 			"works-ops": show_shell("works")
@@ -1120,6 +1152,10 @@ func _refresh_ui() -> void:
 		local_action="File the foundation trial"
 	elif near_gateway():
 		local_action = ("Gateway: LB to cross" if using_pad else "Gateway: G to cross") if is_gateway_open() else "Gateway sealed · requires beacon"
+	if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
+		local_action="Look from the survey stand"
+	elif is_instance_valid(quartz_lookout) and quartz_lookout.at_marker(player.position):
+		local_action="Inspect the old shore mark"
 	if is_instance_valid(shore_span) and not inside_shelter and shore_span.in_range(player.position):
 		local_action=shore_span.prompt(using_pad)
 	if local_action.is_empty() and is_instance_valid(stone_relay):
@@ -1229,6 +1265,8 @@ func _physics_process(delta: float) -> void:
 			loose_props.recover_outside()
 	if is_instance_valid(field_survey):
 		field_survey.tick_visual(float(state.tick)+task_elapsed)
+	if is_instance_valid(quartz_lookout):
+		quartz_lookout.signal_wind(float(state.tick)+task_elapsed)
 	if is_instance_valid(works_view):
 		works_view.update_world(delta)
 	var actual := player.get_real_velocity()
@@ -1350,6 +1388,8 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		var wind := Vector2.ZERO
 		if is_instance_valid(field_survey) and not shell.visible and not asag.visible:
 			wind = field_survey.wind_force(pos,float(state.tick)+task_elapsed,delta)
+		if is_instance_valid(quartz_lookout) and not shell.visible and not asag.visible:
+			wind+=quartz_lookout.breeze(pos,float(state.tick)+task_elapsed)
 		if integrated and pending_mantle:
 			pending_mantle=false
 			var aim:=Vector3(move_aim.x,0.,move_aim.y)
@@ -1549,6 +1589,12 @@ func handle_key(key: int) -> void:
 		return
 	match key:
 		KEY_E:
+			if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
+				show_shell("shore-view")
+				return
+			if is_instance_valid(quartz_lookout) and quartz_lookout.at_marker(player.position):
+				set_message("A wave scratched into the old sill. The entry faces away from the wind; whoever built it knew the coast.")
+				return
 			if is_instance_valid(shore_span) and shore_span.in_range(player.position) and not shore_span.installed():
 				set_message(shore_span.repair(player.position))
 				_refresh_ui()

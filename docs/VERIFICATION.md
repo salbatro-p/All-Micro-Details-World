@@ -146,3 +146,6 @@ The native relay-to-camp replay delivered real cistern water, verified use, grow
 
 ## 2026-12-03 — Lantern Crossing
 [Before/after images and tests](LANTERN_CROSSING.md). 14 native, 16 rendered, 160 other checks and Windows PCK cold boot. No new external assets or acceptance promotion.
+
+## 2026-12-03 — Quartz Lookout
+[Implementation and actual before/after captures](QUARTZ_LOOKOUT.md). 17 native + 21 rendered checks and 256 independent regression assertions. Windows pack cold boot verified. No save/input schema, private Drive or acceptance-gate change.

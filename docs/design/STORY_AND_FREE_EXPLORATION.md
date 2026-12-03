@@ -12,3 +12,5 @@ Owner direction, 2026-12-03. The target is Minecraft-like freedom with God of Wa
 [Timestamped Minecraft and Palworld opening comparison, and the optional Lantern Headland implementation](../LANTERN_HEADLAND.md).
 
 [مراجعة بصرية من بداية Palworld للنهاية: كيفاش كيتوسّع عالم البقاء](../PALWORLD_SURVIVAL_WORLD_REVIEW_AR.md).
+
+[Quartz Lookout](../QUARTZ_LOOKOUT.md) applies the camp-return loop with optional paths, a working visual tool, and no narrative lock on free exploration.
