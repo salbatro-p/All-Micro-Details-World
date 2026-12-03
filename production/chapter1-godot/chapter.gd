@@ -21,6 +21,7 @@ const FieldChart=preload("res://expedition/relay_field_chart.gd")
 const CampGarden=preload("res://campaign/camp_garden.gd")
 var garden: Node3D
 var relay_course: String=""
+var opening_course:String="" # Optional session-local compass choice, not a quest or save flag.
 var stone_relay: Node3D
 const Gathering = preload("res://fieldcraft/gather_actions.gd")
 var fieldcraft: Node3D
@@ -68,6 +69,8 @@ const STARTER := [
 	[3, -2, "stone", 6, "loose flint"],
 	[0, 3, "fiber", 3, "reed fiber"],
 	[54, 10, "quartz", 4],
+	[-7, -1, "stone", 6, "west flint scatter"],
+	[7, 7, "stone", 4, "south flint scatter"],
 ]
 const TerrainCook=preload("res://physics/terrain_cook.gd")
 var terrain_job: TerrainCook
@@ -846,7 +849,16 @@ func show_shell(page: String) -> void:
 		fill_relay_chart()
 	if page=="camp-garden":
 		fill_camp_garden()
+	if page=="opening-routes":
+		shell.button("opening-tools","Make a first tool | loose supplies","",true).icon=preload("res://presentation/icons/axe.svg")
+		shell.button("opening-food","Find food and water | forage or grow","").icon=preload("res://presentation/icons/berries.svg")
+		shell.button("opening-coast","Explore the shore | discover a crossing","").icon=preload("res://presentation/icons/wood.svg")
+		shell.button("opening-free","Free exploration | clear the bearing","↩")
+		shell.button("back-kit","Back to Field Kit","‹")
+		shell.restore_focus.call_deferred()
 	if page == "kit":
+		if not inside_shelter and state.occupied=="overworld":
+			shell.button("opening-routes","Choose a direction (optional)","⌖")
 		shell.stock_summary(state)
 		if integrated and FieldChart.known(state):
 			shell.button("relay-chart","Field chart | Wind Survey","+")
@@ -995,11 +1007,12 @@ func complete_opening() -> void:
 	load_world()
 	camera.make_current()
 	hud.show()
-	set_message("First Light. Follow the shore, or look for loose timber, flint and reeds.")
+	set_message("Your shore, your choice. Pick up loose supplies, explore the coast, or open your kit (I) for bearings.")
 	resume_game()
 
 func start_new_expedition() -> void:
 	relay_course=""
+	opening_course=""
 	# Every new expedition gets a separate folder. The older profile stays selectable.
 	prefs.active_profile = prefs.new_id()
 	save_store = Checkpoint.new()
@@ -1022,6 +1035,7 @@ func choose_profile(id: String) -> void:
 		shell.badge.text = "This checkpoint could not be verified; existing files were not changed."
 		return
 	relay_course=""
+	opening_course=""
 	prefs.active_profile = id
 	save_store = candidate
 	profile_has_save = true
@@ -1051,6 +1065,7 @@ func route_menu(action: String) -> void:
 			var course:=action.trim_prefix("relay-")
 			if integrated and FieldChart.can_pin(state,course):
 				relay_course=course
+				opening_course=""
 				resume_game()
 		"scope-eye","scope-lens":
 			if shell.current=="shore-view" and is_instance_valid(quartz_lookout):
@@ -1060,6 +1075,13 @@ func route_menu(action: String) -> void:
 		"garden-plant","garden-harvest","garden-drink": camp_garden_action(action)
 		"relay-unpin":
 			relay_course=""
+			resume_game()
+		"opening-routes": show_shell("opening-routes")
+		"opening-tools","opening-food","opening-coast","opening-free":
+			opening_course=action.trim_prefix("opening-")
+			if opening_course=="free": opening_course=""
+			relay_course=""
+			set_message("Bearing selected. Change or clear it in your kit.")
 			resume_game()
 		"back-kit": show_shell("kit")
 		"works-ops": show_shell("works-ops")
@@ -1213,6 +1235,32 @@ func execute_interaction(choice:Dictionary) -> void:
 			state.world().farm.harvest=0
 			set_message("Harvest collected.")
 
+func opening_waypoint(here:Vector2) -> Dictionary:
+	if state.occupied!="overworld" or opening_course.is_empty():
+		return {}
+	if opening_course=="tools":
+		return Bearing.target(state,here,GATE,Vector2(STARTER[5][0],STARTER[5][1]),STARTER)
+	if opening_course=="food":
+		if is_instance_valid(garden) and state.count("water")>0 and state.count("berries")>0:
+			return {"title":"Camp berry bed","at":CampGarden.SITE}
+		var best:Dictionary={}
+		var dist:float=INF
+		for i in [7,8]:
+			var row:Array=STARTER[i]
+			if state.tick<int(state.world().removed.get("starter-%d"%i,-1)): continue
+			var at:=Vector2(row[0],row[1])
+			if (state.count(row[2])==0 or best.is_empty()) and here.distance_to(at)<dist:
+				dist=here.distance_to(at)
+				best={"title":"Forage "+str(row[2]),"at":at}
+		return best
+	if opening_course=="coast":
+		if is_instance_valid(shore_span) and shore_span.live and not shore_span.installed():
+			return {"title":"Broken crossing • lower path or bridge","at":Vector2(ShoreSpan.WEST,ShoreSpan.Z)}
+		if is_instance_valid(quartz_lookout):
+			return {"title":"Explore the headland","at":Vector2(STARTER[14][0],STARTER[14][1])}
+		return {"title":"Old stone arch • explore","at":GATE}
+	return {}
+
 func _refresh_ui() -> void:
 	var aimed:=aimed_resource() if not inside_shelter else -1
 	contact_marker.visible=aimed>=0 and (fieldcraft.pending<0 or fieldcraft.pending==aimed) and not shell.visible and not asag.visible and (not is_instance_valid(builder) or not builder.active)
@@ -1265,12 +1313,13 @@ func _refresh_ui() -> void:
 		var outcrop := Vector2(STARTER[5][0],STARTER[5][1])
 		if calibration_title.is_empty() or calibration_title=="File the calibration":
 			var pin:=FieldChart.waypoint(state,relay_course,here) if integrated and not relay_course.is_empty() else {}
-			if pin.is_empty() and prefs.values.exploration_hints:
+			if pin.is_empty(): pin=opening_waypoint(here)
+			if pin.is_empty() and prefs.values.exploration_hints and opening_course.is_empty():
 				pin=Bearing.target(state,here,GATE,outcrop,STARTER)
-				if (pin.is_empty() or str(pin.get("title","")).contains("regrows")) and is_instance_valid(stone_relay) and stone_relay.visible and not stone_relay.taken():
-					var needed:String="axe" if not owned.has("axe") else ("bench" if not owned.has("bench") else ("hammer" if not owned.has("hammer") else ""))
-					if not needed.is_empty() and not state.craft_status(needed).is_empty() and (state.count("wood")<int(State.RECIPES[needed].get("wood",0)) or state.count("stone")<int(State.RECIPES[needed].get("stone",0))):
-						pin={"title":"Stone Relay • free supplies via east walkway","at":StoneRelay.SIDE_END}
+			if (opening_course in ["","tools"]) and (prefs.values.exploration_hints or opening_course=="tools") and (pin.is_empty() or str(pin.get("title","")).contains("regrows")) and is_instance_valid(stone_relay) and stone_relay.visible and not stone_relay.taken():
+				var needed:String="axe" if not owned.has("axe") else ("bench" if not owned.has("bench") else ("hammer" if not owned.has("hammer") else ""))
+				if not needed.is_empty() and not state.craft_status(needed).is_empty() and (state.count("wood")<int(State.RECIPES[needed].get("wood",0)) or state.count("stone")<int(State.RECIPES[needed].get("stone",0))):
+					pin={"title":"Stone Relay • free supplies via east walkway","at":StoneRelay.SIDE_END}
 			bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)

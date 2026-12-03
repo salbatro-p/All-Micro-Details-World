@@ -203,7 +203,7 @@ func page(id: String, available_save: bool) -> void:
 			button("settings","Settings","≡")
 			button("controls","Controls","⌁")
 			button("quit","Quit to desktop","×")
-			badge.text = "PLAYER PASS v24  /  REVIEW CANDIDATE  /  LOCAL SAVE"
+			badge.text = "CHAPTER I  /  DEVELOPMENT BUILD  /  LOCAL SAVE"
 		"pause":
 			headline.text = "Paused"
 			standfirst.text = "World time is frozen. Your expedition stays where you left it."
@@ -252,6 +252,9 @@ func page(id: String, available_save: bool) -> void:
 			standfirst.text = "A working shore settlement. The gateway’s purpose is still unknown."
 			badge.text = "FOUNDATION PROOF FILED  /  ADVANCED ASAG PAGE STILL SEALED"
 			button("resume","Keep exploring","›",true)
+		"opening-routes":
+			headline.text = "Choose your way"
+			standfirst.text = "Optional bearings. No locked route, no required tutorial. You can change your mind at any time."
 		"camp-garden":
 			headline.text = "Camp Berry Bed"
 			standfirst.text = "Food grows when time passes in the expedition."
