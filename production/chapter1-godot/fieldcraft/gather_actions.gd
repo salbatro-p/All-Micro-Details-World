@@ -13,6 +13,8 @@ var elapsed := 0.0
 var recovery := 0.0
 var queued := -1
 var aim_only := false
+var impact_target := -1
+var impact_flash := 0.0
 var repeat_target := -1
 var fx: Node3D
 var impact_audio: AudioStreamPlayer3D
@@ -33,6 +35,8 @@ func clear_input() -> void:
 
 func reset() -> void:
 	marks.clear()
+	impact_target=-1
+	impact_flash=0.0
 	clear_input()
 	elapsed=0
 	recovery=0
@@ -111,6 +115,7 @@ func start(i: int,strict_aim: bool) -> void:
 
 func tick(dt: float,held: bool) -> void:
 	recovery=maxf(0.0,recovery-dt)
+	impact_flash=maxf(0.0,impact_flash-dt)
 	if pending>=0:
 		if not can_reach(pending,aim_only):
 			pending=-1
@@ -124,6 +129,8 @@ func tick(dt: float,held: bool) -> void:
 			recovery=RECOVERY
 			var type:=kind(index)
 			var count:=int(marks.get(index,0))+1
+			impact_target=index
+			impact_flash=.20
 			burst(game.resource_contact(index),type)
 			if count>=int(HARD[type][1]):
 				gather(index)
@@ -208,6 +215,18 @@ func burst(foot: Vector3,type: String) -> void:
 		var end:=Vector3(cos(phi)*(.28+.03*i),.17+.029*(i%3),sin(phi)*(.28+.03*i))
 		tween.tween_property(chip,"position",end,.17).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 		tween.tween_property(chip,"scale",Vector3.ONE*.008,.28).set_delay(.065)
+	if not game.prefs.values.reduced_motion:
+		var light:=Label3D.new()
+		light.text="+"
+		light.font_size=67
+		light.pixel_size=.0038
+		light.outline_size=8
+		light.no_depth_test=true
+		light.render_priority=11
+		light.modulate=Color("#ffe4a4") if type=="wood" else Color("#c3f6ff")
+		light.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+		group.add_child(light)
+		tween.tween_property(light,"modulate:a",0.,.22)
 	tween.chain().tween_callback(group.queue_free)
 	if not game.soundscape.muted and game.prefs.values.volume>.01:
 		if not streams.has(type):

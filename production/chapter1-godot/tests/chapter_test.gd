@@ -312,7 +312,7 @@ func run() -> void:
 	intro.handle_key(KEY_I)
 	check(intro.shell.visible and intro.shell.current == "kit" and intro.shell.actions.has("craft-axe"),"field kit builds actions from recipe state")
 	intro.shell.actions["craft-axe"].pressed.emit()
-	check(intro.shell.badge.text.contains("Not available"),"field kit refuses crafting in the shelter")
+	check(intro.shell.badge.text=="Leave the shelter before crafting." and not intro.state.world().buildings.has("axe"),"field kit explains the shelter restriction without granting an axe")
 	intro.shell.actions.resume.pressed.emit()
 	print("WILDHAVEN: %d checks, %d failures" % [checks,failures])
 	quit(1 if failures else 0)

@@ -739,9 +739,12 @@ func create_ui() -> void:
 	contact_marker=Label3D.new()
 	contact_marker.name="ResourceContactCue"
 	contact_marker.text="◆"
-	contact_marker.font_size=30
-	contact_marker.outline_size=7
-	contact_marker.pixel_size=.003
+	contact_marker.font_size=42
+	contact_marker.outline_size=10
+	contact_marker.pixel_size=.004
+	# The target has already passed both world ray checks; the avatar alone must not conceal the cue.
+	contact_marker.no_depth_test=true
+	contact_marker.render_priority=12
 	contact_marker.modulate=Color("#dbf5da")
 	contact_marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 	contact_marker.hide()
@@ -1102,9 +1105,14 @@ func route_menu(action: String) -> void:
 				if not inside_shelter and state.craft(id):
 					build_markers()
 					show_shell("kit")
-					shell.badge.text = "%s built." % id.capitalize()
+					var earned:String = "Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
+					if id in ["axe","hammer"]:
+						avatar.carry(id)
+					hud.clear_gather_receipt()
+					set_message(earned)
+					shell.badge.text=earned
 				else:
-					shell.badge.text = "Not available yet. Check materials and ASAG requirements."
+					shell.badge.text = "Leave the shelter before crafting." if inside_shelter else state.craft_status(id)
 
 func back_or_pause() -> void:
 	if asag.visible:
@@ -1130,8 +1138,27 @@ func set_message(value: String) -> void:
 func _refresh_ui() -> void:
 	var aimed:=aimed_resource() if not inside_shelter else -1
 	contact_marker.visible=aimed>=0 and not shell.visible and not asag.visible and (not is_instance_valid(builder) or not builder.active)
+	var gear:String=avatar.carried_tool
+	var owned:Dictionary=state.world().buildings
+	if not owned.has(gear):
+		gear="axe" if owned.has("axe") else ("hammer" if owned.has("hammer") else "")
 	if contact_marker.visible:
-		contact_marker.global_position=resource_contact(aimed)+Vector3.UP*.23
+		var type:String=fieldcraft.kind(aimed)
+		contact_marker.global_position=resource_contact(aimed)+Vector3.UP*(.52 if type=="wood" else .43)
+		if type=="":
+			contact_marker.text="◇"
+			contact_marker.modulate=Color("#edf6d4")
+		else:
+			var rule:Array=Gathering.HARD[type]
+			var ready:bool=owned.has(rule[0])
+			var hit:bool=fieldcraft.impact_target==aimed and fieldcraft.impact_flash>0.
+			contact_marker.modulate=Color("#ffe39d") if hit or not ready else Color("#d9fbef")
+			contact_marker.text=("%d / %d" % [int(fieldcraft.marks.get(aimed,0)),rule[1]]) if ready else "◇"
+			if ready:
+				gear=rule[0]
+	var show_gear:bool=not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active)
+	avatar.carry(gear if show_gear else "")
+	hud.show_tools(owned,gear if show_gear else "",not inside_shelter and not shell.visible and not asag.visible)
 	var nearby:=aimed if aimed>=0 else near_resource()
 	var target := str(STARTER[nearby][2]).capitalize() if nearby >= 0 else ""
 	var local_action := ""
@@ -1642,6 +1669,7 @@ func handle_key(key: int) -> void:
 		KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6:
 			var recipe: String = ["axe","camp","bench","lens","beacon","kiln"][key - KEY_1]
 			if state.craft(recipe):
+				hud.clear_gather_receipt()
 				set_message("Crafted " + recipe)
 				build_markers()
 			else:

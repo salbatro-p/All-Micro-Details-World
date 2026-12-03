@@ -152,3 +152,6 @@ The native relay-to-camp replay delivered real cistern water, verified use, grow
 
 ## Godot Chapter I — no-hints coast replay
 - [Evidence and scope](SHORE_LOOKOUT_READABILITY.md): 70 assertions over ten continuous route runs in five candidate seeds; 20 rendered checks and 273 regression assertions. Existing save seeds remain unchanged.
+
+## Godot Chapter I — Field tools
+- [Tool visibility, accepted impacts, test notes and rendered evidence](FIELD_TOOLS_READABILITY.md).

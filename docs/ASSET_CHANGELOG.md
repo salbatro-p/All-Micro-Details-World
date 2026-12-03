@@ -143,3 +143,6 @@ Runtime objects constructed with existing materials in code; no new external run
 
 ## 2026-12-03 — Shore Lookout readability and starter-coast verification
 - Native shader wear, authored route posts and local foliage clearance; private QA captures in Git, no new external or large assets and no Drive transaction.
+
+## 2026-12-03 — Field tools visibility
+- Original Godot geometry, two small SVG pictograms and Windows QA evidence; no new large, external, or Drive asset transaction.

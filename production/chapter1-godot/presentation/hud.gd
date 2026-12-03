@@ -15,6 +15,13 @@ var build_line: Label
 var mission_box: PanelContainer
 var kit_panel: PanelContainer
 var inventory: Label
+const ICON_AXE=preload("res://presentation/field_axe.svg")
+const ICON_HAMMER=preload("res://presentation/field_hammer.svg")
+var tool_panel: PanelContainer
+var tool_cards: Dictionary={}
+var tool_icons: Dictionary={}
+var tool_labels: Dictionary={}
+var tool_state := ""
 var status_labels: Array[Label] = []
 var meters: Array[ProgressBar] = []
 var compass: Label
@@ -146,6 +153,29 @@ func _ready() -> void:
 	pickup_label=label(pickup_panel,"",17,Look.PAPER)
 	pickup_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	pickup_panel.hide()
+	tool_panel=panel(self,Vector4(-147,-139,147,-83),Vector4(.5,1,.5,1))
+	tool_panel.add_theme_stylebox_override("panel",box(Color("#10202a"),Color("#435b5a"),5))
+	var row:=HBoxContainer.new()
+	row.add_theme_constant_override("separation",6)
+	tool_panel.add_child(row)
+	for id:String in ["axe","hammer"]:
+		var cell:=PanelContainer.new()
+		cell.custom_minimum_size=Vector2(131,42)
+		cell.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		row.add_child(cell)
+		var h:=HBoxContainer.new()
+		h.add_theme_constant_override("separation",5)
+		cell.add_child(h)
+		var icon:=TextureRect.new()
+		icon.custom_minimum_size=Vector2(32,32)
+		icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.texture=ICON_AXE if id=="axe" else ICON_HAMMER
+		h.add_child(icon)
+		tool_cards[id]=cell
+		tool_icons[id]=icon
+		tool_labels[id]=label(h,"",13,PAPER)
+	tool_panel.hide()
 	controls_group = panel(self,Vector4(-460,-51,-34,-25),Vector4(1,1,1,1))
 	controls_group.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.8),Color("#4e5b57"),6))
 	controls = label(controls_group,"",13,PAPER)
@@ -154,7 +184,7 @@ func _ready() -> void:
 	finish_card.add_theme_stylebox_override("panel",box(Color(0.01,0.015,0.02,0.6),Color("#8dac9e"),0,50))
 	var aim := label(finish_card,"·",16,GOLD)
 	aim.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	action_panel = panel(self,Vector4(-164,108,164,148),Vector4(0.5,0.5,0.5,0.5))
+	action_panel = panel(self,Vector4(-164,141,164,178),Vector4(0.5,0.5,0.5,0.5))
 	action_panel.add_theme_stylebox_override("panel",Look.panel(Color(0.06,0.11,0.14,0.9),Look.MINT,5,8))
 	action_label = label(action_panel,"",16,Look.PAPER)
 	action_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -179,6 +209,21 @@ func _ready() -> void:
 	resized.connect(reflow)
 	reflow()
 
+func show_tools(owned: Dictionary, active: String, shown: bool) -> void:
+	tool_panel.visible=shown
+	var signature:="%s:%s:%s" % [owned.has("axe"),owned.has("hammer"),active]
+	if signature==tool_state:
+		return
+	tool_state=signature
+	for id:String in ["axe","hammer"]:
+		var have:=owned.has(id)
+		var in_hand:=id==active and have
+		var cell:PanelContainer=tool_cards[id]
+		cell.add_theme_stylebox_override("panel",box(Color("#233e3a") if in_hand else Color("#15252e"),Look.MINT if in_hand else Color("#445653"),4))
+		tool_icons[id].modulate=Color.WHITE if have else Color(.54,.59,.61)
+		var title:String="Field axe" if id=="axe" else "Stone hammer"
+		tool_labels[id].text=title+"\n"+("IN HAND" if in_hand else ("IN KIT" if have else "NOT CRAFTED"))
+
 func gather_receipt(material: String, gained: int, total: int) -> void:
 	if pickup_timer!=null and pickup_timer.is_valid():
 		pickup_timer.kill()
@@ -189,6 +234,11 @@ func gather_receipt(material: String, gained: int, total: int) -> void:
 	pickup_timer=create_tween()
 	pickup_timer.tween_interval(2.8)
 	pickup_timer.tween_callback(pickup_panel.hide)
+
+func clear_gather_receipt() -> void:
+	if pickup_timer!=null and pickup_timer.is_valid():
+		pickup_timer.kill()
+	pickup_panel.hide()
 
 func update_receipt_total(total: int) -> void:
 	var reading := "+%d %s  |  %d in pack" % [pickup_gain,pickup_material.capitalize(),total]

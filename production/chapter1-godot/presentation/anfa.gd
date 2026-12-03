@@ -11,6 +11,9 @@ var feet := Footwork.new()
 var landing := 0.0
 var placement := 0.0
 var harvest_motion := 0.0
+var carried_tool := ""
+var swinging_tool := ""
+const SWING_LENGTH := .38
 var axe_model: Node3D
 var hammer_model: Node3D
 var stride := 0.0
@@ -69,17 +72,36 @@ func _ready() -> void:
 		Art.box(torso,Vector3(side*0.141,0.367,0.471),Vector3(0.047,0.054,0.014),"#bd9a62",0.36)
 
 func tool_mesh(parent: Node3D,stone: bool) -> Node3D:
-	var model:=joint(parent,Vector3(0,-.39,-.062))
-	Art.tube(model,Vector3(0,0,.10),Vector3(0,0,-.60),.027,"#785541")
-	Art.box(model,Vector3(0,0,-.53),Vector3(.095,.26,.12) if stone else Vector3(.072,.26,.145),"#606a65" if stone else "#83938a",.32 if stone else .64)
-	Art.box(model,Vector3(0,0,-.49),Vector3(.081,.071,.13),"#b38a5d")
+	var model:=joint(parent,Vector3(.035,-.39,-.015))
+	Art.tube(model,Vector3(0,.31,0),Vector3(0,-.48,0),.032,"#a06a40")
+	Art.tube(model,Vector3(0,-.065,0),Vector3(0,.14,0),.044,"#624b39")
+	Art.tube(model,Vector3(0,-.37,0),Vector3(0,-.25,0),.044,"#dfb876")
+	if stone:
+		var rock:=Art.box(model,Vector3(0,-.42,0),Vector3(.18,.18,.34),"#758e9b",.15)
+		rock.rotation.y=.12
+		Art.box(model,Vector3(0,-.42,-.17),Vector3(.147,.146,.05),"#cfdfde",.24)
+		Art.box(model,Vector3(0,-.42,.17),Vector3(.147,.146,.055),"#536969")
+	else:
+		var edge:=Art.box(model,Vector3(.026,-.43,-.124),Vector3(.088,.285,.245),"#c7d9ce",.45)
+		edge.rotation.x=-.17
+		Art.box(model,Vector3(.022,-.428,-.252),Vector3(.052,.245,.031),"#e9e7c9",.31)
+		Art.box(model,Vector3(0,-.422,.065),Vector3(.106,.107,.177),"#526a62",.31)
 	model.hide()
 	return model
 
+func carry(tool: String) -> void:
+	carried_tool=tool
+	refresh_tool()
+
+func refresh_tool() -> void:
+	var active:=swinging_tool if harvest_motion>0.0 else carried_tool
+	axe_model.visible=active=="axe"
+	hammer_model.visible=active=="hammer"
+
 func harvest_gesture(tool: String) -> void:
-	harvest_motion=.33
-	axe_model.visible=tool=="axe"
-	hammer_model.visible=tool=="hammer"
+	harvest_motion=SWING_LENGTH
+	swinging_tool=tool
+	refresh_tool()
 
 func absorb_impact(speed: float) -> void:
 	landing=clampf(speed*0.028,0.08,0.24)
@@ -98,9 +120,9 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 	landing=move_toward(landing,0.0,delta*0.76)
 	placement=move_toward(placement,0.0,delta)
 	harvest_motion=move_toward(harvest_motion,0.0,delta)
-	if harvest_motion==0.0:
-		axe_model.hide()
-		hammer_model.hide()
+	refresh_tool()
+	axe_model.rotation.x=-.18 if harvest_motion==0.0 else -.58
+	hammer_model.rotation.x=-.29 if harvest_motion==0.0 else -.28
 	torso.position.y = lerpf(torso.position.y,(0.80 if careful else 0.91)-landing*0.78+absf(sin(stride))*locomotion*0.034,minf(1.0,delta*12.0))
 	torso.rotation.x = lerpf(torso.rotation.x,0.245 if careful else 0.0,minf(delta*9.0,1.0))
 	torso.rotation.z = sin(stride)*locomotion*0.035
@@ -108,10 +130,21 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 		var sign_side := -1.0 if i==0 else 1.0
 		arms[i].rotation.z = lerpf(arms[i].rotation.z,sign_side*0.13,minf(delta*9.0,1.0))
 		arms[i].rotation.x = sin(stride)*sign_side*amount-(sin(placement/0.33*PI)*0.99 if i==1 else 0.0)
+		if i==1 and not carried_tool.is_empty():
+			arms[i].rotation.z=.35
+			arms[i].rotation.x=arms[i].rotation.x*.44-.23
 		if harvest_motion>0.0 and i==1:
-			var beat:=1.0-harvest_motion/.33
-			var pose:=lerpf(-.15,-2.38,smoothstep(0.0,.27,beat)) if beat<.27 else lerpf(-2.38,-.76,smoothstep(.27,.48,beat))
-			arms[i].rotation.x=lerpf(pose,0.0,smoothstep(.54,1.0,beat))
+			# Both poses reach contact with the .15 s gameplay impact, then recover visibly.
+			var elapsed:=SWING_LENGTH-harvest_motion
+			var heavy:=swinging_tool=="hammer"
+			var lifted:float=-2.94 if heavy else -2.61
+			var contact:float=-1.35 if heavy else -1.20
+			var pose:=lerpf(-.23,lifted,smoothstep(0.,.082,elapsed)) if elapsed<.082 else lerpf(lifted,contact,smoothstep(.082,.15,elapsed))
+			arms[i].rotation.x=lerpf(pose,-.23,smoothstep(.19,SWING_LENGTH,elapsed))
+			arms[i].rotation.z=lerpf(.57 if not heavy else .34,.35,smoothstep(.15,SWING_LENGTH,elapsed))
+			torso.rotation.y=sin(clampf(elapsed/SWING_LENGTH,0.,1.)*PI)*(.18 if heavy else -.23)
+		elif i==1:
+			torso.rotation.y=move_toward(torso.rotation.y,0.,delta*5.)
 		legs[i].position.y=(0.83 if careful else 0.893)-landing*0.64
 		feet.solve(self,legs[i],knees[i],boots[i],i,stride,pace,grounded)
 
