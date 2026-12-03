@@ -1081,7 +1081,7 @@ func route_menu(action: String) -> void:
 			opening_course=action.trim_prefix("opening-")
 			if opening_course=="free": opening_course=""
 			relay_course=""
-			set_message("Bearing selected. Change or clear it in your kit.")
+			set_message("Custom bearing cleared. Automatic hints follow your settings." if opening_course.is_empty() else "Bearing selected. Change or clear it in your kit.")
 			resume_game()
 		"back-kit": show_shell("kit")
 		"works-ops": show_shell("works-ops")
@@ -1239,6 +1239,7 @@ func opening_waypoint(here:Vector2) -> Dictionary:
 	if state.occupied!="overworld" or opening_course.is_empty():
 		return {}
 	if opening_course=="tools":
+		if state.world().buildings.has("hammer"): return {}
 		return Bearing.target(state,here,GATE,Vector2(STARTER[5][0],STARTER[5][1]),STARTER)
 	if opening_course=="food":
 		if is_instance_valid(garden) and state.count("water")>0 and state.count("berries")>0:
@@ -1249,8 +1250,9 @@ func opening_waypoint(here:Vector2) -> Dictionary:
 			var row:Array=STARTER[i]
 			if state.tick<int(state.world().removed.get("starter-%d"%i,-1)): continue
 			var at:=Vector2(row[0],row[1])
-			if (state.count(row[2])==0 or best.is_empty()) and here.distance_to(at)<dist:
-				dist=here.distance_to(at)
+			var score:float=here.distance_to(at)+(1000.0 if state.count(row[2])>0 else 0.0)
+			if score<dist:
+				dist=score
 				best={"title":"Forage "+str(row[2]),"at":at}
 		return best
 	if opening_course=="coast":

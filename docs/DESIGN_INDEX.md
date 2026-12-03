@@ -1,5 +1,5 @@
 # Current design index — v0.8.1 documentation QA
-No owner-approved design change. Current design = v0.8; v0.8.1 is only the documentation clarification audit. Runtime remains v0.3.
+No owner-approved design change. Current design = v0.8; v0.8.1 is only the documentation clarification audit. Current implementation: canonical Godot source on main; browser v0.3 historical.
 | Topic | Authoritative source |
 |---|---|
 | Binding rules | [Constitution](CANON_CONSTITUTION.md) |
@@ -14,7 +14,7 @@ No owner-approved design change. Current design = v0.8; v0.8.1 is only the docum
 | Assets | [Asset policy](ASSET_MANAGEMENT.md), [Registry](../assets/registry.json) |
 | Evidence | [QA](DESIGN_QA.md), [Verification](VERIFICATION.md), [Decision history](DECISIONS.md) |
 ## Non-negotiable current summary
-Near-unbounded hybrid archipelago, smooth free terrain edits with narrow critical protections, distinct seeds with guaranteed essentials/story reachability, nature-only Chapter I, mysterious gateway and return, real science with time compression, all unlocked worlds progress during gameplay with one detailed resident world and no wall-clock progression, ASAG theoretical index and progressive detail, foundational experiments only and automation after mastery, modular engineering, multi-property quality, logical repairable failure, Smart Blueprints. No human NPC encounters in Chapter I. Exact later chapter mapping, engine, game balance, thresholds, portability/performance and final gateway explanation pending. 
+Near-unbounded hybrid archipelago, smooth free terrain edits with narrow critical protections, distinct seeds with guaranteed essentials/story reachability, nature-only Chapter I, mysterious gateway and return, real science with time compression, all unlocked worlds progress during gameplay with one detailed resident world and no wall-clock progression, ASAG theoretical index and progressive detail, foundational experiments only and automation after mastery, modular engineering, multi-property quality, logical repairable failure, Smart Blueprints. No human NPC encounters in Chapter I. Exact later chapter mapping, production optimization, game balance, thresholds, portability/performance and final gateway explanation pending. 
 The v0.3 browser testbed and historical discussion archive do not override the approved design. 15 World Core + 8 PMWS + 16 ASAG acceptance cases are future runtime tests, not completed.
 
 ## Implementation progress (not canon changes)
@@ -25,3 +25,6 @@ The v0.3 browser testbed and historical discussion archive do not override the a
 
 ## Player-experience improvement reference
 - [Playtest evidence and implementation acceptance matrix](PLAYTEST_EXECUTION_REFERENCE_AR.md). This is a work/QA reference and does not replace approved world canon.
+
+## Current implementation entry point (owner direction 2026-12-04)
+[Active work](ACTIVE_WORK.md) · [Canonical Godot project](../production/chapter1-godot/README.md) · [native acceptance](GODOT_CHAPTER_I_ACCEPTANCE.md). Main only; past implementations are frozen evidence.

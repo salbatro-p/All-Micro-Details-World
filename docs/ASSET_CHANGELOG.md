@@ -149,3 +149,6 @@ Runtime objects constructed with existing materials in code; no new external run
 
 ## 2026-12-04 — Player Pass v24 candidate
 15 original small SVG icons and original procedural geometry source only. No large binaries, private Drive assets or registry changes. Candidate branch isolated, no public publishing or save deletion.
+
+## 2026-12-04 — canonical main / opening experience
+Code and documentation only. Existing 15 small source SVG icons retained; no new large binaries, no Drive or registry change. Original references, save schema and history retained. Rollback via reviewed Git revert; no force push.

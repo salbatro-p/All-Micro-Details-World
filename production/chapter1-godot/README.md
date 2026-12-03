@@ -33,3 +33,6 @@ Ocean controls: **Ctrl / RB** to dive and **Space / A** to rise. Approach the ga
 
 ## Player Pass v24 (review candidate)
 [Details and validation](../../docs/PLAYER_PASS_V24_REVIEW.md). `PLAY-PLAYER-PASS.cmd` opens a fresh isolated campaign, not the v23 traversal pilot. Title identifies the candidate. Actual Godot run pending; normal saves and the previous branch are preserved.
+
+## Canonical game (2026-12-04)
+This is the only active game project on main. Run the root `PLAY-WILDHAVEN.cmd` or import this project.godot. Older version-named launchers and scenes are QA fixtures, not alternative releases. Current integrated source awaits native regression. [Active work](../../docs/ACTIVE_WORK.md). First-expedition test: `godot --headless --path . --script res://tests/first_expedition_test.gd -- --qa-fresh --qa-campaign`.
