@@ -3,7 +3,7 @@ extends Node3D
 const Art=preload("res://presentation/art.gd")
 const Solid=preload("res://physics/world_solids.gd")
 const Build=preload("res://construction/build_ledger.gd")
-const CACHE_ID:="first_shore_stone_relay"
+const CACHE_ID:=preload("res://expedition/relay_field_chart.gd").CACHE_ID
 const PAD:=Vector2(10,-6)
 const LANDING:=Vector2(10,-8.54)
 const ENTRY:=Vector2(10,-2.62)
@@ -130,4 +130,4 @@ func interact(feet: Vector3) -> String:
 		return ""
 	game.state.add("wood",4)
 	crate.hide()
-	return "Relay supplies recovered: 4 wood and 3 stone."
+	return "4 wood, 3 stone and a field chart. Open your Field Kit to read it."

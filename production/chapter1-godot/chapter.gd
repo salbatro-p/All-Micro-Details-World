@@ -7,6 +7,8 @@ const ContactMotion=preload("res://traversal/contact_motion.gd")
 const Film=preload("res://campaign/first_light_cinematic.gd")
 const Trailwork=preload("res://campaign/trailwork.gd")
 const StoneRelay=preload("res://campaign/stone_relay.gd")
+const FieldChart=preload("res://expedition/relay_field_chart.gd")
+var relay_course: String=""
 var stone_relay: Node3D
 const Gathering = preload("res://fieldcraft/gather_actions.gd")
 var fieldcraft: Node3D
@@ -759,7 +761,11 @@ func show_shell(page: String) -> void:
 			shell.body.add_child(copy)
 		shell.button("back-kit","Back to Field Kit","↩")
 		shell.restore_focus.call_deferred()
+	if page=="relay-chart":
+		fill_relay_chart()
 	if page == "kit":
+		if integrated and FieldChart.known(state):
+			shell.button("relay-chart","Field chart | Wind Survey","+")
 		if is_instance_valid(builder) and state.world().buildings.has("bench"):
 			shell.button("build-mode","Field construction","▧")
 		for recipe in State.RECIPES:
@@ -777,6 +783,27 @@ func show_shell(page: String) -> void:
 		shell.button("wildlife","Wildlife notes","•")
 		shell.button("resume","Back to expedition","↩")
 		shell.restore_focus.call_deferred()
+
+func fill_relay_chart() -> void:
+	var work: Dictionary=state.world().get("field_survey",{})
+	if work.get("returned",false):
+		shell.standfirst.text="The gauge readings opened a refillable cistern at the station."
+		var seconds:=maxi(0,int(work.get("next_water",0))-state.tick)
+		shell.badge.text="Water ready to collect" if seconds==0 else "Refilling: %d active seconds" % seconds
+		shell.button("relay-water","Pin the survey cistern",">",true)
+	elif work.get("read",false) or not str(work.get("route","")).is_empty():
+		var read: bool=work.get("read",false)
+		shell.standfirst.text="Return the reading to the field station." if read else "Bearing recorded. Follow the remaining stakes to the glass gauge."
+		shell.button("relay-survey","Pin the field station" if read else "Pin the glass gauge",">",true)
+	else:
+		shell.standfirst.text="Optional survey west of the refuge. Follow the field stakes to a glass gauge and return its readings."
+		shell.button("relay-ridge","Sheltered ridge | No materials",">",true)
+		shell.button("relay-wind","Wind Cut | Time the lull or rig a handline",">")
+		shell.badge.text="Handline: 2 wood + 1 fiber  |  In pack: %d wood, %d fiber" % [state.count("wood"),state.count("fiber")]
+	if FieldChart.can_pin(state,relay_course):
+		shell.button("relay-unpin","Clear the compass pin","-")
+	shell.button("back-kit","Back to Field Kit","<")
+	shell.restore_focus.call_deferred()
 
 func fill_works_menu(page: String) -> void:
 	var e := Works.read(state)
@@ -847,6 +874,7 @@ func complete_opening() -> void:
 	resume_game()
 
 func start_new_expedition() -> void:
+	relay_course=""
 	# Every new expedition gets a separate folder. The older profile stays selectable.
 	prefs.active_profile = prefs.new_id()
 	save_store = Checkpoint.new()
@@ -868,6 +896,7 @@ func choose_profile(id: String) -> void:
 	if not candidate.load_data(state):
 		shell.badge.text = "This checkpoint could not be verified; existing files were not changed."
 		return
+	relay_course=""
 	prefs.active_profile = id
 	save_store = candidate
 	profile_has_save = true
@@ -890,6 +919,17 @@ func route_menu(action: String) -> void:
 			else:
 				resume_game()
 		"wildlife": show_shell("wildlife")
+		"relay-chart":
+			if integrated and FieldChart.known(state):
+				show_shell("relay-chart")
+		"relay-ridge","relay-wind","relay-water","relay-survey":
+			var course:=action.trim_prefix("relay-")
+			if integrated and FieldChart.can_pin(state,course):
+				relay_course=course
+				resume_game()
+		"relay-unpin":
+			relay_course=""
+			resume_game()
 		"back-kit": show_shell("kit")
 		"works-ops": show_shell("works-ops")
 		"works-page": show_shell("works")
@@ -1013,7 +1053,10 @@ func _refresh_ui() -> void:
 		var here := Vector2(player.position.x,player.position.z)
 		var outcrop := Vector2(STARTER[5][0],STARTER[5][1])
 		if calibration_title.is_empty() or calibration_title=="File the calibration":
-			bearing_text = Bearing.reading(here,yaw.rotation.y,Bearing.target(state,here,GATE,outcrop,STARTER))
+			var pin:=FieldChart.waypoint(state,relay_course,here) if integrated and not relay_course.is_empty() else {}
+			if pin.is_empty():
+				pin=Bearing.target(state,here,GATE,outcrop,STARTER)
+			bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())

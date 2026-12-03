@@ -128,3 +128,6 @@ The corner dig's median longest process interval fell from 33–35 ms to 13–14
 
 ## Stone Relay
 Optional native resource stop with a built shortcut and a no-build east approach. 16 assertions on each of five seeds and 20 GPU capture assertions passed, plus 815 native and 39 campaign checks and independent Windows pack boot. [Routes, evidence and scope](STONE_RELAY.md). Drive and acceptance status unchanged.
+
+## Relay Field Chart and continued survey
+The optional route notes connect actual salvage stock to a physical Wind Survey and water return. Final native replay 28/28 and renderer replay 30/30, plus 815 other native and 39 campaign checks during integration. [Evidence and behavior](RELAY_FIELD_CHART.md). Drive and release gate status unchanged.
