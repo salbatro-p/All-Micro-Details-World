@@ -29,3 +29,6 @@ Source tests alone cannot establish quality, and native v23 evidence applies to 
 
 ## P01 packet 1 — route outcomes
 [Scope, implementation and evidence](P01_FIRST_EXPEDITION_PACKET_1.md). Source prepared while P00 native execution is blocked. Coast/food/tool route completion and actual missing supplies now guide choices; no new game or gate certification.
+
+## P01 packet 2 — cause and effect
+[Scope and evidence](P01_FIRST_EXPEDITION_PACKET_2.md). Wind, crop visual status and optional reuse clue now implemented at source level. Focused native QA expanded to 14 suites. No promotion before real engine/visual/player verification.

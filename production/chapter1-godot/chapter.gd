@@ -916,9 +916,8 @@ func fill_camp_garden() -> void:
 	var farm: Dictionary=state.world().farm
 	shell.standfirst.text="Drink from your pack, or use a water and a berry to grow food."
 	shell.badge.text="Pack: %d water / %d berries  |  Thirst: %d/100" % [state.count("water"),state.count("berries"),state.water]
-	if int(farm.seeds)>0 and int(farm.water)>0:
+	if int(farm.harvest)>0 or (int(farm.seeds)>0 and int(farm.water)>0):
 		shell.badge.text+="  |  "+CampGarden.crop_status(farm,state.tick)+" (expedition time)"
-	if int(farm.harvest)>0: shell.badge.text+="  |  "+CampGarden.crop_status(farm,state.tick)
 	var plant_btn: Button=shell.button("garden-plant","Plant | 1 berry + 1 water","+",true)
 	plant_btn.disabled=state.count("berries")<1 or state.count("water")<1
 	var harvest_btn: Button=shell.button("garden-harvest","Collect harvest | %d ready" % int(farm.harvest),">")

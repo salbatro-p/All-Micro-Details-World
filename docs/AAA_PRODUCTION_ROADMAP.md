@@ -33,3 +33,6 @@ Wrapper evidence: 10 unit checks and two fake-engine end-to-end scenarios passed
 
 ## P01 packet 1 preparation
 [Route outcomes](P01_FIRST_EXPEDITION_PACKET_1.md) source implemented without promoting P00 or P01. Complete native regression and graphical/player review before broader production.
+
+## P01 packet 2
+[Readable cause and effect](P01_FIRST_EXPEDITION_PACKET_2.md): source implemented; P00 and P01 blocked on native evidence, independent learning and real visual quality not demonstrated.

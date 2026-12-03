@@ -161,3 +161,6 @@ Code/test/docs only, no new binary assets. Drive and registry unchanged. Main on
 
 ## 2026-12-04 — P01 packet 1
 Code/test/docs only; existing synthesized feedback reused. No binary or Drive/registry changes. Main only; revert this pass if native regressions found, preserve saves.
+
+## 2026-12-04 — P01 packet 2
+Source-only changes to procedural flags, crop status labels and HUD. No binaries, registry or Drive changes; preserve saves; revert pass if native regression.

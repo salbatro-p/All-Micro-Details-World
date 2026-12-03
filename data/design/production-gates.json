@@ -85,7 +85,8 @@
     "native_run": "blocked",
     "graphical_review": "pending",
     "player_review": "pending",
-    "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)"
+    "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)",
+    "native_suites_selected": 14
   },
   "p01_packet_1": {
     "base": "37a3433d5221ef66449a328044a3ec2788639a1e",
@@ -94,5 +95,13 @@
     "native": "not run",
     "playtest": "pending",
     "scope": "optional route outcomes and resource guidance"
+  },
+  "p01_packet_2": {
+    "base": "1d7744bb09a30312e730f602c2031b609ee5b436",
+    "source": "implemented",
+    "static_and_model_checks": 133,
+    "native": "not run",
+    "playtest": "pending",
+    "scope": "wind feedback, visible crop state, optional scientific reuse clue, HUD write reduction, expanded native runner"
   }
 }

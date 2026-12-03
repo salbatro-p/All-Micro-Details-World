@@ -176,3 +176,6 @@ P00 additional wrapper-only evidence: exact committed Python blob ba8367f71a5228
 
 ## P01 packet 1
 72 source/tree consistency checks passed; 25 focused fixture check sites and expanded first expedition native fixture authored, not run. No Godot executable, fresh captures, performance or independent playtest. [Review](P01_FIRST_EXPEDITION_PACKET_1.md).
+
+## P01 packet 2
+133 source/model checks passed (42 exposure predicate comparisons included), 10 new native fixture check sites authored but not run. 14-suite wrapper selected; no native import/render/playtest/performance evidence. [Details](P01_FIRST_EXPEDITION_PACKET_2.md).
