@@ -380,6 +380,9 @@ func south_rim() -> float:
 func initial_position() -> Vector3:
 	return START
 
+func look_multiplier() -> float:
+	return 1.0
+
 func make_player() -> void:
 	player=CharacterBody3D.new()
 	player.collision_layer=2
@@ -578,8 +581,8 @@ func _physics_process(dt: float) -> void:
 	var view:=Bindings.look_curve(Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down",.14))
 	if view.length_squared()>.0004:
 		pad=true
-		yaw.rotate_y(-view.x*dt*2.8)
-		pitch.rotation.x=clampf(pitch.rotation.x-view.y*dt*2.4,-1.05,.31)
+		yaw.rotate_y(-view.x*dt*2.8*look_multiplier())
+		pitch.rotation.x=clampf(pitch.rotation.x-view.y*dt*2.4*look_multiplier(),-1.05,.31)
 	var h:=yaw.global_basis * Vector3(m.x,0,m.y)
 	if h.length_squared()>.04:
 		avatar.rotation.y=lerp_angle(avatar.rotation.y,atan2(-h.x,-h.z),1.0-exp(-19.0*dt))
@@ -648,8 +651,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not paused:
 		pad=false
-		yaw.rotate_y(-event.relative.x*.003)
-		pitch.rotation.x=clampf(pitch.rotation.x-event.relative.y*.003,-1.05,.31)
+		yaw.rotate_y(-event.relative.x*.003*look_multiplier())
+		pitch.rotation.x=clampf(pitch.rotation.x-event.relative.y*.003*look_multiplier(),-1.05,.31)
 
 func handle(key: int) -> void:
 	if key==KEY_ESCAPE:

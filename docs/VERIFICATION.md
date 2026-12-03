@@ -101,3 +101,6 @@ Windows Godot 4.7.2: 645 native assertions, zero failures across 21 suites; sepa
 
 ## Godot Chapter I — Daybreak v21
 Existing 645 native checks passed on the integration, plus 32 final Daybreak checks and 37/37 GPU fixture assertions. Five actual viewport captures and independent pack boot prove one continuous shelter-to-orchard route. [Scope, controls, evidence and limits](DAYBREAK_V21_REVIEW.md). No gate certification or Drive change.
+
+## Godot Chapter I — Open Coast v22
+Windows Godot 4.7.2: 707 native assertions across 23 suites, zero failures. GPU fixture 36/36, five real frames, portable pack independently booted. Verified animated-camera introduction and skippable handoff, settings, terrain traversal to both optional destinations, and isolated continue. [Full scope and rollback](OPEN_COAST_V22_REVIEW.md). No acceptance-gate promotion or Drive change.
