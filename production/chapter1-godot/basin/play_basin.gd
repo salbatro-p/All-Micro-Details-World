@@ -8,17 +8,20 @@ const Bindings=preload("res://presentation/input_bindings.gd")
 const Recovery=preload("res://presentation/boom_recovery.gd")
 const Landmarks=preload("res://basin/route_landmarks.gd")
 const GroundInk=preload("res://basin/bank_ink.gdshader")
+const Rainworks=preload("res://basin/rainworks.gd")
 const Pattern := {
 	"cut0":[-5.0,-4.6,0.02],"cut1":[-5.0,-.85,-.18],"cut2":[-5.0,3.15,0.02],
 	"seal":[-6.40,2.63,.02],"pump0":[5.0,-4.05,.02],"pump1":[5.0,2.72,.02],"pump2":[5.0,5.25,.02],
 	"source":[0.0,-9.7,.02],"tank":[-.15,4.55,.02],"harvest":[-.45,6.85,.02],
-	"overlook":[.15,-14.5,.02],"sign":[-.15,10.2,.02]
+	"overlook":[.15,-14.5,.02],"sign":[-.15,10.2,.02],
+	"rain_key":[3.38,-12.55,.02],"rain_valve":[-6.89,6.81,.02]
 }
 const CAPTIONS := {"cut0":"Open the spring plug","cut1":"Clear the middle plug","cut2":"Open the orchard plug",
 	"seal":"Line the leaking joint (2 wood, 2 stone)","pump0":"Fit intake (3 wood, 2 stone)",
 	"pump1":"Build high span (2 wood, 1 stone)","pump2":"Connect outlet (1 wood, 1 stone)",
 	"source":"Draw up to two spring units","tank":"Pour bucket into orchard tank","harvest":"Pack orchard fruit",
-	"overlook":"Scout beyond the inlet","sign":"Read the wet stone marks"}
+	"overlook":"Scout beyond the inlet","sign":"Read the wet stone marks",
+	"rain_key":"Recover the notched brass handle","rain_valve":"Inspect the old rainworks"}
 const START := Vector3(.25,.08,12.05)
 var saves:=preload("res://basin/pilot_save.gd").new()
 var book:=Ledger.new()
@@ -58,6 +61,7 @@ var feedback: Label
 var controls: Label
 var elapsed:=0.0
 var landmarks: Node3D
+var rainworks: Node3D
 var show_survey:=false
 var notice_clock:=0.0
 
@@ -70,8 +74,8 @@ var last_tide:=0.0
 var pump_body: StaticBody3D
 
 func _ready() -> void:
-	get_window().title="WILDHAVEN - Tidal Basin v19 Landmarks"
-	saves.stem="user://wildhaven-tidal-basin-v19"
+	get_window().title="WILDHAVEN - Tidal Basin v20 Rainworks"
+	saves.stem="user://wildhaven-tidal-basin-v20"
 	Bindings.install()
 	apply_lighting()
 	make_world()
@@ -319,6 +323,8 @@ func make_world() -> void:
 	frame_coast()
 	landmarks=Landmarks.new()
 	world.add_child(landmarks)
+	rainworks=Rainworks.new()
+	world.add_child(rainworks)
 
 func frame_coast() -> void:
 	# Off-route silhouettes frame the working basin without adding invisible walls.
@@ -329,12 +335,12 @@ func frame_coast() -> void:
 		var h:=3.1+.73*absf(sin(point.x+point.z))
 		var trunk:=Solid.body(forest,"WeatheredCedar")
 		Solid.box(trunk,point+Vector3.UP*h*.33,Vector3(.24,h*.66,.25))
-		Art.tube(forest,point,point+Vector3(0,h*.66,0),.13,"#594e49")
+		Art.tube(forest,point,point+Vector3(.39,h*.97,0),.13,"#594e49")
 		for layer in range(4):
 			var t:=float(layer)/3.0
-			var drift:=Vector3(t*.59,(.40+t*.60)*h,sin(t*4.0)*.26)
-			var r:=lerpf(1.54,.45,t)
-			var canopy:=Art.sphere(forest,point+drift,Vector3(r*1.25,r*.66,r),["#3c6260","#47736b","#547e6d","#7d9876"][layer],true)
+			var drift:=Vector3(t*.59,(.46+t*.45)*h,sin(t*4.0)*.26)
+			var r:=lerpf(1.54,.72,t)
+			var canopy:=Art.sphere(forest,point+drift,Vector3(r*1.23,r*.90,r),["#3c6260","#47736b","#547e6d","#7d9876"][layer],true)
 			canopy.rotation.z=.17+t*.20
 		for i in range(3):
 			var rock:=Art.sphere(forest,point+Vector3(.35*sin(i*3.0),.17,.46*cos(i*2.0)),Vector3(.46,.38,.71),"#6d7461",true)
@@ -466,6 +472,8 @@ func make_ui() -> void:
 func available(id: String) -> bool:
 	var s:=book.s
 	match id:
+		"rain_key":
+			return not s.rain_key
 		"cut0","cut1","cut2":
 			return s.cuts==int(id.right(1))
 		"pump0","pump1","pump2":
@@ -508,13 +516,14 @@ func message(copy: String,duration: float=7.0) -> void:
 
 func use(id: String) -> void:
 	if id=="sign":
-		message("Salt rings mark the low ford. The pennant shows the wind. Pale cairns follow the old dry crossing.",10.0)
+		message("Pale cairns mark a dry route. Three brass notches link the hillside rain valve to a repair shelf across the inlet.",10.0)
 	elif id!="":
 		message(book.act(id,last_tide))
 		update_model()
 
 func update_model() -> void:
 	var s:=book.s
+	rainworks.sync(s.rain,s.rain_key,s.rain_open,book.rain_flow)
 	for i in range(3):
 		plugs[i].visible=s.cuts<=i
 		plug_bodies[i].collision_layer=1 if plugs[i].visible else 0
@@ -541,6 +550,7 @@ func update_model() -> void:
 		var tide_name: String="Ford covered" if last_tide>Ledger.FORD_CUTOFF else "Ford exposed"
 		var wind_name: String="Wind" if Ledger.wind(s.clock) else "Lull"
 		detail.text+="\n%s / %s\nWood %d  •  Stone %d  •  Bucket %d/2\nSpring %d  •  Tank %d/7  •  Spilled %d" % [tide_name,wind_name,s.wood,s.stone,s.carry,s.spring,s.tank,s.leak]
+		detail.text+="\nHill reserve %d/8" % s.rain
 
 func depth_at(p: Vector3,t: float) -> float:
 	if absf(p.z)>1.96 or absf(p.x)>13.7:
@@ -587,7 +597,10 @@ func _physics_process(dt: float) -> void:
 	var id:=near_action()
 	action_box.visible=id!=""
 	if id!="":
-		action_label.text=("X  " if pad else "E  ")+CAPTIONS[id]
+		var caption: String=CAPTIONS[id]
+		if id=="rain_valve" and book.s.rain_key:
+			caption="Check empty reserve" if book.s.rain==0 else ("Close rain valve" if book.s.rain_open else "Open rain valve")
+		action_label.text=("X  " if pad else "E  ")+caption
 
 func refresh_basin() -> void:
 	last_clock=-1
@@ -610,6 +623,7 @@ func tick_visual(t: float,dt: float) -> void:
 func _notification(what: int) -> void:
 	if what==NOTIFICATION_APPLICATION_FOCUS_OUT and not lock and is_instance_valid(feedback):
 		paused=true
+		rainworks.pause_audio(true)
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE
 		message("Paused while away. Esc resumes.")
 
@@ -630,6 +644,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func handle(key: int) -> void:
 	if key==KEY_ESCAPE:
 		paused=not paused
+		rainworks.pause_audio(paused)
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
 		message("Paused. Esc resumes." if paused else "Back at the basin.")
 	elif key==KEY_F3:
@@ -642,6 +657,7 @@ func handle(key: int) -> void:
 		player.velocity=Vector3.ZERO
 		elapsed=0.0
 		paused=false
+		rainworks.pause_audio(false)
 		yaw.rotation.y=0
 		pitch.rotation.x=-.23
 		recover.reset()

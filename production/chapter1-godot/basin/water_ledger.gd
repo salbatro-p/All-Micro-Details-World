@@ -4,11 +4,14 @@ const START_WATER := 18
 const CAP_SOURCE := 18
 const CAP_CISTERN := 7
 const TARGET := 10
+const RESERVE := 8
 const FORD_CUTOFF := .62
 const DEFAULT := {"clock":0,"wood":8,"stone":6,"cuts":0,"lined":false,"pump":0,"mode":"manual",
 	"spring":START_WATER,"charge":0,"tank":0,"spent":0,"leak":0,"carry":0,
-	"harvest":false,"scouted":false,"recoveries":0}
+	"harvest":false,"scouted":false,"recoveries":0,
+	"rain":RESERVE,"rain_key":false,"rain_open":false}
 var s: Dictionary=DEFAULT.duplicate(true)
+var rain_flow:=0
 
 func snapshot() -> Dictionary:
 	return s.duplicate(true)
@@ -22,11 +25,11 @@ func restore(v: Variant) -> bool:
 	for k in DEFAULT:
 		if not v.has(k):
 			return false
-	for k in ["lined","harvest","scouted"]:
+	for k in ["lined","harvest","scouted","rain_key","rain_open"]:
 		if not v[k] is bool:
 			return false
 	var bounds: Dictionary={"clock":200000,"wood":8,"stone":6,"cuts":3,"pump":3,"spring":CAP_SOURCE,"charge":40000,
-		"tank":CAP_CISTERN,"spent":TARGET,"leak":40018,"carry":2,"recoveries":1}
+		"tank":CAP_CISTERN,"spent":TARGET,"leak":40018,"carry":2,"recoveries":1,"rain":RESERVE}
 	for k in bounds:
 		if not number(v[k],0,bounds[k]):
 			return false
@@ -42,9 +45,12 @@ func restore(v: Variant) -> bool:
 	var t:int=6-[0,2,3,4][int(v.pump)]-(2 if v.lined else 0)
 	if v.wood!=w or v.stone!=t:
 		return false
-	if v.spring+v.tank+v.spent+v.leak+v.carry!=START_WATER+v.charge:
+	if (v.rain_open or v.rain<RESERVE) and not v.rain_key:
+		return false
+	if v.spring+v.rain+v.tank+v.spent+v.leak+v.carry!=START_WATER+RESERVE+v.charge:
 		return false
 	s=v.duplicate(true)
+	rain_flow=0
 	for k in bounds:
 		s[k]=int(v[k])
 	return true
@@ -70,6 +76,11 @@ func advance() -> void:
 			transfer(mini(2,int(s.spring)))
 	elif s.mode=="pump" and wind(int(s.clock)):
 		transfer(1)
+	rain_flow=0
+	if s.rain_open and s.spent<TARGET:
+		rain_flow=mini(2,mini(int(s.rain),CAP_CISTERN-int(s.tank)))
+		s.rain-=rain_flow
+		s.tank+=rain_flow
 	if s.clock%2==0 and s.spent<TARGET and s.tank>0:
 		s.tank-=1
 		s.spent+=1
@@ -113,6 +124,18 @@ func act(id: String, observed_tide: float=-1.0) -> String:
 			return "Pump connected. The bypass stays high and dry."
 		return ["Intake mounted. Build the high span next.","Dry span built. Attach the orchard outlet next."][stage]
 	match id:
+		"rain_key":
+			if s.rain_key:
+				return "The brass handle has already been recovered."
+			s.rain_key=true
+			return "Recovered a brass valve handle. Its three notches match the rainworks above the orchard."
+		"rain_valve":
+			if not s.rain_key:
+				return "Handle missing. Three brass notches match the sheltered repair shelf across the inlet."
+			if s.rain==0:
+				return "The old rain reserve is empty. The spring still supplies fresh water."
+			s.rain_open=not s.rain_open
+			return "Rain reserve released downhill. It will run until empty or the tank fills." if s.rain_open else "Valve shut. The remaining rainwater stays above the orchard."
 		"seal":
 			if s.cuts!=3 or s.lined:
 				return "The channel joint does not need work."

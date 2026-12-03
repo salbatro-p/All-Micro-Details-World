@@ -6,7 +6,7 @@ func run() -> void:
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS,true)
 		root.size=Vector2i(1280,720)
 	await restart()
-	ok(game.saves.stem.ends_with("v19"),"separate checkpoint namespace")
+	ok(game.saves.stem in ["user://wildhaven-tidal-basin-v19","user://wildhaven-tidal-basin-v20"],"separate checkpoint namespace")
 	ok(not game.show_survey and not game.detail.text.contains("Spring"),"calm HUD by default")
 	ok(game.book.s==Rules.DEFAULT and not game.orchard.visible,"same initial stock and dry orchard")
 	await shot("v19-landmarks-opening",0.0)

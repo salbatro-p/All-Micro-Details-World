@@ -95,3 +95,6 @@ Windows 4.7.2: 469 native checks, zero failures across 16 suites, F3 tour, two G
 
 ## Godot Chapter I — Tidal Basin Landmarks v19
 Windows 4.7.2, 612 native checks across 20 suites: 513 campaign, 48 basin regression, 51 new basin. Separate GPU captures and package boot passed. [Evidence, remaining work and rollback](TIDAL_BASIN_V19_REVIEW.md). Existing 39-gate status and private Drive unchanged.
+
+## Godot Chapter I — Rainworks v20
+Windows Godot 4.7.2: 645 native assertions, zero failures across 21 suites; separate GPU/audio fixture 22/22; export and independent boot passed. One bucket plus the finite rainworks completes the same objective as five manual bucketloads. [Sources, evidence and limits](TIDAL_BASIN_V20_REVIEW.md). Existing 39 gates and private Drive unchanged.

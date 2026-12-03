@@ -93,3 +93,6 @@ Original Godot-generated scene, procedural rocks, plants, geometry and tide shad
 
 ## 2026-12-03 — Tidal Basin Landmarks v19
 Procedural Godot environment, HUD and route cues. No private Drive or registry changes; no new external asset IDs or versions. Three small runtime screenshots are evidence only. [Verification and rollback](TIDAL_BASIN_V19_REVIEW.md).
+
+## 2026-12-03 — Rainworks v20
+Original procedural art and positional audio encoded in Godot source. Private Drive and registry unchanged; no external asset IDs or versions. Two renderer screenshots are evidence only. [Verification and rollback](TIDAL_BASIN_V20_REVIEW.md).
