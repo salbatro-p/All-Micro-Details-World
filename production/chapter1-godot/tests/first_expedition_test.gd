@@ -75,5 +75,43 @@ func run() -> void:
 			await physics_frame
 			reachable=reachable or game.resource_reachable(i)
 		check(reachable,"actual resource reachable in QA seed: "+str(i))
+	# Native integration fixtures: set up resources/position deliberately; not an unaided playthrough.
+	if is_instance_valid(game.quartz_lookout):
+		game.opening_course="coast"
+		game.player.position=Vector3(0,game.ground(0,0)+.08,0)
+		game.player.force_update_transform()
+		game.execute_interaction({"kind":"lookout"})
+		check(game.opening_course=="coast","distant lookout cannot complete route")
+		var obs:Vector2=game.QuartzLookout.OBS
+		game.player.position=Vector3(obs.x,game.ground(obs.x,obs.y)+.08,obs.y)
+		game.player.force_update_transform()
+		var before_tick:int=game.state.tick
+		var before_bag:Dictionary=game.state.bag.duplicate(true)
+		game.execute_interaction({"kind":"lookout"})
+		check(game.opening_course.is_empty() and game.shell.current=="shore-view","actual lookout interaction ends optional bearing")
+		check(game.state.tick==before_tick and game.state.bag==before_bag,"lookout gives no free resources or time")
+		game.resume_game()
+	game.opening_course="food"
+	game.state.add("wood",3)
+	game.state.add("stone",2)
+	check(game.state.craft("camp"),"camp fixture construction")
+	game.build_markers()
+	game.state.add("berries",1)
+	game.state.add("water",1)
+	var bed:Vector2=game.CampGarden.SITE
+	game.player.position=Vector3(bed.x,game.ground(bed.x,bed.y)+.08,bed.y)
+	game.player.force_update_transform()
+	game.show_shell("camp-garden")
+	game.camp_garden_action("garden-plant")
+	check(game.state.count("berries")==0 and game.state.count("water")==0,"plant consumes actual seed and water")
+	check(game.opening_course=="food" and game.opening_waypoint(bed).is_empty(),"growth no longer sends player to forage")
+	game.state.advance(20)
+	game.show_shell("camp-garden")
+	game.camp_garden_action("garden-harvest")
+	check(game.state.count("berries")==2 and game.state.world().farm.harvest==0,"harvest actual crop")
+	check(game.opening_course.is_empty(),"harvest clears optional route")
+	game.show_shell("camp-garden")
+	game.camp_garden_action("garden-harvest")
+	check(game.state.count("berries")==2,"no repeated harvest")
 	print("FIRST EXPEDITION: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)

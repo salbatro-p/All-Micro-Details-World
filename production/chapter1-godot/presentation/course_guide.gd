@@ -6,7 +6,7 @@ static func route(course:String,has_food:bool,has_water:bool,bridge_missing:bool
 			if harvest_ready and has_camp: return ["Collect your harvest","Return to the berry bed and collect the ripe crop."]
 			if planted and has_camp: return ["Let the berry bed grow","Explore nearby while the watered crop grows in gameplay time."]
 			if not has_food or not has_water: return ["Find food & water","Forage berries and collect water."]
-			if not has_camp: return ["Establish a camp","Use the Field Kit (I) to build camp before planting."]
+			if not has_camp: return ["Establish a camp","Gather the missing camp materials, then build Camp in the Field Kit (I)."]
 			return ["Plant your first crop","Tend the berry bed near camp."]
 		"coast":
 			return ["Explore the coast","Repair the crossing or take the lower path." if bridge_missing else "Follow the coast to a viewpoint. Look for old shore marks."]
@@ -14,6 +14,9 @@ static func route(course:String,has_food:bool,has_water:bool,bridge_missing:bool
 
 ## Only guide the player to missing consumables; show regrowth rather than a dead pin.
 static func food_target(state:RefCounted,here:Vector2,supplies:Array,indices:Array) -> Dictionary:
+	return supply_target(state,here,supplies,indices,{"berries":1,"water":1})
+
+static func supply_target(state:RefCounted,here:Vector2,supplies:Array,indices:Array,needs:Dictionary) -> Dictionary:
 	var best:Dictionary={}
 	var waiting:Dictionary={}
 	var distance:float=INF
@@ -21,12 +24,13 @@ static func food_target(state:RefCounted,here:Vector2,supplies:Array,indices:Arr
 	for i:int in indices:
 		if i<0 or i>=supplies.size(): continue
 		var row:Array=supplies[i]
-		if str(row[2]) not in ["berries","water"] or state.count(row[2])>0: continue
+		if not needs.has(row[2]) or state.count(row[2])>=int(needs[row[2]]): continue
 		var at:=Vector2(row[0],row[1])
 		var expiry:int=int(state.world().removed.get("starter-%d"%i,-1))
 		if state.tick>=expiry and here.distance_to(at)<distance:
 			distance=here.distance_to(at)
-			best={"title":"Forage "+str(row[2]),"at":at}
+			var title:String=str(row[4]).capitalize() if row.size()>4 else "Forage "+str(row[2])
+			best={"title":title,"at":at}
 		elif expiry>state.tick and expiry<=state.MAX_SAFE_TICK and expiry-state.tick<remaining:
 			remaining=expiry-state.tick
 			waiting={"title":"%s regrows in %ds"%[str(row[2]).capitalize(),remaining],"at":at}

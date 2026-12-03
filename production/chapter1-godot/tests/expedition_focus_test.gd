@@ -37,6 +37,12 @@ func _initialize() -> void:
 	check(Guide.food_target(state,Vector2.ZERO,forage,[0,1]).get("title","")=="Forage berries","renewed bearing")
 	state.add("berries",1)
 	check(Guide.food_target(state,Vector2.ZERO,forage,[0,1]).is_empty(),"no pin to stocked supplies")
+	var loose:Array=[[2,0,"wood",4,"driftwood"],[1,0,"stone",6,"loose flint"]]
+	check(Guide.supply_target(state,Vector2.ZERO,loose,[0,1],State.RECIPES.camp).get("title","")=="Loose flint","camp materials nearest missing")
+	state.add("stone",2)
+	check(Guide.supply_target(state,Vector2.ZERO,loose,[0,1],State.RECIPES.camp).get("title","")=="Driftwood","camp materials skip satisfied stone")
+	state.add("wood",3)
+	check(Guide.supply_target(state,Vector2.ZERO,loose,[0,1],State.RECIPES.camp).is_empty(),"camp materials ready")
 	check(Guide.crossing_ahead(Vector2(25,4),true,false,38.3),"bridge offered from near bank")
 	check(not Guide.crossing_ahead(Vector2(41,12),true,false,38.3),"lower route does not send player back")
 	check(not Guide.crossing_ahead(Vector2(25,4),true,true,38.3),"repaired bridge no longer a task")

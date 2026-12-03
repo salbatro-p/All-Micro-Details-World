@@ -1160,9 +1160,7 @@ func craft_feedback(id:String) -> String:
 	var earned:String="Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
 	if id in ["axe","hammer"]: avatar.carry(id)
 	hud.clear_gather_receipt()
-	if id=="axe" and opening_course=="tools":
-		finish_opening_course("tools",earned)
-	else: set_message(earned)
+	if id!="axe" or not finish_opening_course("tools",earned): set_message(earned)
 	soundscape.reward(true)
 	return earned
 
@@ -1291,7 +1289,11 @@ func opening_waypoint(here:Vector2) -> Dictionary:
 		if is_instance_valid(garden) and (int(farm.harvest)>0 or (int(farm.seeds)==0 and state.count("water")>0 and state.count("berries")>0)):
 			return {"title":"Camp berry bed","at":CampGarden.SITE}
 		if int(farm.seeds)>0 and int(farm.water)>0: return {}
-		if not state.world().buildings.has("camp") and state.count("water")>0 and state.count("berries")>0: return {}
+		if not state.world().buildings.has("camp") and state.count("water")>0 and state.count("berries")>0:
+			var supplies:Dictionary=CourseGuide.supply_target(state,here,STARTER,[11,12,15,16],State.RECIPES.camp)
+			if (supplies.is_empty() or str(supplies.get("title","")).contains("regrows")) and is_instance_valid(stone_relay) and stone_relay.visible and not stone_relay.taken() and not state.craft_status("camp").is_empty():
+				return {"title":"Stone Relay • free supplies via east walkway","at":StoneRelay.SIDE_END}
+			return supplies
 		return CourseGuide.food_target(state,here,STARTER,[7,8])
 	if opening_course=="coast":
 		if crossing_ahead(here):
@@ -1662,6 +1664,8 @@ func travel() -> void:
 		state.restore(before)
 		set_message("Gateway aborted: checkpoint could not be written.")
 		return
+	opening_course=""
+	relay_course=""
 	load_world()
 	set_message("Crossed the validation route. The final ASAG page remains sealed.")
 
