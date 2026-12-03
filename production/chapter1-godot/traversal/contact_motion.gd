@@ -6,6 +6,7 @@ const CROUCH:=1.04
 const MAX_REACH:=.79
 const MIN_RISE:=.56
 const MAX_RISE:=1.12
+var stand_height:=STAND
 var ducked:=false
 var wanted:=false
 var blocked_stand:=false
@@ -28,7 +29,7 @@ func reset(collider: CollisionShape3D) -> void:
 	wanted=false
 	ducked=false
 	blocked_stand=false
-	apply_shape(collider,STAND)
+	apply_shape(collider,stand_height)
 
 func apply_shape(collider: CollisionShape3D,height: float) -> void:
 	var cap: CapsuleShape3D=collider.shape
@@ -53,12 +54,15 @@ func shift_pose(body: CharacterBody3D,collider: CollisionShape3D) -> void:
 		ducked=true
 		apply_shape(collider,CROUCH)
 		return
-	var probe:=query(body,height_shape,body.global_position+Vector3.UP*(STAND*.5+.045))
-	if body.get_world_3d().direct_space_state.intersect_shape(probe,1).is_empty():
+	if can_stand(body):
 		ducked=false
-		apply_shape(collider,STAND)
+		apply_shape(collider,stand_height)
 	else:
 		blocked_stand=true
+
+func can_stand(body: CharacterBody3D) -> bool:
+	var probe:=query(body,height_shape,body.global_position+Vector3.UP*(stand_height*.5+.045))
+	return body.get_world_3d().direct_space_state.intersect_shape(probe,1).is_empty()
 
 func ray(body: CharacterBody3D,from: Vector3,to: Vector3) -> Dictionary:
 	var q:=PhysicsRayQueryParameters3D.create(from,to,body.collision_mask,[body.get_rid()])

@@ -105,3 +105,6 @@ Original Godot terrain and UI, shared prior props, and five rendered evidence st
 
 ## 2026-12-03 — Field Motion v23
 Original Godot geometry and articulated existing avatar. No imported runtime files or Drive/registry changes. [Rendered evidence and rollback](FIELD_MOTION_V23_REVIEW.md).
+
+## 2026-12-03 — Main campaign integration
+Re-used original scene art and source-built gameplay features. No new external runtime assets, registry entries, or Drive changes. Five render captures are documentation evidence. [Reproduction and rollback](MAIN_CAMPAIGN_INTEGRATION.md).

@@ -107,3 +107,6 @@ Windows Godot 4.7.2: 707 native assertions across 23 suites, zero failures. GPU 
 
 ## Godot Chapter I — Field Motion v23
 729 native checks across 24 suites, 24/24 visual fixture with two captures, independent Windows PCK boot. [Scope, measured behavior and limits](FIELD_MOTION_V23_REVIEW.md). Confirmed both washhouse routes through collision, camera control and dead-zone setting. No production certification or Drive change.
+
+## Main Chapter I campaign integration
+729 prior native assertions, 39 new New/Save/Continue checks across independent Windows processes, 44 GPU replay checks with five captures, and exported default-scene boot. See [the bundled workflow and limits](MAIN_CAMPAIGN_INTEGRATION.md). No acceptance gate certified or Drive changes.

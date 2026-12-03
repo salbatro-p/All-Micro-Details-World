@@ -3,6 +3,9 @@ extends Node3D
 const Tide = preload("res://physics/ocean_motion.gd")
 const CoastalFlow = preload("res://physics/coastal_flow.gd")
 const Motion = preload("res://physics/player_motion.gd")
+const ContactMotion=preload("res://traversal/contact_motion.gd")
+const Film=preload("res://campaign/first_light_cinematic.gd")
+const Trailwork=preload("res://campaign/trailwork.gd")
 const Gathering = preload("res://fieldcraft/gather_actions.gd")
 var fieldcraft: Node3D
 const Props = preload("res://physics/loose_props.gd")
@@ -94,9 +97,18 @@ var depth_adjust := 0
 var volume_window: Dictionary = {}
 var inside_shelter := false
 var read_shelf := false
+var integrated:=false
+var qa_campaign_folder:=""
+var screen_story: Node3D
+var contact:=ContactMotion.new()
+var body_collider: CollisionShape3D
+var shoulder_sign:=1.0
+var recenter_time:=0.0
+var pending_mantle:=false
 
 func _ready() -> void:
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
+	integrated=not is_test or "--qa-campaign" in OS.get_cmdline_user_args()
 	Bindings.install()
 	state.start(54321 if is_test else int(randi() & 0x7fffffff))
 	if not is_test:
@@ -107,6 +119,9 @@ func _ready() -> void:
 			prefs.active_profile = "legacy"
 			save_store = Checkpoint.new()
 			profile_has_save = save_store.load_data(state)
+	if is_test and integrated and not qa_campaign_folder.is_empty():
+		save_store.folder=qa_campaign_folder
+		profile_has_save=save_store.load_data(state)
 	get_tree().auto_accept_quit = false
 	create_lighting()
 	add_child(soundscape)
@@ -115,12 +130,16 @@ func _ready() -> void:
 	add_child(fieldcraft)
 	fieldcraft.setup(self)
 	create_ui()
-	if (not is_test or "--qa-menu" in OS.get_cmdline_user_args()) and not state.intro_complete:
+	if integrated:
+		screen_story=Film.new()
+		add_child(screen_story)
+		screen_story.ended.connect(complete_opening)
+	if (integrated or not is_test or "--qa-menu" in OS.get_cmdline_user_args()) and not state.intro_complete:
 		start_intro()
 	else:
 		load_world()
 	apply_settings()
-	if "--qa-menu" in OS.get_cmdline_user_args() or not is_test:
+	if integrated or "--qa-menu" in OS.get_cmdline_user_args() or not is_test:
 		show_shell("title")
 	else:
 		expedition_started = true
@@ -168,6 +187,10 @@ func create_player() -> void:
 	capsule.shape = shape
 	capsule.position.y = 0.9
 	player.add_child(capsule)
+	body_collider=capsule
+	contact.stand_height=shape.height
+	contact.height_shape.radius=shape.radius
+	contact.height_shape.height=shape.height
 	avatar = Anfa.new()
 	player.add_child(avatar)
 	yaw = Node3D.new()
@@ -197,6 +220,20 @@ func create_player() -> void:
 	camera.make_current()
 
 func settle_shoulder(delta: float) -> void:
+	if integrated:
+		var crouching:=contact.ducked and not inside_shelter
+		var target:=.87 if crouching else 1.46
+		yaw.position.y=minf(yaw.position.y,target) if crouching else lerpf(yaw.position.y,target,1.0-exp(-12.0*delta))
+		boom.spring_length=3.22 if inside_shelter else (3.15 if crouching else 5.60)
+		var width_live: float=(.26 if inside_shelter else (.45 if crouching else .73))*shoulder_sign
+		var reach_live:=yaw.global_basis.x*width_live
+		var safe_live:=contact.shoulder_limit(player,yaw.global_position,reach_live)
+		var current:=camera_shoulder.position.x
+		var allowed: float=width_live*safe_live
+		if absf(current)>.006:
+			current*=contact.shoulder_limit(player,yaw.global_position,yaw.global_basis.x*current)
+		camera_shoulder.position.x=allowed if prefs.values.reduced_motion else lerpf(current,allowed,1.0-exp(-13.0*delta))
+		return
 	var width:=.26 if inside_shelter else .73
 	var from:=yaw.global_position
 	var reach:=yaw.global_basis.x*width
@@ -227,6 +264,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	reset_contact()
 	camera_return.reset()
 	shoulder_return.reset()
 	builder=null
@@ -282,6 +320,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	reset_contact()
 	camera_return.reset()
 	shoulder_return.reset()
 	fieldcraft.reset()
@@ -349,6 +388,8 @@ func load_world() -> void:
 		builder=FieldBuilder.new()
 		scene_world.add_child(builder)
 		builder.setup(self)
+		if integrated:
+			Trailwork.place(self,scene_world)
 	if state.occupied=="overworld":
 		for species in [true,false]:
 			var creature := Animal.new()
@@ -755,15 +796,52 @@ func resume_game() -> void:
 	if DisplayServer.get_name() != "headless" and not using_pad and not is_test:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func reset_contact() -> void:
+	if is_instance_valid(body_collider):
+		contact.reset(body_collider)
+	pending_mantle=false
+	recenter_time=0.0
+
+func story_playing() -> bool:
+	return is_instance_valid(screen_story) and screen_story.playing
+
+func begin_opening() -> void:
+	if not integrated or not inside_shelter or state.intro_complete or story_playing():
+		return
+	expedition_started=false
+	shell.hide()
+	asag.hide()
+	hud.hide()
+	unlock_mouse()
+	screen_story.begin(prefs.values.reduced_motion)
+
+func complete_opening() -> void:
+	if state.intro_complete:
+		return
+	inside_shelter=false
+	state.intro_complete=true
+	yaw.rotation.y=-1.97
+	avatar.rotation.y=-1.97
+	pitch.rotation.x=-.19
+	load_world()
+	camera.make_current()
+	hud.show()
+	set_message("First Light. Follow the shore, or look for loose timber, flint and reeds.")
+	resume_game()
+
 func start_new_expedition() -> void:
 	# Every new expedition gets a separate folder. The older profile stays selectable.
 	prefs.active_profile = prefs.new_id()
 	save_store = Checkpoint.new()
-	save_store.folder = prefs.folder(prefs.active_profile)
+	save_store.folder = qa_campaign_folder if is_test and integrated and not qa_campaign_folder.is_empty() else prefs.folder(prefs.active_profile)
 	profile_has_save = false
 	state.start(54321 if is_test else int(randi() & 0x7fffffff))
+	task_elapsed=0.0
 	start_intro()
-	resume_game()
+	if integrated:
+		begin_opening()
+	else:
+		resume_game()
 
 func choose_profile(id: String) -> void:
 	if not prefs.valid_profile(id) or is_test:
@@ -781,12 +859,19 @@ func choose_profile(id: String) -> void:
 		load_world()
 	else:
 		start_intro()
+		if integrated:
+			begin_opening()
+			return
 	resume_game()
 
 func route_menu(action: String) -> void:
 	match action:
 		"new": start_new_expedition()
-		"continue","resume": resume_game()
+		"continue","resume":
+			if integrated and inside_shelter and not state.intro_complete:
+				begin_opening()
+			else:
+				resume_game()
 		"wildlife": show_shell("wildlife")
 		"back-kit": show_shell("kit")
 		"works-ops": show_shell("works-ops")
@@ -799,12 +884,19 @@ func route_menu(action: String) -> void:
 		"settings","controls":
 			shell.return_page = "pause" if expedition_started else "title"
 			show_shell(action)
+			if integrated and action=="controls":
+				shell.badge.text="Ctrl / RB: crouch or dive  •  Space / A: jump or mantle  •  V: swap shoulder  •  Home / R3: center camera"
 		"saves":
 			shell.return_page = "title"
 			show_shell("saves")
 		"back": show_shell(shell.return_page)
 		"save":
-			shell.badge.text = "Checkpoint saved." if request_save() else "Could not write checkpoint."
+			if request_save():
+				shell.badge.text="Checkpoint saved."
+			elif integrated and not save_pose_clear():
+				shell.badge.text="Stand clear of the low roof or finish climbing before saving."
+			else:
+				shell.badge.text="Could not write checkpoint."
 		"title":
 			if request_save():
 				expedition_started = false
@@ -942,7 +1034,7 @@ func file_trial() -> void:
 	show_shell("foundation-finale")
 
 func _physics_process(delta: float) -> void:
-	if not is_instance_valid(player):
+	if not is_instance_valid(player) or story_playing():
 		return
 	if not wanted.is_empty():
 		create_chunk(wanted.pop_front())
@@ -953,6 +1045,10 @@ func _physics_process(delta: float) -> void:
 		if not lock_input:
 			fieldcraft.clear_input()
 		return
+	if integrated and recenter_time>0.0:
+		recenter_time=maxf(0.0,recenter_time-delta)
+		yaw.rotation.y=lerp_angle(yaw.rotation.y,avatar.rotation.y,1.0-exp(-15.5*delta))
+		pitch.rotation.x=lerpf(pitch.rotation.x,-.22,1.0-exp(-12.0*delta))
 	var m := Input.get_vector("wild_left","wild_right","wild_forward","wild_back",0.16)
 	var look := Bindings.look_curve(Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down",0.14))
 	if look.length_squared() > 0.000001:
@@ -983,6 +1079,16 @@ func _physics_process(delta: float) -> void:
 	var feet_speed := Vector2(actual.x,actual.z).length()
 	if tide.zone != Tide.Zone.SWIM:
 		avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet)
+		if integrated and contact.ducked:
+			avatar.torso.position.y=.449+sin(avatar.stride*2.0)*.014
+			avatar.torso.rotation.x=-.84
+			for i in range(2):
+				avatar.legs[i].position.y=.448
+				avatar.feet.solve(avatar,avatar.legs[i],avatar.knees[i],avatar.boots[i],i,avatar.stride,0.28,player.is_on_floor())
+		elif integrated and not contact.path.is_empty():
+			avatar.torso.rotation.x=-.41
+			avatar.arms[0].rotation.x=1.64
+			avatar.arms[1].rotation.x=1.49
 	soundscape.leg_step(delta,tide.zone != Tide.Zone.SWIM and feet_speed>0.36 and not quiet,player.is_on_floor(),feet_speed>5.0)
 	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
@@ -998,6 +1104,7 @@ func _physics_process(delta: float) -> void:
 		player.position = Vector3(0,ground(0,0)+0.2,0)
 		player.velocity = Vector3.ZERO
 		motion.reset()
+		reset_contact()
 		set_message("Returned to safe ground from outside the playable depth.")
 	refresh_window()
 	if recover_exhausted():
@@ -1060,8 +1167,16 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 	var before_zone := tide.zone
 	tide.zone = Tide.classify(floor_y,feet,inside_shelter or blocked_water)
 	quiet = not inside_shelter and dive and tide.zone==Tide.Zone.DRY
+	if integrated:
+		contact.wanted=quiet
+		contact.shift_pose(player,body_collider)
+		quiet=quiet or contact.ducked
+		if contact.ducked:
+			yaw.position.y=minf(yaw.position.y,.87)
 	coastal.age = minf(10.0,coastal.age+delta)
 	if tide.zone == Tide.Zone.SWIM:
+		pending_mantle=false
+		contact.path.clear()
 		if before_zone != Tide.Zone.SWIM:
 			motion.reset()
 		var bank_y := ground(player.position.x+move_aim.x*0.56,player.position.z+move_aim.y*0.56)
@@ -1077,7 +1192,18 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		var wind := Vector2.ZERO
 		if is_instance_valid(field_survey) and not shell.visible and not asag.visible:
 			wind = field_survey.wind_force(pos,float(state.tick)+task_elapsed,delta)
-		motion.simulate(player,move_aim,sprinting and not quiet,ascend,delta,traction*(0.45 if quiet else 1.0),wind)
+		if integrated and pending_mantle:
+			pending_mantle=false
+			var aim:=Vector3(move_aim.x,0.,move_aim.y)
+			if aim.length_squared()<.055:
+				aim=-yaw.global_basis.z
+			if tide.zone==Tide.Zone.DRY and not quiet and contact.begin(player,aim):
+				motion.reset()
+				avatar.rotation.y=atan2(-aim.x,-aim.z)
+			elif not quiet and contact.path.is_empty():
+				motion.request_jump()
+		if not integrated or not contact.step(player,delta):
+			motion.simulate(player,move_aim,sprinting and not quiet,ascend,delta,traction*(0.45 if quiet else 1.0),wind)
 	var eye := player.position+Vector3.UP*Tide.EYE_HEIGHT
 	var submerged := not inside_shelter and Tide.wet_eye(player.position.y) and (water_at(eye) if coastal.edited(eye) else tide.zone == Tide.Zone.SWIM)
 	var respiration := tide.oxygen(state.breath,not submerged,delta)
@@ -1103,14 +1229,20 @@ func store_position() -> void:
 		if is_instance_valid(loose_props):
 			state.world().physics = loose_props.observe()
 
+func save_pose_clear() -> bool:
+	return not story_playing() and (not integrated or (contact.path.is_empty() and (not contact.ducked or contact.can_stand(player))))
+
 func request_save() -> bool:
+	if not save_pose_clear():
+		return false
 	store_position()
-	if is_test:
+	if is_test and (not integrated or qa_campaign_folder.is_empty()):
 		return true
 	if not save_store.save_data(state):
 		return false
 	profile_has_save = true
-	prefs.write()
+	if not is_test:
+		prefs.write()
 	return true
 
 func near_gateway() -> bool:
@@ -1154,6 +1286,13 @@ func _notification(what: int) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(shell):
 		return
+	if story_playing():
+		var escape: bool=event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_ESCAPE or event.keycode==KEY_ESCAPE)
+		var start: bool=event is InputEventJoypadButton and event.pressed and (event.button_index==JOY_BUTTON_START or event.button_index==JOY_BUTTON_B)
+		if escape or start:
+			get_viewport().set_input_as_handled()
+			screen_story.finish()
+		return
 	# Pause/back must take precedence over a focused button.
 	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_ESCAPE or event.keycode == KEY_ESCAPE):
 		back_or_pause()
@@ -1164,10 +1303,12 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if shell.visible:
+	if shell.visible or story_playing():
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not asag.visible:
 		using_pad = false
+		if event.relative.length_squared()>1.0:
+			recenter_time=0.0
 		yaw.rotate_y(-event.relative.x * mouse_sensitivity)
 		pitch.rotation.x = clampf(pitch.rotation.x - event.relative.y * mouse_sensitivity*(-1.0 if prefs.values.invert_y else 1.0),-1.1,0.38)
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not asag.visible and DisplayServer.get_name() != "headless":
@@ -1177,6 +1318,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		using_pad=true
 	if event is InputEventJoypadButton and event.pressed:
 		using_pad = true
+		if integrated and event.button_index==JOY_BUTTON_RIGHT_STICK and not asag.visible:
+			recenter_time=.32
+			return
 		var mapped := Bindings.key_from_pad(event.button_index)
 		if mapped != 0:
 			handle_key(mapped)
@@ -1200,8 +1344,18 @@ func handle_key(key: int) -> void:
 				set_message(result)
 			return
 	if key == KEY_SPACE and not shell.visible and not asag.visible:
-		motion.request_jump()
+		if integrated and not inside_shelter:
+			pending_mantle=true
+		else:
+			motion.request_jump()
 		return
+	if integrated and not shell.visible and not asag.visible and not inside_shelter:
+		if key==KEY_V:
+			shoulder_sign=-shoulder_sign
+			return
+		if key==KEY_HOME:
+			recenter_time=.32
+			return
 	if key == KEY_I and not asag.visible and not shell.visible:
 		show_shell("kit")
 		return
