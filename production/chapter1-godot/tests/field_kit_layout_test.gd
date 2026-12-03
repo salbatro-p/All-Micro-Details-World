@@ -1,0 +1,89 @@
+extends SceneTree
+
+var g:Node3D
+var ok:=0
+var bad:=0
+var render:=false
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(p:bool,msg:String) -> void:
+	ok+=1
+	if not p:
+		bad+=1
+		printerr("FAIL: "+msg)
+
+func wait_frames(n:int) -> void:
+	for i in n:
+		await process_frame
+
+func photo(label:String) -> void:
+	if not render: return
+	await RenderingServer.frame_post_draw
+	var frame:=root.get_texture().get_image()
+	frame.resize(1080,608,Image.INTERPOLATE_LANCZOS)
+	check(frame.save_jpg("res://build/"+label+".jpg",.85)==OK,"saved "+label)
+
+func layout(label:String) -> void:
+	var menu:Control=g.shell
+	var view:Rect2=menu.scroller.get_global_rect()
+	var feedback:Rect2=menu.badge.get_global_rect()
+	var nav:Rect2=menu.hint.get_global_rect()
+	check(view.size.y>120. and not view.intersects(feedback) and not nav.intersects(feedback) and not view.intersects(nav),label+" footer does not overlap")
+	check(nav.end.y<=root.get_visible_rect().end.y,label+" navigator remains on screen")
+
+func run() -> void:
+	if "--qa-fresh" not in OS.get_cmdline_user_args() or "--qa-campaign" not in OS.get_cmdline_user_args():
+		quit(2)
+		return
+	render=DisplayServer.get_name()!="headless"
+	if render: DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_NO_FOCUS,true)
+	root.size=Vector2i(1280,720)
+	g=preload("res://main.tscn").instantiate()
+	root.add_child(g)
+	g.shell.actions["new"].pressed.emit()
+	g.screen_story.finish()
+	await wait_frames(15)
+	g.state.add("wood",8)
+	g.state.add("stone",4)
+	g.handle_key(KEY_I)
+	await wait_frames(8)
+	var hammer:Button=g.shell.actions["craft-hammer"]
+	check(hammer.text.contains("First complete: workbench."),"craft dependency visible in the recipe before click")
+	hammer.grab_focus()
+	await wait_frames(8)
+	await photo("kit-locked")
+	hammer.pressed.emit()
+	await wait_frames(5)
+	check(g.shell.badge.text=="First complete: workbench." and g.state.count("wood")==8 and not g.state.world().buildings.has("hammer"),"failed recipe stays explainable and does not spend materials")
+	layout("720p")
+	var kiln:Button=g.shell.actions["craft-kiln"]
+	kiln.grab_focus()
+	await wait_frames(8)
+	check(g.shell.scroller.get_global_rect().encloses(kiln.get_global_rect()),"keyboard/controller focus makes the last recipe visible")
+	var back:Button=g.shell.actions["resume"]
+	back.grab_focus()
+	await wait_frames(8)
+	check(g.shell.scroller.get_global_rect().encloses(back.get_global_rect()),"focus reaches Back")
+	await photo("kit-scrolled")
+	g.shell.actions["craft-bench"].pressed.emit()
+	await wait_frames(10)
+	check(g.shell.actions["craft-hammer"].text.contains("Ready to craft"),"bench unlocks the hammer cue without reopening the kit")
+	check(g.state.count("wood")==4 and g.state.count("stone")==2,"bench spends only the original costs")
+	g.shell.actions["craft-hammer"].grab_focus()
+	await wait_frames(8)
+	await photo("kit-ready")
+	g.shell.actions["craft-hammer"].pressed.emit()
+	await wait_frames(8)
+	check(g.state.world().buildings.has("hammer") and g.state.count("wood")==2 and g.state.count("stone")==0,"real hammer craft still works and spends once")
+	layout("720p after craft")
+	root.size=Vector2i(1920,1080)
+	await wait_frames(6)
+	layout("1080p")
+	root.size=Vector2i(1600,900)
+	await wait_frames(6)
+	layout("900p")
+	print("FIELD KIT: ",ok," checks, ",bad," failures")
+	quit(1 if bad else 0)
+

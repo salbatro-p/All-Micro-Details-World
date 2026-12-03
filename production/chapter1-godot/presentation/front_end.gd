@@ -9,6 +9,7 @@ var headline: Label
 var standfirst: Label
 var badge: Label
 var body: VBoxContainer
+var scroller: ScrollContainer
 var hint: Label
 var game_has_save := false
 var current := ""
@@ -55,34 +56,44 @@ func _ready() -> void:
 	region = VBoxContainer.new()
 	region.name = "MenuContent"
 	add_child(region)
-	region.position = Vector2(63,49)
-	region.custom_minimum_size.x = 530
+	region.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	region.add_theme_constant_override("separation",7)
 	kicker = Look.label(region,"◆  W I L D H A V E N",22,Look.MINT)
 	headline = Look.label(region,"",68,Look.PAPER)
 	standfirst = Look.label(region,"",18,Look.MUTED)
-	standfirst.custom_minimum_size = Vector2(520,35)
+	standfirst.custom_minimum_size.y = 28
 	standfirst.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	region.add_child(HSeparator.new())
+	scroller=ScrollContainer.new()
+	scroller.name="MenuRows"
+	scroller.size_flags_vertical=Control.SIZE_EXPAND_FILL
+	scroller.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_AUTO
+	scroller.follow_focus=true
+	region.add_child(scroller)
 	body = VBoxContainer.new()
+	body.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation",7)
-	region.add_child(body)
-	badge = Look.label(region,"",14,Look.WARM)
-	badge.custom_minimum_size.y = 20
-	var bottom := MarginContainer.new()
-	add_child(bottom)
-	bottom.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	bottom.offset_left = 63
-	bottom.offset_top = -53
-	bottom.offset_bottom = -21
-	hint = Look.label(bottom,"",14,Look.MUTED)
+	scroller.add_child(body)
+	# Feedback and navigation are fixed siblings, never on top of recipe rows.
+	region.add_child(HSeparator.new())
+	badge = Look.label(region,"",15,Look.WARM)
+	badge.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	badge.custom_minimum_size.y = 22
+	hint = Look.label(region,"",14,Look.MUTED)
+	hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(reflow)
 	hide()
 
 func reflow() -> void:
-	region.position = Vector2(38,29) if size.x < 920 else Vector2(63,49)
-	headline.add_theme_font_size_override("font_size",50 if size.x < 920 else 68)
+	var left:=26. if size.x<920. else 63.
+	var top:=25. if size.y<750. else 44.
+	var width:=minf(size.x-left-20.,660. if current=="controls" else 550.)
+	region.offset_left=left
+	region.offset_right=left+maxf(220.,width)-size.x
+	region.offset_top=top
+	region.offset_bottom=-22.
+	headline.add_theme_font_size_override("font_size",48 if size.y<750. else 62)
 	chart_caption.visible = current=="title" and size.x >= 960.0
 	chart.visible = chart_caption.visible
 
@@ -96,8 +107,9 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 	var item := Button.new()
 	item.text = "%s   %s" % [icon,name_of_action]
 	item.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	item.custom_minimum_size = Vector2(422,47)
-	item.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	item.custom_minimum_size = Vector2(220,45)
+	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	item.add_theme_font_size_override("font_size",19)
 	Look.button_style(item,primary)
 	body.add_child(item)
@@ -108,6 +120,11 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 	return item
 
 func restore_focus() -> void:
+	var retained:BaseButton=actions.get(last_action) if current=="kit" else null
+	if is_instance_valid(retained) and not retained.disabled:
+		retained.grab_focus()
+		scroller.ensure_control_visible.call_deferred(retained)
+		return
 	for child in body.get_children():
 		if child is BaseButton and not child.disabled:
 			child.grab_focus()
@@ -131,7 +148,10 @@ func control_column(grid: Control, title: String, rows: Array) -> void:
 		Look.label(line,row[1],14,Look.WARM)
 
 func page(id: String, available_save: bool) -> void:
+	var previous:=current
 	current = id
+	if current!=previous:
+		scroller.set_deferred("scroll_vertical",0)
 	game_has_save = available_save
 	clear_rows()
 	badge.text = ""

@@ -22,3 +22,6 @@ The v0.3 browser testbed and historical discussion archive do not override the a
 
 ## Chapter I player experience (owner direction)
 [Authored story, free exploration](design/STORY_AND_FREE_EXPLORATION.md) · [Clear Controls implementation](CLEAR_CONTROLS.md).
+
+## Player-experience improvement reference
+- [Playtest evidence and implementation acceptance matrix](PLAYTEST_EXECUTION_REFERENCE_AR.md). This is a work/QA reference and does not replace approved world canon.

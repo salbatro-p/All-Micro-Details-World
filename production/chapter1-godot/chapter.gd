@@ -851,8 +851,11 @@ func show_shell(page: String) -> void:
 			for item in State.RECIPES[recipe]:
 				bill.append("%s %d/%d" % [item,state.count(item),State.RECIPES[recipe][item]])
 			var part: Button = shell.button("craft-"+recipe,"%s    %s" % [recipe.capitalize(),", ".join(bill)],"◇")
-			part.custom_minimum_size.y = 40
 			var reason: String = "Leave the shelter before crafting." if inside_shelter else state.craft_status(recipe)
+			part.custom_minimum_size.y = 61
+			part.text += "\n"+("Ready to craft" if reason.is_empty() else reason)
+			if not reason.is_empty():
+				part.add_theme_color_override("font_color",Color("#e1c29b"))
 			part.focus_entered.connect(func() -> void:
 				shell.badge.text = ("Ready to craft." if reason.is_empty() else reason))
 			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
