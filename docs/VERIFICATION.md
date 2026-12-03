@@ -158,3 +158,5 @@ The native relay-to-camp replay delivered real cistern water, verified use, grow
 
 ## Player Pass v24 candidate (2026-12-04)
 Actual production branch source and existing screenshot evidence inspected. Shared interaction choice, field-kit icons, recovery hints, procedural prop and avatar pass. New native fixture authored, not executed: engine absent here. No claim that previous v23 runtime tests apply to modified code. [Review](PLAYER_PASS_V24_REVIEW.md). All production acceptance gates preserved.
+
+Source/tree readback: 95 static assertions passed (no deletions, allowed scope, state/checkpoint/project/canon registry preserved, matching action dispatch keys, aim precedence, request guards, isolated-save guard, icon integration, all literal preloads and 15 icon paths). 502 blobs, 29 changed files relative to production baseline. This is source consistency only, not native compilation, performance or player testing.
