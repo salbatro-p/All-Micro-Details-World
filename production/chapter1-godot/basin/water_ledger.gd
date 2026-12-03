@@ -4,6 +4,7 @@ const START_WATER := 18
 const CAP_SOURCE := 18
 const CAP_CISTERN := 7
 const TARGET := 10
+const FORD_CUTOFF := .62
 const DEFAULT := {"clock":0,"wood":8,"stone":6,"cuts":0,"lined":false,"pump":0,"mode":"manual",
 	"spring":START_WATER,"charge":0,"tank":0,"spent":0,"leak":0,"carry":0,
 	"harvest":false,"scouted":false,"recoveries":0}
@@ -62,7 +63,7 @@ func advance() -> void:
 		s.spring+=1
 		s.charge+=1
 	if s.mode=="gravity" and s.spring>0 and s.tank<CAP_CISTERN:
-		if not s.lined and tide(float(s.clock))>.62:
+		if not s.lined and tide(float(s.clock))>FORD_CUTOFF:
 			s.spring-=1
 			s.leak+=1
 		else:
@@ -86,12 +87,12 @@ func pay(wood: int,stone: int) -> bool:
 	s.stone-=stone
 	return true
 
-func act(id: String) -> String:
+func act(id: String, observed_tide: float=-1.0) -> String:
 	if id in ["cut0","cut1","cut2"]:
 		var index:=int(id.right(1))
 		if index!=s.cuts:
 			return "Follow the notches from spring to orchard."
-		if index==1 and tide(float(s.clock))>.62:
+		if index==1 and (observed_tide if observed_tide>=0.0 else tide(float(s.clock)))>FORD_CUTOFF:
 			return "The tide covers the middle plug. Wait on the bank."
 		s.cuts+=1
 		if s.cuts==3:

@@ -6,6 +6,8 @@ const Motor=preload("res://physics/player_motion.gd")
 const Avatar=preload("res://presentation/anfa.gd")
 const Bindings=preload("res://presentation/input_bindings.gd")
 const Recovery=preload("res://presentation/boom_recovery.gd")
+const Landmarks=preload("res://basin/route_landmarks.gd")
+const GroundInk=preload("res://basin/bank_ink.gdshader")
 const Pattern := {
 	"cut0":[-5.0,-4.6,0.02],"cut1":[-5.0,-.85,-.18],"cut2":[-5.0,3.15,0.02],
 	"seal":[-6.40,2.63,.02],"pump0":[5.0,-4.05,.02],"pump1":[5.0,2.72,.02],"pump2":[5.0,5.25,.02],
@@ -45,6 +47,7 @@ var segments: Array[Node3D]=[]
 var leak: Node3D
 var liner: Node3D
 var orchard: Node3D
+var orchard_sprouts: Node3D
 var dry_tree: Node3D
 var tags: Dictionary={}
 var main_label: Label
@@ -54,6 +57,9 @@ var action_box: PanelContainer
 var feedback: Label
 var controls: Label
 var elapsed:=0.0
+var landmarks: Node3D
+var show_survey:=false
+var notice_clock:=0.0
 
 var paused:=false
 var lock:=false
@@ -64,14 +70,15 @@ var last_tide:=0.0
 var pump_body: StaticBody3D
 
 func _ready() -> void:
-	get_window().title="WILDHAVEN - Tidal Basin v18 Pilot"
+	get_window().title="WILDHAVEN - Tidal Basin v19 Landmarks"
+	saves.stem="user://wildhaven-tidal-basin-v19"
 	Bindings.install()
 	apply_lighting()
 	make_world()
 	make_player()
 	make_ui()
-	update_model()
-	message("A dry orchard above the tide line. Read the marks on the stone.")
+	refresh_basin()
+	message("Anfa • The orchard is dry.",6.0)
 	
 func apply_lighting() -> void:
 	var e:=Environment.new()
@@ -82,8 +89,8 @@ func apply_lighting() -> void:
 	sky.sky_material=painted
 	e.sky=sky
 	e.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color=Color("#c3ced5")
-	e.ambient_light_energy=.68
+	e.ambient_light_color=Color("#b9c9d7")
+	e.ambient_light_energy=.59
 	e.fog_enabled=true
 	e.fog_density=.006
 	e.fog_sky_affect=.09
@@ -99,7 +106,13 @@ func apply_lighting() -> void:
 	add_child(sunlight)
 
 func solid(id: String,at: Vector3,size: Vector3,tint: String) -> StaticBody3D:
-	Art.box(world,at,size,tint)
+	var mesh:=Art.box(world,at,size,tint)
+	if id in ["NorthBank","SouthBank","TidalBed","LowWestFord","EastFootpath","BasaltRim"]:
+		var grain:=ShaderMaterial.new()
+		grain.shader=GroundInk
+		grain.set_shader_parameter("tone",Color(tint))
+		grain.set_shader_parameter("salt",1.0 if id in ["TidalBed","LowWestFord"] else 0.0)
+		mesh.material_override=grain
 	var b:=Solid.body(world,id)
 	Solid.box(b,at,size)
 	return b
@@ -205,6 +218,8 @@ func make_world() -> void:
 	tray.roughness=.26
 	cistern=pool(world,Vector3(-.15,.46,3.66),Vector2(1.26,.90),tray)
 	orchard=Node3D.new()
+	orchard_sprouts=Node3D.new()
+	world.add_child(orchard_sprouts)
 	dry_tree=Node3D.new()
 	world.add_child(orchard)
 	world.add_child(dry_tree)
@@ -216,6 +231,9 @@ func make_world() -> void:
 		for branch in [-1.0,1.0]:
 			Art.tube(world,base+Vector3(.02,.68,0),base+Vector3(branch*.46,1.42,.11),.028,"#806147")
 			Art.tube(dry_tree,base+Vector3(branch*.26,1.14,.06),base+Vector3(branch*.51,1.36,-.17),.014,"#977e55")
+			for i in range(3):
+				var leaf:=Art.sphere(orchard_sprouts,base+Vector3(branch*(.13+i*.11),.82+i*.15,.07),Vector3(.25,.16,.19),"#70946a",true)
+				leaf.rotation.z=branch*.40
 			Art.sphere(orchard,base+Vector3(branch*.30,1.25,.04),Vector3(.77,.73,.76),"#487c53",true)
 		Art.sphere(orchard,base+Vector3(0,1.48,-.11),Vector3(.74,.67,.66),"#659568",true)
 		for j in range(3):
@@ -298,7 +316,56 @@ func make_world() -> void:
 	marker("tank","ORCHARD TANK",jade)
 	marker("harvest","ORCHARD",amber)
 	label_at(Vector3(.1,1.55,-14.9),"OVERLOOK",Color("#f5deab"),14.0)
-	label_at(Vector3(10.3,1.29,.15),"DRY BANK TRAIL",Color("#f7e9c4"),19.0)
+	frame_coast()
+	landmarks=Landmarks.new()
+	world.add_child(landmarks)
+
+func frame_coast() -> void:
+	# Off-route silhouettes frame the working basin without adding invisible walls.
+	var forest:=Node3D.new()
+	forest.name="CedarEdges"
+	world.add_child(forest)
+	for point: Vector3 in [Vector3(-4.55,0,10.47),Vector3(-9.66,0,9.73),Vector3(-10.21,0,6.38),Vector3(12.30,0,-4.44),Vector3(12.75,0,-8.80),Vector3(-10.04,0,-5.6)]:
+		var h:=3.1+.73*absf(sin(point.x+point.z))
+		var trunk:=Solid.body(forest,"WeatheredCedar")
+		Solid.box(trunk,point+Vector3.UP*h*.33,Vector3(.24,h*.66,.25))
+		Art.tube(forest,point,point+Vector3(0,h*.66,0),.13,"#594e49")
+		for layer in range(4):
+			var t:=float(layer)/3.0
+			var drift:=Vector3(t*.59,(.40+t*.60)*h,sin(t*4.0)*.26)
+			var r:=lerpf(1.54,.45,t)
+			var canopy:=Art.sphere(forest,point+drift,Vector3(r*1.25,r*.66,r),["#3c6260","#47736b","#547e6d","#7d9876"][layer],true)
+			canopy.rotation.z=.17+t*.20
+		for i in range(3):
+			var rock:=Art.sphere(forest,point+Vector3(.35*sin(i*3.0),.17,.46*cos(i*2.0)),Vector3(.46,.38,.71),"#6d7461",true)
+			rock.rotation.y=i*.71
+	for side: float in [-1.0,1.0]:
+		for i in range(19):
+			var z:=-13.0+float(i)*1.52
+			if absf(z)<2.56:
+				continue
+			var x:=side*(12.5+.31*sin(i*2.04))
+			var p:=Vector3(x,.13,z)
+			var tuft:=Art.sphere(forest,p,Vector3(.54,.39,.57),"#536b64" if i%3 else "#a29b70",true)
+			tuft.rotation.y=i*.31
+			for j in range(3):
+				var root:=p+Vector3(.09*j,-.13,0)
+				Art.tube(forest,root,root+Vector3(.16+j*.055,.31+.08*j,.11),.013,"#b3a77b")
+	# Far ruined sea wall: strong negative-space window beyond the climb, not a usable gate.
+	for side: float in [-1.0,1.0]:
+		var lean:=Art.box(forest,Vector3(2.75*side,2.06,-19.2),Vector3(1.75,5.12,2.0),"#566b6a")
+		lean.rotation.z=side*.08
+		for layer in range(3):
+			Art.box(forest,Vector3(2.76*side,.22+float(layer)*1.16,-18.05),Vector3(1.48,.115,.21),"#877c62")
+		var buttress:=Art.sphere(forest,Vector3(4.38*side,.79,-19.1),Vector3(3.0,3.28,2.21),"#667d75",true)
+		buttress.rotation.y=.3*side
+	var crown:=Art.box(forest,Vector3(-.12,4.59,-19.18),Vector3(7.24,.79,2.04),"#526360")
+	crown.rotation.z=.033
+	Art.box(forest,Vector3(-.19,5.10,-19.19),Vector3(7.50,.31,2.15),"#788673")
+	for i in range(7):
+		var x:=-6.4+2.2*i
+		var p:=Vector3(x,-.24,-22.0)
+		Art.sphere(forest,p,Vector3(3.40,2.36+(i%3)*.32,2.25),"#496762",true)
 
 func make_player() -> void:
 	player=CharacterBody3D.new()
@@ -376,21 +443,25 @@ func make_ui() -> void:
 	layer.add_child(page)
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	page.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var box:=panel(page,Vector4.ZERO,Vector4(25,24,411,100))
+	var box:=panel(page,Vector4.ZERO,Vector4(24,24,475,109))
 	var stack:=VBoxContainer.new()
 	box.add_child(stack)
-	tag(stack,"W I L D H A V E N   /   T I D A L   B A S I N",16,Color("#8ad5b7"))
+	tag(stack,"W I L D H A V E N    /    T I D A L  B A S I N",14,Color("#8ad5b7"))
+	stack.add_theme_constant_override("separation",6)
 	main_label=tag(stack,"",24,Color("#f4eee0"))
 	detail=tag(stack,"",14,Color("#c8d6ce"))
 	feedback=tag(stack,"",14,Color("#efd8a9"))
 	feedback.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	feedback.custom_minimum_size.x=405
+	feedback.hide()
 	action_box=panel(page,Vector4(.5,.5,.5,.5),Vector4(-202,102,202,146))
 	action_label=tag(action_box,"",17,Color("#f5eddf"))
 	action_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	action_box.hide()
 	var base:=panel(page,Vector4(1,1,1,1),Vector4(-444,-70,-25,-24))
 	controls=tag(base,"WASD / Left stick Move  •  E / X Use  •  Esc Pause  •  F2 Retry",13,Color("#dedcce"))
-	controls.tooltip_text="F5 saves this pilot only; F9 loads it. No campaign files are used."
+	controls.text="Move  WASD  /  Use  E or X  /  Readings  F3 or Y  /  Pause  Esc"
+	controls.tooltip_text="F2 restarts. F5 saves this pilot only; F9 loads it. No campaign files are used."
 
 func available(id: String) -> bool:
 	var s:=book.s
@@ -430,14 +501,16 @@ func near_action() -> String:
 		best=id
 	return best
 
-func message(copy: String) -> void:
+func message(copy: String,duration: float=7.0) -> void:
 	feedback.text=copy
+	feedback.show()
+	notice_clock=duration
 
 func use(id: String) -> void:
 	if id=="sign":
-		message("Low west: clear three plugs. High east: build a pump. The old dry path also lets you carry a bucket.")
+		message("Salt rings mark the low ford. The pennant shows the wind. Pale cairns follow the old dry crossing.",10.0)
 	elif id!="":
-		message(book.act(id))
+		message(book.act(id,last_tide))
 		update_model()
 
 func update_model() -> void:
@@ -453,14 +526,21 @@ func update_model() -> void:
 	pipe.visible=s.pump>=3
 	liner.visible=s.lined
 	orchard.visible=s.spent>=Ledger.TARGET
-	dry_tree.visible=not orchard.visible
+	orchard_sprouts.visible=s.spent>=3 and not orchard.visible
+	dry_tree.visible=not orchard.visible and not orchard_sprouts.visible
 	cistern.visible=s.tank>0
 	cistern.position.y=.40+float(s.tank)*.012
 	for id in tags:
-		tags[id].visible=available(id) and (id!="seal" or s.leak>0 or last_tide>.62)
-	main_label.text=("Overlook reached" if s.scouted else ("Take fruit to the overlook" if s.harvest else ("Pack the orchard fruit" if s.spent>=Ledger.TARGET else "Bring fresh water to the orchard")))
-	var tide_name: String="HIGH · west ford flooded" if last_tide>.62 else "LOW · exposed west ford"
-	detail.text="Tide: %s\nWood %d    Stone %d    Bucket %d/2\nSpring %d    Tank %d/7    Roots %d/%d\n%s" % [tide_name,s.wood,s.stone,s.carry,s.spring,s.tank,s.spent,Ledger.TARGET,("Spill %d · repair the west joint" % s.leak) if s.leak>0 and not s.lined else ("Gravity cut" if s.mode=="gravity" else ("Wind pump" if s.mode=="pump" else "No line connected"))]
+		var close: bool=player.position.distance_squared_to(target(id))<36.0
+		tags[id].visible=close and available(id) and (id!="seal" or s.leak>0 or last_tide>Ledger.FORD_CUTOFF)
+	main_label.text=("Overlook reached" if s.scouted else ("Take fruit to the overlook" if s.harvest else ("Pack the orchard fruit" if s.spent>=Ledger.TARGET else "Revive the orchard")))
+	var warning: String="   •   West joint leaking" if leak.visible else ""
+	var status: String="Fruit packed" if s.harvest else ("Orchard %d/%d" % [s.spent,Ledger.TARGET])
+	detail.text="%s%s" % [status,warning]
+	if show_survey:
+		var tide_name: String="Ford covered" if last_tide>Ledger.FORD_CUTOFF else "Ford exposed"
+		var wind_name: String="Wind" if Ledger.wind(s.clock) else "Lull"
+		detail.text+="\n%s / %s\nWood %d  •  Stone %d  •  Bucket %d/2\nSpring %d  •  Tank %d/7  •  Spilled %d" % [tide_name,wind_name,s.wood,s.stone,s.carry,s.spring,s.tank,s.leak]
 
 func depth_at(p: Vector3,t: float) -> float:
 	if absf(p.z)>1.96 or absf(p.x)>13.7:
@@ -474,6 +554,9 @@ func _process(delta: float) -> void:
 func _physics_process(dt: float) -> void:
 	if paused or lock:
 		return
+	notice_clock=maxf(0.0,notice_clock-dt)
+	if notice_clock==0.0:
+		feedback.hide()
 	var m:=Input.get_vector("wild_left","wild_right","wild_forward","wild_back",.16)
 	var view:=Bindings.look_curve(Input.get_vector("wild_look_left","wild_look_right","wild_look_up","wild_look_down",.14))
 	if view.length_squared()>.0004:
@@ -499,18 +582,25 @@ func _physics_process(dt: float) -> void:
 		elapsed-=1.0
 		book.advance()
 	tick_visual(float(book.s.clock)+elapsed,dt)
+	for site in tags:
+		tags[site].visible=player.position.distance_squared_to(target(site))<36.0 and available(site) and (site!="seal" or book.s.leak>0 or last_tide>Ledger.FORD_CUTOFF)
 	var id:=near_action()
 	action_box.visible=id!=""
 	if id!="":
 		action_label.text=("X  " if pad else "E  ")+CAPTIONS[id]
+
+func refresh_basin() -> void:
+	last_clock=-1
+	tick_visual(float(book.s.clock)+elapsed,0.0)
 
 func tick_visual(t: float,dt: float) -> void:
 	last_tide=Ledger.tide(t)
 	water.position.y=-.38+.43*last_tide
 	watermat.set_shader_parameter("basin_time",t)
 	watermat.set_shader_parameter("tide",last_tide)
-	waterline.visible=book.s.mode=="gravity" and (book.s.lined or last_tide<.62) and book.s.spring>0
-	leak.visible=book.s.mode=="gravity" and not book.s.lined and last_tide>.62 and book.s.spring>0
+	landmarks.sample(water.position.y,Ledger.wind(int(t)),last_tide>Ledger.FORD_CUTOFF,t)
+	waterline.visible=book.s.mode=="gravity" and (book.s.lined or last_tide<=Ledger.FORD_CUTOFF) and book.s.spring>0
+	leak.visible=book.s.mode=="gravity" and not book.s.lined and last_tide>Ledger.FORD_CUTOFF and book.s.spring>0
 	if pump_model.visible and Ledger.wind(int(t)):
 		rotor.rotate_z(dt*4.4)
 	if last_clock!=int(t):
@@ -529,7 +619,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		handle(event.physical_keycode if event.physical_keycode else event.keycode)
 	if event is InputEventJoypadButton and event.pressed:
 		pad=true
-		handle(Bindings.key_from_pad(event.button_index))
+		handle(KEY_F3 if event.button_index==JOY_BUTTON_Y else Bindings.key_from_pad(event.button_index))
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and not paused and DisplayServer.get_name()!="headless":
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 	if event is InputEventMouseMotion and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and not paused:
@@ -542,6 +632,9 @@ func handle(key: int) -> void:
 		paused=not paused
 		Input.mouse_mode=Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
 		message("Paused. Esc resumes." if paused else "Back at the basin.")
+	elif key==KEY_F3:
+		show_survey=not show_survey
+		update_model()
 	elif key==KEY_F2:
 		book=Ledger.new()
 		move.reset()
@@ -552,7 +645,7 @@ func handle(key: int) -> void:
 		yaw.rotation.y=0
 		pitch.rotation.x=-.23
 		recover.reset()
-		update_model()
+		refresh_basin()
 		message("New pilot run. Fresh water and construction stock reset.")
 	elif key==KEY_F5 and not "--basin-qa" in OS.get_cmdline_user_args():
 		message("Saved this basin only. The Chapter I save is unchanged." if saves.write(book) else "Checkpoint could not be verified; prior valid checkpoint is unchanged.")
@@ -564,7 +657,7 @@ func handle(key: int) -> void:
 			player.velocity=Vector3.ZERO
 			move.reset()
 			recover.reset()
-			update_model()
+			refresh_basin()
 			message("Basin checkpoint restored at the orchard approach.")
 		else:
 			message("No valid basin checkpoint. Current basin is unchanged.")

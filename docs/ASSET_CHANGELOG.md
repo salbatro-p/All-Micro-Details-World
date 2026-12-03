@@ -90,3 +90,6 @@ Original procedural quartz, seam and Split Ridge meshes/collision and terrain ap
 
 ## 2026-12-03 — Tidal Basin v18 pilot
 Original Godot-generated scene, procedural rocks, plants, geometry and tide shader. Three private GPU evidence frames only. No external assets, Drive versions, registry edits or sharing changes. [Evidence](TIDAL_BASIN_V18_REVIEW.md).
+
+## 2026-12-03 — Tidal Basin Landmarks v19
+Procedural Godot environment, HUD and route cues. No private Drive or registry changes; no new external asset IDs or versions. Three small runtime screenshots are evidence only. [Verification and rollback](TIDAL_BASIN_V19_REVIEW.md).

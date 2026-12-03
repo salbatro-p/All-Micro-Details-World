@@ -92,3 +92,6 @@ Windows 4.7.2: 469 native checks, zero failures across 16 suites, F3 tour, two G
 
 ## Godot Chapter I — isolated Tidal Basin v18 pilot
 48 basin checks on Windows, plus 513 unchanged campaign checks. Real native west/east crossings, finite water, repair, distinct cost, orchard and overlook, isolated checkpoint fallback, GPU and export boot. See [full pilot evidence](TIDAL_BASIN_V18_REVIEW.md). No acceptance-gate promotion.
+
+## Godot Chapter I — Tidal Basin Landmarks v19
+Windows 4.7.2, 612 native checks across 20 suites: 513 campaign, 48 basin regression, 51 new basin. Separate GPU captures and package boot passed. [Evidence, remaining work and rollback](TIDAL_BASIN_V19_REVIEW.md). Existing 39-gate status and private Drive unchanged.
