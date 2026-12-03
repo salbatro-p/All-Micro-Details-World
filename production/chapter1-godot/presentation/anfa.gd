@@ -28,12 +28,12 @@ func joint(parent: Node3D, at: Vector3) -> Node3D:
 func _ready() -> void:
 	name = "Anfa_Art"
 	torso = joint(self,Vector3(0,0.91,0))
-	Art.sphere(torso,Vector3(0,0.29,0),Vector3(0.60,0.63,0.39),"#c6ba9e")
-	Art.sphere(torso,Vector3(0,0.27,-0.101),Vector3(0.43,0.41,0.19),"#42736c")
+	Art.sphere(torso,Vector3(0,0.29,0),Vector3(0.60,0.63,0.39),"#d3d3c9")
+	Art.sphere(torso,Vector3(0,0.27,-0.101),Vector3(0.43,0.41,0.19),"#2b6576")
 	for band in range(4):
 		var height := 0.095+band*0.115
 		var width := [0.49,0.56,0.59,0.48][band] as float
-		Art.sphere(torso,Vector3(0,height,0.005),Vector3(width,0.136,0.384),"#d2c6ac" if band%2==0 else "#c7bca1")
+		Art.sphere(torso,Vector3(0,height,0.005),Vector3(width,0.136,0.384),"#e3e1d8" if band%2==0 else "#c9ccc7")
 	Art.sphere(torso,Vector3(0,0.51,0.09),Vector3(0.36,0.23,0.31),"#a6997f")
 	Art.sphere(torso,Vector3(0,0.70,-0.031),Vector3(0.28,0.38,0.27),"#a87955")
 	Art.sphere(torso,Vector3(0,0.803,-0.038),Vector3(0.294,0.190,0.29),"#282927")
@@ -46,17 +46,17 @@ func _ready() -> void:
 		var arm := joint(torso,Vector3(side*0.277,0.445,0.009))
 		arms.append(arm)
 		arm.rotation.z = side*0.13
-		Art.sphere(arm,Vector3(0,-0.162,0),Vector3(0.194,0.430,0.188),"#c8bda0")
+		Art.sphere(arm,Vector3(0,-0.162,0),Vector3(0.194,0.430,0.188),"#d0d0c8")
 		for i in range(3):
-			Art.sphere(arm,Vector3(0,-0.094-i*0.081,0.012),Vector3(0.190-i*0.015,0.103,0.190-i*0.013),"#cdbfa4")
+			Art.sphere(arm,Vector3(0,-0.094-i*0.081,0.012),Vector3(0.190-i*0.015,0.103,0.190-i*0.013),"#e0ded3")
 		Art.sphere(arm,Vector3(0,-0.331,0.009),Vector3(0.139,0.087,0.132),"#8e846d")
 		Art.sphere(arm,Vector3(0,-0.39,0),Vector3(0.117,0.152,0.103),"#a47657")
 		var leg := joint(self,Vector3(side*0.143,0.91,0))
 		legs.append(leg)
-		Art.sphere(leg,Vector3(0,-0.214,0.006),Vector3(0.239,0.48,0.252),"#343a40")
+		Art.sphere(leg,Vector3(0,-0.214,0.006),Vector3(0.239,0.48,0.252),"#292e34")
 		var knee := joint(leg,Vector3(0,-0.423,0))
 		knees.append(knee)
-		Art.sphere(knee,Vector3(0,-0.18,0.006),Vector3(0.205,0.42,0.206),"#30373e")
+		Art.sphere(knee,Vector3(0,-0.18,0.006),Vector3(0.205,0.42,0.206),"#252b31")
 		var foot := joint(knee,Vector3(0,-0.414,0))
 		boots.append(foot)
 		Art.sphere(foot,Vector3(0,-0.001,-0.073),Vector3(0.23,0.155,0.34),"#41464a")
@@ -64,9 +64,13 @@ func _ready() -> void:
 		Art.tube(torso,Vector3(side*0.205,0.47,0.18),Vector3(side*0.221,0.06,0.10),0.026,"#313e3e")
 	axe_model=tool_mesh(arms[1],false)
 	hammer_model=tool_mesh(arms[1],true)
-	var pack := Art.sphere(torso,Vector3(0,0.249,0.30),Vector3(0.441,0.474,0.30),"#2e6260")
-	Art.sphere(torso,Vector3(0,0.126,0.406),Vector3(0.331,0.211,0.16),"#427a70")
-	Art.sphere(torso,Vector3(0,0.396,0.387),Vector3(0.369,0.139,0.185),"#315551")
+	var pack := Art.sphere(torso,Vector3(0,0.254,0.293),Vector3(.445,.51,.28),"#2d6575")
+	Art.box(torso,Vector3(0,.244,.344),Vector3(.30,.38,.16),"#2d6575")
+	Art.sphere(torso,Vector3(0,.085,.36),Vector3(.40,.16,.26),"#25343b")
+	Art.sphere(torso,Vector3(0,.42,.35),Vector3(.40,.14,.19),"#386d7a")
+	Art.tube(torso,Vector3(-.145,.414,.44),Vector3(.145,.414,.44),.012,"#a5bcb5",0)
+	Art.tube(torso,Vector3(.09,.13,.43),Vector3(.09,.35,.43),.012,"#223c43",0)
+	Art.tube(torso,Vector3(-.07,.49,.29),Vector3(.07,.49,.29),.021,"#2c3638",0)
 	pack.rotation.x = -0.10
 	for side in [-1.0,1.0]:
 		Art.box(torso,Vector3(side*0.141,0.367,0.471),Vector3(0.047,0.054,0.014),"#bd9a62",0.36)

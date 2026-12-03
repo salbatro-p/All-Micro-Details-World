@@ -22,6 +22,7 @@ var chart_caption: Label
 var motion_reduced := false
 var last_action := ""
 var fade: Tween
+var stock_grid:GridContainer
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -96,8 +97,10 @@ func reflow() -> void:
 	headline.add_theme_font_size_override("font_size",48 if size.y<750. else 62)
 	chart_caption.visible = current=="title" and size.x >= 960.0
 	chart.visible = chart_caption.visible
+	if is_instance_valid(stock_grid): stock_grid.columns=4 if size.x>=780 else 2
 
 func clear_rows() -> void:
+	stock_grid=null
 	for child in body.get_children():
 		body.remove_child(child)
 		child.queue_free()
@@ -121,6 +124,7 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 
 func stock_summary(state:RefCounted) -> void:
 	var grid:=GridContainer.new()
+	stock_grid=grid
 	grid.columns=4 if size.x>=780 else 2
 	grid.add_theme_constant_override("h_separation",5)
 	grid.add_theme_constant_override("v_separation",5)
@@ -199,7 +203,7 @@ func page(id: String, available_save: bool) -> void:
 			button("settings","Settings","≡")
 			button("controls","Controls","⌁")
 			button("quit","Quit to desktop","×")
-			badge.text = "OFFLINE    /    LOCAL SAVE"
+			badge.text = "PLAYER PASS v24  /  REVIEW CANDIDATE  /  LOCAL SAVE"
 		"pause":
 			headline.text = "Paused"
 			standfirst.text = "World time is frozen. Your expedition stays where you left it."

@@ -73,7 +73,7 @@ func prompt(i: int,pad: bool,aimed: bool = true) -> String:
 	if not game.state.world().buildings.has(rule[0]):
 		return "%s  |  Needs %s" % [rule[2],TOOL_NAMES[rule[0]]]
 	if not aimed:
-		return "%s  |  Aim at the %s" % [rule[2],"contact point"]
+		return "%s  |  %s once or aim to repeat" % [rule[2],"X" if pad else "E"]
 	var count:=int(marks.get(i,0))
 	return "%s  %d/%d  ·  %s %s / %s once" % [rule[3],count,rule[1],"Tap" if game.prefs.values.toggle_gather else "Hold","RT" if pad else "LMB","X" if pad else "E"]
 

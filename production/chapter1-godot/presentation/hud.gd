@@ -28,6 +28,7 @@ var compass: Label
 var bearing: Label
 var controls: Label
 var pickup_label: Label
+var pickup_icon:TextureRect
 var pickup_panel: PanelContainer
 var pickup_timer: Tween
 var pickup_material := ""
@@ -150,7 +151,14 @@ func _ready() -> void:
 	inventory.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pickup_panel=panel(self,Vector4(-315,-165,-34,-116),Vector4(1,1,1,1))
 	pickup_panel.add_theme_stylebox_override("panel",Look.panel(Color("#18332e"),Look.MINT,6,9))
-	pickup_label=label(pickup_panel,"",17,Look.PAPER)
+	var receipt_row:=HBoxContainer.new()
+	pickup_panel.add_child(receipt_row)
+	pickup_icon=TextureRect.new()
+	pickup_icon.custom_minimum_size=Vector2(30,30)
+	pickup_icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	pickup_icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	receipt_row.add_child(pickup_icon)
+	pickup_label=label(receipt_row,"",17,Look.PAPER)
 	pickup_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	pickup_panel.hide()
 	tool_panel=panel(self,Vector4(-147,-139,147,-83),Vector4(.5,1,.5,1))
@@ -228,6 +236,7 @@ func gather_receipt(material: String, gained: int, total: int) -> void:
 	if pickup_timer!=null and pickup_timer.is_valid():
 		pickup_timer.kill()
 	pickup_material=material
+	pickup_icon.texture=load("res://presentation/icons/%s.svg"%material)
 	pickup_gain=gained
 	update_receipt_total(total)
 	pickup_panel.show()

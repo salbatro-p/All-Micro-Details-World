@@ -93,6 +93,7 @@ var camera_shoulder: Node3D
 var shoulder_return := preload("res://presentation/boom_recovery.gd").new()
 var camera_return := preload("res://presentation/boom_recovery.gd").new()
 const ContactArt = preload("res://fieldcraft/contact_art.gd")
+const FieldProps=preload("res://presentation/field_props.gd")
 var contact_marker: Label3D
 var chunks: Dictionary = {}
 var wanted: Array[Vector2i] = []
@@ -597,7 +598,7 @@ func build_markers() -> void:
 		block(local_markers,gate+Vector3(0,2.55,0),Vector3(2.55,0.44,0.57),Color("#495a55"))
 	var origin := Vector3(2,ground(2,1),1)
 	if state.world().buildings.has("camp"):
-		block(local_markers, origin + Vector3(0,0.24,0), Vector3(0.72,0.48,0.72), Color("#be6949"))
+		FieldProps.camp(local_markers,origin)
 		Solid.box(Solid.body(local_markers,"CampSolid"),origin+Vector3(0,0.24,0),Vector3(0.70,0.48,0.70))
 		if integrated and state.occupied=="overworld":
 			garden=CampGarden.new()
@@ -605,10 +606,10 @@ func build_markers() -> void:
 			local_markers.add_child(garden)
 			garden.setup(self)
 	if state.world().buildings.has("kiln"):
-		block(local_markers, origin + Vector3(2,0.58,0), Vector3(0.9,1.1,0.9), Color("#805348"))
+		FieldProps.kiln(local_markers,origin+Vector3(2,0,0))
 		Solid.box(Solid.body(local_markers,"KilnSolid"),origin+Vector3(2,0.58,0),Vector3(0.90,1.10,0.90))
 	if state.world().buildings.has("bench"):
-		block(local_markers, origin + Vector3(1,0.48,0), Vector3(0.9,0.62,0.52), Color("#705541"))
+		FieldProps.bench(local_markers,origin+Vector3(1,0,0))
 		Solid.box(Solid.body(local_markers,"BenchSolid"),origin+Vector3(1,0.48,0),Vector3(0.90,0.62,0.52))
 	for i in range(STARTER.size()):
 		var entry: Array = STARTER[i]
@@ -671,8 +672,7 @@ func build_markers() -> void:
 			"quartz":
 				ContactArt.quartz(local_markers,p,i)
 			_:
-				var color := Color("#a35667") if entry[2] == "berries" else (Color("#567a9e") if entry[2] == "water" else Color("#898c5d"))
-				Art.sphere(local_markers,p+Vector3(0,0.20,0),Vector3(0.53,0.34,0.47),color.to_html(),true)
+				FieldProps.forage(local_markers,p,str(entry[2]))
 
 func resource_foot(i: int) -> Vector3:
 	var entry: Array=STARTER[i]
@@ -686,7 +686,7 @@ func resource_contact(i: int) -> Vector3:
 	return resource_foot(i)+Vector3.UP*h
 
 func resource_reachable(i: int) -> bool:
-	if inside_shelter or not is_instance_valid(scene_world) or i<0 or i>=STARTER.size():
+	if inside_shelter or tide.zone==Tide.Zone.SWIM or not is_instance_valid(scene_world) or i<0 or i>=STARTER.size():
 		return false
 	if i==QuartzLookout.SAMPLE_ID and not lookout_available:
 		return false
@@ -1208,7 +1208,7 @@ func execute_interaction(choice:Dictionary) -> void:
 
 func _refresh_ui() -> void:
 	var aimed:=aimed_resource() if not inside_shelter else -1
-	contact_marker.visible=aimed>=0 and not shell.visible and not asag.visible and (not is_instance_valid(builder) or not builder.active)
+	contact_marker.visible=aimed>=0 and (fieldcraft.pending<0 or fieldcraft.pending==aimed) and not shell.visible and not asag.visible and (not is_instance_valid(builder) or not builder.active)
 	var gear:String=avatar.carried_tool
 	var owned:Dictionary=state.world().buildings
 	if not owned.has(gear):
@@ -1231,6 +1231,8 @@ func _refresh_ui() -> void:
 	avatar.carry(gear if show_gear else "")
 	hud.show_tools(owned,gear if show_gear else "",not inside_shelter and not shell.visible and not asag.visible)
 	var choice:=interaction_choice(aimed)
+	if fieldcraft.pending>=0:
+		choice={"kind":"resource","index":fieldcraft.pending,"text":"Striking %s | Finish the swing"%str(STARTER[fieldcraft.pending][2]).capitalize()}
 	var nearby:int=int(choice.get("index",-1))
 	var target:String=str(STARTER[nearby][2]).capitalize() if nearby>=0 else ""
 	var local_action:String=str(choice.get("text",""))
