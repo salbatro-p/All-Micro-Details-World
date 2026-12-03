@@ -114,3 +114,6 @@ Code and test-only profiling; no runtime assets, asset IDs, or private Drive rev
 
 ## 2026-12-03 — Dig pipeline latency
 Code and test profiling only; no runtime art, asset IDs, registry or private Drive changes. [Evidence and rollback](DIG_PIPELINE_PERFORMANCE.md).
+
+## 2026-12-03 — Staged terrain installation
+Code, QA and documentation only on `chapter-i/godot-production`, following `fe80030`. Drive unchanged; no new or replaced assets; registry unchanged. [Implementation and evidence](STAGED_TERRAIN_INSTALL.md). Rollback requires no Drive changes.

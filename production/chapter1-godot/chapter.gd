@@ -56,6 +56,8 @@ const TerrainCook=preload("res://physics/terrain_cook.gd")
 var terrain_job: TerrainCook
 var terrain_epoch:=0
 var prepared_surfaces: Dictionary={}
+var staged_chunks: Dictionary={}
+var last_stage_frame: int=-1
 var state := State.new()
 var save_store := Checkpoint.new()
 var scene_world: Node3D
@@ -249,6 +251,7 @@ func settle_shoulder(delta: float) -> void:
 	camera_shoulder.position.x=shoulder_return.step(safe,delta,prefs.values.reduced_motion)
 
 func _process(delta: float) -> void:
+	prepare_next_chunk()
 	if not is_instance_valid(camera_mount):
 		return
 	# SpringArm places its mount from the native sweep. The render camera only moves toward the pivot.
@@ -456,18 +459,27 @@ func create_chunk(id: Vector2i) -> void:
 		return
 	install_surface(id,HeightMesh.build(state,id*CHUNK,CHUNK))
 
-func install_surface(id: Vector2i, mesh: ArrayMesh) -> void:
+func install_surface(id: Vector2i,mesh: ArrayMesh) -> void:
+	var surface:=chunk_node(id,mesh)
+	scene_world.add_child(surface)
+	decorate_chunk(id,surface)
+	chunks[id]=surface
+
+func chunk_node(id: Vector2i,mesh: ArrayMesh) -> MeshInstance3D:
 	var surface := MeshInstance3D.new()
 	surface.name = "Chunk_%s_%s" % [id.x,id.y]
 	surface.mesh = mesh
 	surface.material_override = terrain_material
-	scene_world.add_child(surface)
-	surface.create_trimesh_collision()
+	return surface
+
+# Also used with detached nodes: these colliders are not active until their parent enters the tree.
+func decorate_chunk(id: Vector2i,surface: MeshInstance3D,draft: RefCounted=null,edited: bool=false) -> void:
+	if surface.mesh.get_surface_count()>0:
+		surface.create_trimesh_collision()
 	for child in surface.get_children():
 		if child is StaticBody3D:
 			child.collision_layer |= 32
-	Grove.visual_for(self,surface,id,CHUNK)
-	chunks[id] = surface
+	Grove.visual_for(self,surface,id,CHUNK,draft,edited)
 
 func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
 	coastal.rebuild(state,true)
@@ -484,7 +496,12 @@ func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
 			scene_world.remove_child(chunks[id])
 			chunks[id].queue_free()
 			chunks.erase(id)
-			if prepared_surfaces.has(id):
+			if staged_chunks.has(id):
+				var surface: MeshInstance3D=staged_chunks[id]
+				staged_chunks.erase(id)
+				scene_world.add_child(surface)
+				chunks[id]=surface
+			elif prepared_surfaces.has(id):
 				install_surface(id,Volume.mesh_from_arrays(prepared_surfaces[id]))
 			else:
 				create_chunk(id)
@@ -1478,28 +1495,65 @@ func commit_terrain_edit(at: Vector3i,fill: bool) -> bool:
 	set_message("Changed %d solid samples (game units)." % changed)
 	return true
 
+func discard_staged_chunks() -> void:
+	for node: MeshInstance3D in staged_chunks.values():
+		node.free()
+	staged_chunks.clear()
+
 func poll_terrain_edit() -> void:
 	if terrain_job==null or terrain_job.thread.is_alive():
 		return
-	var current:=terrain_job.matches(state,terrain_epoch)
-	if current and (shell.visible or asag.visible or story_playing()):
-		return
 	var job:=terrain_job
-	terrain_job=null
-	var arrays: Variant=job.thread.wait_to_finish()
-	if not current:
+	if not job.matches(state,terrain_epoch):
+		if job.thread.is_started():
+			job.thread.wait_to_finish()
+		discard_staged_chunks()
+		terrain_job=null
 		return
+	if shell.visible or asag.visible or story_playing():
+		return
+	if job.thread.is_started():
+		var result: Variant=job.thread.wait_to_finish()
+		if result is Dictionary:
+			job.mesh_data=result["meshes"]
+			job.volume_ids=result["volume_ids"]
+			job.pending_ids.assign(job.mesh_data.keys())
+			job.density=CoastalFlow.new()
+			job.density.state=result["draft"]
+	if stage_install(job) and (not job.pending_ids.is_empty() or last_stage_frame==Engine.get_process_frames()):
+		return
+	terrain_job=null
 	if job.fill and not can_backfill(job.at):
+		discard_staged_chunks()
 		set_message("Backfill cancelled: the brush is no longer clear.")
 		return
-	if arrays is Dictionary:
-		prepared_surfaces=arrays
+	prepared_surfaces=job.mesh_data
 	commit_terrain_edit(job.at,job.fill)
 	prepared_surfaces.clear()
+	discard_staged_chunks()
 	_refresh_ui()
+
+func stage_install(job: TerrainCook) -> bool:
+	return job.mesh_data.size()>=3 and not (is_test and "--qa-unsliced-dig" in OS.get_cmdline_user_args())
+
+# CPU mesh arrays are ready. Spread engine resource setup over draw frames,
+# then let the physics step commit all matching surfaces together.
+func prepare_next_chunk() -> void:
+	var job:=terrain_job
+	if job==null or not stage_install(job) or job.pending_ids.is_empty():
+		return
+	if shell.visible or asag.visible or story_playing() or not job.matches(state,terrain_epoch):
+		return
+	last_stage_frame=Engine.get_process_frames()
+	var id: Vector2i=job.pending_ids.pop_front()
+	var surface:=chunk_node(id,Volume.mesh_from_arrays(job.mesh_data[id]))
+	decorate_chunk(id,surface,job.density,job.volume_ids.has(id))
+	staged_chunks[id]=surface
 
 func _exit_tree() -> void:
 	if terrain_job!=null:
-		terrain_job.thread.wait_to_finish()
+		if terrain_job.thread.is_started():
+			terrain_job.thread.wait_to_finish()
 		terrain_job=null
+	discard_staged_chunks()
 

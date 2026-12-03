@@ -122,3 +122,6 @@ Two Windows runs per revision, 49 successful edits each. Flood-rebuild median fo
 
 ## Background cross-chunk terrain preparation
 Four Windows renderer runs; same changed mesh array hashes and coastal behavior. Four-chunk dig median longest frame interval dropped from 83–86 ms to 33 ms without an early collision or accounting change. 794 native and 39 campaign checks passed; independent Windows pack boot passed. [Timing, behavior and limitations](ASYNC_TERRAIN_EDITS.md). No Drive changes or certified gates.
+
+## Staged Chapter I terrain installation
+The corner dig's median longest process interval fell from 33–35 ms to 13–14 ms in paired Windows tests. Matched terrain, collision and foliage signatures; the cut itself can appear later. A 65.9-second stress run completed 449 edits, followed by 799 native and 39 campaign assertions and independent Windows pack boot. [Report and raw data](STAGED_TERRAIN_INSTALL.md). Drive, asset registry and acceptance status unchanged.

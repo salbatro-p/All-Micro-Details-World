@@ -83,7 +83,7 @@ static func setup() -> void:
 	grass_material.shader = Leaf
 	grass_material.set_shader_parameter("wind",0.21)
 
-static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int) -> void:
+static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft: RefCounted=null,edited: bool=false) -> void:
 	setup()
 	var seed_text := "%d/%s/%d/%d" % [game.state.seed_value,game.state.occupied,id.x,id.y]
 	var random := RandomNumberGenerator.new()
@@ -93,7 +93,8 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int) -> vo
 	var needles: Array[Transform3D] = []
 	var crown_colors: Array[Color] = []
 	var needle_colors: Array[Color] = []
-	var edits: bool = game.volume_window.has(id)
+	var edits: bool = game.volume_window.has(id) if draft==null else edited
+	var sample: RefCounted = game.coastal if draft==null else draft
 	for index in range(13):
 		var x := float(id.x*width)+random.randf_range(0.5,width-0.5)
 		var z := float(id.y*width)+random.randf_range(0.5,width-0.5)
@@ -108,7 +109,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int) -> vo
 		var height := random.randf_range(0.82,2.0)
 		var tilt := random.randf_range(-0.20,0.20)
 		var base := Vector3(x,y,z)
-		var removed: bool = edits and game.coastal.density(base-Vector3.UP*0.26)<0.0
+		var removed: bool = edits and sample.density(base-Vector3.UP*0.26)<0.0
 		if not removed:
 			stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
 		var evergreen := sin(x*0.21+z*0.18+float(index))>0.05
