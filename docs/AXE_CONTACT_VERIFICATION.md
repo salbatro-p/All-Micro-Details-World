@@ -9,3 +9,10 @@ Scope: first Chapter I art/interaction pass in the canonical Godot project. Only
 - Player Pass fixture now verifies that finite alternate flint is offered rather than waiting, and removes all alternate flint before testing the driftwood timer. No compass behavior changed.
 - Limits: no human playtest, before/after motion recording, full character rig or GPU frame-time benchmark. No large assets changed. Next visual check: powered-up full-body pose, alternating shoulders and downhill approaches with the tool silhouette visible through wind-up, contact and recovery.
 - Rollback: revert this commit; no save migration, asset-library mutation or public publishing.
+
+## Follow-up: two shoulder views
+
+- Added authored wind-up, bark-contact, recoil and carry poses with fixed-length arm segments. At rest or before a new strike, the axe uses the hand nearest the chosen camera shoulder; the hand is locked for the active strike. The hips/feet and player collider are unchanged. The torso counter-rotates and leans away from the tool; the camera and controls are unchanged.
+- [Actual Windows Godot frames](evidence/axe-motion-two-shoulders.jpg): top row is left shoulder, bottom row right; columns show wind-up, contact and recovery. Inspect the axe edge beside Anfa's silhouette before and after contact. Contact is still partly overlapped in the far shoulder frame, so the strip is not a full visibility guarantee.
+- Windows Quadro P1000, Godot 4.7.2 Compatibility: 109 axe assertions in the campaign fixture and render, 39 fieldcraft, 139 Chapter I, 11 Player Pass, and 38 First Expedition, all passed (336). Twelve strike approaches across three trees and both shoulders met the 3.5 cm tolerance. Screen-space clearance from the head on the test tree was at least 95.5 px in wind-up and 77.2 px in recovery at 1280x720; this is a projection check, not an occlusion or readability guarantee. The strip is sampled frames, not continuous video. No graphics benchmark or new rig.
+- No changes to save schema, inputs, audio files, item balance, or Drive assets. Revert this commit if a later live playtest finds a regression.

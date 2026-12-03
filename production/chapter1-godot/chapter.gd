@@ -1286,7 +1286,7 @@ func _refresh_ui() -> void:
 			if ready:
 				gear=rule[0]
 	var show_gear:bool=not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active)
-	avatar.carry(gear if show_gear else "")
+	avatar.carry(gear if show_gear else "",shoulder_sign if integrated else 1.0)
 	hud.show_tools(owned,gear if show_gear else "",not inside_shelter and not shell.visible and not asag.visible)
 	var choice:=interaction_choice(aimed)
 	if fieldcraft.pending>=0:

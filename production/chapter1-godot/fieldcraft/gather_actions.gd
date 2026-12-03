@@ -151,6 +151,7 @@ func start(i: int,strict_aim: bool) -> void:
 	var v: Vector3=where-game.player.position
 	if Vector2(v.x,v.z).length_squared()>.01:
 		game.avatar.rotation.y=atan2(-v.x,-v.z)
+	game.avatar.axe_shoulder=game.shoulder_sign if game.integrated else 1.0
 	game.avatar.harvest_gesture(str(HARD[kind(i)][0]))
 	if kind(i)=="wood":
 		game.avatar.axe_contact=bark_contact(i)

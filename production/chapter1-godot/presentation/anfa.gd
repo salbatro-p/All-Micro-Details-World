@@ -9,6 +9,8 @@ const LOWER_ARM := .345
 # Center of the cutting edge's outer face, in rigid axe-mesh coordinates.
 const AXE_EDGE := Vector3(.022,-.428,-.2675)
 var axe_contact := Vector3.INF
+var axe_hand := 1
+var axe_shoulder := 1.0
 var legs: Array[Node3D] = []
 const Footwork = preload("res://presentation/field_footwork.gd")
 var knees: Array[Node3D] = []
@@ -102,9 +104,17 @@ func tool_mesh(parent: Node3D,stone: bool) -> Node3D:
 	model.hide()
 	return model
 
-func carry(tool: String) -> void:
+func carry(tool: String, camera_side: float = 1.0) -> void:
 	carried_tool=tool
+	axe_shoulder=camera_side
+	if harvest_motion<=0.0 and tool=="axe":
+		select_axe_hand()
 	refresh_tool()
+
+func select_axe_hand() -> void:
+	axe_hand=0 if axe_shoulder<0.0 else 1
+	if axe_model.get_parent()!=forearms[axe_hand]:
+		axe_model.reparent(forearms[axe_hand],false)
 
 func refresh_tool() -> void:
 	var active:=swinging_tool if harvest_motion>0.0 else carried_tool
@@ -112,6 +122,8 @@ func refresh_tool() -> void:
 	hammer_model.visible=active=="hammer"
 
 func harvest_gesture(tool: String) -> void:
+	if tool=="axe":
+		select_axe_hand()
 	harvest_motion=SWING_LENGTH
 	swinging_tool=tool
 	axe_contact=Vector3.INF
@@ -122,27 +134,50 @@ func cancel_harvest() -> void:
 	axe_contact=Vector3.INF
 	refresh_tool()
 
-func solve_axe_contact(target: Vector3, weight: float) -> void:
-	if weight<=0.0:
-		return
+func pose_axe(target: Vector3, beat: float) -> void:
+	var side:=1.0 if axe_hand==1 else -1.0
 	var forward:=target-global_position
 	forward.y=0.
 	if forward.length_squared()<.001:
 		return
 	forward=forward.normalized()
 	var aim:=Basis(Vector3.UP.cross(-forward),Vector3.UP,-forward)
-	var tool_basis:=aim*Basis(Vector3.RIGHT,1.08)
-	var grip:=target-tool_basis*AXE_EDGE
-	var tool_start:=axe_model.global_transform
-	grip=tool_start.origin.lerp(grip,weight)
-	var blade:=tool_start.basis.slerp(tool_basis,weight)
-	var shoulder:=arms[1].global_position
+	var shoulder:=arms[axe_hand].global_position
+	var ready:=axe_model.global_transform
+	var raised:=shoulder+aim*Vector3(.39*side,.31,.13)
+	var raised_blade:=aim*Basis(Vector3.BACK,side*2.38)*Basis(Vector3.RIGHT,.40)
+	var hit_blade:=aim*Basis(Vector3.BACK,-side*.28)*Basis(Vector3.RIGHT,1.08)
+	var hit:=target-hit_blade*AXE_EDGE
+	var recoil:=shoulder+aim*Vector3(.39*side,-.12,-.32)
+	var recoil_blade:=aim*Basis(Vector3.BACK,side*.72)*Basis(Vector3.RIGHT,.49)
+	var grip: Vector3
+	var blade: Basis
+	if beat<.078:
+		var k:=smoothstep(0.,.078,beat)
+		grip=ready.origin.lerp(raised,k)
+		blade=ready.basis.slerp(raised_blade,k)
+	elif beat<=.15:
+		# A broad arc stays outside the body, then reaches actual bark.
+		var k:=smoothstep(.078,.15,beat)
+		grip=raised.lerp(hit,k)+aim.x*side*sin(PI*k)*.15
+		blade=raised_blade.slerp(hit_blade,k)
+	elif beat<=.18:
+		grip=hit
+		blade=hit_blade
+	elif beat<.27:
+		var k:=smoothstep(.18,.27,beat)
+		grip=hit.lerp(recoil,k)
+		blade=hit_blade.slerp(recoil_blade,k)
+	else:
+		var k:=smoothstep(.27,SWING_LENGTH,beat)
+		grip=recoil.lerp(ready.origin,k)
+		blade=recoil_blade.slerp(ready.basis,k)
 	var reach:=grip-shoulder
 	var distance:=clampf(reach.length(),.06,UPPER_ARM+LOWER_ARM-.004)
 	var direction:=reach.normalized()
 	if direction==Vector3.ZERO:
 		return
-	var pole:=aim.x-Vector3.UP*.68
+	var pole:=aim.x*side-Vector3.UP*.68
 	var bend:=(pole-direction*pole.dot(direction)).normalized()
 	if bend==Vector3.ZERO:
 		bend=direction.cross(forward).normalized()
@@ -150,8 +185,8 @@ func solve_axe_contact(target: Vector3, weight: float) -> void:
 	var height:=sqrt(maxf(0.,UPPER_ARM*UPPER_ARM-along*along))
 	var elbow:=shoulder+direction*along+bend*height
 	var hand:=shoulder+direction*distance
-	arms[1].global_basis=limb_basis(elbow-shoulder)
-	forearms[1].global_basis=limb_basis(hand-elbow)
+	arms[axe_hand].global_basis=limb_basis(elbow-shoulder)
+	forearms[axe_hand].global_basis=limb_basis(hand-elbow)
 	axe_model.global_basis=blade
 
 static func limb_basis(toward_hand: Vector3) -> Basis:
@@ -181,23 +216,29 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 	axe_model.rotation=Vector3(-.18 if harvest_motion==0.0 else -.58,0,0)
 	hammer_model.rotation=Vector3(-.29 if harvest_motion==0.0 else -.28,0,0)
 	var swing_time:=SWING_LENGTH-harvest_motion
-	var plant:=0.0
-	if harvest_motion>0.0 and axe_contact.is_finite():
-		plant=smoothstep(.07,.15,swing_time)*(1.-smoothstep(.18,.34,swing_time))
-	torso.position.z=-.25*plant
+	var chopping:=harvest_motion>0.0 and axe_contact.is_finite()
+	var tool_side:=1.0 if axe_hand==1 else -1.0
+	var plant:=smoothstep(.07,.15,swing_time)*(1.-smoothstep(.18,.34,swing_time)) if chopping else 0.0
+	var coil:=sin(PI*smoothstep(0.,.15,swing_time)) if chopping and swing_time<.15 else 0.0
+	# Counterweight away from the swing, without moving the player collider or feet.
+	torso.position.x=-tool_side*.21*plant
+	torso.position.z=-.25*plant+.07*coil
 	torso.position.y = lerpf(torso.position.y,(0.80 if careful else 0.91)-landing*0.78+absf(sin(stride))*locomotion*0.034,minf(1.0,delta*12.0))
 	torso.rotation.x = lerpf(torso.rotation.x,0.245 if careful else 0.0,minf(delta*9.0,1.0))
-	torso.rotation.z = sin(stride)*locomotion*0.035
+	torso.rotation.z = sin(stride)*locomotion*.035+tool_side*(.08*coil-.08*plant)
+	if chopping:
+		torso.rotation.y=tool_side*(.36*plant-.31*coil)
 	for i in range(2):
 		var sign_side := -1.0 if i==0 else 1.0
 		forearms[i].rotation=Vector3(-.19-amount*.21,0,0)
 		arms[i].rotation.y=0.0
 		arms[i].rotation.z = lerpf(arms[i].rotation.z,sign_side*0.13,minf(delta*9.0,1.0))
 		arms[i].rotation.x = sin(stride)*sign_side*amount-(sin(placement/0.33*PI)*0.99 if i==1 else 0.0)
-		if i==1 and not carried_tool.is_empty():
-			arms[i].rotation.z=.35
+		var gear_hand:=axe_hand if carried_tool=="axe" or chopping else 1
+		if i==gear_hand and (not carried_tool.is_empty() or chopping):
+			arms[i].rotation.z=.35*sign_side
 			arms[i].rotation.x=arms[i].rotation.x*.44-.23
-		if harvest_motion>0.0 and i==1:
+		if harvest_motion>0.0 and not chopping and i==1:
 			# Both poses reach contact with the .15 s gameplay impact, then recover visibly.
 			var elapsed:=SWING_LENGTH-harvest_motion
 			var heavy:=swinging_tool=="hammer"
@@ -208,20 +249,21 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 			arms[i].rotation.z=lerpf(.57 if not heavy else .34,.35,smoothstep(.15,SWING_LENGTH,elapsed))
 			torso.rotation.y=sin(clampf(elapsed/SWING_LENGTH,0.,1.)*PI)*(.18 if heavy else -.23)
 			torso.rotation.y=lerpf(torso.rotation.y,.36,plant)
-		elif i==0 and plant>0.0:
-			# The free arm counters the tool's forward weight, rather than dangling.
-			arms[i].rotation.x=lerpf(arms[i].rotation.x,.43,plant)
-			arms[i].rotation.z=lerpf(arms[i].rotation.z,-.48,plant)
-		elif i==1:
+		elif chopping and i!=axe_hand:
+			var brace:=maxf(plant,coil*.65)
+			arms[i].rotation.x=lerpf(arms[i].rotation.x,.48,brace)
+			arms[i].rotation.z=lerpf(arms[i].rotation.z,.51*sign_side,brace)
+		elif i==1 and not chopping:
 			torso.rotation.y=move_toward(torso.rotation.y,0.,delta*5.)
 		legs[i].position.y=(0.83 if careful else 0.893)-landing*0.64
 		feet.solve(self,legs[i],knees[i],boots[i],i,stride,pace,grounded)
-	if plant>0.0:
-		solve_axe_contact(axe_contact,plant)
+	if chopping:
+		pose_axe(axe_contact,swing_time)
 
 func animate_swim(delta: float, speed: float, diving: bool) -> void:
 	harvest_motion=0.0
 	axe_contact=Vector3.INF
+	torso.position.x=0.0
 	torso.position.z=0.0
 	torso.rotation.y=0.0
 	axe_model.hide()
