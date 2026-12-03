@@ -124,11 +124,23 @@ func run() -> void:
 	await tick(4)
 	game.lock_input=false
 	held_mouse(true)
-	await tick(76)
+	await tick(19)
+	check(game.state.count("wood")==2 and game.fieldcraft.marks.get(0,0)==1,"a partial chop marks the tree without granting wood")
+	check(game.local_markers.has_node("HarvestTree_0/FreshCuts"),"a cut is drawn on the living tree")
+	await snap("harvest-first-cut")
+	await tick(54)
 	held_mouse(false)
+	check(game.local_markers.has_node("HarvestStump_0/StumpSolid"),"the cut tree leaves a solid stump")
+	check(game.hud.pickup_label.text=="+6 Wood  |  8 in pack" and game.hud.pickup_panel.visible,"success displays exact gain and true pack total")
+	if capture:
+		check(game.scene_world.has_node("FelledTreeVisual"),"the felled canopy is still visible after completion")
+	await tick(18)
+	await snap("harvest-fall-and-receipt")
 	game.lock_input=true
 	check(game.state.count("wood")==8 and game.state.world().removed.has("starter-0"),"normal held mouse input delivers exactly three axe contacts")
 	check(not is_instance_valid(game.local_markers.get_node_or_null("ResourceTrunk_0")),"harvest removes the matching physical tree")
+	interact()
+	check(game.state.count("wood")==8,"the stump cannot grant the same wood twice")
 	game.handle_key(KEY_3)
 	game.handle_key(KEY_I)
 	var hammer_button: Button=game.shell.actions.get("craft-hammer")
@@ -151,6 +163,7 @@ func run() -> void:
 	held_trigger(0.0)
 	game.lock_input=true
 	check(game.state.count("quartz")==4 and game.state.knowledge.quartz_observed,"second normal controller trigger impact extracts quartz and records evidence")
+	check(game.hud.pickup_label.text=="+4 Quartz  |  4 in pack","mining receipt agrees with quartz balance")
 	game.update_preference("toggle_gather",true)
 	await pose(-5.0,2.74,0.0)
 	check(await aim_for(10),"native camera selects the west rock seam")

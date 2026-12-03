@@ -20,6 +20,11 @@ var meters: Array[ProgressBar] = []
 var compass: Label
 var bearing: Label
 var controls: Label
+var pickup_label: Label
+var pickup_panel: PanelContainer
+var pickup_timer: Tween
+var pickup_material := ""
+var pickup_gain := 0
 var screen_status: HBoxContainer
 var controls_group: PanelContainer
 var last_notice := ""
@@ -136,6 +141,11 @@ func _ready() -> void:
 	inventory.max_lines_visible = 2
 	inventory.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	inventory.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pickup_panel=panel(self,Vector4(-315,-165,-34,-116),Vector4(1,1,1,1))
+	pickup_panel.add_theme_stylebox_override("panel",Look.panel(Color("#18332e"),Look.MINT,6,9))
+	pickup_label=label(pickup_panel,"",17,Look.PAPER)
+	pickup_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	pickup_panel.hide()
 	controls_group = panel(self,Vector4(-460,-51,-34,-25),Vector4(1,1,1,1))
 	controls_group.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.8),Color("#4e5b57"),6))
 	controls = label(controls_group,"",13,PAPER)
@@ -168,6 +178,22 @@ func _ready() -> void:
 	breath_panel.hide()
 	resized.connect(reflow)
 	reflow()
+
+func gather_receipt(material: String, gained: int, total: int) -> void:
+	if pickup_timer!=null and pickup_timer.is_valid():
+		pickup_timer.kill()
+	pickup_material=material
+	pickup_gain=gained
+	update_receipt_total(total)
+	pickup_panel.show()
+	pickup_timer=create_tween()
+	pickup_timer.tween_interval(2.8)
+	pickup_timer.tween_callback(pickup_panel.hide)
+
+func update_receipt_total(total: int) -> void:
+	var reading := "+%d %s  |  %d in pack" % [pickup_gain,pickup_material.capitalize(),total]
+	if pickup_label.text!=reading:
+		pickup_label.text=reading
 
 func set_bearing(reading: String) -> void:
 	if bearing.text!=reading:
@@ -208,6 +234,7 @@ func reflow() -> void:
 	var tight := size.x < 900.0
 	mission_box.offset_right = 313.0 if tight else 369.0
 	kit_panel.offset_left = -222.0 if tight else -315.0
+	pickup_panel.offset_left=kit_panel.offset_left
 	breath_panel.offset_bottom = -126.0 if tight else -47.0
 	breath_panel.offset_top = -180.0 if tight else -109.0
 	controls_group.visible = not tight
@@ -260,6 +287,8 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	for name_of_item in state.ITEMS:
 		if state.count(name_of_item) > 0:
 			packed.append("%s %d" % [name_of_item.capitalize(),state.count(name_of_item)])
+	if pickup_panel.visible:
+		update_receipt_total(state.count(pickup_material))
 	inventory.text = "PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
 	controls.text = "RT  Gather    X  Interact    View  Kit    Y  ASAG" if pad else "WASD Move   Space Jump   I Pack   F1 Controls"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]

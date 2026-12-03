@@ -137,3 +137,6 @@ The native relay-to-camp replay delivered real cistern water, verified use, grow
 
 ## 2026-12-03 — Clear controls and optional exploration hints
 [Scope, rendered evidence, and rollback](CLEAR_CONTROLS.md). Changed `chapter.gd`, `fieldcraft/gather_actions.gd`, `presentation/{front_end,hud,preferences}.gd`, and added a native input test. 14 native and 16 rendered checks passed, with 231 independent existing checks, and the Windows PCK cold boot verified. Existing expedition-save schema and private Drive assets unchanged. Android and human usability not measured.
+
+## 2026-12-03 — Harvest feedback
+[Render shots, actual native results and limits](HARVEST_FEEDBACK.md). Changed Chapter I, harvest actions, HUD and native fieldcraft test. Existing save schema and private Drive unchanged.

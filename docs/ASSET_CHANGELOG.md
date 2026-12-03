@@ -124,3 +124,7 @@ Runtime objects constructed with existing materials in code; no new external run
 ## 2026-12-03 — Clear controls and optional exploration hints
 - GitHub: source, input regression and two small native QA images; see [Clear Controls](CLEAR_CONTROLS.md).
 - Drive: unchanged. No new large or runtime asset or registry change.
+
+## 2026-12-03 — Harvest feedback
+- GitHub: original in-engine visuals, code and two native QA captures ([verification](HARVEST_FEEDBACK.md)).
+- Private Drive and asset registry unchanged; no new large or external runtime asset.

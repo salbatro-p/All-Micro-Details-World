@@ -73,7 +73,10 @@ func prompt(i: int,pad: bool,aimed: bool = true) -> String:
 func gather(i: int) -> void:
 	var entry: Array=game.STARTER[i]
 	if game.state.collect("starter-%d" % i,entry[2],entry[3]):
+		if kind(i)=="wood":
+			fall_tree(i)
 		marks.erase(i)
+		game.hud.gather_receipt(str(entry[2]),int(entry[3]),game.state.count(entry[2]))
 		game.set_message("+%d %s  •  Added to pack" % [int(entry[3]),str(entry[2])])
 		game.build_markers()
 
@@ -126,6 +129,10 @@ func tick(dt: float,held: bool) -> void:
 				gather(index)
 			else:
 				marks[index]=count
+				if type=="wood":
+					var crown: Node3D=game.local_markers.get_node_or_null("HarvestTree_%d" % index)
+					if crown!=null:
+						mark_cut(crown,index)
 			return
 	if pending<0 and recovery<=0.0 and (held or queued>=0):
 		var candidate: int=game.aimed_resource() if held else queued
@@ -134,6 +141,56 @@ func tick(dt: float,held: bool) -> void:
 			var type:=kind(candidate)
 			if type!="" and game.state.world().buildings.has(HARD[type][0]):
 				start(candidate,held)
+
+func mark_cut(crown: Node3D,i: int) -> void:
+	var old:=crown.get_node_or_null("FreshCuts")
+	if old!=null:
+		crown.remove_child(old)
+		old.queue_free()
+	var count:=int(marks.get(i,0))
+	if count==0:
+		return
+	var strip:=Node3D.new()
+	strip.name="FreshCuts"
+	crown.add_child(strip)
+	var chip:=Label3D.new()
+	chip.position=Vector3(.08,1.63,.08)
+	chip.text="●  ◇  ◇" if count==1 else "●  ●  ◇"
+	chip.font_size=37
+	chip.outline_size=8
+	chip.modulate=Color("#ffcf90")
+	chip.pixel_size=.005
+	chip.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	strip.add_child(chip)
+	for n in count:
+		var y:=.65+float(n)*.067
+		var center:=Vector3(.077,y,.077)
+		Art.tube(strip,center,center+Vector3.UP*.037,.165,"#edb774")
+		Art.tube(strip,center+Vector3.UP*.027,center+Vector3.UP*.042,.142,"#764c33")
+
+func fall_tree(i: int) -> void:
+	if DisplayServer.get_name()=="headless" or game.prefs.values.reduced_motion:
+		return
+	var source: Node3D=game.local_markers.get_node_or_null("HarvestTree_%d" % i)
+	if source==null:
+		return
+	# Only the visual tree falls, never the harvested collider or a second reward.
+	var fall:=source.duplicate(0) as Node3D
+	fall.name="FelledTreeVisual"
+	game.scene_world.add_child(fall)
+	fall.global_transform=source.global_transform
+	var away: Vector3=fall.global_position-game.player.global_position
+	away.y=0
+	if away.length_squared()<.001:
+		away=Vector3.FORWARD
+	var axis:=Vector3.UP.cross(away.normalized().rotated(Vector3.UP,.77))
+	var initial:=fall.basis
+	var tween:=fall.create_tween()
+	tween.tween_method(func(phase: float) -> void:
+		fall.basis=Basis(axis,phase)*initial,0.0,PI*.45,.61).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_interval(.82)
+	tween.tween_property(fall,"scale",Vector3.ONE*.12,.30)
+	tween.tween_callback(fall.queue_free)
 
 func burst(foot: Vector3,type: String) -> void:
 	if DisplayServer.get_name()=="headless":

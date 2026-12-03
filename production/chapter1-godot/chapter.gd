@@ -581,9 +581,17 @@ func build_markers() -> void:
 	for i in range(STARTER.size()):
 		var entry: Array = STARTER[i]
 		var key := "starter-%d" % i
-		if state.tick < int(state.world().removed.get(key, -1)):
-			continue
 		var p := Vector3(entry[0], ground(entry[0],entry[1]), entry[1])
+		if state.tick < int(state.world().removed.get(key, -1)):
+			if entry.size()==4 and entry[2]=="wood":
+				var stump:=Node3D.new()
+				stump.name="HarvestStump_%d" % i
+				local_markers.add_child(stump)
+				Art.tube(stump,p+Vector3.DOWN*.05,p+Vector3.UP*.24,.154,"#594132")
+				Art.tube(stump,p+Vector3.UP*.231,p+Vector3.UP*.255,.137,"#d3a76a")
+				Art.tube(stump,p+Vector3.UP*.25,p+Vector3.UP*.26,.068,"#a57149")
+				Solid.trunk(Solid.body(stump,"StumpSolid"),p,p+Vector3.UP*.24,.145)
+			continue
 		if entry.size()>4:
 			match entry[2]:
 				"wood":
@@ -604,18 +612,26 @@ func build_markers() -> void:
 		match entry[2]:
 			"wood":
 				var top := p+Vector3(0.20,2.25,0.20)
-				Art.tube(local_markers,p,top,0.125,"#685543",0.02)
+				var crown:=Node3D.new()
+				crown.name="HarvestTree_%d" % i
+				local_markers.add_child(crown)
+				crown.position=p+Vector3.UP*.25
+				var wood:=Node3D.new()
+				crown.add_child(wood)
+				wood.position=-crown.position
+				Art.tube(wood,p,top,0.125,"#685543",0.02)
+				fieldcraft.mark_cut(crown,i)
 				var wooden_body := Solid.body(local_markers,"ResourceTrunk_%d" % i)
 				Solid.trunk(wooden_body,p,top,0.123)
-				Art.tube(local_markers,p+Vector3(0.15,1.5,0.1),p+Vector3(-0.46,2.27,0.20),0.064,"#685543",0.02)
-				Art.tube(local_markers,p+Vector3(0.14,1.38,0.02),p+Vector3(0.64,2.14,-0.37),0.066,"#685543",0.02)
+				Art.tube(wood,p+Vector3(0.15,1.5,0.1),p+Vector3(-0.46,2.27,0.20),0.064,"#685543",0.02)
+				Art.tube(wood,p+Vector3(0.14,1.38,0.02),p+Vector3(0.64,2.14,-0.37),0.066,"#685543",0.02)
 				for lobe in range(4):
 					var angle := float(i)*0.8 + lobe*TAU/4.0
 					var offset := Vector3(cos(angle)*0.57,2.1+(lobe%3)*0.26,sin(angle)*0.62)
 					if int(entry[0]) == -3 and int(entry[1]) == 3:
 						offset.y += 0.9
-					Art.sphere(local_markers,p+offset,Vector3(1.38,1.15,1.26),["#426c54","#51745c","#315848","#547557"][lobe],true)
-				Art.sphere(local_markers,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true)
+					Art.sphere(wood,p+offset,Vector3(1.38,1.15,1.26),["#426c54","#51745c","#315848","#547557"][lobe],true)
+				Art.sphere(wood,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true)
 			"stone":
 				ContactArt.seam(local_markers,p,i)
 			"quartz":
