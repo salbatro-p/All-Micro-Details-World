@@ -419,7 +419,7 @@ func load_world() -> void:
 	ocean.mesh = sea_mesh
 	ocean.position = Vector3(where.x,SEA,where.z)
 	ocean.material_override = Art.start_material(false)
-	ocean.material_override.set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
+	(ocean.material_override as ShaderMaterial).set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
 	scene_world.add_child(ocean)
 	if DisplayServer.get_name()!="headless":
 		entry_splash=Art.splash_emitter(scene_world)
@@ -814,7 +814,7 @@ func apply_settings() -> void:
 	mouse_sensitivity = 0.003 * prefs.values.look_speed
 	Grove.set_motion_reduced(prefs.values.reduced_motion)
 	if not inside_shelter and is_instance_valid(ocean):
-		ocean.material_override.set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
+		(ocean.material_override as ShaderMaterial).set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
 	if is_instance_valid(entry_splash) and prefs.values.reduced_motion:
 		entry_splash.emitting=false
 	if is_instance_valid(camera):
