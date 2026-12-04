@@ -398,7 +398,7 @@ static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) 
 	if not built.has("axe"):
 		var needs: Dictionary = state.RECIPES.axe
 		var enough: bool = state.count("wood")>=needs.wood and state.count("stone")>=needs.stone and state.count("fiber")>=needs.fiber
-		return ["Make your first tool",("Open Kit to craft the axe." if pad else "Open your pack (I) to craft the axe.") if enough else "Pick up loose supplies · Wood %d/%d  Stone %d/%d  Fiber %d/%d" % [state.count("wood"),needs.wood,state.count("stone"),needs.stone,state.count("fiber"),needs.fiber]]
+		return ["Make your first tool",("Open Kit to craft the axe." if pad else "Open your pack (I) to craft the axe.") if enough else "Wood %d/%d  ·  Stone %d/%d  ·  Fiber %d/%d" % [state.count("wood"),needs.wood,state.count("stone"),needs.stone,state.count("fiber"),needs.fiber]]
 	if not built.has("bench"):
 		return ["Set up a workbench","Gather wood and stone, then craft it in Kit."]
 	if not state.knowledge.get("quartz_observed",false) and not built.has("hammer"):
