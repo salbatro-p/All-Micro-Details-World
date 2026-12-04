@@ -40,7 +40,7 @@ def command(exe, project, asset, play):
 def test_pass(code, output):
     matches = re.findall(r"(?m)^ANFA PRODUCTION REVIEW: (\d+) checks, (\d+) failures\s*$", output)
     errors = re.search(r"(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL(?:\s|:)|Parse Error:)", output)
-    return code == 0 and not errors and len(matches) == 1 and int(matches[0][0]) >= 47 and int(matches[0][1]) == 0
+    return code == 0 and not errors and len(matches) == 1 and int(matches[0][0]) >= 48 and int(matches[0][1]) == 0
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -107,10 +107,10 @@ class Tests(unittest.TestCase):
         self.assertIn("--anfa-review-test", command("godot", Path("game"), Path("asset.glb"), False))
         self.assertNotIn("--headless", command("godot", Path("game"), Path("asset.glb"), True))
     def test_verdict(self):
-        self.assertTrue(test_pass(0, "ANFA PRODUCTION REVIEW: 47 checks, 0 failures"))
+        self.assertTrue(test_pass(0, "ANFA PRODUCTION REVIEW: 48 checks, 0 failures"))
         self.assertFalse(test_pass(0, "ANFA PRODUCTION REVIEW: 16 checks, 0 failures"))
-        self.assertFalse(test_pass(0, "SCRIPT ERROR: broken\nANFA PRODUCTION REVIEW: 47 checks, 0 failures"))
-        self.assertFalse(test_pass(1, "ANFA PRODUCTION REVIEW: 47 checks, 0 failures"))
+        self.assertFalse(test_pass(0, "SCRIPT ERROR: broken\nANFA PRODUCTION REVIEW: 48 checks, 0 failures"))
+        self.assertFalse(test_pass(1, "ANFA PRODUCTION REVIEW: 48 checks, 0 failures"))
 
 if __name__ == "__main__":
     raise SystemExit(main())
