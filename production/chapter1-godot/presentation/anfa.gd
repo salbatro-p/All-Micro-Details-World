@@ -3,7 +3,7 @@ extends Node3D
 const Art = preload("res://presentation/art.gd")
 const Forms = preload("res://presentation/anfa_forms.gd")
 const SkinPreview=preload("res://presentation/anfa_skin_preview.gd")
-var skin_preview:Skeleton3D
+var skin_preview:SkinPreview
 var head_art:Node3D
 var torso: Node3D
 var arms: Array[Node3D] = []
@@ -95,7 +95,7 @@ func _ready() -> void:
 	if "--anfa-skin-preview" in OS.get_cmdline_user_args():
 		enable_skin_preview()
 
-func enable_skin_preview() -> Skeleton3D:
+func enable_skin_preview() -> SkinPreview:
 	if is_instance_valid(skin_preview): return skin_preview
 	skin_preview=SkinPreview.new()
 	add_child(skin_preview)
