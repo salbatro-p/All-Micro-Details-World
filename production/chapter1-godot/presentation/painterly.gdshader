@@ -62,6 +62,16 @@ void fragment(){
 		base=mix(base,vec3(0.28,0.31,0.28)*grit,pebble*(1.0-coast)*0.60);
 		float moss=smoothstep(0.44,0.74,n(position_ws*vec3(3.9,2.8,3.9)));
 		base=mix(base,vec3(0.27,0.34,0.16),moss*coast*0.28);
+		// Coastal material hierarchy: wet mineral shore, warm dry soil, moss and teal slate.
+		// Reuse existing noise samples; no additional texture or noise evaluation.
+		if (first_shore) {
+			float wet=1.0-smoothstep(0.24,0.72,position_ws.y+(broad-.5)*.12);
+			base=mix(base,vec3(.19,.27,.28)*(0.83+grain*.24),wet*.46);
+			float sediment=smoothstep(.40,.65,marks)*smoothstep(.25,.76,1.0-normal_ws.y);
+			base=mix(base,vec3(.28,.34,.34),sediment*.29);
+			float canopy_floor=smoothstep(.52,.76,broad)*coast*smoothstep(.45,.82,normal_ws.y);
+			base=mix(base,vec3(.15,.27,.20),canopy_floor*.28);
+		}
 		// Uneven, cool shale at the rock ridge; a lighter apron makes the split silhouette readable.
 		if (first_shore) {
 			float approach=1.0-smoothstep(1.7,7.5,length((position_ws.xz-vec2(-10.1,-17.8))*vec2(1.08,.82))+(broad-.5)*2.0);
