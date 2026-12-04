@@ -186,10 +186,10 @@ func point_at(id:int) -> Vector3:
 
 func turn_toward(id:int,child:int,target:Vector3) -> bool:
 	var old:=pose_at(id)
-	var from:=point_at(child)-old.origin
-	var to:=target-old.origin
-	if from.length_squared()<.00000001 or to.length_squared()<.00000001: return false
-	old.basis=(Basis(Quaternion(from.normalized(),to.normalized()))*old.basis).orthonormalized()
+	var from_dir:=point_at(child)-old.origin
+	var to_dir:=target-old.origin
+	if from_dir.length_squared()<.00000001 or to_dir.length_squared()<.00000001: return false
+	old.basis=(Basis(Quaternion(from_dir.normalized(),to_dir.normalized()))*old.basis).orthonormalized()
 	skeleton.set_bone_global_pose(id,old)
 	skeleton.force_update_all_bone_transforms()
 	return true
@@ -224,7 +224,9 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		transition_left=0.0
 	var action:=next.begins_with("Axe_") or next=="Hammer"
 	if next!=current:
-		if action or next=="JumpLand": playback.start(next,true)
+		if action or next=="JumpLand":
+			playback.start(next,true)
+			tree.advance(0.0)
 		else: playback.travel(next)
 		current=next
 	# Manual evaluation first; contact correction afterwards. Root motion never drives the player.
