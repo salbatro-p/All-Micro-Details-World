@@ -554,6 +554,145 @@
         "source_binary_unchanged": true,
         "final_art_approved": false
       }
+    },
+    {
+      "asset_id": "ANFA_BLENDER_RECONSTRUCTION_SOURCE",
+      "version": "v0.8",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "review",
+        "evidence"
+      ],
+      "drive_file_id": "1MjQDK1RwYF9G01NH1WtfO_Pz0gKCj8Od",
+      "drive_url": "https://drive.google.com/file/d/1MjQDK1RwYF9G01NH1WtfO_Pz0gKCj8Od/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.8-blender-reconstruction-review/Anfa_P28_Reconstruction_REVIEW_v0.8.blend",
+      "local_path": "01 - Character Assets/Anfa/v0.8-blender-reconstruction-review/Anfa_P28_Reconstruction_REVIEW_v0.8.blend",
+      "size_bytes": 7299745,
+      "sha256": "3eb3aed455706efe7e65791127525bc8bae987c17e847ffd9b7e5516fa166c28",
+      "source": "Actual Work Blender scripted reconstruction source, not manual sculpt or final art; byte-readback verified, not reopened in current environment.",
+      "rights": "private review only; no public likeness, branding, runtime, final-art or AAA approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_ADVANCED_MOTION_REVIEW@v0.7"
+      ]
+    },
+    {
+      "asset_id": "ANFA_BLENDER_RECONSTRUCTION_REVIEW",
+      "version": "v0.8",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "review",
+        "evidence"
+      ],
+      "drive_file_id": "1jOrbWieUu_-ie9d0YUH-anUMlhvrjtBc",
+      "drive_url": "https://drive.google.com/file/d/1jOrbWieUu_-ie9d0YUH-anUMlhvrjtBc/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.8-blender-reconstruction-review/anfa-p28-reconstruction-REVIEW-v0.8.glb",
+      "local_path": "01 - Character Assets/Anfa/v0.8-blender-reconstruction-review/anfa-p28-reconstruction-REVIEW-v0.8.glb",
+      "size_bytes": 11127248,
+      "sha256": "376058fc5abefa7c7e109752f7084e22f70750275ee0755ec4f88761260c3db5",
+      "source": "Actual Work v0.8 GLB from Blender scripted head/hair/hand/clothing reconstruction. Native functional tests pass but art, deformation and physical grip fail.",
+      "rights": "private review only; no public likeness, branding, runtime, final-art or AAA approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_BLENDER_RECONSTRUCTION_SOURCE@v0.8"
+      ],
+      "mesh": {
+        "nodes": 65,
+        "primitives": 76,
+        "vertices": 49708,
+        "triangles": 91466,
+        "joints": 61,
+        "clips": 10
+      }
+    },
+    {
+      "asset_id": "ANFA_BLENDER_RECONSTRUCTION_EVIDENCE",
+      "version": "v0.8",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "review",
+        "evidence"
+      ],
+      "drive_file_id": "1itGVD9XMtNKqaixp3rCBLfD1CifYdWyC",
+      "drive_url": "https://drive.google.com/file/d/1itGVD9XMtNKqaixp3rCBLfD1CifYdWyC/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.8-blender-reconstruction-review/ANFA_P28_Review_Maps_Evidence_v0.8.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.8-blender-reconstruction-review/ANFA_P28_Review_Maps_Evidence_v0.8.zip",
+      "size_bytes": 58268238,
+      "sha256": "ad6d5b80d4315bc4c7d9ec8d8835e200f5068f06269032dd1470f9e50acf509b",
+      "source": "Work native and Blender evidence, maps, scripts, 143 manifest hashes independently checked; art and deformation failed.",
+      "rights": "private review only; no public likeness, branding, runtime, final-art or AAA approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_BLENDER_RECONSTRUCTION_REVIEW@v0.8"
+      ],
+      "verification": {
+        "native_baseline_checks": 1198,
+        "native_candidate_checks": 70,
+        "seed_checks": 240,
+        "compressed_triangle_instances": 723,
+        "stretched_edge_instances": 366,
+        "pose_samples": 130,
+        "final_art_approved": false
+      }
+    },
+    {
+      "asset_id": "ANFA_CONSOLIDATED_CORRECTION_REVIEW",
+      "version": "v0.9",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "review",
+        "evidence"
+      ],
+      "drive_file_id": "15uNL20Ye2SqRWTGR2E4xOJHj4meG3-E7",
+      "drive_url": "https://drive.google.com/file/d/15uNL20Ye2SqRWTGR2E4xOJHj4meG3-E7/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.9-consolidated-correction/ANFA_Consolidated_Correction_v0.9.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.9-consolidated-correction/ANFA_Consolidated_Correction_v0.9.zip",
+      "size_bytes": 8478780,
+      "sha256": "f3df9a02d49a59dc9763aaac4b9a47f34092b90a12ed7d2c3f4349597ca1c030",
+      "source": "Actual GLB refinement of v0.8: optimized trousers weights, measured v0.7 sleeves restoration, bounded head/eye/lip geometry, face pigment and backpack vertex colors. Offline actual matched VTK renders, no new native or artist approval. Reproducible scripts and isolated native acceptance launcher included.",
+      "rights": "private review only; no public likeness, branding, runtime, final-art or AAA approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_BLENDER_RECONSTRUCTION_REVIEW@v0.8",
+        "ANFA_BLENDER_RECONSTRUCTION_EVIDENCE@v0.8",
+        "ANFA_ADVANCED_MOTION_REVIEW@v0.7"
+      ],
+      "mesh": {
+        "nodes": 65,
+        "primitives": 76,
+        "vertices": 43706,
+        "triangles": 79818,
+        "joints": 61,
+        "clips": 10,
+        "glb_bytes": 12037932,
+        "glb_sha256": "4e5f50b3d448a167489646b0c91dd426728ae8863e291cbc1c1e563f6087e0e8"
+      },
+      "verification": {
+        "comparison_samples": 130,
+        "compression_before": 723,
+        "compression_after": 62,
+        "stretch_before": 366,
+        "stretch_after": 32,
+        "fresh_samples": 200,
+        "fresh_compression_before": 1147,
+        "fresh_compression_after": 109,
+        "fresh_stretch_before": 592,
+        "fresh_stretch_after": 54,
+        "native_engine_tested": false,
+        "final_art_approved": false
+      }
     }
   ]
 }
