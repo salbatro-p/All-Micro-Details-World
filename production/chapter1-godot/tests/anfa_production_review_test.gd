@@ -70,13 +70,14 @@ func motion(label:String,pace:float,grounded:bool,careful:bool,swim:bool,tool:St
 			else: avatar.animate(DT,pace,grounded,careful)
 		b.sync_production_review(DT,pace,grounded,careful,swim)
 		unchanged=unchanged and parity()
-		seen=seen or review.current==label
-		if review.displayed:
+		var actual_state:bool=review.playback.get_current_node()==label
+		seen=seen or actual_state
+		if review.displayed and actual_state:
 			shown+=1
 			worst_foot=maxf(worst_foot,review.foot_error)
 			worst_grip=maxf(worst_grip,review.grip_error)
 	check(unchanged,label+" authoritative transform parity")
-	check(seen,label+" state requested")
+	check(seen,label+" actual playback state")
 	check(shown>0 and worst_foot<=Review.TOLERANCE and worst_grip<=Review.TOLERANCE,label+" visible candidate proxy contacts")
 	print("ANFA REVIEW ",label," shown=",shown,"/",frames," foot=",worst_foot," grip=",worst_grip)
 
@@ -89,7 +90,8 @@ func run() -> void:
 	check(Review.choose_state(.9,true,false,true,"axe",true,1,false,"Run")=="Swim","water priority")
 	check(Review.choose_state(.2,true,false,false,"axe",true,0,false,"Idle")=="Axe_NegX","negative side")
 	var solved:=Review.endpoint_solution(Vector3.ZERO,Vector3(.2,-.4,0),Vector3.FORWARD,.315,.345)
-	check(not solved.is_empty() and (solved["middle"] as Vector3).length()>.3149,"analytic upper length")
+	var middle:Vector3=solved.get("middle",Vector3.ZERO)
+	check(not solved.is_empty() and absf(middle.length()-.315)<.0001,"analytic upper length")
 	var far:=Review.endpoint_solution(Vector3.ZERO,Vector3(1,0,0),Vector3.FORWARD,.315,.345)
 	check(float(far.get("residual",0.0))>.34,"unreachable target reported")
 	var path:=""
