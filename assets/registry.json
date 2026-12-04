@@ -413,6 +413,61 @@
         "engine_validation": false
       },
       "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
+    },
+    {
+      "asset_id": "ANFA_ADVANCED_MOTION_REVIEW",
+      "version": "v0.7",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "rigging",
+        "animation",
+        "ik",
+        "review"
+      ],
+      "drive_file_id": "1FWW9Ne3L93tu9iOj9tNnbysTewYPfonf",
+      "drive_url": "https://drive.google.com/file/d/1FWW9Ne3L93tu9iOj9tNnbysTewYPfonf/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.7/ANFA_Advanced_Motion_v0.7.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.7/ANFA_Advanced_Motion_v0.7.zip",
+      "size_bytes": 6220868,
+      "sha256": "2bf75f5388baf5dfc53decfb9afe91242c5c8eae5d0878c134933e494e919e6c",
+      "source": "Original offline procedural animation, analytic two-link endpoint solver, motion-specific garment weight selection, independent exported GLB verification and actual CPU-skinned VTK renders; no live integration.",
+      "rights": "private review only; no public likeness or branding clearance; no runtime approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_FULLBODY_RIG_REVIEW@v0.6"
+      ],
+      "mesh": {
+        "parts": 65,
+        "triangles": 37528,
+        "vertices": 22996,
+        "geometry_uv_textures_bind_unchanged": true,
+        "weight_changed_parts": 4,
+        "rigged": true,
+        "glb_bytes": 7026076,
+        "glb_sha256": "cc04807b8f5510e12af8b61355804a315a98d8aa02eef3f10cc965dcc721e985"
+      },
+      "animation": {
+        "joints": 61,
+        "clips": 10,
+        "loops": 5,
+        "authored_frame_samples": 779,
+        "deformation_samples": 214,
+        "synthetic_contact_targets": 677,
+        "midpoint_stance_checks": 254,
+        "axe_wrist_interval_checks": 22,
+        "max_midpoint_ankle_error_mm": 0.4629065,
+        "source_fixture_pass_before": 10,
+        "source_fixture_pass_after": 14,
+        "source_fixture_count": 16,
+        "remaining_far_wrist_error_mm": 50.3078427,
+        "severe_compression_before": 1353,
+        "severe_compression_after": 89,
+        "native_engine_tested": false
+      },
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
     }
   ]
 }
