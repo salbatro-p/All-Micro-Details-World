@@ -79,7 +79,16 @@ func build(avatar:Node3D,path:String) -> bool:
 		var sole:=imported.find_child("Sole"+side,true,false) as MeshInstance3D
 		if sole==null: return reject("missing sole surface")
 		var arrays:=sole.mesh.surface_get_arrays(0)
-		sole_surfaces.append({"skin":sole.skin,"vertices":arrays[Mesh.ARRAY_VERTEX],"bones":arrays[Mesh.ARRAY_BONES],"weights":arrays[Mesh.ARRAY_WEIGHTS]})
+		var active:Dictionary={}
+		for influence in range(arrays[Mesh.ARRAY_WEIGHTS].size()):
+			if arrays[Mesh.ARRAY_WEIGHTS][influence]<=0.0: continue
+			var binding:int=arrays[Mesh.ARRAY_BONES][influence]
+			if active.has(binding): continue
+			var bone:=sole.skin.get_bind_bone(binding)
+			if bone<0: bone=skeleton.find_bone(sole.skin.get_bind_name(binding))
+			if bone<0: return reject("unresolved sole binding")
+			active[binding]={"bone":bone,"rest":sole.skin.get_bind_pose(binding)}
+		sole_surfaces.append({"skin":sole.skin,"vertices":arrays[Mesh.ARRAY_VERTEX],"bones":arrays[Mesh.ARRAY_BONES],"weights":arrays[Mesh.ARRAY_WEIGHTS],"active":active})
 	for i in range(skeleton.get_bone_count()):
 		ids[String(skeleton.get_bone_name(i))]=i
 	# The exact v0.7 file has mesh nodes and joints both named Head/Neck.
@@ -230,18 +239,22 @@ func lowest_sole(i:int,origin:Vector3=Vector3.ZERO,normal:Vector3=Vector3.UP) ->
 	var surface:Dictionary=sole_surfaces[i]
 	var skin:Skin=surface.skin
 	var palette:Array[Transform3D]=[]
-	for j in range(skin.get_bind_count()):
-		var bone:=skin.get_bind_bone(j)
-		if bone<0: bone=skeleton.find_bone(skin.get_bind_name(j))
-		palette.append(pose_at(bone)*skin.get_bind_pose(j))
+	palette.resize(skin.get_bind_count())
+	# A sole uses only a small subset of this 61-joint skin. Keep the exact
+	# weighted vertices; avoid rebuilding unrelated bindings on every IK iteration.
+	for binding:int in surface.active:
+		var item:Dictionary=surface.active[binding]
+		palette[binding]=pose_at(item.bone)*item.rest
+	var world:=skeleton.global_transform
 	var lowest:=Vector3(0,INF,0)
 	var clearance:=INF
 	for v in range(surface.vertices.size()):
 		var point:=Vector3.ZERO
 		for j in range(4):
 			var index:=v*4+j
+			if surface.weights[index]<=0.0: continue
 			point+=(palette[surface.bones[index]]*surface.vertices[v])*surface.weights[index]
-		point=skeleton.to_global(point)
+		point=world*point
 		var gap:float=(point-origin).dot(normal)
 		if gap<clearance:
 			clearance=gap
@@ -299,6 +312,10 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	grip_error=0.0
 	wrist_angle=0.0
 	if not swimming and grounded:
+		# Standing on a slope can leave the source ankle above its local floor.
+		# Permit a small visual-only downward fit at rest, never during the gait.
+		var planted_rest:=next=="Idle" or (action and pace<.045)
+		var plant_lower:=-.03 if planted_rest else 0.0
 		# Match the existing solver's ankle-plus-sole proxy, not a new terrain query.
 		var pelvis_id:int=ids["Pelvis"]
 		var left:int=ids["Thigh_NegX"]
@@ -314,7 +331,7 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			var ankle:Vector3=inverse*shoe.to_global(Vector3.UP*SOLE_DELTA)
 			var horizontal:=Vector2(hip_point.x-ankle.x,hip_point.z-ankle.z).length()
 			var reach_cap:=skeleton.get_bone_rest(ids["Shin_"+suffix]).origin.length()+skeleton.get_bone_rest(ids["Foot_"+suffix]).origin.length()-.003
-			var max_y:=ankle.y+sqrt(maxf(0.0,reach_cap*reach_cap-horizontal*horizontal))
+			var max_y:=ankle.y+plant_lower+sqrt(maxf(0.0,reach_cap*reach_cap-horizontal*horizontal))
 			desired_y=minf(desired_y,max_y-(hip_point.y-actual_y))
 		var pelvis:=pose_at(pelvis_id)
 		pelvis.origin.y+=clampf(desired_y-actual_y,-.12,.12)
@@ -341,14 +358,22 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			var ray:=PhysicsRayQueryParameters3D.create(probe+Vector3.UP*.45,probe-Vector3.UP*.55,1)
 			var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
 			if hit.is_empty() or hit.normal.y<.45: continue
+			if planted_rest:
+				# At a triangle seam, the ankle's tangent plane can sit 22mm
+				# above the actual shoe footprint. Sample under the sole once,
+				# then keep that plane stable throughout refinement.
+				var support:=lowest_sole(i,hit.position,hit.normal)
+				var support_ray:=PhysicsRayQueryParameters3D.create(support+Vector3.UP*.45,support-Vector3.UP*.55,1)
+				var footprint:=get_world_3d().direct_space_state.intersect_ray(support_ray)
+				if not footprint.is_empty() and footprint.normal.y>=.45: hit=footprint
 			for iteration in range(4):
 				var lowest:=lowest_sole(i,hit.position,hit.normal)
 				var gap:float=(lowest-hit.position).dot(hit.normal)
-				# Never lower below the source gait. Damped signed refinement can
-				# remove an earlier overshoot as the weighted sole changes shape.
+				# Preserve swing clearance; planted rest permits up to 30mm down.
+				# Signed refinement also removes an earlier upward overshoot.
 				var needed:float=(.003-gap)*.8/hit.normal.y
 				if absf(needed)<.001: break
-				var step_y:=clampf(correction+needed,0.0,.08)-correction
+				var step_y:=clampf(correction+needed,plant_lower,.08)-correction
 				if absf(step_y)<.0001: break
 				correction+=step_y
 				target+=inverse.basis*Vector3.UP*step_y

@@ -65,8 +65,8 @@ func run() -> void:
 	var top: Vector3=landmark.global_position+Vector3.UP*8.77
 	var q:=PhysicsRayQueryParameters3D.create(game.camera.global_position,top,1)
 	q.exclude=[game.player.get_rid()]
-	var aim:Vector2=game.camera.unproject_position(top)
-	check(not game.camera.is_position_behind(top) and root.get_visible_rect().has_point(aim),"lantern falls within the default opening camera")
+	var supply:Vector3=game.resource_contact(13)
+	check(not game.camera.is_position_behind(supply) and root.get_visible_rect().has_point(game.camera.unproject_position(supply)),"current opening frames the nearby first-tool supply")
 	check(game.get_world_3d().direct_space_state.intersect_ray(q).is_empty(),"opening has an unobstructed ray to the lantern")
 	await photo("headland-opening")
 	var path: Array[Vector2]=[Vector2(2.4,2.6),Vector2(6.8,3.3),Vector2(9,5.7),Vector2(14,3.4),Vector2(19,2.8),Vector2(23.3,3.15),Headland.CENTER,Vector2(28.1,4)]
@@ -79,6 +79,8 @@ func run() -> void:
 			game.yaw.rotation.y=-1.71
 			game.avatar.rotation.y=-1.71
 			game.pitch.rotation.x=.035
+			await frames(12)
+			check(not game.camera.is_position_behind(top) and root.get_visible_rect().has_point(game.camera.unproject_position(top)),"lantern is framed from its actual coastal approach")
 			await photo("headland-approach")
 	check(true,"native walk follows the whole visible branch and passes between the stone pillars")
 	check(not game.is_gateway_open() and game.state.world().buildings.is_empty() and game.state.count("wood")==0,"no mission, tech unlock or item reward forced")

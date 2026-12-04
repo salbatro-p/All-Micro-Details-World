@@ -67,3 +67,11 @@ This launches the optional 48-check native fixture using an isolated temporary c
 ## Actual Windows review — packet 26
 
 [Measured results and remaining art gates](../../docs/P01_NATIVE_PLAYTEST_20261204.md). The exact-asset fixture now requires all 60 checks, including actual flat-floor sole contact, wrist bounds and fallback restoration; native execution is recorded. The launcher imports its isolated copy before play. Add `--playtest --evidence-dir "C:/absolute/private-output"` instead of `--play` for the scripted ten-minute renderer diagnostic. It uses explicit setups and includes idle stability time; it is not an unaided player study. Default character, ordinary saves and runtime clearance remain unchanged.
+
+## Expanded native review — packet 27
+
+[Current five-seed coverage, measured foot fix and limits](../../docs/P01_NATIVE_EXPANDED_20261204.md). `py tools/native_qa.py --campaign --extended --godot ABSOLUTE_GODOT_CONSOLE` selects 34 current-main suites plus import and separate campaign writer/reader. Without `--extended`, the existing 18-suite default remains. Historical pilot scenes and capture scripts are not current-game acceptance suites.
+
+`py tools/seed_playtest.py --asset ABSOLUTE_V07_GLB --godot ABSOLUTE_GODOT_CONSOLE --evidence-dir NEW_ABSOLUTE_OUTPUT_DIRECTORY` runs all five shipped seeds in an isolated native renderer at 1920×1080. Add `--seed 54321` to select one; replace `--asset ...` with `--baseline` for the original avatar comparison. `--headless` is accelerated functional coverage only. The routes use actual movement input, paid crafting, accepted bark impacts, camp, lower coast and exposed ridge; screenshots and independent settled-sole measurements are saved alongside logs and source hashes. Existing measured runs are not overwritten. Scripted UI invocation and programmed navigation do not establish unaided human acceptance.
+
+The exact-asset review fixture now requires 70 checks, including independent full-surface evaluator parity. Planted-rest foot fitting addresses the measured triangle-seam hover; swing clearance and authoritative physics are preserved. The default avatar and runtime asset clearance remain unchanged. See the linked evidence for actual outcomes and remaining graphics, hardware, audio and player gates.

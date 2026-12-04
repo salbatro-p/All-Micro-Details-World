@@ -24,6 +24,16 @@ SUITES = {
     'wildlife_test': False, 'ocean_test': False, 'camera_feel_test': False,
     'anfa_quality_test': False,
 }
+EXTENDED_SUITES = {
+    'contact_route_test': False, 'object_collision_test': False,
+    'presentation_test': False, 'spatial_integrity_test': False,
+    'coastal_flow_test': False, 'mesh_fidelity_test': False,
+    'async_terrain_test': True, 'stone_relay_test': True,
+    'relay_chart_test': True, 'lantern_headland_test': True,
+    'shore_replay_test': True, 'calibration_v15_test': False,
+    'contact_v17_test': False, 'first_light_v14_test': False,
+    'foundation_v12_test': False, 'modular_v13_test': False,
+}
 SUMMARY = re.compile(r'\b(\d+)\s+checks,\s*(\d+)\s+failures\b', re.I)
 ERROR = re.compile(r'(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL(?:\s|:)|Parse Error:)')
 
@@ -66,9 +76,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--godot', default=os.environ.get('GODOT_EXE', 'godot'))
     parser.add_argument('--timeout', type=int, default=240)
-    parser.add_argument('--suite', choices=SUITES, action='append')
+    parser.add_argument('--suite', choices={**SUITES, **EXTENDED_SUITES}, action='append')
     parser.add_argument('--self-test', action='store_true')
     parser.add_argument('--campaign', action='store_true', help='Also run fresh save and independent Continue processes in the same isolated QA slot')
+    parser.add_argument('--extended', action='store_true', help='Include 16 additional current-main collision, terrain, coastal and progression suites')
     args = parser.parse_args()
     if args.self_test:
         return 0 if unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(RunnerTests)).wasSuccessful() else 1
@@ -90,8 +101,9 @@ def main():
     report = {'utc': stamp, 'engine': version.strip(), 'revision': revision.strip() if revision_code == 0 else None,
               'working_tree_clean': not bool(dirty.strip()) if dirty_code == 0 else None,
               'mode': 'headless only; no visual, performance or human certification', 'results': []}
-    selected = list(dict.fromkeys(args.suite or SUITES))
-    report['scope'] = 'selected' if args.suite else 'first-expedition regression'
+    available = {**SUITES, **EXTENDED_SUITES}
+    selected = list(dict.fromkeys(args.suite or (available if args.extended else SUITES)))
+    report['scope'] = 'selected' if args.suite else ('extended current-main regression' if args.extended else 'first-expedition regression')
     report['campaign_requested'] = args.campaign
     report['full_gate_requested'] = args.campaign and not args.suite
     report['campaign_slot'] = secrets.token_hex(6) if args.campaign else None
@@ -107,7 +119,7 @@ def main():
             return 2
         cfg.write_text(source, encoding='utf-8')
         (project / 'build').mkdir(exist_ok=True)
-        jobs = [(name, command(exe, project, name, SUITES.get(name, False))) for name in ['import'] + selected]
+        jobs = [(name, command(exe, project, name, available.get(name, False))) for name in ['import'] + selected]
         if args.campaign:
             jobs += campaign_commands(exe, project, report['campaign_slot'])
         for name, cmd in jobs:

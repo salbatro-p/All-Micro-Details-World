@@ -17,7 +17,7 @@ func ok(test: bool,label: String) -> void:
 
 func settle(n: int) -> void:
 	for i in range(n):
-		await process_frame
+		await physics_frame
 
 func position_actor(at: Vector3,angle: float,tilt: float) -> void:
 	game.player.position=at
@@ -80,6 +80,9 @@ func run() -> void:
 			saw_easing=saw_easing or actual<cap-.19
 		exceeded=exceeded or actual>cap+.0001
 	ok(began and saw_easing and not exceeded and peak_delta<.95,"swept camera extension eased in play and stayed inside the native cap")
+	# Camera easing uses render delta; headless process and physics frame counts
+	# are not a wall-time duration. Preserve the bound after an explicit interval.
+	await create_timer(.60).timeout
 	ok(step_camera()>=clear-.08,"camera recovers to full view after a short clear interval")
 	var side:=Solid.body(game.scene_world,"NativeShoulderTestWall")
 	Solid.box(side,game.yaw.global_position+Vector3.RIGHT*.48,Vector3(.12,1.8,2.0))
@@ -99,15 +102,10 @@ func run() -> void:
 	position_actor(at,.055,-.25)
 	game.state.world().buildings.merge({"axe":true,"bench":true,"hammer":true})
 	await settle(22)
-	var found:=false
-	for pitch: float in [-.13,-.21,-.29,-.37,-.45,-.53]:
-		game.pitch.rotation.x=pitch
-		await settle(4)
-		game._refresh_ui()
-		if game.aimed_resource()==5:
-			found=true
-			break
-	ok(found and game.contact_marker.visible and game.contact_marker.global_position.is_equal_approx(game.resource_contact(5)+Vector3.UP*.23),"only the real aimed quartz gets a contact marker")
+	game.camera.look_at(game.resource_contact(5))
+	game._refresh_ui()
+	var found:bool=game.aimed_resource()==5 and game.resource_reachable(5)
+	ok(found and game.contact_marker.visible and game.contact_marker.global_position.is_equal_approx(game.resource_contact(5)+Vector3.UP*.43),"only the real aimed quartz gets the current mineral contact marker")
 	var mineral: Node=game.local_markers.get_node_or_null("ResourceRock_5")
 	ok(mineral is StaticBody3D and mineral.get_child_count()==2,"quartzes are distinguishable solid deposits, not intangible decoration")
 	if visible_test:

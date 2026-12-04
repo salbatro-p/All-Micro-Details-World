@@ -94,8 +94,8 @@ func run() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	root.size=Vector2i(1280,720)
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
-	game=preload("res://main.tscn").instantiate()
-	game.set_script(Probe)
+	game=Probe.new()
+	game.name="WildhavenChapterOne"
 	root.add_child(game)
 	game.shell.actions["new"].pressed.emit()
 	game.screen_story.finish()

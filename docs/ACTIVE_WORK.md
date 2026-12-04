@@ -1,6 +1,9 @@
 # Active work — player experience first
 
-## Latest native execution — packet 26 (2026-12-04)
+## Latest native execution — packet 27 (2026-12-04)
+[Expanded native results and measured polish](P01_NATIVE_EXPANDED_20261204.md): actual Windows import, 34 current-main suites and separate save/Continue processes pass (1198 assertions); exact private candidate 70 assertions; five sequential 1080p input routes pass (240 assertions). Corrected measured triangle-seam sole hover, reduced exact sole evaluator work, fixed immediate hint refresh and repaired stale/timing fixtures. Timed terrain/water stress and frame metrics recorded. Default avatar and runtime clearance unchanged. Art quality, physical controller/Android, independent acceptance and shipping performance remain open; no AAA promotion.
+
+## Previous native execution — packet 26 (2026-12-04)
 [Actual Windows playtest, measured fixes and graphics audit](P01_NATIVE_PLAYTEST_20261204.md). Installed Godot now executed: isolated full gate 772 assertions and exact-v0.7 candidate fixture 60 assertions pass; actual GUI and a 607-second scripted world diagnostic captured. Fixed import aliases, missing isolated imports, actual sole penetration, fixture targeting/timing, and the owner-reported wrist/tool proportions in the private candidate. All 11 remote heads inspected; existing environment shader/silhouette passes are integrated, no finished production environment kit found. Final character anatomy/topology, independent player acceptance, controller device and shipping performance remain open. Keep default avatar and registry runtime disallowed; no AAA/production promotion. No normal checkpoint or source-asset replacement.
 Owner decision 2026-12-04: one authoritative main branch and one Godot project. Goal: the first ten minutes are engaging enough that a player wants to continue, not feature-count growth. Current playable candidate is the integrated development source, not a certified build.
 

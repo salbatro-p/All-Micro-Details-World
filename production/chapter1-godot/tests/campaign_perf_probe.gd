@@ -1,4 +1,7 @@
 extends "res://chapter.gd"
+## main.tscn is currently a childless Node3D with chapter.gd. Instantiate this
+## subclass directly: replacing an initialized chapter script orphans its audio
+## Node before _ready() can parent it, causing an ObjectDB/resource leak at exit.
 var span_chunk: Array[float]=[]
 var span_attach: Array[float]=[]
 var span_edit: Array[float]=[]

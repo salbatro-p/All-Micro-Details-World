@@ -36,12 +36,29 @@ func move_to(x:float,z:float) -> bool:
 		game.step_traversal(delta.normalized(),false,false,false,1.0/60.0)
 	return false
 
-func collect_by_interact(index: int) -> void:
+func approach_resource(index:int) -> bool:
 	var r: Array=game.STARTER[index]
-	place(float(r[0]),float(r[1]))
-	await settle(3)
-	var swings:=3 if game.fieldcraft.kind(index)!="" else 1
+	for offset:Vector2 in [Vector2(-.9,0),Vector2(0,.9),Vector2(.9,0),Vector2(0,-.9)]:
+		place(float(r[0])+offset.x,float(r[1])+offset.y)
+		game.yaw.rotation.y=atan2(offset.x,offset.y)
+		game.pitch.rotation.x=-.23
+		await settle(12)
+		game.camera.look_at(game.resource_contact(index))
+		if game.resource_reachable(index) and game.aimed_resource()==index:
+			return true
+	return false
+
+func collect_by_interact(index: int) -> void:
+	var kind:String=game.fieldcraft.kind(index)
+	# Quartz takes two impacts; timber and stone take three. A third E after
+	# depletion tests a different interaction, not another accepted quarry hit.
+	var swings:int=int(game.fieldcraft.HARD[kind][1]) if not kind.is_empty() else 1
 	for strike in range(swings):
+		# The production capsule can slide off a slope between strikes. This
+		# progression fixture must re-establish a legal approach, not hit through it.
+		check(await approach_resource(index),"a legal visible approach exists for resource "+str(index))
+		game.camera.look_at(game.resource_contact(index))
+		check(game.resource_reachable(index) and game.aimed_resource()==index,"intended resource visible and reachable: "+str(index))
 		game.handle_key(KEY_E)
 		for frame in range(29):
 			game.fieldcraft.tick(1.0/60.0,false)
@@ -100,6 +117,8 @@ func run() -> void:
 
 	place(-3.1,2.9)
 	check(not game.works_view.near(game.player.position) and await move_to(Rules.STATION.x,Rules.STATION.y),"production capsule reaches works without a fixture wall or soft lock")
+	game.camera.look_at(game.player.position+Vector3.UP*12)
+	check(game.interaction_choice(game.aimed_resource()).get("kind")=="works","normal E resolves the intended works console")
 	game.handle_key(KEY_E)
 	check(game.shell.current=="works","console opens foundations using normal interact")
 	check(ui_button("works-install-rotor") and ui_button("works-install-pump") and ui_button("works-install-bed"),"actual UI installs rotor, pump and bed")
@@ -128,6 +147,7 @@ func run() -> void:
 	game.resume_game()
 
 	place(18.0,9.35)
+	game.camera.look_at(game.player.position+Vector3.UP*12)
 	game.handle_key(KEY_E)
 	check(game.shell.current=="foundation-finale" and e.filed and game.state.occupied=="overworld","real arch interaction grants the trial end screen without jumping chapters")
 	var book:=Asag.new()

@@ -9,6 +9,8 @@ var stage:Node3D
 var a:Anfa
 var b:Anfa
 var review:Review
+var sole_reference_ms:=0.0
+var sole_cached_ms:=0.0
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -20,6 +22,7 @@ func check(ok:bool,label:String) -> void:
 		printerr("FAIL: ",label)
 
 func finish() -> void:
+	print("ANFA SOLE CPU reference_ms=",sole_reference_ms," cached_ms=",sole_cached_ms," scope=40 exact full-surface evaluations, not GPU frame time")
 	print("ANFA PRODUCTION REVIEW: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
 
@@ -48,6 +51,43 @@ func fixture_floor() -> void:
 	stage.add_child(a)
 	stage.add_child(b)
 	a.hide()
+
+func reference_sole(i:int,origin:Vector3,normal:Vector3) -> Vector3:
+	# Independent original evaluator: every bind and all four weights per vertex.
+	var surface:Dictionary=review.sole_surfaces[i]
+	var skin:Skin=surface.skin
+	var palette:Array[Transform3D]=[]
+	for j in range(skin.get_bind_count()):
+		var bone:=skin.get_bind_bone(j)
+		if bone<0: bone=review.skeleton.find_bone(skin.get_bind_name(j))
+		palette.append(review.skeleton.get_bone_global_pose(bone)*skin.get_bind_pose(j))
+	var lowest:=Vector3.ZERO
+	var clearance:=INF
+	for v in range(surface.vertices.size()):
+		var point:=Vector3.ZERO
+		for j in range(4):
+			var index:=v*4+j
+			point+=(palette[surface.bones[index]]*surface.vertices[v])*surface.weights[index]
+		point=review.skeleton.to_global(point)
+		var gap:float=(point-origin).dot(normal)
+		if gap<clearance:
+			clearance=gap
+			lowest=point
+	return lowest
+
+func verify_sole_evaluator(label:String) -> void:
+	var worst:=0.0
+	for i in range(2):
+		for normal:Vector3 in [Vector3.UP,Vector3(.2,1,.1).normalized()]:
+			var origin:=Vector3(.5,-.2,.3)
+			var start:=Time.get_ticks_usec()
+			var before:=reference_sole(i,origin,normal)
+			sole_reference_ms+=float(Time.get_ticks_usec()-start)*.001
+			start=Time.get_ticks_usec()
+			var after:=review.lowest_sole(i,origin,normal)
+			sole_cached_ms+=float(Time.get_ticks_usec()-start)*.001
+			worst=maxf(worst,absf((before-after).dot(normal)))
+	check(worst<.000001,label+" exact sole clearance parity below one micrometre")
 
 func motion(label:String,pace:float,grounded:bool,careful:bool,swim:bool,tool:String,side:float,frames:int) -> void:
 	for avatar in [a,b]:
@@ -84,6 +124,7 @@ func motion(label:String,pace:float,grounded:bool,careful:bool,swim:bool,tool:St
 	check(seen,label+" actual playback state")
 	check(dropouts==0,label+" no fallback flicker after warmup")
 	check(shown>0 and worst_foot<=Review.TOLERANCE and worst_grip<=Review.TOLERANCE and worst_wrist<=Review.WRIST_LIMIT+.03,label+" visible candidate contacts and bounded wrist")
+	verify_sole_evaluator(label)
 	print("ANFA REVIEW ",label," shown=",shown,"/",frames," foot=",worst_foot," grip=",worst_grip," wrist_degrees=",rad_to_deg(worst_wrist))
 
 func run() -> void:

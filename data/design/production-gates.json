@@ -10,14 +10,14 @@
       "title": "Production foundation",
       "work": "Baseline, test harness, fail-closed gate, save isolation, profile and native evidence",
       "acceptance": "Native import and critical regression; reproducible crash/save tests; fresh PC captures and frame metrics; identify exact commit.",
-      "status": "blocked_native"
+      "status": "native_evidence_collected_review_open"
     },
     {
       "id": "P01",
       "title": "First ten minutes",
       "work": "One complete optional expedition: shelter exit, tool/camp or coast, meaningful risk, visible payoff and return with a useful rule.",
       "acceptance": "8/10 new players craft first tool within 5 min unaided; >=2 viable routes; 6/10 reuse a rule elsewhere; observe voluntary continuation without coaching.",
-      "status": "source_in_progress_blocked_native"
+      "status": "native_slice_checked_player_acceptance_open"
     },
     {
       "id": "P02",
@@ -58,7 +58,7 @@
       "id": "P07",
       "title": "Living open world",
       "work": "Seed-solvable islands, geology, climate, ecosystems, volumetric edits, hydrology/structural limits, LOD/streaming and PMWS bounded reconciliation.",
-      "acceptance": "200m slice then 1km² pilot then regional alpha; all unlocked worlds progress only earned gameplay time, one detailed resident scene, cross-seed routes and measured memory/time.",
+      "acceptance": "200m slice then 1km\u00b2 pilot then regional alpha; all unlocked worlds progress only earned gameplay time, one detailed resident scene, cross-seed routes and measured memory/time.",
       "status": "planned"
     },
     {
@@ -82,8 +82,8 @@
     "baseline": "verified",
     "runner": "implemented",
     "wrapper_self_test": "10 local Python checks passed",
-    "native_run": "blocked",
-    "graphical_review": "pending",
+    "native_run": "executed; see packets 26 and 27",
+    "graphical_review": "actual PC captures collected; final art acceptance open",
     "player_review": "pending",
     "wrapper_integration": "2 local fake-engine end-to-end scenarios passed (not Godot)",
     "native_suites_selected": 17
@@ -127,5 +127,14 @@
     "native": "not run",
     "playtest": "pending",
     "scope": "camera control priority, bounded shoulder retreat, menu and focus deferred-input cancellation"
+  },
+  "p01_packet_27": {
+    "evidence": "docs/P01_NATIVE_EXPANDED_20261204.md",
+    "native_checks": 1198,
+    "candidate_checks": 70,
+    "native_seed_checks": 240,
+    "seeds": 5,
+    "runtime_promotion": false,
+    "independent_player_acceptance": false
   }
 }

@@ -506,6 +506,54 @@
         "source_binary_unchanged": true,
         "final_art_approved": false
       }
+    },
+    {
+      "asset_id": "ANFA_NATIVE_PLAYTEST_EVIDENCE",
+      "version": "v0.7.2",
+      "category": "character",
+      "tags": [
+        "characters",
+        "native",
+        "qa",
+        "five-seeds",
+        "performance",
+        "evidence",
+        "review"
+      ],
+      "drive_file_id": "1y4FvB64xtwtYEJHJZ7VrKPOEPbBMUj6I",
+      "drive_url": "https://drive.google.com/file/d/1y4FvB64xtwtYEJHJZ7VrKPOEPbBMUj6I/view?usp=drivesdk",
+      "remote_path": "01 - Character Assets/Anfa/v0.7.2-native-expanded-20261204/v0.7.2/WILDHAVEN_Native_Expanded_v0.7.2.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.7.2-native-expanded-20261204/v0.7.2/WILDHAVEN_Native_Expanded_v0.7.2.zip",
+      "size_bytes": 46578553,
+      "sha256": "37ea352b32b0de991d8d2731cea5bbc34f1f1e7be9f8cd4f4d73ff70fc785778",
+      "source": "Actual Windows Godot 4.7.2 extended native gate, sequential 1080p five-seed input routes, exact weighted-sole comparison and terrain/save stress; no new GLB, topology, texture or rig. Tested source and file hashes in manifest.",
+      "rights": "private review evidence only; no public likeness, branding, runtime, final-art or AAA approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_ADVANCED_MOTION_REVIEW@v0.7",
+        "ANFA_NATIVE_PLAYTEST_EVIDENCE@v0.7.1"
+      ],
+      "verification": {
+        "native_regression_checks": 1198,
+        "native_candidate_checks": 70,
+        "native_seed_checks": 240,
+        "shipped_seeds_checked": 5,
+        "viewport": [
+          1920,
+          1080
+        ],
+        "device": "NVIDIA Quadro P1000 / Intel Core i7-8850H",
+        "settled_foot_observations": 50,
+        "independent_sole_rays": 15000,
+        "timed_terrain_stress_seconds": 66.761,
+        "timed_terrain_operations": 369,
+        "same_position_nodes_min": 1367,
+        "same_position_nodes_max": 1367,
+        "normal_saves_used": false,
+        "source_binary_unchanged": true,
+        "final_art_approved": false
+      }
     }
   ]
 }

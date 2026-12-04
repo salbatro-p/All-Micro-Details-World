@@ -835,6 +835,7 @@ func apply_settings() -> void:
 func update_preference(key: String,value: Variant) -> void:
 	prefs.update(key,value)
 	apply_settings()
+	_refresh_ui()
 	if not is_test and not prefs.write():
 		shell.badge.text = "Setting applied for this session. Could not write it to disk."
 
