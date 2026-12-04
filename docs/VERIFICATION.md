@@ -213,3 +213,7 @@ Runner source 929ace05dc0a9d843b8e4a0581a0ec724c60d42e, blob ad3b25dd32f56c7ece7
 
 ## P01 packet 9 — coastal encounter readability
 Source-only update: shore_span.gd, chapter.gd, quartz_lookout.gd, shore_span_test.gd, quartz_lookout_test.gd. Eight new native assertions written; none executed. Independent trigonometric check of wind direction and strong/weak phases only. Godot executable unavailable in current container. No render, audio, native QA, performance or human-player evidence; prior P00/P01 remain open. Detour references existing native fixture coordinates, not a new verified traversal. No game balance, collision, save, canon, assets or Drive change. Rollback by scoped Git revert. See ACTIVE_WORK.md.
+
+
+## P01 packet 10 — coastal art source pass
+Modified grove.gd, chapter.gd, painterly.gdshader and expedition_focus_test.gd. Source-based review: independent detail seed, 24 candidates/chunk, two extra batch types, no new collision/physics/save changes, original leaf silhouettes and coastal palette. Seven assertions written, not executed. No native shader compilation, Godot render, actual screenshot, player test or performance evidence. All prior native gates remain open. Source geometry only; registry/Drive unchanged. Rollback via scoped Git revert; no migration required. See ACTIVE_WORK.md for measured acceptance.
