@@ -221,3 +221,7 @@ Modified grove.gd, chapter.gd, painterly.gdshader and expedition_focus_test.gd. 
 
 ## P01 packet 11 — coastal geological identity
 Source edits: painterly.gdshader, art.gd, first_shore.gd, expedition_focus_test.gd. JavaScript numerical reconstruction of the three closed natural meshes passed topology, nondegenerate triangle and unit-extent checks; 60 triangles per variant. Six additional Godot assertions authored, not executed. Existing large collision shapes and masonry mesh untouched; noncolliding small stones alone receive new geometry. No new instances or binaries. Godot import, shader compilation, visual QA, performance and player approval are unverified. P00/P01 remain open; Drive and registry unchanged; revert scoped commits if needed.
+
+
+## P01 packet 12 — architectural identity source pass
+Modified presentation/painterly.gdshader, presentation/art.gd, presentation/first_shore.gd, physics/gateway.gd, campaign/lantern_headland.gd and tests/expedition_focus_test.gd. Seven native assertions written, not executed. Source review: same collision calls/dimensions, no new collision bodies, decorative motifs parented to seal, maximum 36 new ornament bars replacing six existing marker bars, three reused low fragments, cached separate masonry material. No Godot import, shader compilation, runtime screenshots, native gate, human playtest or measured FPS evidence. No canon, save or gameplay rules changed. Drive/registry unchanged. Revert scoped commits if regression; preserve saves. See ACTIVE_WORK.md.
