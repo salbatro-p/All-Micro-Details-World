@@ -22,7 +22,7 @@ static func site_clear(state: RefCounted) -> bool:
 
 static func solid_piece(body: StaticBody3D, p: Vector3, dimensions: Vector3, tone: String) -> void:
 	Solid.box(body,p,dimensions)
-	Art.box(body,p,dimensions,tone)
+	Art.box(body,p,dimensions,tone).material_override=Art.masonry(Color(tone))
 
 static func place(game: Node3D,parent: Node3D) -> void:
 	if not site_clear(game.state):
@@ -45,6 +45,7 @@ static func place(game: Node3D,parent: Node3D) -> void:
 			Art.box(structure,at+Vector3(-.461,h,0),Vector3(.033,.034,1.04),"#4c5350")
 		Art.box(structure,at+Vector3(-.49,3.23,0),Vector3(.083,3.24,.41),"#235450")
 		Art.box(structure,at+Vector3(-.54,3.23,0),Vector3(.023,2.90,.073),"#e4b472")
+		Art.ruin_motif(structure,at+Vector3(-.566,4.92,0),Vector3(0,-PI*.5,0),1.25)
 	solid_piece(structure,Vector3(0,7.67,0),Vector3(1.15,.35,4.72),"#6e746e")
 	# High triangular lantern assembly is a distinct silhouette, not the sealed stone gateway.
 	for side: float in [-1.0,1.0]:
