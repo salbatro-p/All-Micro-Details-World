@@ -6,6 +6,8 @@ const SkinPreview=preload("res://presentation/anfa_skin_preview.gd")
 var skin_preview:SkinPreview
 const FacePreview=preload("res://presentation/anfa_face_preview.gd")
 var face_preview:FacePreview
+const ProductionReview=preload("res://presentation/anfa_production_review.gd")
+var production_review:ProductionReview
 var head_art:Node3D
 var torso: Node3D
 var arms: Array[Node3D] = []
@@ -98,6 +100,30 @@ func _ready() -> void:
 		enable_skin_preview()
 	if "--anfa-face-preview" in OS.get_cmdline_user_args():
 		enable_face_preview()
+	var review_path:=ProductionReview.asset_argument()
+	if not review_path.is_empty():
+		enable_production_review(review_path)
+
+func enable_production_review(path:String) -> bool:
+	if is_instance_valid(production_review): return production_review.loaded
+	# Avoid mixing independently authored preview systems and visibility state.
+	if is_instance_valid(skin_preview) or is_instance_valid(face_preview):
+		print("ANFA REVIEW fallback: legacy experimental previews already enabled")
+		return false
+	production_review=ProductionReview.new()
+	production_review.name="AnfaProductionReview"
+	add_child(production_review)
+	if not production_review.build(self,path):
+		print("ANFA REVIEW fallback: ",production_review.reason)
+		production_review.free()
+		production_review=null
+		return false
+	print("ANFA REVIEW: verified private asset loaded")
+	return true
+
+func sync_production_review(delta:float,pace:float,grounded:bool,careful:bool,swimming:bool,unsupported:bool=false) -> void:
+	if is_instance_valid(production_review):
+		production_review.step(self,delta,pace,grounded,careful,swimming,unsupported)
 
 func enable_face_preview() -> FacePreview:
 	if is_instance_valid(face_preview): return face_preview
