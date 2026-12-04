@@ -426,6 +426,7 @@ func load_world() -> void:
 	ocean.mesh = sea_mesh
 	ocean.position = Vector3(where.x,SEA,where.z)
 	ocean.material_override = Art.start_material(false)
+	(ocean.material_override as ShaderMaterial).set_shader_parameter("review_style",CoastReview.enabled and state.occupied=="overworld")
 	(ocean.material_override as ShaderMaterial).set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
 	scene_world.add_child(ocean)
 	if DisplayServer.get_name()!="headless":
@@ -692,17 +693,19 @@ func build_markers() -> void:
 				Art.tube(wood,p+Vector3(0.14,1.38,0.02),p+Vector3(0.64,2.14,-0.37),0.066,"#685543",0.02)
 				# Same harvestable trunk and contact pose, new sculpted foliage shelves.
 				Grove.setup()
+				var authored_crown:bool=CoastReview.enabled and state.occupied=="overworld"
+				var crown:Mesh=CoastReview.meshes.get("Broadleaf") if authored_crown else Grove.leaf_mesh
 				for lobe in range(4):
 					var angle := float(i)*0.8 + lobe*TAU/4.0
 					var offset := Vector3(cos(angle)*0.57,2.1+(lobe%3)*0.26,sin(angle)*0.62)
 					if int(entry[0]) == -3 and int(entry[1]) == 3:
 						offset.y += 0.9
 					var leaves: String=["#426c54","#51745c","#315848","#547557"][lobe]
-					var cluster:=Art.attach(wood,Grove.leaf_mesh,p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),Art.canopy(Color(leaves)))
+					var cluster:=Art.attach(wood,crown,p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),Art.canopy(Color(leaves),authored_crown))
 					cluster.rotation.y=angle
 					# Upper branching only: keep the lower bark surface and swing reach unchanged.
 					Art.tube(wood,top-Vector3.UP*.43,p+offset-Vector3.UP*.24,.040,"#685543",.02)
-				var cap:=Art.attach(wood,Grove.leaf_mesh,p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),Art.canopy(Color("#507761")))
+				var cap:=Art.attach(wood,crown,p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),Art.canopy(Color("#507761"),authored_crown))
 				cap.rotation.y=float(i)*.41
 			"stone":
 				ContactArt.seam(local_markers,p,i)
