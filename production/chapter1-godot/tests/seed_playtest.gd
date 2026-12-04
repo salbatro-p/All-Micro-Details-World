@@ -157,7 +157,7 @@ func environment_checks() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--environment-review-asset="): requested=true
 	if not requested: return
-	check(CoastReview.enabled and CoastReview.meshes.size()==7 and CoastReview.textures.size()==9,"exact environment kit and maps actually imported")
+	check(CoastReview.enabled and CoastReview.meshes.size()==(8 if CoastReview.version=="v1.1" else 7) and CoastReview.textures.size()==9,"exact environment kit and maps actually imported")
 	check(game.terrain_material.get_shader_parameter("review_materials")==true,"private terrain shader enabled")
 	var pairs:=0
 	var aligned:=true
@@ -170,7 +170,7 @@ func environment_checks() -> void:
 			if far_visual==null or far_visual.multimesh.instance_count!=near_visual.multimesh.instance_count:
 				aligned=false
 				continue
-			if far_visual.visibility_range_begin!=CoastReview.NEAR_RANGE or near_visual.visibility_range_end!=CoastReview.NEAR_RANGE:
+			if far_visual.visibility_range_begin!=CoastReview.near_range or near_visual.visibility_range_end!=CoastReview.near_range:
 				aligned=false
 			for i in range(near_visual.multimesh.instance_count):
 				if not near_visual.multimesh.get_instance_transform(i).is_equal_approx(far_visual.multimesh.get_instance_transform(i)):
