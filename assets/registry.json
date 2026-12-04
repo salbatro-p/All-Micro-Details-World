@@ -229,6 +229,43 @@
         "rigged": false
       },
       "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
+    },
+    {
+      "asset_id": "ANFA_SCULPT_REVIEW",
+      "version": "v0.3",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "sculpt",
+        "retopology",
+        "review"
+      ],
+      "drive_file_id": "1TD1u7SMsQFW5D3v6xvApzpeS1okCIqET",
+      "drive_url": "https://drive.google.com/file/d/1TD1u7SMsQFW5D3v6xvApzpeS1okCIqET/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.3/ANFA_Refinement_v0.3.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.3/ANFA_Refinement_v0.3.zip",
+      "size_bytes": 3735166,
+      "sha256": "b659d379444c8257a8fee960246b99987463a3ca99c2d1e285cdfc02ed4cec6c",
+      "source": "original paired parametric refinement of v0.2, two GLBs, editable mixed quad/triangle OBJ cage, reproducible source and actual VTK review",
+      "rights": "private review only; not approved for public likeness or runtime use",
+      "runtime_allowed": false,
+      "status": "drive_metadata_sha256_and_size_match_review_pending",
+      "dependencies": [
+        "ANFA_SCULPT_REVIEW@v0.2"
+      ],
+      "mesh": {
+        "parts": 65,
+        "high_triangles": 325476,
+        "low_triangles": 37528,
+        "high_vertices": 162868,
+        "low_vertices": 18894,
+        "quad_faces": 11464,
+        "triangular_faces": 14600,
+        "rigged": false,
+        "units": "meters, Y up, -Z front"
+      },
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
     }
   ]
 }
