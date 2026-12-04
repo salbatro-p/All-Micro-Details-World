@@ -266,6 +266,52 @@
         "units": "meters, Y up, -Z front"
       },
       "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
+    },
+    {
+      "asset_id": "ANFA_UV_BAKE_REVIEW",
+      "version": "v0.4",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "uv",
+        "bake",
+        "review"
+      ],
+      "drive_file_id": "1-ipbhHYexmr8HS0xGafS1bgyj8l7j-ZT",
+      "drive_url": "https://drive.google.com/file/d/1-ipbhHYexmr8HS0xGafS1bgyj8l7j-ZT/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.4/ANFA_UV_Bake_v0.4.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.4/ANFA_UV_Bake_v0.4.zip",
+      "size_bytes": 6789850,
+      "sha256": "bd72a88811eaa8ac994c73878f27b31ba5263b337cc973b2cb25d5399952dcb8",
+      "source": "original offline UV and closest matching-part high-to-low transfer using exact v0.3 GLBs; high geometry ray AO sampled at projected vertices; editable Python source, maps, GLB and actual VTK render",
+      "rights": "private review only; not approved for public likeness or runtime use",
+      "runtime_allowed": false,
+      "status": "drive_metadata_sha256_and_size_match_review_pending",
+      "dependencies": [
+        "ANFA_SCULPT_REVIEW@v0.3"
+      ],
+      "mesh": {
+        "parts": 65,
+        "triangles": 37528,
+        "vertices_after_uv_seams": 22996,
+        "positions_unchanged": true,
+        "rigged": false,
+        "glb_bytes": 3530268,
+        "glb_sha256": "5e42d8e0aed0151e55d3611cdd6f795a1898d8759c6de9638f7394b1a42f7a47"
+      },
+      "atlas": {
+        "width": 2048,
+        "height": 2048,
+        "charts": 256,
+        "padding_px": 8,
+        "coverage_pct": 69.48864459991455,
+        "normal_clamps": 19,
+        "faces_without_pixel_center": 580,
+        "projection_p95_mm": 1.6531336246277737,
+        "projection_max_mm": 15.06128078194184
+      },
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
     }
   ]
 }
