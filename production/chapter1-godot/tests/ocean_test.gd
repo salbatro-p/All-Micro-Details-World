@@ -3,6 +3,7 @@ const Tide = preload("res://physics/ocean_motion.gd")
 const State = preload("res://state.gd")
 const Audio = preload("res://presentation/soundscape.gd")
 const Hud = preload("res://presentation/hud.gd")
+const Art = preload("res://presentation/art.gd")
 const DT := 1.0/60.0
 var game: Node3D
 var total := 0
@@ -31,6 +32,15 @@ func frames(count: int,wish: Vector2,up: bool,down: bool) -> void:
 		game.step_traversal(wish,false,up,down,DT)
 
 func run() -> void:
+	check(Art.depth_byte(Tide.SURFACE+1.0,Tide.SURFACE)==0 and Art.depth_byte(Tide.SURFACE-3.0,Tide.SURFACE)==255,"visual depth encoding clamps")
+	check(absf(float(Art.depth_byte(Tide.SURFACE,Tide.SURFACE))/255.0*4.0-1.0)<.01,"shore encoding reconstructs sea level")
+	check(Art.wake_amount(Tide.Zone.DRY,Vector3(5,0,0))==0.0 and Art.wake_amount(Tide.Zone.SWIM,Vector3.ZERO)==0.0,"no fake wake on dry ground or idle water")
+	check(Art.wake_amount(Tide.Zone.SWIM,Vector3(2.75,0,0))>.7 and Art.wake_amount(Tide.Zone.SWIM,Vector3(100,0,0))==1.0,"wake intensity follows actual velocity and clamps")
+	var depth_state:=State.new()
+	depth_state.start(54321)
+	var depth_img:=Art.water_depth(depth_state,{Vector2i.ZERO:true},Vector2i.ZERO,Tide.SURFACE)
+	check(depth_img.get_width()==81 and depth_img.get_height()==81 and depth_img.get_format()==Image.FORMAT_RG8,"bounded depth grid")
+	check(depth_img.get_pixel(0,0).g==0.0 and depth_img.get_pixel(3,3).g==1.0,"edited columns suppress decorative depth confidence")
 	check(Audio.movement_profile(Tide.Zone.DRY,false,true,true,4.1).kind=="walk","grounded walk profile")
 	check(Audio.movement_profile(Tide.Zone.DRY,true,true,true,1.8).offset<-10.0,"quiet steps are quieter, not absent")
 	check(Audio.movement_profile(Tide.Zone.WADE,false,true,true,2.0).kind=="wade","wade splash profile")
