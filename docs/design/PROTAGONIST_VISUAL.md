@@ -32,3 +32,7 @@ Independent command-line opt-in: `godot --path . -- --anfa-skin-preview --anfa-f
 
 ## Native character quality gate — packet 18
 Corrected eyelid scale animation and added a canonical-project test fixture for both preview systems, baseline parity and optional real-render PNG evidence. Run from the game directory: `python tools/native_qa.py --suite anfa_quality_test`, then the full `python tools/native_qa.py --campaign`. Optional screenshots: `godot --path . --script res://tests/anfa_quality_test.gd -- --capture-anfa`. Native and visual tests have not run yet. The test stage is not the actual wilderness, and captures require review rather than automatic aesthetic approval. Do not enable previews by default or call Anfa production-ready before real verification and final art work.
+
+
+## High-density sculpt review — packet 19
+[Private v0.2 review bundle](https://drive.google.com/file/d/1H8yZ0rKHHHFxI_LybHGAAjjy89PRCZTm/view). Actual unrigged procedural GLB with editable generator, 87 parts/290,560 triangles, plus genuine offline four-view render. Not the final hand-sculpted character and not runtime-cleared. Provisional scale and face must not supersede owner references. Art review identified face/hair anatomy, shoulder/digit continuity, fabric/strap/pack issues that remain. Native quality gate still pending, no replacement of playable avatar. See bundle README and registry.
