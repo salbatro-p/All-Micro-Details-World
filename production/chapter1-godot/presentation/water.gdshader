@@ -3,6 +3,7 @@ render_mode diffuse_burley, cull_disabled, depth_prepass_alpha;
 uniform vec3 disturbance = vec3(0.0,0.0,0.0);
 uniform vec2 wake_velocity = vec2(0.0);
 uniform float motion_scale = 1.0;
+uniform bool review_style = false;
 uniform bool has_visual_depth = false;
 uniform sampler2D visual_depth : filter_linear, repeat_disable;
 uniform vec2 depth_origin = vec2(0.0);
@@ -53,6 +54,14 @@ void fragment(){
 	float surf=confidence*smoothstep(.02,.16,depth)*(1.0-smoothstep(.48,1.10,depth));
 	float crest=smoothstep(.66,.92,ripple+.13*sin(depth*11.0-t*1.7));
 	float foam=clamp(surf*crest*.75+wake*.72,0.0,.88);
+	if (review_style) {
+		// Painted wave bands on the existing visual depth grid; no displacement.
+		float wash=.5+.5*sin(p.x*.18+p.y*.31+a*.70);
+		color=mix(color,mix(vec3(.045,.18,.22),vec3(.20,.47,.40),shallows),.27+.12*wash);
+		float break_line=smoothstep(.52,.79,.5+.5*sin(depth*15.5-t*1.1+b*.66));
+		float shore_edge=confidence*smoothstep(.035,.12,depth)*(1.0-smoothstep(.42,.80,depth));
+		foam=clamp(max(foam,shore_edge*break_line*(.44+.34*ripple)),0.0,.88);
+	}
 	ALBEDO=mix(color,vec3(.76,.86,.76),foam);
 	float silk=pow(max(0.0,sin(dot(p,vec2(2.66,-1.48))+t*0.88+a*1.08)),9.0);
 	float chop=pow(0.5+0.5*sin(dot(p,vec2(5.1,3.07))+t*1.2+b*2.1),7.0);
