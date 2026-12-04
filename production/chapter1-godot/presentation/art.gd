@@ -86,6 +86,66 @@ static func canopy(color: Color) -> ShaderMaterial:
 		materials[key]=mat
 	return materials[key]
 
+# Visual-only depth grid: 2 m lattice across the existing 160 m coastal mask.
+# Encodes signed depth from -1 to 3 m and confidence near edited terrain.
+const WATER_DEPTH_SIDE:=81
+static func depth_byte(height:float,sea:float) -> int:
+	return roundi(clampf((sea-height+1.0)/4.0,0.0,1.0)*255.0)
+
+static func water_depth(state:RefCounted,columns:Dictionary,start:Vector2i,sea:float) -> Image:
+	var pixels:=PackedByteArray()
+	pixels.resize(WATER_DEPTH_SIDE*WATER_DEPTH_SIDE*2)
+	var world:String=state.occupied
+	for z in range(WATER_DEPTH_SIDE):
+		for x in range(WATER_DEPTH_SIDE):
+			var cell:=start+Vector2i(x*2,z*2)
+			var index:int=(z*WATER_DEPTH_SIDE+x)*2
+			pixels[index]=depth_byte(state.height(cell.x,cell.y,world),sea)
+			var valid:=true
+			if not columns.is_empty():
+				for dz in range(-2,3):
+					for dx in range(-2,3):
+						if columns.has(cell+Vector2i(dx,dz)):
+							valid=false
+							break
+					if not valid: break
+			pixels[index+1]=255 if valid else 0
+	return Image.create_from_data(WATER_DEPTH_SIDE,WATER_DEPTH_SIDE,false,Image.FORMAT_RG8,pixels)
+
+static func wake_amount(zone:int,velocity:Vector3) -> float:
+	if zone==0: return 0.0
+	var planar:=Vector2(velocity.x,velocity.z).length()
+	return clampf(planar*.30+absf(velocity.y)*.12,0.0,1.0)
+
+static func splash_emitter(parent:Node3D) -> CPUParticles3D:
+	var splash:=CPUParticles3D.new()
+	splash.name="CoastalEntrySplash"
+	splash.emitting=false
+	splash.amount=12
+	splash.one_shot=true
+	splash.lifetime=.48
+	splash.local_coords=false
+	splash.direction=Vector3.UP
+	splash.spread=55.0
+	splash.gravity=Vector3(0,-6.0,0)
+	splash.initial_velocity_min=.85
+	splash.initial_velocity_max=1.65
+	splash.scale_amount_min=.55
+	splash.scale_amount_max=1.0
+	var droplet:=SphereMesh.new()
+	droplet.radius=.025
+	droplet.height=.05
+	droplet.radial_segments=6
+	droplet.rings=3
+	var mat:=StandardMaterial3D.new()
+	mat.albedo_color=Color("#b4dfd5")
+	mat.roughness=.35
+	droplet.material=mat
+	splash.mesh=droplet
+	splash.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(splash)
+	return splash
+
 static func start_material(terrain: bool) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = Paint if terrain else Water
