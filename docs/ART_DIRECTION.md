@@ -20,3 +20,7 @@ Dark ink/gold scientific book, material illustrations, scientific instruments, e
 
 ## Protagonist visual reference v1.0 (2026-12-02)
 [Visual specification and originals](design/PROTAGONIST_VISUAL.md). Owner reference controls Anfa's look: ivory quilted jacket, teal shirt and backpack, charcoal trousers, trail shoes, dark hair and trimmed beard. Supplementary generated sheet supports turnaround planning only. Future rigged mesh, neutral poses, material review, rights/branding review and mobile/PC import tests pending. No runtime change.
+
+
+## Coastal art kit v1.0 — private look development
+[Actual assets and integration review](COASTAL_ART_REVIEW_V1.md). Original seven-mesh kit and nine painterly maps; standalone real geometry renders, still polygonal and not artist-approved. Optional native review only; normal game art retained pending actual same-seed comparison and quality gates.
