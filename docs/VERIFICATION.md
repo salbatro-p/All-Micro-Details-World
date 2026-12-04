@@ -293,3 +293,7 @@ All three Work v0.8 Drive files retrieved and hashes matched, 143 internal evide
 
 ## Coastal environment art review v1.0
 Independent GLB readback seven named meshes, 3937 triangles total, finite nondegenerate faces, vertex palettes and identity transforms; nine PNGs 512x512 independently reopened, normalized normal quantization length error <.008. Actual VTK four views; preview placement and lighting illustrative, no Godot proof. ZIP 25 entries and manifest verified, independent Drive readback byte-identical. Exact original default painterly shader blob 47cf25e9c77c827a5e9c0217e00dc3d5a9472bc0 retained. Five native route assertions/launcher authored, not run; no engine available. See [review](COASTAL_ART_REVIEW_V1.md) for limitations, native acceptance and rollback.
+
+
+## Coastal v1.1 review completion
+ZIP 25 entries, all 24 manifest hashes independently verified, retrieved Drive bytes identical. GLB eight meshes, 11713 triangles, 708888 bytes, all faces finite/nondegenerate, maps identical to v1.0. Actual VTK comparison, illustrative placement/lighting, not Godot. Native source uses shared conservative AABB and optional 24m LOD, paired five-seed runner verifies all map hashes and requires actual captures in renderer mode. No native compile/playtest, FPS or art signoff. See [coastal review](COASTAL_ART_REVIEW_V1.md).
