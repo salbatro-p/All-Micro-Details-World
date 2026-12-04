@@ -247,3 +247,7 @@ Private immutable ZIP 01 - Character Assets/Anfa/v0.7/ANFA_Advanced_Motion_v0.7.
 
 ## 2026-12-04 — P01 packet 25 / private Anfa native review source
 Code/docs only; consumes exact registered ANFA_ADVANCED_MOTION_REVIEW@v0.7 externally and only in isolated private review. No new binary, upload, registry change, release asset, public clearance, permission change or reference pixels. Default avatar and normal save namespace preserved. Native test execution pending; rollback scoped source/docs, retain immutable assets.
+
+
+## 2026-12-04 — register actual Work v0.8 and consolidated review v0.9
+v0.8 .blend, GLB and evidence ZIP independently retrieved, hashes matched and registered without overwrite. v0.9 private immutable ZIP `ANFA_CONSOLIDATED_CORRECTION_REVIEW@v0.9`, 8478780 bytes SHA-256 f3df9a02d49a59dc9763aaac4b9a47f34092b90a12ed7d2c3f4349597ca1c030, Drive 15uNL20Ye2SqRWTGR2E4xOJHj4meG3-E7, folder 1aK8I2PkQNV93ja1G0HorotC_vJAbMpqD, independent readback byte-identical and 22 ZIP entries. GLB/source scripts/maps/render/reports/isolated native launcher; runtime disallowed, no permissions or normal saves modified. See [consolidated review](ANFA_CONSOLIDATED_REVIEW_20261204.md).
