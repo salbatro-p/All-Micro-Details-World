@@ -6,6 +6,8 @@ const GUIDE := [Vector2(-1,0),Vector2(2,2),Vector2(6,2.6),Vector2(9,5.7),Vector2
 const ARC_POS := Vector2(18,10)
 const SPLIT_RIDGE := [Vector2(-11.0,-17.8),Vector2(-8.63,-18.23)]
 static var ashlar_mesh: ArrayMesh
+static var natural_meshes: Dictionary={}
+const ROCK_VARIANTS:=3
 const CAP_STONES := [
 	[Vector3(-.84,2.20,0),Vector3(.72,.37,.72),"#817d76",Vector3(0,-.02,-.26)],
 	[Vector3(.84,2.20,0),Vector3(.72,.37,.72),"#817d76",Vector3(0,.02,.26)],
@@ -59,9 +61,51 @@ static func stone_mesh() -> ArrayMesh:
 	ashlar_mesh = st.commit()
 	return ashlar_mesh
 
+# Original irregular closed chips for NON-colliding secondary stones only.
+# Larger collidable rocks and the arch retain their existing exact mesh/hull.
+static func natural_stone(variant:int) -> ArrayMesh:
+	var style:int=posmod(variant,ROCK_VARIANTS)
+	if natural_meshes.has(style): return natural_meshes[style]
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var levels:Array[Array]=[]
+	for layer in range(4):
+		var row:Array[Vector3]=[]
+		var radius:float=[.34,.48,.46,.29][layer]
+		var height:float=[-.48,-.29,.18,.48][layer]
+		for i in range(8):
+			var angle:float=float(i)*TAU/8.0+float(style)*.19
+			var r:float=radius*(.89+.10*sin(i*2.4+style*1.8+layer*.7))
+			var offset:float=.045*sin(layer*1.5+style)
+			row.append(Vector3(cos(angle)*r+offset,height+.018*sin(i*2.0+style),sin(angle)*r*(.83+.06*style)))
+		levels.append(row)
+	for layer in range(3):
+		for i in range(8):
+			var j:int=(i+1)%8
+			var a:Vector3=levels[layer][i]
+			var b:Vector3=levels[layer][j]
+			var c:Vector3=levels[layer+1][j]
+			var d:Vector3=levels[layer+1][i]
+			var outward:=Vector3((a.x+b.x+c.x+d.x)*.25,0,(a.z+b.z+c.z+d.z)*.25)
+			tri(st,a,b,c,outward)
+			tri(st,a,c,d,outward)
+	for i in range(1,7):
+		tri(st,levels[0][0],levels[0][i],levels[0][i+1],Vector3.DOWN)
+		tri(st,levels[3][0],levels[3][i],levels[3][i+1],Vector3.UP)
+	st.generate_normals()
+	var mesh:=st.commit()
+	natural_meshes[style]=mesh
+	return mesh
+
 static func rock(stage: Node3D, p: Vector3,size: Vector3,tint: String,rot := Vector3.ZERO) -> void:
 	var shape := Art.attach(stage,stone_mesh(),p,size,Art.surface(Color(tint),3.7,.23))
 	shape.rotation = rot
+
+static func geological_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:Vector3,variant:int=-1) -> void:
+	var mesh:Mesh=stone_mesh() if variant<0 else natural_stone(variant)
+	var shape:=Art.attach(stage,mesh,p,size,Art.geology(Color(tint)))
+	shape.rotation=rot
 
 static func install_cap_collisions(body: StaticBody3D) -> void:
 	if cap_shapes.is_empty():
@@ -113,7 +157,7 @@ static func split_ridge(game: Node3D,stage: Node3D) -> void:
 			var size := Vector3(2.70-h*.61,1.41-h*.12,2.40-h*.43)*(1.0 if j==0 else .76)
 			var rot := Vector3(.12+.065*h,.36+.44*j,.09-h*.105)
 			var pos := foot+Vector3(h*(.12 if j==0 else -.12),.32+h*(1.0 if j==0 else .73),h*.15)
-			rock(stage,pos,size,["#55636b","#727c77","#a1957a"][i],rot)
+			geological_rock(stage,pos,size,["#55636b","#727c77","#a1957a"][i],rot)
 			var points:=PackedVector3Array()
 			var shape_basis:=Basis.from_euler(rot).scaled_local(size)
 			for v in verts:
@@ -137,7 +181,7 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 			var f := .24+j*.241+sin(i*1.4+j*2.1)*.067
 			var p := a.lerp(b,f)+side*((1.27+.28*sin(j+i*2.0))*(1.0 if (i+j)%2==0 else -1.0))
 			var y: float = game.ground(p.x,p.y)
-			rock(stage,Vector3(p.x,y+.038,p.y),Vector3(.30+j*.12,.19,.30),["#6c7474","#83816e","#595f68"][(i+j)%3],Vector3(.08*j,i+j*.42,.06*i))
+			geological_rock(stage,Vector3(p.x,y+.038,p.y),Vector3(.30+j*.12,.19,.30),["#6c7474","#83816e","#595f68"][(i+j)%3],Vector3(.08*j,i+j*.42,.06*i),i+j)
 	# Bronze waymarks at the turns: chevrons indicate the next leg, not colour alone.
 	for index in [1,3,4]:
 		var at: Vector2 = GUIDE[index]
@@ -155,8 +199,8 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 	var ridge_rocks := Solid.body(stage,"RidgeBoulders")
 	for p in [Vector2(4.5,7.2),Vector2(11,2.8),Vector2(13,9.9),Vector2(16.0,10.7),Vector2(19.0,8.0)]:
 		var y: float = game.ground(p.x,p.y)
-		rock(stage,Vector3(p.x,y+.49,p.y),Vector3(1.28,1.16,1.19),"#596970",Vector3(.12,p.x,.19))
-		rock(stage,Vector3(p.x-.34,y+.16,p.y+.27),Vector3(.75,.44,.66),"#718170",Vector3(-.18,p.x*.31,.06))
+		geological_rock(stage,Vector3(p.x,y+.49,p.y),Vector3(1.28,1.16,1.19),"#596970",Vector3(.12,p.x,.19))
+		geological_rock(stage,Vector3(p.x-.34,y+.16,p.y+.27),Vector3(.75,.44,.66),"#718170",Vector3(-.18,p.x*.31,.06),roundi(p.x))
 		Solid.box(ridge_rocks,Vector3(p.x,y+.51,p.y),Vector3(.81,1.02,.78))
 	split_ridge(game,stage)
 	arch(stage,Vector3(ARC_POS.x,game.ground(ARC_POS.x,ARC_POS.y),ARC_POS.y))
