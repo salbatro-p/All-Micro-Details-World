@@ -1,6 +1,8 @@
 extends Node3D
 ## Custom reference-inspired silhouette, no likeness textures. Art-only articulated joints.
 const Art = preload("res://presentation/art.gd")
+const Forms = preload("res://presentation/anfa_forms.gd")
+var head_art:Node3D
 var torso: Node3D
 var arms: Array[Node3D] = []
 var forearms: Array[Node3D] = []
@@ -36,53 +38,55 @@ func joint(parent: Node3D, at: Vector3) -> Node3D:
 func _ready() -> void:
 	name = "Anfa_Art"
 	torso = joint(self,Vector3(0,0.91,0))
-	Art.sphere(torso,Vector3(0,0.29,0),Vector3(0.60,0.63,0.39),"#d3d3c9")
-	Art.sphere(torso,Vector3(0,0.27,-0.101),Vector3(0.43,0.41,0.19),"#2b6576")
-	for band in range(4):
-		var height := 0.095+band*0.115
-		var width := [0.49,0.56,0.59,0.48][band] as float
-		Art.sphere(torso,Vector3(0,height,0.005),Vector3(width,0.136,0.384),"#e3e1d8" if band%2==0 else "#c9ccc7")
-	Art.sphere(torso,Vector3(0,0.51,0.09),Vector3(0.36,0.23,0.31),"#a6997f")
-	Art.sphere(torso,Vector3(0,0.70,-0.031),Vector3(0.28,0.38,0.27),"#a87955")
-	Art.sphere(torso,Vector3(0,0.803,-0.038),Vector3(0.294,0.190,0.29),"#282927")
-	for lock in range(6):
-		var hair := Art.sphere(torso,Vector3(-0.107+lock*0.043,0.837+(lock%3)*0.011,0.019),Vector3(0.082,0.09,0.16),"#312f2a")
-		hair.rotation.z = -0.24+0.14*lock
-	Art.sphere(torso,Vector3(0,0.605,-0.061),Vector3(0.235,0.12,0.21),"#483b33")
+	Forms.part(torso,"jacket",Vector3.ZERO,"#dedbd0")
+	Forms.part(torso,"shirt",Vector3.ZERO,"#2b6576")
+	Art.sphere(torso,Vector3(0,.51,.09),Vector3(.35,.20,.30),"#aaa08c")
+	for side:float in [-1.0,1.0]:
+		Art.tube(torso,Vector3(side*.085,.12,-.186),Vector3(side*.09,.38,-.19),.009,"#7b8985",0)
+		Art.tube(torso,Vector3(side*.09,.38,-.19),Vector3(side*.07,.49,-.13),.009,"#7b8985",0)
+		Art.tube(torso,Vector3(side*.13,.15,-.161),Vector3(side*.21,.23,-.137),.011,"#a29d8f",0)
+	head_art=joint(torso,Vector3(0,.70,-.031))
+	head_art.name="HeadArt"
+	Forms.part(head_art,"head",Vector3.ZERO,"#a87955",18.0)
+	Forms.part(head_art,"hair",Vector3.ZERO,"#282927",22.0)
+	Art.sphere(head_art,Vector3(0,-.10,-.072),Vector3(.196,.122,.13),"#483b33",true)
+	Art.sphere(head_art,Vector3(0,-.015,-.132),Vector3(.056,.083,.068),"#ad7d58")
+	for side:float in [-1.0,1.0]:
+		Art.sphere(head_art,Vector3(.129*side,.004,.013),Vector3(.051,.082,.062),"#9c6e50")
+		Art.sphere(head_art,Vector3(side*.052,.021,-.111),Vector3(.052,.019,.026),"#ddd4bc")
+		Art.sphere(head_art,Vector3(side*.052,.021,-.124),Vector3(.019,.019,.011),"#34332e")
+		Art.tube(head_art,Vector3(side*.027,.048,-.123),Vector3(side*.079,.053,-.107),.008,"#332f29",0)
 	for side in [-1.0,1.0]:
-		Art.sphere(torso,Vector3(0.134*side,0.70,-0.01),Vector3(0.068,0.099,0.09),"#9c6e50")
 		var arm := joint(torso,Vector3(side*0.277,0.445,0.009))
 		arms.append(arm)
 		arm.rotation.z = side*0.13
-		Art.sphere(arm,Vector3(0,-.125,0),Vector3(.194,.33,.188),"#d0d0c8")
-		for i in range(3):
-			Art.sphere(arm,Vector3(0,-.070-i*.068,.012),Vector3(.190-i*.015,.103,.190-i*.013),"#e0ded3")
+		Forms.part(arm,"upper_sleeve",Vector3.ZERO,"#d9d7ce")
 		var elbow:=joint(arm,Vector3.DOWN*UPPER_ARM)
 		forearms.append(elbow)
-		Art.sphere(elbow,Vector3(0,-.105,0),Vector3(.147,.22,.15),"#bec5bc")
+		Forms.part(elbow,"lower_sleeve",Vector3.ZERO,"#c9ccc3")
 		Art.sphere(elbow,Vector3(0,-.228,.004),Vector3(.139,.091,.132),"#8e846d")
 		Art.sphere(elbow,Vector3(0,-LOWER_ARM,0),Vector3(.117,.132,.103),"#a47657")
 		var leg := joint(self,Vector3(side*0.143,0.91,0))
 		legs.append(leg)
-		Art.sphere(leg,Vector3(0,-0.214,0.006),Vector3(0.239,0.48,0.252),"#292e34")
+		Forms.part(leg,"thigh",Vector3.ZERO,"#292e34")
 		var knee := joint(leg,Vector3(0,-0.423,0))
 		knees.append(knee)
-		Art.sphere(knee,Vector3(0,-0.18,0.006),Vector3(0.205,0.42,0.206),"#252b31")
+		Forms.part(knee,"shin",Vector3.ZERO,"#252b31")
 		var foot := joint(knee,Vector3(0,-0.414,0))
 		boots.append(foot)
-		Art.sphere(foot,Vector3(0,-0.001,-0.073),Vector3(0.23,0.155,0.34),"#41464a")
-		Art.box(foot,Vector3(0,-0.054,-0.071),Vector3(0.209,0.036,0.28),"#20282c")
+		Forms.part(foot,"shoe",Vector3.ZERO,"#41464a")
+		Forms.part(foot,"sole",Vector3.ZERO,"#20282c")
+		for lace in range(3):
+			Art.tube(foot,Vector3(-.047,.044-lace*.008,-.074-lace*.033),Vector3(.047,.044-lace*.008,-.074-lace*.033),.006,"#88918b",0)
 		Art.tube(torso,Vector3(side*0.205,0.47,0.18),Vector3(side*0.221,0.06,0.10),0.026,"#313e3e")
 	axe_model=tool_mesh(forearms[1],false)
 	hammer_model=tool_mesh(forearms[1],true)
-	var pack := Art.sphere(torso,Vector3(0,0.254,0.293),Vector3(.445,.51,.28),"#2d6575")
-	Art.box(torso,Vector3(0,.244,.344),Vector3(.30,.38,.16),"#2d6575")
+	Forms.part(torso,"pack",Vector3.ZERO,"#2d6575")
 	Art.sphere(torso,Vector3(0,.085,.36),Vector3(.40,.16,.26),"#25343b")
 	Art.sphere(torso,Vector3(0,.42,.35),Vector3(.40,.14,.19),"#386d7a")
 	Art.tube(torso,Vector3(-.145,.414,.44),Vector3(.145,.414,.44),.012,"#a5bcb5",0)
 	Art.tube(torso,Vector3(.09,.13,.43),Vector3(.09,.35,.43),.012,"#223c43",0)
 	Art.tube(torso,Vector3(-.07,.49,.29),Vector3(.07,.49,.29),.021,"#2c3638",0)
-	pack.rotation.x = -0.10
 	for side in [-1.0,1.0]:
 		Art.box(torso,Vector3(side*0.141,0.367,0.471),Vector3(0.047,0.054,0.014),"#bd9a62",0.36)
 
@@ -259,6 +263,9 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 		feet.solve(self,legs[i],knees[i],boots[i],i,stride,pace,grounded)
 	if chopping:
 		pose_axe(axe_contact,swing_time)
+	# Head-only counter-motion: does not move shoulder, tools, or gameplay contacts.
+	head_art.rotation.x=lerpf(head_art.rotation.x,-torso.rotation.x*.28,minf(delta*6.0,1.0))
+	head_art.rotation.y=lerpf(head_art.rotation.y,-torso.rotation.y*.18,minf(delta*6.0,1.0))
 
 func animate_swim(delta: float, speed: float, diving: bool) -> void:
 	harvest_motion=0.0
@@ -277,6 +284,7 @@ func animate_swim(delta: float, speed: float, diving: bool) -> void:
 	torso.position.y = 0.91 + sin(stride*1.1)*0.025
 	torso.rotation.x = lerpf(torso.rotation.x,0.0,minf(delta*9.0,1.0))
 	torso.rotation.z = sin(stride)*drive*0.12
+	head_art.rotation=Vector3.ZERO
 	for i in range(2):
 		var phase := stride+i*PI
 		forearms[i].rotation=Vector3(-.28,0,0)
