@@ -57,6 +57,13 @@ func face(yaw: float) -> void:
 	game.avatar.rotation.y=yaw
 	game.pitch.rotation.x=-.28
 
+# Keep the real reach/occlusion and input handlers; explicitly aim before use.
+func aim_resource(index: int) -> bool:
+	await wait_frames(12)
+	game.camera.look_at(game.resource_contact(index))
+	var choice: Dictionary=game.interaction_choice(game.aimed_resource())
+	return game.resource_reachable(index) and game.aimed_resource()==index and choice.get("kind")=="resource" and int(choice.get("index",-1))==index
+
 func evidence(name: String) -> void:
 	if not capture:
 		return
@@ -89,23 +96,26 @@ func writer() -> void:
 	game.handle_key(KEY_V)
 	await wait_frames(24)
 	ok(await walk([Vector2(-1.10,-3.70)]),"walk to driftwood on actual island")
-	ok(game.near_resource()==11,"normal interaction targets loose driftwood")
+	ok(await aim_resource(11),"camera and normal interaction target loose driftwood")
 	game.handle_key(KEY_E)
 	ok(game.state.count("wood")==4,"E physically picks up loose timber")
 	ok(await walk([Vector2(3.0,-2.10)]),"walk to flint")
+	ok(await aim_resource(12),"camera and normal interaction target loose flint")
 	game.handle_key(KEY_E)
 	ok(game.state.count("stone")==6,"E physically picks up loose stone")
 	ok(await walk([Vector2(1.0,.42),Vector2(0.0,2.70)]),"walk to reeds")
+	ok(await aim_resource(13),"camera and normal interaction target reed fiber")
 	game.handle_key(KEY_E)
 	ok(game.state.count("fiber")==3,"E physically picks up fibre")
 	game.handle_key(KEY_I)
 	ok(game.shell.current=="kit" and click("craft-axe"),"actual Field Kit button assembles the axe")
 	ok(game.state.world().buildings.has("axe") and game.state.count("wood")==2 and game.state.count("stone")==4,"recipe pays genuine gathered stock")
 	game.resume_game()
-	ok(await walk([Vector2(2.50,3.0)]),"walk to standing tree")
+	ok(await walk([Vector2(2.72,3.0)]),"walk to standing tree")
 	face(-PI*.5)
-	ok(game.near_resource()==0,"correct tree can be struck from this position")
+	ok(game.fieldcraft.axe_in_reach(0),"standing timber is within actual axe bark reach")
 	for i in range(3):
+		ok(await aim_resource(0),"camera selects standing timber before contact "+str(i+1))
 		game.handle_key(KEY_E)
 		for n in range(33):
 			game.fieldcraft.tick(DT,false)
