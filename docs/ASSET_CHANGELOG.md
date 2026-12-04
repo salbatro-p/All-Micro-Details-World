@@ -173,3 +173,7 @@ Original procedural audio samples generated in code, HUD source, test and docs; 
 
 ## 2026-12-04 — P01 packet 5
 Camera/input source, compatibility API, tests and docs only. No binaries, Drive or registry changes.
+
+
+## 2026-12-04 — P01 packet 10 / first shore art
+Original source-generated fern/shale geometry, harvest tree crowns/branches, terrain palette, tests and docs. No external binaries, registered asset changes, new permissions or Drive uploads. Existing private concept references remain runtime-disallowed. Native/render verification pending; rollback by reviewed revert, preserve saves.
