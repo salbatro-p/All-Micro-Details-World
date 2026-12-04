@@ -14,6 +14,7 @@ var brows:Array[Node3D]=[]
 var hands:Array[Node3D]=[]
 var fingers:Array=[]
 var old_parts:Array[Node3D]=[]
+var active_preview:=false
 var preview_parts:Array[Node3D]=[]
 var clock:=0.0
 var focus:=0.0
@@ -171,6 +172,7 @@ func build(avatar:Node3D) -> void:
 	set_active(true)
 
 func set_active(active:bool) -> void:
+	active_preview=active
 	for p in old_parts: p.visible=not active
 	for p in preview_parts: p.visible=active
 
@@ -179,9 +181,10 @@ static func blink_at(t:float) -> float:
 	return smoothstep(4.35,4.43,phase)*(1.0-smoothstep(4.43,4.59,phase))
 
 func update_pose(avatar:Node3D,delta:float,effort:float,careful:bool,swimming:bool) -> void:
+	if not active_preview: return
 	var dt:=clampf(delta,0.0,.10)
 	clock+=dt
-	var task:=avatar.harvest_motion>0.0
+	var task:bool=avatar.harvest_motion>0.0
 	focus=move_toward(focus,1.0 if careful or task or swimming else .15,dt*4.0)
 	effort_mix=move_toward(effort_mix,clampf(effort,0.0,1.0),dt*3.0)
 	breath_mix=move_toward(breath_mix,.0 if swimming else effort_mix,dt*2.0)
@@ -203,7 +206,7 @@ func update_pose(avatar:Node3D,delta:float,effort:float,careful:bool,swimming:bo
 		var target:=Basis.IDENTITY
 		if is_instance_valid(tool):
 			var side:float=-1.0 if i==0 else 1.0
-			target=hand.get_parent().global_basis.inverse()*tool.global_basis*Basis(Vector3.BACK,side*PI*.5)
+			target=(hand.get_parent() as Node3D).global_basis.inverse()*tool.global_basis*Basis(Vector3.BACK,side*PI*.5)
 		hand.basis=hand.basis.slerp(target,minf(1.0,dt*10.0)).orthonormalized()
 		for digit in fingers[i]:
 			for j in range(3):
