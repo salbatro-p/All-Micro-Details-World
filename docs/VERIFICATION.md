@@ -205,3 +205,7 @@ Source edits: HUD receipt lifetime/aggregation/craft illustration, chapter reset
 
 ## P01 packet 8 — wildlife anticipation and hearing
 Source edits: woodland_animal.gd, animal_rig.gd, wildlife_test.gd. Six new assertions authored, not executed. Read back source; Godot executable unavailable in this session. No renderer, audio, performance, native regression, or player evidence for this revision. Original clear-ground hearing ranges and actual damage/observation/save rules preserved; obstruction attenuation and pose tuning are provisional game design choices. No new assets, species, rewards, save fields, Drive or registry changes. See ACTIVE_WORK.md for the acceptance gate; revert scoped commits if needed.
+
+
+## Combined native gate — wrapper evidence only
+Runner source 929ace05dc0a9d843b8e4a0581a0ec724c60d42e, blob ad3b25dd32f56c7ece79950efbcb224963b74da8 matched local copy exactly. Linux/Python: 13/13 wrapper unit tests pass. Two fake-engine integration scenarios passed: 20 executed jobs with exit 0, and simulated writer failure with 19 executed jobs, reader skipped, exit 1; distinct generated slot IDs. The synthetic summaries are deliberately not Godot evidence. No actual engine import, suites, campaign save, renderer, sound, performance or player test. GitHub returned no push workflow runs for baseline. P00/P01 blocked; no new gameplay or assets. Drive and registry unchanged. Run combined gate on actual Godot and retain report/logs, then review real gameplay. Rollback by reverting the scoped runner/docs commits.
