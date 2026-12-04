@@ -20,6 +20,14 @@ func _initialize() -> void:
 	check(Guide.arch_note(false,false,false).contains("Quartz"),"early arch clue")
 	check(Guide.arch_note(true,false,false).contains("ASAG"),"experiment clue")
 	check(Guide.arch_note(true,true,false).contains("beacon"),"beacon clue")
+	var heading:float=Guide.opening_heading(Vector2.ZERO,Vector2(0,3),Vector2(18,10))
+	var forward:=Vector2(-sin(heading),-cos(heading))
+	check(forward.dot(Vector2(0,1))>.8 and forward.dot(Vector2(18,10).normalized())>.8,"opening heading balances nearby supplies and distant arch")
+	var resource_rows:Array=[[0,3,"fiber",3,"reed fiber"],[18,10,"stone",1]]
+	check(Guide.pin_matches_resource({"title":"Reed Fiber","at":Vector2(0,3)},resource_rows,0),"same local target avoids duplicate bearing")
+	check(not Guide.pin_matches_resource({"title":"Arch","at":Vector2(18,10)},resource_rows,0),"unrelated landmark bearing stays")
+	check(not Guide.pin_matches_resource({"title":"Fiber regrows in 5s","at":Vector2(0,3)},resource_rows,0),"renewal bearing stays")
+	check(not Guide.pin_matches_resource({},resource_rows,-1),"invalid target never suppresses bearing")
 	var state:=State.new()
 	state.start(54321)
 	var supplies:Array=[[10,0,"wood",4,"far driftwood"],[1,0,"stone",6,"near flint"]]
