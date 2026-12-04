@@ -217,3 +217,7 @@ Source-only update: shore_span.gd, chapter.gd, quartz_lookout.gd, shore_span_tes
 
 ## P01 packet 10 — coastal art source pass
 Modified grove.gd, chapter.gd, painterly.gdshader and expedition_focus_test.gd. Source-based review: independent detail seed, 24 candidates/chunk, two extra batch types, no new collision/physics/save changes, original leaf silhouettes and coastal palette. Seven assertions written, not executed. No native shader compilation, Godot render, actual screenshot, player test or performance evidence. All prior native gates remain open. Source geometry only; registry/Drive unchanged. Rollback via scoped Git revert; no migration required. See ACTIVE_WORK.md for measured acceptance.
+
+
+## P01 packet 11 — coastal geological identity
+Source edits: painterly.gdshader, art.gd, first_shore.gd, expedition_focus_test.gd. JavaScript numerical reconstruction of the three closed natural meshes passed topology, nondegenerate triangle and unit-extent checks; 60 triangles per variant. Six additional Godot assertions authored, not executed. Existing large collision shapes and masonry mesh untouched; noncolliding small stones alone receive new geometry. No new instances or binaries. Godot import, shader compilation, visual QA, performance and player approval are unverified. P00/P01 remain open; Drive and registry unchanged; revert scoped commits if needed.
