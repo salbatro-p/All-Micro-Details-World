@@ -122,6 +122,7 @@ var gateway_collision: Node3D
 var terrain_material := Art.start_material(true)
 var world_environment: Environment
 var ocean: MeshInstance3D
+var entry_splash: CPUParticles3D
 var is_test := false
 var depth_adjust := 0
 var volume_window: Dictionary = {}
@@ -313,6 +314,7 @@ func start_intro() -> void:
 	motion.reset()
 	tide.reset()
 	under_camera = false
+	entry_splash=null
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
 		scene_world.queue_free()
@@ -377,6 +379,7 @@ func load_world() -> void:
 	motion.reset()
 	tide.reset()
 	under_camera = false
+	entry_splash=null
 	inside_shelter = false
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
 	headland_available=integrated and state.occupied=="overworld" and Headland.site_clear(state)
@@ -416,7 +419,10 @@ func load_world() -> void:
 	ocean.mesh = sea_mesh
 	ocean.position = Vector3(where.x,SEA,where.z)
 	ocean.material_override = Art.start_material(false)
+	ocean.material_override.set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
 	scene_world.add_child(ocean)
+	if DisplayServer.get_name()!="headless":
+		entry_splash=Art.splash_emitter(scene_world)
 	coastal.rebuild(state,false)
 	refresh_window()
 	create_chunk(center_chunk)
@@ -491,9 +497,13 @@ func refresh_window() -> void:
 func refresh_sea_mask() -> void:
 	var material := ocean.material_override as ShaderMaterial
 	material.set_shader_parameter("use_coastal_mask",not coastal.columns.is_empty())
+	var start := center_chunk*CHUNK+Vector2i.ONE*(CHUNK/2-CoastalFlow.MASK_SIDE/2)
+	# Refreshed with the existing chunk/edit window, never per frame.
+	material.set_shader_parameter("visual_depth",ImageTexture.create_from_image(Art.water_depth(state,coastal.columns,start,SEA)))
+	material.set_shader_parameter("depth_origin",Vector2(start))
+	material.set_shader_parameter("has_visual_depth",true)
 	if coastal.columns.is_empty():
 		return
-	var start := center_chunk*CHUNK+Vector2i.ONE*(CHUNK/2-CoastalFlow.MASK_SIDE/2)
 	material.set_shader_parameter("coastal_mask",ImageTexture.create_from_image(coastal.surface_mask(start)))
 	material.set_shader_parameter("mask_origin",Vector2(start))
 
@@ -802,6 +812,10 @@ func synchronize_prop_pause() -> void:
 
 func apply_settings() -> void:
 	mouse_sensitivity = 0.003 * prefs.values.look_speed
+	if not inside_shelter and is_instance_valid(ocean):
+		ocean.material_override.set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
+	if is_instance_valid(entry_splash) and prefs.values.reduced_motion:
+		entry_splash.emitting=false
 	if is_instance_valid(camera):
 		camera.fov = prefs.values.field_of_view
 	if is_instance_valid(soundscape.bed):
@@ -1675,8 +1689,13 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 	soundscape.update_breath(state.breath,submerged)
 	if not inside_shelter and is_instance_valid(ocean):
 		var material := ocean.material_override as ShaderMaterial
-		var amount := 0.0 if tide.zone == Tide.Zone.DRY else clampf(player.velocity.length()*0.45+0.18,0.0,1.0)
+		var amount:float=Art.wake_amount(tide.zone,player.velocity)
 		material.set_shader_parameter("disturbance",Vector3(player.position.x,player.position.z,amount))
+		material.set_shader_parameter("wake_velocity",Vector2(player.velocity.x,player.velocity.z))
+		if is_instance_valid(entry_splash) and not prefs.values.reduced_motion and before_zone==Tide.Zone.DRY and tide.zone!=Tide.Zone.DRY and absf(player.position.y-SEA)<.95 and water_at(Vector3(player.position.x,SEA-.03,player.position.z)):
+			entry_splash.global_position=Vector3(player.position.x,SEA+.025,player.position.z)
+			entry_splash.restart()
+			entry_splash.emitting=true
 		var now_under := camera.global_position.y<SEA-0.02 and water_at(camera.global_position)
 		if now_under != under_camera:
 			under_camera = now_under
