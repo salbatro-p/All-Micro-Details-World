@@ -172,3 +172,7 @@ See [consolidated review](ANFA_CONSOLIDATED_REVIEW_20261204.md). Actual v0.8 Ble
 
 ## Coastal environment look-development — v1.0 private candidate
 See [actual coastal art kit](COASTAL_ART_REVIEW_V1.md). Seven original GLB meshes, nine original maps, actual standalone offline views, exact-byte private loader, near/far MultiMesh review, separate terrain/stone shader and optional water color/foam. Existing seeded transforms, collision, route masks, normal launch, character and saves preserved in source. 25-file private byte-verified archive registered, runtime disallowed. Art still polygonal and below target, native import/render/QA/FPS unverified; no final approval. Next actual native comparison and artist correction; do not treat preview as gameplay.
+
+
+## Coastal v1.1 consolidated art review
+See [coastal review](COASTAL_ART_REVIEW_V1.md). Actual v1.1 GLB eight meshes and nine unchanged maps registered with verified private Drive readback; offline rendered comparison still polygonal, far from generated visual target. Native shared LOD bounds and paired baseline/review route runner authored, not executed. Keep default and runtime disallowed. No physics, world topology, save, character or canon change. Do not certify final art.
