@@ -35,6 +35,7 @@ const Front = preload("res://presentation/front_end.gd")
 const Art = preload("res://presentation/art.gd")
 const Anfa = preload("res://presentation/anfa.gd")
 const Grove = preload("res://presentation/grove.gd")
+const CoastReview=preload("res://presentation/coastal_art_review.gd")
 const Soundscape = preload("res://presentation/soundscape.gd")
 const FieldHud = preload("res://presentation/hud.gd")
 const CourseGuide=preload("res://presentation/course_guide.gd")
@@ -138,6 +139,10 @@ var recenter_time:=0.0
 var pending_mantle:=false
 
 func _ready() -> void:
+	if CoastReview.load_requested():
+		CoastReview.apply_material(terrain_material)
+	elif CoastReview.authorized():
+		print("COAST ART REVIEW fallback: ",CoastReview.reason)
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
 	integrated=not is_test or "--qa-campaign" in OS.get_cmdline_user_args()
 	Bindings.install()
@@ -322,6 +327,7 @@ func start_intro() -> void:
 	wanted.clear()
 	inside_shelter = true
 	terrain_material.set_shader_parameter("first_shore",false)
+	terrain_material.set_shader_parameter("review_materials",false)
 	terrain_material.set_shader_parameter("headland_trail",false)
 	terrain_material.set_shader_parameter("lookout_trails",false)
 	read_shelf = false
@@ -382,6 +388,7 @@ func load_world() -> void:
 	entry_splash=null
 	inside_shelter = false
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
+	terrain_material.set_shader_parameter("review_materials",CoastReview.enabled and state.occupied=="overworld")
 	headland_available=integrated and state.occupied=="overworld" and Headland.site_clear(state)
 	lookout_available=headland_available and QuartzLookout.compatible(state)
 	terrain_material.set_shader_parameter("headland_trail",headland_available)
