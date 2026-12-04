@@ -26,6 +26,29 @@ static func geology(color:Color) -> ShaderMaterial:
 		materials[key]=mat
 	return materials[key]
 
+static func masonry(color:Color) -> ShaderMaterial:
+	var key:String="ruin-masonry/"+color.to_html()
+	if not materials.has(key):
+		var mat:=surface(color,3.7,.23).duplicate() as ShaderMaterial
+		mat.set_shader_parameter("ruin_masonry",true)
+		materials[key]=mat
+	return materials[key]
+
+# Two short chevrons on an existing face, local +Y is the pointing direction.
+# Ornament only; never indicates a new power, quest or interaction.
+static func ruin_motif(parent:Node3D,at:Vector3,orientation:Vector3,scale_value:float=1.0) -> Node3D:
+	var root:=Node3D.new()
+	root.name="RuinMotif"
+	root.position=at
+	root.rotation=orientation
+	parent.add_child(root)
+	for row in range(2):
+		for side:float in [-1.0,1.0]:
+			var bar:=box(root,Vector3(side*.047,(.047-float(row)*.085),0)*scale_value,Vector3(.122,.018,.013)*scale_value,"#c4a36d",.38)
+			bar.rotation.z=-side*.62
+			bar.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return root
+
 static func canopy(color: Color) -> ShaderMaterial:
 	var key:="close-camera-canopy/"+color.to_html()
 	if not materials.has(key):
