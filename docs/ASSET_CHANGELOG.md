@@ -193,3 +193,7 @@ Original sky shader and authored lighting profiles, tests and documentation only
 
 ## 2026-12-04 — P01 packet 14 / water and environmental VFX
 Original water and foliage shader code, runtime-generated visual depth texture and small reusable droplet mesh/emitter, tests and documentation only. No imported binary assets, registry or Drive changes, permissions or new canon. Native/render verification pending; revert scoped commits if needed.
+
+
+## 2026-12-04 — P01 packet 15 / Anfa character foundation
+Original procedural authored profiles for 11 closed character art shell types, source materials, head-only motion, small visual trim, tests and docs. Outfit follows recorded owner visual specification; private reference images remain runtime-disallowed and were not imported or modified. No new binary assets, registry entries, Drive changes or permissions. Native renderer, animation clipping and final production skinning pending; preserve saves and revert scoped commits if needed.
