@@ -678,14 +678,20 @@ func build_markers() -> void:
 				Solid.trunk(wooden_body,p,top,0.123)
 				Art.tube(wood,p+Vector3(0.15,1.5,0.1),p+Vector3(-0.46,2.27,0.20),0.064,"#685543",0.02)
 				Art.tube(wood,p+Vector3(0.14,1.38,0.02),p+Vector3(0.64,2.14,-0.37),0.066,"#685543",0.02)
+				# Same harvestable trunk and contact pose, new sculpted foliage shelves.
+				Grove.setup()
 				for lobe in range(4):
 					var angle := float(i)*0.8 + lobe*TAU/4.0
 					var offset := Vector3(cos(angle)*0.57,2.1+(lobe%3)*0.26,sin(angle)*0.62)
 					if int(entry[0]) == -3 and int(entry[1]) == 3:
 						offset.y += 0.9
 					var leaves: String=["#426c54","#51745c","#315848","#547557"][lobe]
-					Art.sphere(wood,p+offset,Vector3(1.38,1.15,1.26),leaves,true).material_override=Art.canopy(Color(leaves))
-				Art.sphere(wood,p+Vector3(0.17,3.75 if int(entry[0]) == -3 and int(entry[1]) == 3 else 2.84,0.11),Vector3(1.18,1.03,1.19),"#507761",true).material_override=Art.canopy(Color("#507761"))
+					var cluster:=Art.attach(wood,Grove.leaf_mesh,p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),Art.canopy(Color(leaves)))
+					cluster.rotation.y=angle
+					# Upper branching only: keep the lower bark surface and swing reach unchanged.
+					Art.tube(wood,top-Vector3.UP*.43,p+offset-Vector3.UP*.24,.040,"#685543",.02)
+				var cap:=Art.attach(wood,Grove.leaf_mesh,p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),Art.canopy(Color("#507761")))
+				cap.rotation.y=float(i)*.41
 			"stone":
 				ContactArt.seam(local_markers,p,i)
 			"quartz":
