@@ -12,6 +12,9 @@ const WEST:=28.75
 const EAST:=43.25
 const Z:=4.0
 const WIDTH:=1.88
+# Existing lower route coordinates from the native traversal fixture.
+const LOWER_ENTRY:=Vector2(33.12,6.95)
+const LOWER_EXIT:=Vector2(40.8,6.95)
 var game: Node3D
 var live:=false
 var height:=0.0
@@ -68,6 +71,7 @@ func setup(host: Node3D) -> void:
 	status.outline_size=8
 	status.pixel_size=.0045
 	status.modulate=Color("#f4deb6")
+	status.visibility_range_end=13.0
 	hanger=Node3D.new()
 	hanger.name="SpanPreview"
 	add_child(hanger)
@@ -108,6 +112,13 @@ func installed() -> bool:
 
 func in_range(feet: Vector3) -> bool:
 	return live and absf(feet.y-height)<.62 and absf(feet.z-Z)<1.12 and feet.x>AX-1.60 and feet.x<AX-.04
+
+# Session-only bearing. Do not send a player already taking the detour back uphill.
+static func lower_route_target(here:Vector2) -> Dictionary:
+	if here.x<AX-.6 or here.x>=BX or here.y<Z+1.55 or here.y>9.4:
+		return {}
+	var at:Vector2=LOWER_ENTRY if here.x<LOWER_ENTRY.x-.45 else LOWER_EXIT
+	return {"title":"Lower trail • far bank","at":at}
 
 func prompt(pad: bool) -> String:
 	if installed():
