@@ -7,6 +7,7 @@ const OBS:=Vector2(41.0,12.5)
 const ENTRY:=Vector2(69.0,12.5)
 const SAMPLE:=Vector2(54.0,10.0)
 const SAMPLE_ID:=14
+const DRIFT:=Vector2(-.52,-.64)
 const SHELTER_ROUTE:=[Vector2(44,8),Vector2(50,7.3),Vector2(54,8.2),Vector2(59,8.7),Vector2(66,10)]
 const WIND_ROUTE:=[Vector2(44,12.5),Vector2(48,12.5),Vector2(52,12.5),Vector2(59,12.5),Vector2(66,12.5)]
 var game: Node3D
@@ -127,12 +128,17 @@ func marker(p: Vector2,tone: String, flag: bool) -> void:
 	Art.box(pivot,Vector3(.15,0,0),Vector3(.29,.20,.027),tone)
 	ribbons.append(pivot)
 
+# Ribbon meshes extend along local +X. Align to the actual horizontal drift.
+static func ribbon_heading() -> float:
+	return atan2(-DRIFT.y,DRIFT.x)
+
 func signal_wind(time: float) -> void:
 	var strength:float=phase(time)
+	var reduced:bool=bool(game.prefs.values.reduced_motion)
 	for r in ribbons:
-		# The same strength drives visible ribbon tilt and the movement drift.
-		r.rotation.y=.35+sin(time*3.1)*(.08+.17*strength)
-		r.rotation.z=-.68*strength+sin(time*4.3)*(.06+.12*strength)
+		# Weak wind droops, strong wind straightens; reduced motion removes flutter.
+		r.rotation.y=ribbon_heading()+(0.0 if reduced else sin(time*3.1)*(.05+.11*strength))
+		r.rotation.z=lerpf(-.83,-.10,strength)+(0.0 if reduced else sin(time*4.3)*(.035+.075*strength))
 	if is_instance_valid(ridge_signal):
 		var value:String="STRONG WIND / EXPOSED" if strength>=.55 else "LIGHT WIND / EXPOSED"
 		if ridge_signal.text!=value: ridge_signal.text=value
@@ -146,7 +152,7 @@ static func exposed(feet:Vector3) -> bool:
 
 func breeze(feet: Vector3,time: float) -> Vector2:
 	if not exposed(feet): return Vector2.ZERO
-	return Vector2(-.52,-.64)*phase(time)
+	return DRIFT*phase(time)
 
 func wind_reading(feet:Vector3,time:float) -> String:
 	# No prediction beyond the existing local drift model.
