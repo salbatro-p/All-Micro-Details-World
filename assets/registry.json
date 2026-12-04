@@ -693,6 +693,51 @@
         "native_engine_tested": false,
         "final_art_approved": false
       }
+    },
+    {
+      "asset_id": "COASTAL_ENVIRONMENT_ART_REVIEW",
+      "version": "v1.0",
+      "category": "environment",
+      "tags": [
+        "environment",
+        "coast",
+        "vegetation",
+        "terrain",
+        "materials",
+        "look-development",
+        "review"
+      ],
+      "drive_file_id": "100ybPK9FFoF-e-wEqxZ8ycy1z0rEII8P",
+      "drive_url": "https://drive.google.com/file/d/100ybPK9FFoF-e-wEqxZ8ycy1z0rEII8P/view",
+      "remote_path": "02 - Environment Assets/Coastal Art Kit/v1.0/WILDHAVEN_Coastal_Art_Kit_v1.0.zip",
+      "local_path": "02 - Environment Assets/Coastal Art Kit/v1.0/WILDHAVEN_Coastal_Art_Kit_v1.0.zip",
+      "size_bytes": 8163567,
+      "sha256": "02a590c7c6cd206cb96ad1ffd2c7b0524d7c1acce0a245a636b5111adf222d21",
+      "source": "Original procedural geometry and painterly material generators; actual exported GLB, nine maps, actual VTK look-development renders using seed 54321 baseline and illustrative placements, no third-party/reference imagery. Private opt-in native integration authored, not run.",
+      "rights": "original project review assets; private only, not approved for public or runtime use",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "mesh": {
+        "assets": 7,
+        "triangles": 3937,
+        "glb_bytes": 241556,
+        "glb_sha256": "4a5e7542099b541eb2436871ca2253775cc8ea4d18c7784f454c5bdbade27982"
+      },
+      "materials": {
+        "sets": 3,
+        "images": 9,
+        "resolution": [
+          512,
+          512
+        ]
+      },
+      "verification": {
+        "zip_entries": 25,
+        "offline_views": 4,
+        "engine_tested": false,
+        "final_art_approved": false
+      },
+      "visual_spec": "docs/ART_DIRECTION.md"
     }
   ]
 }
