@@ -2,6 +2,8 @@ extends Node3D
 ## Custom reference-inspired silhouette, no likeness textures. Art-only articulated joints.
 const Art = preload("res://presentation/art.gd")
 const Forms = preload("res://presentation/anfa_forms.gd")
+const SkinPreview=preload("res://presentation/anfa_skin_preview.gd")
+var skin_preview:Skeleton3D
 var head_art:Node3D
 var torso: Node3D
 var arms: Array[Node3D] = []
@@ -89,6 +91,20 @@ func _ready() -> void:
 	Art.tube(torso,Vector3(-.07,.49,.29),Vector3(.07,.49,.29),.021,"#2c3638",0)
 	for side in [-1.0,1.0]:
 		Art.box(torso,Vector3(side*0.141,0.367,0.471),Vector3(0.047,0.054,0.014),"#bd9a62",0.36)
+
+	if "--anfa-skin-preview" in OS.get_cmdline_user_args():
+		enable_skin_preview()
+
+func enable_skin_preview() -> Skeleton3D:
+	if is_instance_valid(skin_preview): return skin_preview
+	skin_preview=SkinPreview.new()
+	add_child(skin_preview)
+	skin_preview.build(self)
+	return skin_preview
+
+func sync_skin_preview() -> void:
+	if is_instance_valid(skin_preview):
+		skin_preview.sync_pose()
 
 func tool_mesh(parent: Node3D,stone: bool) -> Node3D:
 	var model:=joint(parent,Vector3.DOWN*LOWER_ARM)
@@ -266,6 +282,7 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 	# Head-only counter-motion: does not move shoulder, tools, or gameplay contacts.
 	head_art.rotation.x=lerpf(head_art.rotation.x,-torso.rotation.x*.28,minf(delta*6.0,1.0))
 	head_art.rotation.y=lerpf(head_art.rotation.y,-torso.rotation.y*.18,minf(delta*6.0,1.0))
+	sync_skin_preview()
 
 func animate_swim(delta: float, speed: float, diving: bool) -> void:
 	harvest_motion=0.0
@@ -295,3 +312,4 @@ func animate_swim(delta: float, speed: float, diving: bool) -> void:
 		legs[i].rotation.x = sin(phase+0.56)*lerpf(0.24,0.35,drive)
 		knees[i].rotation.x = -maxf(0.0,cos(phase))*0.36
 		boots[i].rotation.x = 0.12
+	sync_skin_preview()
