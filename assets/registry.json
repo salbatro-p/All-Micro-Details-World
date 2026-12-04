@@ -312,6 +312,61 @@
         "projection_max_mm": 15.06128078194184
       },
       "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
+    },
+    {
+      "asset_id": "ANFA_PAINTERLY_PBR_REVIEW",
+      "version": "v0.5",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "sculpt",
+        "uv",
+        "bake",
+        "pbr",
+        "review"
+      ],
+      "drive_file_id": "1bwH1JcS6tofZNhV2MNcZDOBHHZiwFYDs",
+      "drive_url": "https://drive.google.com/file/d/1bwH1JcS6tofZNhV2MNcZDOBHHZiwFYDs/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.5/ANFA_Painterly_PBR_v0.5.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.5/ANFA_Painterly_PBR_v0.5.zip",
+      "size_bytes": 21067362,
+      "sha256": "c57e3737b0c167272d1aa37472a3cfc8a942dcc358635e369a190ad2d0930577",
+      "source": "Original topology-preserving paired sculpt refinement from v0.3, fresh UV/nearest-surface bake, original procedural art-directed PBR pigment and micro-normal, matched-camera VTK comparison. Owner references privately inspected and verified, no reference pixels packaged.",
+      "rights": "private review only; no public likeness or branding clearance; no runtime approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_SCULPT_REVIEW@v0.3",
+        "ANFA_UV_BAKE_REVIEW@v0.4",
+        "REF_ANFA_FRONT@v1.0",
+        "REF_ANFA_REAR@v1.0"
+      ],
+      "mesh": {
+        "parts": 65,
+        "changed_parts": 33,
+        "high_triangles": 325476,
+        "low_triangles": 37528,
+        "vertices_after_uv_seams": 22996,
+        "original_triangle_indices_preserved": true,
+        "positions_changed": true,
+        "rigged": false,
+        "glb_bytes": 6066972,
+        "glb_sha256": "5e58255d5d465fa2f0a0994cde4e521e689b66ac69b0b8c9782740d9269d4601"
+      },
+      "atlas": {
+        "width": 2048,
+        "height": 2048,
+        "charts": 256,
+        "padding_px": 8,
+        "coverage_pct": 70.2096700668335,
+        "material_families": 16,
+        "normal_clamps": 16,
+        "faces_without_pixel_center": 576,
+        "projection_p95_mm": 1.6441043928049834,
+        "projection_max_mm": 15.06128078194184
+      },
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
     }
   ]
 }
