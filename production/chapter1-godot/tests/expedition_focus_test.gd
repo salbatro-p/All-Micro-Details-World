@@ -6,6 +6,8 @@ const Audio=preload("res://presentation/soundscape.gd")
 const Grove=preload("res://presentation/grove.gd")
 const Shore=preload("res://presentation/first_shore.gd")
 const Art=preload("res://presentation/art.gd")
+const Forms=preload("res://presentation/anfa_forms.gd")
+const Anfa=preload("res://presentation/anfa.gd")
 const Gateway=preload("res://physics/gateway.gd")
 var failures:=0
 var checks:=0
@@ -118,5 +120,22 @@ func _initialize() -> void:
 	check(env.fog_light_color==outdoor_color and is_equal_approx(env.fog_density,outdoor_density) and is_equal_approx(env.fog_sky_affect,.12),"return to shore restores all outdoor fog")
 	var sun_dir:=Basis.from_euler(Art.FIRST_LIGHT_SUN*PI/180.0).z.normalized()
 	check(sun_dir.y>.4 and sun_dir.y<.6 and sun_dir.x<0.0 and sun_dir.z>0.0,"authored sun elevation and azimuth")
+	check(Forms.PROFILES.size()==11,"eleven authored character shell profiles")
+	var valid_shells:=true
+	for key in Forms.PROFILES:
+		var mesh: ArrayMesh=Forms.shape(str(key))
+		var verts: PackedVector3Array=mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+		valid_shells=valid_shells and mesh.get_surface_count()==1 and verts.size()==Forms.PROFILES[key].size()*Forms.SIDES*6 and mesh==Forms.shape(str(key))
+	check(valid_shells,"all shell meshes have bounded triangle counts and reuse cache")
+	check(Forms.shape("jacket").get_aabb().size.x<.60 and Forms.shape("head").get_aabb().size.y<.40,"jacket and head preserve stand-in envelope")
+	var cloth:=Art.character_surface(Color("#dedbd0"))
+	check(bool(cloth.get_shader_parameter("object_space_brush")) and not bool(Art.surface(Color("#dedbd0")).get_shader_parameter("object_space_brush")),"character brush coordinates isolated from world material")
+	var avatar:=Anfa.new()
+	root.add_child(avatar)
+	check(avatar.torso.has_node("Jacket") and avatar.torso.has_node("Pack") and avatar.head_art.has_node("Head"),"actual avatar builds tailored torso, pack and head")
+	check(avatar.arms.size()==2 and avatar.forearms.size()==2 and avatar.legs.size()==2 and avatar.boots.size()==2,"existing articulation remains present")
+	check(is_equal_approx(avatar.forearms[1].position.length(),avatar.UPPER_ARM) and is_equal_approx(avatar.axe_model.position.length(),avatar.LOWER_ARM),"authored shell does not change axe contact arm lengths")
+	check(avatar.axe_model.get_parent()==avatar.forearms[1] and avatar.hammer_model.get_parent()==avatar.forearms[1],"both tools remain attached to original grip")
+	avatar.free()
 	print("EXPEDITION FOCUS: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
