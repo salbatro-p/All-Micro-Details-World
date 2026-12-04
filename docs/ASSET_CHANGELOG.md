@@ -177,3 +177,7 @@ Camera/input source, compatibility API, tests and docs only. No binaries, Drive 
 
 ## 2026-12-04 — P01 packet 10 / first shore art
 Original source-generated fern/shale geometry, harvest tree crowns/branches, terrain palette, tests and docs. No external binaries, registered asset changes, new permissions or Drive uploads. Existing private concept references remain runtime-disallowed. Native/render verification pending; rollback by reviewed revert, preserve saves.
+
+
+## 2026-12-04 — P01 packet 11 / geological identity
+Original procedural stone mesh variants and painterly geological shader source, tests and documentation only. No external binaries, asset registry or Drive changes; no new runtime-cleared assets. Preserve previous collision geometry and saves; revert scoped commits if needed. Native/render review pending.
