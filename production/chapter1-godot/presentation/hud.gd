@@ -30,9 +30,11 @@ var controls: Label
 var pickup_label: Label
 var pickup_icon:TextureRect
 var pickup_panel: PanelContainer
-var pickup_timer: Tween
+var receipt_remaining:float=0.0
+var receipt_event:String=""
 var pickup_material := ""
 var pickup_gain := 0
+var pickup_total := 0
 var screen_status: HBoxContainer
 var controls_group: PanelContainer
 var last_notice := ""
@@ -163,6 +165,8 @@ func _ready() -> void:
 	receipt_row.add_child(pickup_icon)
 	pickup_label=label(receipt_row,"",17,Look.PAPER)
 	pickup_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	pickup_label.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	pickup_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	pickup_panel.hide()
 	tool_panel=panel(self,Vector4(-147,-139,147,-83),Vector4(.5,1,.5,1))
 	tool_panel.add_theme_stylebox_override("panel",box(Color("#10202a"),Color("#435b5a"),5))
@@ -237,24 +241,37 @@ func show_tools(owned: Dictionary, active: String, shown: bool) -> void:
 		var title:String="Field axe" if id=="axe" else "Stone hammer"
 		tool_labels[id].text=title+"\n"+("IN HAND" if in_hand else ("IN KIT" if have else "NOT CRAFTED"))
 
+# Receipts describe committed outcomes only; their lifetime is visible gameplay UI time.
 func gather_receipt(material: String, gained: int, total: int) -> void:
-	if pickup_timer!=null and pickup_timer.is_valid():
-		pickup_timer.kill()
+	if receipt_remaining>0.0 and pickup_material==material and pickup_total+gained==total:
+		pickup_gain+=gained
+	else:
+		pickup_gain=gained
 	pickup_material=material
 	pickup_icon.texture=load("res://presentation/icons/%s.svg"%material)
-	pickup_gain=gained
+	receipt_event="+%d %s  •  Added to pack" % [gained,material]
 	update_receipt_total(total)
 	pickup_panel.show()
-	pickup_timer=create_tween()
-	pickup_timer.tween_interval(2.8)
-	pickup_timer.tween_callback(pickup_panel.hide)
+	receipt_remaining=2.8
+
+func craft_receipt(id:String) -> void:
+	clear_gather_receipt()
+	var names:Dictionary={"axe":"Field axe ready","hammer":"Stone hammer ready","bench":"Workbench built","camp":"Camp built","lens":"Lens crafted","beacon":"Beacon built","kiln":"Kiln built"}
+	pickup_icon.texture=load("res://presentation/icons/%s.svg"%id)
+	pickup_label.text=str(names.get(id,id.capitalize()+" ready"))
+	pickup_panel.show()
+	receipt_remaining=3.5
 
 func clear_gather_receipt() -> void:
-	if pickup_timer!=null and pickup_timer.is_valid():
-		pickup_timer.kill()
+	receipt_remaining=0.0
+	receipt_event=""
+	pickup_material=""
+	pickup_gain=0
+	pickup_total=0
 	pickup_panel.hide()
 
 func update_receipt_total(total: int) -> void:
+	pickup_total=total
 	var reading := "+%d %s  |  %d in pack" % [pickup_gain,pickup_material.capitalize(),total]
 	if pickup_label.text!=reading:
 		pickup_label.text=reading
@@ -321,6 +338,9 @@ func announce(value:String) -> void:
 	last_notice=value
 	notice_remaining=7.0 if not value.is_empty() else 0.0
 func _process(delta:float) -> void:
+	if receipt_remaining>0.0 and pickup_panel.is_visible_in_tree():
+		receipt_remaining=maxf(0.0,receipt_remaining-delta)
+		if receipt_remaining<=0.0: pickup_panel.hide()
 	if visible and notice_remaining>0.0:
 		notice_remaining=maxf(0.0,notice_remaining-delta)
 		if notice_remaining<=0.0 and is_instance_valid(notice): notice.hide()
@@ -363,7 +383,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	if interaction.text!=interaction_copy: interaction.text=interaction_copy
 	if event_text!=last_notice: announce(event_text)
 	if notice.text!=event_text: notice.text=event_text
-	notice.visible = not interior and notice_remaining>0.0 and not event_text.is_empty()
+	notice.visible = not interior and notice_remaining>0.0 and not event_text.is_empty() and event_text!=receipt_event
 	screen_status.get_parent().visible = not interior
 	kit_panel.visible = not interior and size.x >= 690.0
 	compass.get_parent().get_parent().visible = not interior and size.x >= 900.0
@@ -380,7 +400,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	for name_of_item in state.ITEMS:
 		if state.count(name_of_item) > 0:
 			packed.append("%s %d" % [name_of_item.capitalize(),state.count(name_of_item)])
-	if pickup_panel.visible:
+	if pickup_panel.visible and not pickup_material.is_empty():
 		update_receipt_total(state.count(pickup_material))
 	inventory.text = "PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
 	controls.text = "RT  Gather    X  Interact    View  Kit    Y  ASAG" if pad else "WASD Move   Space Jump   I Pack   F1 Controls"
