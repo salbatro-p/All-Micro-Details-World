@@ -7,6 +7,7 @@ uniform float metal = 0.0;
 uniform float rough = 0.84;
 uniform bool vertex_palette = false;
 uniform bool geological = false;
+uniform bool ruin_masonry = false;
 uniform bool camera_clearance = false;
 uniform bool first_shore = false;
 uniform bool headland_trail = false;
@@ -116,6 +117,14 @@ void fragment(){
 		base=mix(base,base*vec3(1.28,1.17,.96),shelf*.25);
 		float lichen=smoothstep(.61,.79,marks)*smoothstep(.38,.90,normal_ws.y);
 		base=mix(base,vec3(.27,.32,.21),lichen*.46);
+	}
+	// Weathered worked stone: irregular stains, not natural bedding or false structural cracks.
+	if (ruin_masonry) {
+		float patina=smoothstep(.38,.72,broad)*(.35+.65*smoothstep(.12,.85,normal_ws.y));
+		float runoff=smoothstep(.55,.78,marks)*(1.0-smoothstep(.30,.82,abs(normal_ws.y)));
+		base=mix(base,base*vec3(.77,.88,.83),runoff*.48);
+		base=mix(base,vec3(.25,.32,.26),patina*.34);
+		base=mix(base,base*vec3(1.12,1.08,.94),smoothstep(.55,.77,grain)*.18);
 	}
 	vec3 cool=vec3(0.79,0.90,1.02);
 	vec3 warm=vec3(1.14,1.065,0.92);
