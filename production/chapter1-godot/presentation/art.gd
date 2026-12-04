@@ -17,6 +17,15 @@ static func surface(color: Color, size: float = 6.0, wear: float = 0.28, metal: 
 		materials[key] = mat
 	return materials[key]
 
+# Geological material is cached separately from cut masonry.
+static func geology(color:Color) -> ShaderMaterial:
+	var key: String="geology/"+color.to_html()
+	if not materials.has(key):
+		var mat:=surface(color,3.7,.23).duplicate() as ShaderMaterial
+		mat.set_shader_parameter("geological",true)
+		materials[key]=mat
+	return materials[key]
+
 static func canopy(color: Color) -> ShaderMaterial:
 	var key:="close-camera-canopy/"+color.to_html()
 	if not materials.has(key):
