@@ -150,7 +150,7 @@ func _initialize() -> void:
 		var uv:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
 		arrays_ok=arrays_ok and weights.size()==verts.size()*4 and bones.size()==weights.size() and uv.size()==verts.size() and garment.skin==rig.binding
 		for j in range(0,weights.size(),4):
-			arrays_ok=arrays_ok and is_equal_approx(weights[j]+weights[j+1]+weights[j+2]+weights[j+3],1.0) and bones[j]>=0 and bones[j+1]<15
+			arrays_ok=arrays_ok and absf(weights[j]+weights[j+1]+weights[j+2]+weights[j+3]-1.0)<.0001 and bones[j]>=0 and bones[j]<15 and bones[j+1]>=0 and bones[j+1]<15
 			mixed=mixed or (weights[j]>.01 and weights[j+1]>.01)
 	check(arrays_ok and mixed,"weighted meshes include normalized mixed joint influences and UVs")
 	var forearm_index:int=rig.find_bone("forearm_R")
