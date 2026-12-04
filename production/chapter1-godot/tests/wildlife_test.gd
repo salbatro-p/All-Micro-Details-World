@@ -38,6 +38,10 @@ func run() -> void:
 	check(not Animal.observation_window(Vector3.ZERO,Vector3(3.39,0,0)) and not Animal.observation_window(Vector3.ZERO,Vector3(10.51,0,0)),"observation rejects too near or far")
 	check(not Animal.observation_window(Vector3.ZERO,Vector3(5,2.36,0)),"observation rejects different level")
 	check(Animal.threat_rank(Animal.Mood.CHARGE)>Animal.threat_rank(Animal.Mood.WARN) and Animal.threat_rank(Animal.Mood.WARN)>Animal.threat_rank(Animal.Mood.FLEE),"danger outranks fleeing")
+	check(is_equal_approx(Animal.hearing_range(false,true,6.1,true),10.5),"unobstructed sprint retains original audible range")
+	check(is_equal_approx(Animal.hearing_range(false,false,2.0,true),4.2),"unobstructed walk retains original audible range")
+	check(Animal.hearing_range(false,true,6.1,false)>0.0 and Animal.hearing_range(false,true,6.1,false)<5.0,"cover attenuates sprint without making it silent")
+	check(Animal.hearing_range(true,true,6.1,true)==0.0 and Animal.hearing_range(false,false,.2,true)==0.0,"quiet and stationary movement do not trigger footstep hearing")
 	game=preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input=true
@@ -45,6 +49,7 @@ func run() -> void:
 	var deer: CharacterBody3D=game.fauna[1]
 	check(boar.name=="ShoreBoar" and deer.name=="RidgeDeer","both species spawn in the real first world")
 	check(boar.body.knees.size()==4 and deer.body.hooves.size()==4,"both have articulated leg chains, not block bodies")
+	check(boar.body.ears.size()==2 and deer.body.ears.size()==2 and is_instance_valid(deer.body.tail),"both animals have animated listening and escape cues")
 	place(Animal.START_BOAR+Vector2(4.0,0))
 	await settle(31)
 	await drive(boar,106,true,false,0.0)
@@ -97,6 +102,10 @@ func run() -> void:
 	var hv: int=game.state.health
 	await drive(boar,106,true,false,0.0)
 	check(not boar.ready_observe() and game.state.health==hv,"grounded blind side cannot award an observation or deal contact damage through a wall")
+	# A visible warning must be abortable by breaking line of sight before charge.
+	boar.signal_state(Animal.Mood.WARN,1.22)
+	await drive(boar,1,false,false,0.0)
+	check(boar.mood==Animal.Mood.RECOVER and game.state.health==hv,"solid cover before charge cancels the attack without damage")
 	divider.queue_free()
 	await settle(5)
 
