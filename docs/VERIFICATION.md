@@ -209,3 +209,7 @@ Source edits: woodland_animal.gd, animal_rig.gd, wildlife_test.gd. Six new asser
 
 ## Combined native gate — wrapper evidence only
 Runner source 929ace05dc0a9d843b8e4a0581a0ec724c60d42e, blob ad3b25dd32f56c7ece79950efbcb224963b74da8 matched local copy exactly. Linux/Python: 13/13 wrapper unit tests pass. Two fake-engine integration scenarios passed: 20 executed jobs with exit 0, and simulated writer failure with 19 executed jobs, reader skipped, exit 1; distinct generated slot IDs. The synthetic summaries are deliberately not Godot evidence. No actual engine import, suites, campaign save, renderer, sound, performance or player test. GitHub returned no push workflow runs for baseline. P00/P01 blocked; no new gameplay or assets. Drive and registry unchanged. Run combined gate on actual Godot and retain report/logs, then review real gameplay. Rollback by reverting the scoped runner/docs commits.
+
+
+## P01 packet 9 — coastal encounter readability
+Source-only update: shore_span.gd, chapter.gd, quartz_lookout.gd, shore_span_test.gd, quartz_lookout_test.gd. Eight new native assertions written; none executed. Independent trigonometric check of wind direction and strong/weak phases only. Godot executable unavailable in current container. No render, audio, native QA, performance or human-player evidence; prior P00/P01 remain open. Detour references existing native fixture coordinates, not a new verified traversal. No game balance, collision, save, canon, assets or Drive change. Rollback by scoped Git revert. See ACTIVE_WORK.md.
