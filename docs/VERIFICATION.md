@@ -229,3 +229,7 @@ Modified presentation/painterly.gdshader, presentation/art.gd, presentation/firs
 
 ## P01 packet 13 — cinematic atmosphere source pass
 Modified art.gd, chapter.gd, first_light_sky.gdshader and expedition_focus_test.gd. Seven new assertions authored, not run. Analytical check of authored sun direction: unit vector, elevation 29 degrees, x negative, z positive. Source-only review of complete outdoor/interior/underwater fog profile restoration. Compatibility renderer remains selected; no new light nodes, volumetric fog, physics or saves. Godot import, shader compilation, actual frame quality, shadow quality, performance and native tests unverified. P00/P01 remain open. Drive/registry unchanged; rollback by scoped Git revert.
+
+
+## P01 packet 14 — water and environmental motion source pass
+Source changes in art.gd, chapter.gd, water.gdshader, foliage.gdshader, grove.gd and ocean_test.gd. Eight native assertions written, not executed. Independent numerical JS checks passed 8/8 for visual depth encoding, bounded wake and equivalent sparse invalidation. 81x81 RG8 grid, 13,122 raw bytes, only window/edit refresh; actual frame cost unknown. Twelve entry droplets max in one reusable CPU emitter, disabled in headless and reduced-motion mode. Existing flood mask and water physics unchanged. No Godot import, shader compilation, real visual QA, measured frame time or human-player evidence; P00/P01 remain open. Drive/registry unchanged; no new binaries. Rollback by scoped revert; preserve saves.
