@@ -39,7 +39,7 @@ void fragment(){
 	vec2 heading=wake_velocity/max(length(wake_velocity),.001);
 	float back=-dot(offset,heading);
 	float side=abs(heading.x*offset.y-heading.y*offset.x);
-	float trail=smoothstep(-.25,.35,back)*(1.0-smoothstep(2.8,4.8,back));
+	float trail=smoothstep(.06,.45,length(wake_velocity))*smoothstep(-.25,.35,back)*(1.0-smoothstep(2.8,4.8,back))*(1.0-smoothstep(4.0,5.2,wake_d));
 	float wedge=1.0-smoothstep(.12,.55,abs(side-max(back,0.0)*.34));
 	float wake=disturbance.z*motion_scale*max(
 		(1.0-smoothstep(.3,1.65,wake_d))*pow(.5+.5*sin(wake_d*8.0-t*5.2),3.0),
