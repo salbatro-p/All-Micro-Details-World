@@ -5,6 +5,35 @@ const Water = preload("res://presentation/water.gdshader")
 static var materials: Dictionary = {}
 static var meshes: Dictionary = {}
 
+# Authored lighting profiles. Always assign all fields so water cannot tint the next scene.
+const FIRST_LIGHT_SUN:=Vector3(-29,-48,0)
+static func atmosphere(env:Environment,room:bool,underwater:bool=false) -> void:
+	env.fog_enabled=true
+	if room:
+		env.ambient_light_color=Color("#aebfd3")
+		env.ambient_light_energy=.13
+		env.fog_light_color=Color("#697c80")
+		env.fog_density=.001
+		env.fog_sky_affect=0.0
+		env.fog_sun_scatter=0.0
+		env.fog_aerial_perspective=0.0
+	elif underwater:
+		env.ambient_light_color=Color("#9bc4c9")
+		env.ambient_light_energy=.62
+		env.fog_light_color=Color("#3e8d90")
+		env.fog_density=.15
+		env.fog_sky_affect=1.0
+		env.fog_sun_scatter=0.0
+		env.fog_aerial_perspective=0.0
+	else:
+		env.ambient_light_color=Color("#a5bcd5")
+		env.ambient_light_energy=.63
+		env.fog_light_color=Color("#99b0b4")
+		env.fog_density=.0065
+		env.fog_sky_affect=.12
+		env.fog_sun_scatter=.16
+		env.fog_aerial_perspective=.14
+
 static func surface(color: Color, size: float = 6.0, wear: float = 0.28, metal: float = 0.0) -> ShaderMaterial:
 	var key := "%s/%f/%f/%f" % [color.to_html(),size,wear,metal]
 	if not materials.has(key):
