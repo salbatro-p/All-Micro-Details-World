@@ -95,7 +95,9 @@ static func canopy(color: Color,authored:bool=false) -> ShaderMaterial:
 	if not materials.has(key):
 		var mat:=surface(color).duplicate() as ShaderMaterial
 		mat.set_shader_parameter("camera_clearance",true)
-		mat.set_shader_parameter("review_asset_palette",authored)
+		if authored:
+			CoastReview.apply_material(mat)
+			mat.set_shader_parameter("review_asset_palette",true)
 		materials[key]=mat
 	return materials[key]
 
