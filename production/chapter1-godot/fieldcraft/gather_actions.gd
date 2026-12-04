@@ -89,7 +89,7 @@ func gather(i: int) -> void:
 		marks.erase(i)
 		bark_scars.erase(i)
 		game.hud.gather_receipt(str(entry[2]),int(entry[3]),game.state.count(entry[2]))
-		game.soundscape.reward(false)
+		game.soundscape.reward(false,str(entry[2]))
 		game.set_message("+%d %s  •  Added to pack" % [int(entry[3]),str(entry[2])])
 		game.build_markers()
 
