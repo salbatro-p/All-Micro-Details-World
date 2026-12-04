@@ -81,5 +81,16 @@ func _initialize() -> void:
 	var tint:=Color("#596970")
 	check(Art.geology(tint)==Art.geology(tint) and bool(Art.geology(tint).get_shader_parameter("geological")),"geological material is cached and enabled")
 	check(not bool(Art.surface(tint,3.7,.23).get_shader_parameter("geological")),"masonry material remains unchanged")
+	check(Art.masonry(tint)==Art.masonry(tint) and bool(Art.masonry(tint).get_shader_parameter("ruin_masonry")),"worked masonry has its own cached material")
+	check(not bool(Art.masonry(tint).get_shader_parameter("geological")) and not bool(Art.geology(tint).get_shader_parameter("ruin_masonry")),"natural strata and worked stone remain separate")
+	var ornament_root:=Node3D.new()
+	var motif:=Art.ruin_motif(ornament_root,Vector3.ZERO,Vector3(-PI*.5,0,0),.86)
+	check(motif.get_child_count()==4,"two chevrons have bounded four visual bars")
+	check(motif.basis.y.dot(Vector3.FORWARD)>.99,"horizontal marker points along local forward")
+	var all_visual:=true
+	for child in motif.get_children():
+		all_visual=all_visual and child is MeshInstance3D
+	check(all_visual,"ornament adds no collision or interaction bodies")
+	ornament_root.free()
 	print("EXPEDITION FOCUS: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
