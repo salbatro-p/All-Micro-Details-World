@@ -251,3 +251,7 @@ Code/docs only; consumes exact registered ANFA_ADVANCED_MOTION_REVIEW@v0.7 exter
 
 ## 2026-12-04 — register actual Work v0.8 and consolidated review v0.9
 v0.8 .blend, GLB and evidence ZIP independently retrieved, hashes matched and registered without overwrite. v0.9 private immutable ZIP `ANFA_CONSOLIDATED_CORRECTION_REVIEW@v0.9`, 8478780 bytes SHA-256 f3df9a02d49a59dc9763aaac4b9a47f34092b90a12ed7d2c3f4349597ca1c030, Drive 15uNL20Ye2SqRWTGR2E4xOJHj4meG3-E7, folder 1aK8I2PkQNV93ja1G0HorotC_vJAbMpqD, independent readback byte-identical and 22 ZIP entries. GLB/source scripts/maps/render/reports/isolated native launcher; runtime disallowed, no permissions or normal saves modified. See [consolidated review](ANFA_CONSOLIDATED_REVIEW_20261204.md).
+
+
+## 2026-12-05 — COASTAL_ENVIRONMENT_ART_REVIEW@v1.0
+Private immutable first coastal kit ZIP, 25 entries, 8,163,567 bytes SHA-256 02a590c7c6cd206cb96ad1ffd2c7b0524d7c1acce0a245a636b5111adf222d21; Drive 100ybPK9FFoF-e-wEqxZ8ycy1z0rEII8P, folder 11cOPmDeT9dS7UMQp8b-gwZPqu-SC90ke, independent retrieved bytes identical. Seven GLB assets, nine maps, sources and actual offline preview. Original authored procedural assets, no external imagery, runtime disallowed, no new public permissions. Scoped code/docs rollback, keep archive.
