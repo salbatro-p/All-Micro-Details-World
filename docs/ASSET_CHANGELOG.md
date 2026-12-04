@@ -201,3 +201,7 @@ Original procedural authored profiles for 11 closed character art shell types, s
 
 ## 2026-12-04 — P01 packet 16 / Anfa phase II technical preview
 Original code-native weighted garment geometry, UV procedural shader and Skeleton3D bridge, tests and docs. Opt-in only. No binary files, no Drive or registry changes, no public reference or new permissions. No imported model, final textures or motion capture. Native validation and rights/quality gates pending. Preserve saves, revert scoped commits if needed.
+
+
+## 2026-12-04 — P01 packet 17 / Anfa face and hands
+Original code-native indexed facial geometry, three facial morphs and articulated digit preview, tests and documentation. No external images, binary models, artist texture maps, Drive uploads, registry or permissions changes. Private concept references remain runtime-disallowed. Preview only pending native acceptance; preserve saves.
