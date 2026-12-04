@@ -229,3 +229,7 @@ New immutable private ZIP 01 - Character Assets/Anfa/v0.5/ANFA_Painterly_PBR_v0.
 
 ## 2026-12-04 — P01 packet 23 / ANFA_FULLBODY_RIG_REVIEW@v0.6
 New immutable private ZIP 01 - Character Assets/Anfa/v0.6/ANFA_FullBody_Rig_v0.6.zip; folder 131bNvaw1zgZrQlhxvi3a1nkL03Z6Gb4L; file 1aaBm3AMZ-g3XOkJzbinGyxceASgN64pS; 6,298,416 bytes, SHA-256 e415726c16fda82073ef01a8723d56bd2abefd1a254a541e5fa6f516627d11c6. Independent remote readback byte-identical. 13 files: textured rigged GLB, joint plot and actual offline pose render, reproducible generator and independent verifier, initial/final reports, contact mapping and instructions. Depends on v0.5; no reference image pixels included. No runtime clearance, public rights, permission, game code, save or canon changes. Prior versions immutable. Scoped rollback metadata/docs only, retain binary.
+
+
+## 2026-12-04 — P01 packet 24 / ANFA_ADVANCED_MOTION_REVIEW@v0.7
+Private immutable ZIP 01 - Character Assets/Anfa/v0.7/ANFA_Advanced_Motion_v0.7.zip; folder 1OsmsbYw9g4sTxVGqbGliNOHlsWDFfUdK; file 1FWW9Ne3L93tu9iOj9tNnbysTewYPfonf; 6,220,868 bytes; SHA-256 2bf75f5388baf5dfc53decfb9afe91242c5c8eae5d0878c134933e494e919e6c, independent readback exact. 13 files: animated textured GLB, actual offline review sheet, reproducible generator, garment weight search, verifier and reports/contact documentation. Depends on v0.6. runtime_allowed=false; no external reference pixels, public rights, permission or game changes. Previous versions preserved; rollback registry/docs only, retain binary.
