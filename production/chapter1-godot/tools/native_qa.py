@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import shutil
 import subprocess
 import sys
@@ -23,7 +24,7 @@ SUITES = {
     'wildlife_test': False, 'ocean_test': False, 'camera_feel_test': False,
 }
 SUMMARY = re.compile(r'\b(\d+)\s+checks,\s*(\d+)\s+failures\b', re.I)
-ERROR = re.compile(r'(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL:|Parse Error:)')
+ERROR = re.compile(r'(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL(?:\s|:)|Parse Error:)')
 
 def verdict(code, output, needs_summary=True):
     matches = SUMMARY.findall(output)
@@ -40,6 +41,12 @@ def command(exe, project, name, campaign=False):
     if name == 'import':
         return common + ['--editor', '--import', '--quit']
     return common + ['--script', 'res://tests/' + name + '.gd', '--', '--qa-fresh'] + (['--qa-campaign'] if campaign else [])
+
+def campaign_commands(exe, project, slot):
+    if not re.fullmatch(r'[0-9a-f]{12}', slot):
+        raise ValueError('Expected a unique 12-digit hexadecimal QA slot')
+    writer = command(exe, project, 'campaign_integration', True) + ['--campaign-slot=' + slot]
+    return [('campaign_write', writer), ('campaign_read', writer + ['--campaign-read'])]
 
 def invoke(args, timeout):
     try:
@@ -60,6 +67,7 @@ def main():
     parser.add_argument('--timeout', type=int, default=240)
     parser.add_argument('--suite', choices=SUITES, action='append')
     parser.add_argument('--self-test', action='store_true')
+    parser.add_argument('--campaign', action='store_true', help='Also run fresh save and independent Continue processes in the same isolated QA slot')
     args = parser.parse_args()
     if args.self_test:
         return 0 if unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.loadTestsFromTestCase(RunnerTests)).wasSuccessful() else 1
@@ -83,6 +91,9 @@ def main():
               'mode': 'headless only; no visual, performance or human certification', 'results': []}
     selected = list(dict.fromkeys(args.suite or SUITES))
     report['scope'] = 'selected' if args.suite else 'first-expedition regression'
+    report['campaign_requested'] = args.campaign
+    report['full_gate_requested'] = args.campaign and not args.suite
+    report['campaign_slot'] = secrets.token_hex(6) if args.campaign else None
     # Copy project source, exclude editor cache/build outputs; unique user:// project name.
     with tempfile.TemporaryDirectory(prefix='wildhaven-qa-') as tmp:
         project = Path(tmp) / 'project'
@@ -95,9 +106,16 @@ def main():
             return 2
         cfg.write_text(source, encoding='utf-8')
         (project / 'build').mkdir(exist_ok=True)
-        for name in ['import'] + selected:
+        jobs = [(name, command(exe, project, name, SUITES.get(name, False))) for name in ['import'] + selected]
+        if args.campaign:
+            jobs += campaign_commands(exe, project, report['campaign_slot'])
+        for name, cmd in jobs:
+            # A failed writer must never be treated as a valid Continue checkpoint.
+            if name == 'campaign_read' and not report['results'][-1]['passed']:
+                print('SKIP campaign_read: writer failed', flush=True)
+                break
             start = time.monotonic()
-            status, output = invoke(command(exe, project, name, SUITES.get(name, False)), args.timeout)
+            status, output = invoke(cmd, args.timeout)
             passed, reason, checks = verdict(status, output, name != 'import')
             (report_dir / (name + '.log')).write_text(output, encoding='utf-8')
             report['results'].append({'name': name, 'passed': passed, 'reason': reason, 'exit': status,
@@ -105,7 +123,7 @@ def main():
             print(('PASS' if passed else 'FAIL') + ' ' + name + ' ' + reason, flush=True)
             if not passed and name == 'import':
                 break
-    report['passed'] = code == 0 and len(report['results']) == len(selected)+1 and all(row['passed'] for row in report['results'])
+    report['passed'] = code == 0 and len(report['results']) == len(jobs) and all(row['passed'] for row in report['results'])
     report['checks'] = sum(row['checks'] for row in report['results'])
     (report_dir / 'report.json').write_text(json.dumps(report, indent=2), encoding='utf-8')
     print('Evidence:', report_dir / 'report.json')
@@ -121,6 +139,15 @@ class RunnerTests(unittest.TestCase):
     def test_ambiguous(self): self.assertFalse(verdict(0, '1 checks, 0 failures\n2 checks, 0 failures')[0])
     def test_import(self): self.assertTrue(verdict(0, 'import complete', False)[0]); self.assertFalse(verdict(0, 'SHADER ERROR: invalid', False)[0])
     def test_flags(self): self.assertEqual(command('godot', Path('game'), 'first_expedition_test', True)[-2:], ['--qa-fresh', '--qa-campaign']); self.assertEqual(command('godot', Path('game'), 'player_pass_v24_test')[-1], '--qa-fresh')
+    def test_campaign_pair(self):
+        jobs = campaign_commands('godot', Path('game'), '012345abcdef')
+        self.assertEqual([name for name, _ in jobs], ['campaign_write', 'campaign_read'])
+        self.assertEqual(jobs[0][1][-3:], ['--qa-fresh', '--qa-campaign', '--campaign-slot=012345abcdef'])
+        self.assertEqual(jobs[1][1], jobs[0][1] + ['--campaign-read'])
+    def test_campaign_bad_slot(self):
+        with self.assertRaises(ValueError): campaign_commands('godot', Path('game'), '../profile')
+    def test_campaign_fail_marker(self):
+        self.assertFalse(verdict(0, 'FAIL save rejected\n12 checks, 0 failures')[0])
     def test_invoke_timeout(self): self.assertEqual(invoke([sys.executable, '-c', 'import time;time.sleep(2)'], .05)[0], 124)
 
 if __name__ == '__main__':
