@@ -327,7 +327,8 @@ func start_intro() -> void:
 	wanted.clear()
 	inside_shelter = true
 	terrain_material.set_shader_parameter("first_shore",false)
-	terrain_material.set_shader_parameter("review_materials",false)
+	if CoastReview.enabled:
+		terrain_material.set_shader_parameter("review_materials",false)
 	terrain_material.set_shader_parameter("headland_trail",false)
 	terrain_material.set_shader_parameter("lookout_trails",false)
 	read_shelf = false
@@ -388,7 +389,8 @@ func load_world() -> void:
 	entry_splash=null
 	inside_shelter = false
 	terrain_material.set_shader_parameter("first_shore",state.occupied == "overworld")
-	terrain_material.set_shader_parameter("review_materials",CoastReview.enabled and state.occupied=="overworld")
+	if CoastReview.enabled:
+		terrain_material.set_shader_parameter("review_materials",state.occupied=="overworld")
 	headland_available=integrated and state.occupied=="overworld" and Headland.site_clear(state)
 	lookout_available=headland_available and QuartzLookout.compatible(state)
 	terrain_material.set_shader_parameter("headland_trail",headland_available)
