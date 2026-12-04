@@ -367,6 +367,52 @@
         "projection_max_mm": 15.06128078194184
       },
       "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
+    },
+    {
+      "asset_id": "ANFA_FULLBODY_RIG_REVIEW",
+      "version": "v0.6",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "rigging",
+        "skinning",
+        "animation",
+        "review"
+      ],
+      "drive_file_id": "1aaBm3AMZ-g3XOkJzbinGyxceASgN64pS",
+      "drive_url": "https://drive.google.com/file/d/1aaBm3AMZ-g3XOkJzbinGyxceASgN64pS/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.6/ANFA_FullBody_Rig_v0.6.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.6/ANFA_FullBody_Rig_v0.6.zip",
+      "size_bytes": 6298416,
+      "sha256": "e415726c16fda82073ef01a8723d56bd2abefd1a254a541e5fa6f516627d11c6",
+      "source": "Original glTF skeletal rig and normalized weights attached to exact v0.5 GLB; five procedural QA pose clips; independent exported-data deformation checks and actual VTK CPU-skinned review images.",
+      "rights": "private review only; no public likeness or branding clearance; no runtime approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_PAINTERLY_PBR_REVIEW@v0.5"
+      ],
+      "mesh": {
+        "parts": 65,
+        "triangles": 37528,
+        "vertices": 22996,
+        "geometry_uv_textures_unchanged": true,
+        "rigged": true,
+        "glb_bytes": 6676960,
+        "glb_sha256": "a52e9d10db55ebfd32ef41e072db96989acdb397586a09a602cddfda9077b53e"
+      },
+      "rig": {
+        "joints": 61,
+        "weighted_joints": 60,
+        "max_influences": 4,
+        "qa_clips": 5,
+        "exported_clip_samples": 65,
+        "max_weight_sum_error": 1.1920928955078125e-7,
+        "rest_error_m": 7.470779461726806e-8,
+        "engine_validation": false
+      },
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
     }
   ]
 }
