@@ -289,3 +289,7 @@ Six affected renderer instrumentation fixtures and two independent foundation ch
 
 ## Anfa v0.8 / v0.9 consolidated evidence
 All three Work v0.8 Drive files retrieved and hashes matched, 143 internal evidence manifest files pass; native results only apply to v0.8. v0.9 independent readback of GLB confirms 65 nodes/76 primitives, 43706 vertices/79818 triangles, 61 joints, ten original clips and bind/metadata/prefix unchanged; finite rest mesh, seam weights equal, max weight sum error 1.91e-7. Same 130 samples 723→62 compressed instances, 366→32 stretched; additional 200 samples 1147→109 and 592→54. Sleeve geometry density reduced, not equal-topology certification. VTK real matched views, not Godot. Four launcher unit tests pass, native v0.9 NOT RUN, no new grip/sole/renderer/device/artist evidence. See [full review](ANFA_CONSOLIDATED_REVIEW_20261204.md).
+
+
+## Coastal environment art review v1.0
+Independent GLB readback seven named meshes, 3937 triangles total, finite nondegenerate faces, vertex palettes and identity transforms; nine PNGs 512x512 independently reopened, normalized normal quantization length error <.008. Actual VTK four views; preview placement and lighting illustrative, no Godot proof. ZIP 25 entries and manifest verified, independent Drive readback byte-identical. Exact original default painterly shader blob 47cf25e9c77c827a5e9c0217e00dc3d5a9472bc0 retained. Five native route assertions/launcher authored, not run; no engine available. See [review](COASTAL_ART_REVIEW_V1.md) for limitations, native acceptance and rollback.
