@@ -225,3 +225,7 @@ Source edits: painterly.gdshader, art.gd, first_shore.gd, expedition_focus_test.
 
 ## P01 packet 12 — architectural identity source pass
 Modified presentation/painterly.gdshader, presentation/art.gd, presentation/first_shore.gd, physics/gateway.gd, campaign/lantern_headland.gd and tests/expedition_focus_test.gd. Seven native assertions written, not executed. Source review: same collision calls/dimensions, no new collision bodies, decorative motifs parented to seal, maximum 36 new ornament bars replacing six existing marker bars, three reused low fragments, cached separate masonry material. No Godot import, shader compilation, runtime screenshots, native gate, human playtest or measured FPS evidence. No canon, save or gameplay rules changed. Drive/registry unchanged. Revert scoped commits if regression; preserve saves. See ACTIVE_WORK.md.
+
+
+## P01 packet 13 — cinematic atmosphere source pass
+Modified art.gd, chapter.gd, first_light_sky.gdshader and expedition_focus_test.gd. Seven new assertions authored, not run. Analytical check of authored sun direction: unit vector, elevation 29 degrees, x negative, z positive. Source-only review of complete outdoor/interior/underwater fog profile restoration. Compatibility renderer remains selected; no new light nodes, volumetric fog, physics or saves. Godot import, shader compilation, actual frame quality, shadow quality, performance and native tests unverified. P00/P01 remain open. Drive/registry unchanged; rollback by scoped Git revert.
