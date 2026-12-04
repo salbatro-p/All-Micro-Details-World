@@ -1329,6 +1329,8 @@ func opening_waypoint(here:Vector2) -> Dictionary:
 		return CourseGuide.food_target(state,here,STARTER,[7,8])
 	if opening_course=="coast":
 		if crossing_ahead(here):
+			var lower:Dictionary=ShoreSpan.lower_route_target(here)
+			if not lower.is_empty(): return lower
 			return {"title":"Broken crossing • lower path or bridge","at":Vector2(ShoreSpan.WEST,ShoreSpan.Z)}
 		if is_instance_valid(quartz_lookout):
 			return {"title":"Shore lookout • observe the coast","at":QuartzLookout.OBS}
@@ -1408,6 +1410,8 @@ func _refresh_ui() -> void:
 	hud.set_survey_line(field_note)
 	var farm:Dictionary=state.world().farm
 	var route_copy:Array=CourseGuide.route(opening_course,state.count("berries")>0,state.count("water")>0,crossing_ahead(Vector2(player.position.x,player.position.z)),owned.has("camp"),int(farm.seeds)>0 and int(farm.water)>0,int(farm.harvest)>0)
+	if opening_course=="coast" and crossing_ahead(Vector2(player.position.x,player.position.z)) and not ShoreSpan.lower_route_target(Vector2(player.position.x,player.position.z)).is_empty():
+		route_copy=["Explore the coast","Follow the lower trail to the far bank."]
 	if opening_course=="coast" and not is_instance_valid(quartz_lookout) and not crossing_ahead(Vector2(player.position.x,player.position.z)):
 		route_copy=["Explore the coast","Inspect the old arch or explore freely."]
 	if opening_course=="tools": route_copy=FieldHud.next_step(state,inside_shelter,read_shelf,using_pad)
