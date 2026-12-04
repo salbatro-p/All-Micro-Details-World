@@ -136,6 +136,30 @@ func _initialize() -> void:
 	check(avatar.arms.size()==2 and avatar.forearms.size()==2 and avatar.legs.size()==2 and avatar.boots.size()==2,"existing articulation remains present")
 	check(is_equal_approx(avatar.forearms[1].position.length(),avatar.UPPER_ARM) and is_equal_approx(avatar.axe_model.position.length(),avatar.LOWER_ARM),"authored shell does not change axe contact arm lengths")
 	check(avatar.axe_model.get_parent()==avatar.forearms[1] and avatar.hammer_model.get_parent()==avatar.forearms[1],"both tools remain attached to original grip")
+	var rig=avatar.enable_skin_preview()
+	check(rig.get_bone_count()==15 and rig.binding.get_bind_count()==15,"real skeleton has fifteen explicit inverse-rest bindings")
+	check(rig.originals.size()==8 and rig.replacements.size()==4,"four weighted garments replace eight rigid shells")
+	check(avatar.enable_skin_preview()==rig,"preview enabling is idempotent")
+	var arrays_ok:=true
+	var mixed:=false
+	for garment in rig.replacements:
+		var arrays:Array=garment.mesh.surface_get_arrays(0)
+		var verts:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+		var weights:PackedFloat32Array=arrays[Mesh.ARRAY_WEIGHTS]
+		var bones:PackedInt32Array=arrays[Mesh.ARRAY_BONES]
+		var uv:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
+		arrays_ok=arrays_ok and weights.size()==verts.size()*4 and bones.size()==weights.size() and uv.size()==verts.size() and garment.skin==rig.binding
+		for j in range(0,weights.size(),4):
+			arrays_ok=arrays_ok and is_equal_approx(weights[j]+weights[j+1]+weights[j+2]+weights[j+3],1.0) and bones[j]>=0 and bones[j+1]<15
+			mixed=mixed or (weights[j]>.01 and weights[j+1]>.01)
+	check(arrays_ok and mixed,"weighted meshes include normalized mixed joint influences and UVs")
+	var forearm_index:int=rig.find_bone("forearm_R")
+	avatar.forearms[1].rotation.x=-.81
+	rig.sync_pose()
+	check(absf(rig.get_bone_pose_rotation(forearm_index).dot(avatar.forearms[1].quaternion))>.999,"existing elbow pose drives skeleton")
+	check(avatar.axe_model.get_parent()==avatar.forearms[1],"skin preview does not move tool grip")
+	rig.set_preview_visible(false)
+	check(rig.originals[0].visible and not rig.replacements[0].visible,"rigid fallback restores without duplicate garments")
 	avatar.free()
 	print("EXPEDITION FOCUS: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
