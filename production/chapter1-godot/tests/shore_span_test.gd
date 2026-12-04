@@ -94,6 +94,10 @@ func run() -> void:
 	await pose(Bridge.WEST-.20,game.ground(Bridge.WEST-.20,Bridge.Z)+.08)
 	check(await move_toward_x(Bridge.AX-.62) and s.in_range(game.player.position),"native player walks from the end of the Lantern trail to the repair mark")
 	check(not s.installed() and not is_instance_valid(s.floor_body),"preview is not a collider")
+	check(Bridge.lower_route_target(Vector2(28.75,4)).is_empty(),"upper approach retains bridge choice")
+	check(Bridge.lower_route_target(Vector2(32.0,6.95)).get("at")==Bridge.LOWER_ENTRY,"detour entry points along lower path")
+	check(Bridge.lower_route_target(Vector2(35,6.95)).get("at")==Bridge.LOWER_EXIT,"detour bearing points ahead rather than back to bridge")
+	check(Bridge.lower_route_target(Vector2(39,6.95)).is_empty(),"far bank clears detour bearing")
 	game.handle_key(KEY_E)
 	check(not s.installed() and game.state.count("wood")==0 and game.message.contains("lower path"),"repair refuses insufficient stock without charging")
 	await photo("span-before")
@@ -106,6 +110,11 @@ func run() -> void:
 	var low_route:=await move_to(Vector2(33.12,6.95))
 	low_route=low_route and await move_to(Vector2(40.8,6.95))
 	check(low_route,"the lower path remains physically open")
+	if low_route:
+		game.opening_course="coast"
+		var pin:Dictionary=game.opening_waypoint(Vector2(35,6.95))
+		check(pin.get("at")==Bridge.LOWER_EXIT,"selected coastal course respects lower detour")
+		game.opening_course=""
 	await collect_at(11)
 	await collect_at(13)
 	check(game.state.count("wood")==4 and game.state.count("fiber")==3,"driftwood and reeds supply the real repair ingredients")
