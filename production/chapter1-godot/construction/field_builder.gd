@@ -228,6 +228,7 @@ func commit(r: Dictionary) -> String:
 	if not Data.attach_record(game.state,r):
 		return "Site changed; nothing was spent."
 	refresh_window(true)
+	game.soundscape.reward(true)
 	return "%s built." % Data.NAME[r.kind]
 
 func aim_piece() -> String:
