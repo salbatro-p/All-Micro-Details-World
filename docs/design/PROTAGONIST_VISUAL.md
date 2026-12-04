@@ -56,3 +56,7 @@ Corrected eyelid scale animation and added a canonical-project test fixture for 
 
 ## Advanced motion review — packet 24
 [Private v0.7 review bundle](https://drive.google.com/file/d/1FWW9Ne3L93tu9iOj9tNnbysTewYPfonf/view). Ten actual glTF procedural review clips and an executable offline fixed-length target solver. Four garment skin weights corrected against sampled motion; bind and geometry unchanged. Synthetic calibration leaves two far wrist targets out of reach; actual game IK retarget and tool/boot contact not validated or implemented. Pose sheet demonstrates preliminary movement, not AAA artistry; face/fingers, shoulders, hips and sleeves still require topology/art correction. No native import/playtest or canon change. Retain default avatar; no promotion before actual native/contact/visual gates.
+
+
+## Private AnimationTree integration candidate — packet 25
+Existing registered v0.7 GLB may now be explicitly evaluated in an isolated private Godot review through tools/anfa_review.py. Source includes actual state machine and post-authoritative-pose visual IK proxy correction, fallback and native acceptance tests. No native run yet, no certified import or live contact. Geometry, texture, bind and weight data unchanged; anatomical face/finger/shoulder/hip topology and sleeve compression still block final production approval. No runtime/public clearance. Default avatar unchanged. See canonical game README for review commands and evidence requirements.
