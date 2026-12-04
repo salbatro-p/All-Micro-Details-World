@@ -172,10 +172,12 @@ func environment_checks() -> void:
 				continue
 			if far_visual.visibility_range_begin!=CoastReview.near_range or near_visual.visibility_range_end!=CoastReview.near_range:
 				aligned=false
+			if not far_visual.multimesh.custom_aabb.is_equal_approx(near_visual.multimesh.custom_aabb) or far_visual.multimesh.custom_aabb.size.length_squared()<=0.0:
+				aligned=false
 			for i in range(near_visual.multimesh.instance_count):
 				if not near_visual.multimesh.get_instance_transform(i).is_equal_approx(far_visual.multimesh.get_instance_transform(i)):
 					aligned=false
-	check(pairs>0 and aligned,"private near/far batches retain identical seeded transforms and ranges")
+	check(pairs>0 and aligned,"private near/far batches retain identical seeded transforms, bounds and ranges")
 	check((game.ocean.material_override as ShaderMaterial).get_shader_parameter("review_style")==true,"private water style actually enabled")
 	print("COAST ART REVIEW PAIRS: ",pairs)
 
