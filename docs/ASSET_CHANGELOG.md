@@ -205,3 +205,7 @@ Original code-native weighted garment geometry, UV procedural shader and Skeleto
 
 ## 2026-12-04 — P01 packet 17 / Anfa face and hands
 Original code-native indexed facial geometry, three facial morphs and articulated digit preview, tests and documentation. No external images, binary models, artist texture maps, Drive uploads, registry or permissions changes. Private concept references remain runtime-disallowed. Preview only pending native acceptance; preserve saves.
+
+
+## 2026-12-04 — P01 packet 18 / Anfa quality gate
+Source-only eyelid scale correction, standalone native character QA, runner and documentation. No screenshots generated, imported art, binaries, new registry entries, Drive changes or permission changes. Native approval pending; scoped revert preserves saves.
