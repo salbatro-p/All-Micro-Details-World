@@ -3,6 +3,7 @@ const Guide=preload("res://presentation/course_guide.gd")
 const Bearing=preload("res://expedition/field_bearing.gd")
 const State=preload("res://state.gd")
 const Audio=preload("res://presentation/soundscape.gd")
+const Grove=preload("res://presentation/grove.gd")
 var failures:=0
 var checks:=0
 func check(ok:bool,detail:String) -> void:
@@ -61,5 +62,13 @@ func _initialize() -> void:
 	var craft:AudioStreamWAV=Audio.reward_wave(true)
 	check(pick.data.size()==2560 and craft.data.size()==5760,"bounded mono PCM")
 	check(pick.loop_mode==AudioStreamWAV.LOOP_DISABLED and craft.loop_mode==AudioStreamWAV.LOOP_DISABLED,"one-shot feedback")
+	check(not Grove.detail_clear(Vector2.ZERO,[]),"decorative detail leaves spawn clear")
+	check(not Grove.detail_clear(Vector2(8,4.5),[]),"decorative detail leaves first path clear")
+	check(not Grove.detail_clear(Vector2(18,10),[]),"decorative detail preserves arch silhouette")
+	check(not Grove.detail_clear(Vector2(6,8),[[6,8,"wood",1]]),"decorative detail cannot hide a resource")
+	check(Grove.detail_clear(Vector2(8,-8),[]),"secondary detail can occupy off-path ground")
+	Grove.setup()
+	check(Grove.fern_mesh.get_surface_count()==1 and Grove.slate_mesh.get_surface_count()==1,"original detail meshes remain single surface")
+	check(Grove.DETAIL_SAMPLES==24,"per-chunk detail candidate budget fixed")
 	print("EXPEDITION FOCUS: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
