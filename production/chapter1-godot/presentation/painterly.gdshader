@@ -7,14 +7,17 @@ uniform float metal = 0.0;
 uniform float rough = 0.84;
 uniform bool vertex_palette = false;
 uniform bool geological = false;
+uniform bool object_space_brush = false;
 uniform bool ruin_masonry = false;
 uniform bool camera_clearance = false;
 uniform bool first_shore = false;
 uniform bool headland_trail = false;
 uniform bool lookout_trails = false;
 varying vec3 position_ws;
+varying vec3 position_local;
 varying vec3 normal_ws;
 void vertex(){
+	position_local=VERTEX;
 	position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	normal_ws=normalize(MODEL_NORMAL_MATRIX*NORMAL);
 }
@@ -38,7 +41,7 @@ void fragment(){
 		float threshold=fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(0.06711056,0.00583715))));
 		if (coverage<threshold) { discard; }
 	}
-	vec3 p=position_ws * brush_scale;
+	vec3 p=(object_space_brush ? position_local : position_ws) * brush_scale;
 	float broad=n(p*0.28);
 	float marks=n(p*vec3(1.30,0.48,1.65)+vec3(11.1,2.8,0.0));
 	float grain=n(p*2.3);
