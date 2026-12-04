@@ -114,6 +114,17 @@ func run() -> void:
 	check(site.wind_reading(Vector3(48,0,12.5),2.0).contains("pushes sideways"),"strong wind reading matches actual drift")
 	check(site.wind_reading(Vector3(48,0,12.5),6.0).contains("light wind"),"light wind reading")
 	check(site.wind_reading(Vector3(0,0,0),2.0).is_empty(),"no distant wind hints")
+	var heading:float=Look.ribbon_heading()
+	var direction:=Vector2(cos(heading),-sin(heading))
+	check(direction.dot(Look.DRIFT.normalized())>.999,"ribbon points along real drift")
+	var previous_reduced:bool=game.prefs.values.reduced_motion
+	game.prefs.values.reduced_motion=true
+	site.signal_wind(2.0)
+	var strong_angle:float=site.ribbons[0].rotation.z
+	site.signal_wind(6.0)
+	check(strong_angle>site.ribbons[0].rotation.z,"strong wind straightens ribbon even with reduced motion")
+	check(is_equal_approx(site.ribbons[0].rotation.y,heading),"reduced motion removes directional flutter")
+	game.prefs.values.reduced_motion=previous_reduced
 	site.signal_wind(2.0)
 	check(site.ridge_signal.text.contains("STRONG WIND"),"local sign matches strong drift")
 	site.signal_wind(6.0)
