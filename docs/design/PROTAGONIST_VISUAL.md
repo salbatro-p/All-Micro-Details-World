@@ -28,3 +28,7 @@ The official game now contains an opt-in `--anfa-skin-preview` candidate with a 
 
 ## Phase III face and hands preview — packet 17
 Independent command-line opt-in: `godot --path . -- --anfa-skin-preview --anfa-face-preview`. An original fictional parametric face with three morph channels, eyelid motion and two five-digit visual hand hierarchies is now available in source. Grip is approximate art-only motion; existing tool transforms remain authoritative. No final resemblance approval, sculpt/retopology, expression library, lip sync, skin-weighted fingers, PBR bake or motion capture has been delivered. The owner reference remains authoritative. Approve actual close-up renders, grip/clipping, deformation, full native regression and performance before enabling by default. Original private reference rights unchanged.
+
+
+## Native character quality gate — packet 18
+Corrected eyelid scale animation and added a canonical-project test fixture for both preview systems, baseline parity and optional real-render PNG evidence. Run from the game directory: `python tools/native_qa.py --suite anfa_quality_test`, then the full `python tools/native_qa.py --campaign`. Optional screenshots: `godot --path . --script res://tests/anfa_quality_test.gd -- --capture-anfa`. Native and visual tests have not run yet. The test stage is not the actual wilderness, and captures require review rather than automatic aesthetic approval. Do not enable previews by default or call Anfa production-ready before real verification and final art work.
