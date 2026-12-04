@@ -7,6 +7,10 @@ static var bark_mesh: CylinderMesh
 static var leaf_mesh: ArrayMesh
 static var cedar_mesh: ArrayMesh
 static var grass_mesh: ArrayMesh
+static var fern_mesh: ArrayMesh
+static var slate_mesh: ArrayMesh
+const DETAIL_SAMPLES:=24
+const DETAIL_RADIUS:=48.0
 static var leaf_material: ShaderMaterial
 static var grass_material: ShaderMaterial
 
@@ -63,6 +67,63 @@ static func grasses() -> ArrayMesh:
 	st.generate_normals()
 	return st.commit()
 
+# Original low, asymmetric fern silhouette, with painted leaflets.
+static func ferns() -> ArrayMesh:
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	for frond in range(5):
+		var angle:float=frond*TAU/5.0+.20*sin(frond*2.4)
+		var axis:=Vector3(cos(angle),0,sin(angle))
+		var side:=axis.cross(Vector3.UP)
+		for j in range(1,5):
+			var t:float=float(j)/5.0
+			var center:=axis*(.42*t)+Vector3.UP*(.12+.34*sin(t*PI*.72))
+			var width:float=.095*sin(t*PI)+.025
+			for sign_value:float in [-1.0,1.0]:
+				var tip:=center+side*sign_value*width+axis*.067-Vector3.UP*.025
+				face(st,center-axis*.065,center+axis*.045,tip,Color.WHITE.darkened(.12+.11*t))
+		var end:=axis*.49+Vector3.UP*.29
+		face(st,end-axis*.10+side*.023,end-axis*.10-side*.023,end,Color.WHITE)
+	st.generate_normals()
+	return st.commit()
+
+# A small layered shale chip, not a harvestable rock or physics obstacle.
+static func slates() -> ArrayMesh:
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	var bottom:Array[Vector3]=[]
+	var upper:Array[Vector3]=[]
+	for i in range(7):
+		var a:float=TAU*float(i)/7.0
+		var radius:float=.45+.065*sin(i*2.7)
+		bottom.append(Vector3(cos(a)*radius,-.13,sin(a)*radius*.72))
+		upper.append(Vector3(cos(a)*radius*.76,.045+.045*sin(i*1.8),sin(a)*radius*.54))
+	for i in range(7):
+		var j: int=(i+1)%7
+		# Winding follows Godot's clockwise front-face convention.
+		face(st,bottom[i],bottom[j],upper[j],Color.WHITE.darkened(.18))
+		face(st,bottom[i],upper[j],upper[i],Color.WHITE.darkened(.09))
+		face(st,upper[i],upper[j],Vector3(-.045,.14,.025),Color.WHITE)
+	st.generate_normals()
+	return st.commit()
+
+# Only secondary detail is added; keep useful silhouettes and main corridors clear.
+static func detail_clear(p:Vector2,resources:Array) -> bool:
+	if p.length()<4.0 or p.length()>DETAIL_RADIUS or p.distance_to(Vector2(18,10))<3.1:
+		return false
+	for row in resources:
+		if p.distance_to(Vector2(row[0],row[1]))<1.45:
+			return false
+	if p.x>-2.0 and p.x<21.0 and absf(p.y-(p.x*.53+.3))<1.85:
+		return false
+	if p.x>25.0 and p.x<41.5 and p.y>2.0 and p.y<8.6:
+		return false
+	if p.x<-9.0 and p.x>-31.0 and p.y<-5.0 and p.y>-16.9:
+		return false
+	return true
+
 static func setup() -> void:
 	if bark_mesh != null:
 		return
@@ -75,6 +136,8 @@ static func setup() -> void:
 	cedar_mesh = leaves(true)
 	leaf_mesh = leaves(false)
 	grass_mesh = grasses()
+	fern_mesh = ferns()
+	slate_mesh = slates()
 	leaf_material = ShaderMaterial.new()
 	leaf_material.shader = Leaf
 	leaf_material.set_shader_parameter("wind",0.035)
@@ -158,6 +221,8 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 	batch(chunk,"GroveBroadleaf",leaf_mesh,crowns,crown_colors,leaf_material)
 	if not edits:
 		ground_cover(game,chunk,id,width,random)
+		if game.state.occupied=="overworld":
+			coastal_details(game,chunk,id,width,seed_text)
 
 static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,random: RandomNumberGenerator) -> void:
 	var entries: Array[Transform3D] = []
@@ -180,6 +245,34 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 		colors.append(Color("#3d7154").lerp(Color("#cbc182"),shade))
 	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material)
 
+static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_text:String) -> void:
+	# Separate seed stream: never alter tree locations, collision or existing grass.
+	if Vector2(id*width+Vector2i(width/2,width/2)).length()>DETAIL_RADIUS+float(width):
+		return
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=(seed_text+"/coastal-art").hash()
+	var plants:Array[Transform3D]=[]
+	var tones:Array[Color]=[]
+	var stones:Array[Transform3D]=[]
+	for i in range(DETAIL_SAMPLES):
+		var p:=Vector2(id*width)+Vector2(rng.randf_range(.5,width-.5),rng.randf_range(.5,width-.5))
+		if not detail_clear(p,game.STARTER): continue
+		var y:float=game.ground(p.x,p.y)
+		if y<.72: continue
+		var slope:float=maxf(absf(game.ground(p.x+.30,p.y)-y),absf(game.ground(p.x,p.y+.30)-y))
+		if slope>.18: continue
+		var angle:float=rng.randf_range(0,TAU)
+		var size:float=rng.randf_range(.55,1.0)
+		var at:=Vector3(p.x,y-.025,p.y)
+		var cluster:float=sin(p.x*.42+cos(p.y*.31))*cos(p.y*.39)
+		if cluster>.02 and y>1.05:
+			plants.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3(size,size*.79,size)),at))
+			tones.append(Color("#477e70").lerp(Color("#a2b779"),rng.randf_range(.12,.67)))
+		else:
+			stones.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3(size*.72,size*.46,size*.83)),at))
+	batch(chunk,"CoastalFerns",fern_mesh,plants,tones,grass_material)
+	batch(chunk,"CoastalShale",slate_mesh,stones,[],Art.surface(Color("#657479"),4.4,.32))
+
 static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D],colors: Array[Color],mat: Material) -> void:
 	if entries.is_empty():
 		return
@@ -196,7 +289,7 @@ static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D]
 	visual.name = id
 	visual.multimesh = m
 	visual.material_override = mat
-	if id=="GroveGroundCover":
+	if id in ["GroveGroundCover","CoastalFerns","CoastalShale"]:
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(visual)
 
