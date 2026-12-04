@@ -197,3 +197,7 @@ Follow-up: source inspection also found `expedition_focus_test.gd` expecting `Lo
 
 ## P01 packet 6 — opening composition and field cues
 Source-only: changed chapter.gd, presentation/course_guide.gd, presentation/hud.gd, tests/expedition_focus_test.gd. Five new assertions authored, not executed. No native engine, screenshots, performance measurements or human playtest in this session. Earlier 14/17 user-reported baseline does not certify this head. Resource IDs, material costs, collision, save schema, clock and canon unchanged; original small procedural source art only. Drive and registry unchanged. Revert scoped commits on regression. See ACTIVE_WORK.md for acceptance.
+
+
+## P01 packet 7 — action feedback
+Source edits: HUD receipt lifetime/aggregation/craft illustration, chapter reset and successful craft path, material pitch mapping, field gathering call, successful construction sound, seven new assertions in first_expedition_test.gd and expedition_focus_test.gd. Recipe icon paths checked remotely. No native import or run, renderer/audio audition or human playtest. Previous reported 14/17 cannot certify this revision. No state/schema, collision rules, prices, rewards or canon changes. Drive unchanged — no asset changes requiring external storage. Revert packet commits if regression; preserve player saves.
