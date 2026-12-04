@@ -160,6 +160,30 @@ func _initialize() -> void:
 	check(avatar.axe_model.get_parent()==avatar.forearms[1],"skin preview does not move tool grip")
 	rig.set_preview_visible(false)
 	check(rig.originals[0].visible and not rig.replacements[0].visible,"rigid fallback restores without duplicate garments")
+	var expression=avatar.enable_face_preview()
+	check(avatar.enable_face_preview()==expression,"facial preview enables once")
+	check(expression.face.mesh.get_blend_shape_count()==3 and expression.face.mesh.get_surface_count()==1,"three real facial morph targets")
+	var face_arrays:Array=expression.face.mesh.surface_get_arrays(0)
+	var face_vertices:PackedVector3Array=face_arrays[Mesh.ARRAY_VERTEX]
+	var face_indices:PackedInt32Array=face_arrays[Mesh.ARRAY_INDEX]
+	check(face_vertices.size()==682 and face_indices.size()==4080,"bounded sculpted head topology")
+	var digits_ok:bool=expression.fingers.size()==2
+	for hand_digits in expression.fingers:
+		digits_ok=digits_ok and hand_digits.size()==5
+		for digit in hand_digits: digits_ok=digits_ok and digit.size()==3
+	check(digits_ok,"two articulated hands with five three-segment visual digits")
+	avatar.carry("axe",1.0)
+	var edge_before:Vector3=avatar.axe_edge_world()
+	for i in range(12): expression.update_pose(avatar,.05,.9,true,false)
+	check(expression.grips[1]>.85 and expression.grips[0]<.5,"visible tool hand alone closes grip")
+	check(avatar.axe_edge_world().distance_to(edge_before)<.00001,"secondary motion never moves axe contact")
+	var total_weight:float=0.0
+	for i in range(3): total_weight+=expression.face.get_blend_shape_value(i)
+	check(total_weight>0.0 and total_weight<=1.0,"normalized facial expression budget")
+	expression.update_pose(avatar,.1,.4,false,true)
+	check(expression.grips[1]<.92,"swim relaxes tool grip")
+	expression.set_active(false)
+	check(not expression.face_root.visible and expression.old_parts[0].visible,"face fallback restores original parts")
 	avatar.free()
 	print("EXPEDITION FOCUS: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
