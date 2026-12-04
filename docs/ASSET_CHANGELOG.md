@@ -181,3 +181,7 @@ Original source-generated fern/shale geometry, harvest tree crowns/branches, ter
 
 ## 2026-12-04 — P01 packet 11 / geological identity
 Original procedural stone mesh variants and painterly geological shader source, tests and documentation only. No external binaries, asset registry or Drive changes; no new runtime-cleared assets. Preserve previous collision geometry and saves; revert scoped commits if needed. Native/render review pending.
+
+
+## 2026-12-04 — P01 packet 12 / ancient architectural identity
+Original source-defined double-chevron ornament, weathered masonry shader, existing path fragments and landmark appearance, tests and documentation. No new imported assets, binary files, asset registry entries, Drive uploads or permission changes. Existing concept references remain runtime-disallowed. Native/render verification pending; revert scoped commits on regression.
