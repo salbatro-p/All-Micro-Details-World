@@ -3,6 +3,7 @@ extends RefCounted
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
 const Leaf = preload("res://presentation/foliage.gdshader")
+const CoastReview=preload("res://presentation/coastal_art_review.gd")
 static var bark_mesh: CylinderMesh
 static var leaf_mesh: ArrayMesh
 static var cedar_mesh: ArrayMesh
@@ -222,9 +223,10 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 		for tr in stalks:
 			var axis := tr.basis.y*0.925
 			Solid.trunk(wood,tr.origin-axis,tr.origin+axis,0.137*tr.basis.x.length())
-	batch(chunk,"GroveBark",bark_mesh,stalks,[],Art.surface(Color("#594035"),5.7,0.55))
-	batch(chunk,"GroveCedar",cedar_mesh,needles,needle_colors,leaf_material)
-	batch(chunk,"GroveBroadleaf",leaf_mesh,crowns,crown_colors,leaf_material)
+	var review:bool=CoastReview.enabled and game.state.occupied=="overworld"
+	batch(chunk,"GroveBark",bark_mesh,stalks,[],Art.surface(Color("#594035"),5.7,0.55),review)
+	batch(chunk,"GroveCedar",cedar_mesh,needles,needle_colors,leaf_material,review)
+	batch(chunk,"GroveBroadleaf",leaf_mesh,crowns,crown_colors,leaf_material,review)
 	if not edits:
 		ground_cover(game,chunk,id,width,random)
 		if game.state.occupied=="overworld":
@@ -249,7 +251,7 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 		var shore := clampf(1.0-(height-0.65)*0.48,0,1)
 		var shade := (0.25+shore*0.37)*random.randf_range(0.35,1.35)
 		colors.append(Color("#3d7154").lerp(Color("#cbc182"),shade))
-	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material)
+	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material,CoastReview.enabled and game.state.occupied=="overworld")
 
 static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_text:String) -> void:
 	# Separate seed stream: never alter tree locations, collision or existing grass.
@@ -276,12 +278,28 @@ static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 			tones.append(Color("#477e70").lerp(Color("#a2b779"),rng.randf_range(.12,.67)))
 		else:
 			stones.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3(size*.72,size*.46,size*.83)),at))
-	batch(chunk,"CoastalFerns",fern_mesh,plants,tones,grass_material)
-	batch(chunk,"CoastalShale",slate_mesh,stones,[],Art.surface(Color("#657479"),4.4,.32))
+	batch(chunk,"CoastalFerns",fern_mesh,plants,tones,grass_material,CoastReview.enabled)
+	batch(chunk,"CoastalShale",slate_mesh,stones,[],Art.surface(Color("#657479"),4.4,.32),CoastReview.enabled)
 
-static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D],colors: Array[Color],mat: Material) -> void:
-	if entries.is_empty():
-		return
+static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D],colors: Array[Color],mat: Material,review:bool=false) -> void:
+	if entries.is_empty(): return
+	var original:=batch_one(root,id,mesh,entries,colors,mat)
+	if not review or not CoastReview.BATCH_ASSET.has(id): return
+	var asset_name:String=CoastReview.BATCH_ASSET[id]
+	var replacement:Mesh=CoastReview.meshes.get(asset_name)
+	if replacement==null: return
+	# Exact original transforms in both batches. Only visual range/mesh changes.
+	var tones:Array[Color]=[]
+	for color in colors:
+		tones.append(Color.WHITE.lerp(color,.16))
+	var near_visual:=batch_one(root,id+"_Review",replacement,entries,tones,CoastReview.asset_material(mat,id))
+	# Keep existing cheap geometry at distance. Hysteresis/popping must be tested natively.
+	original.visibility_range_begin=CoastReview.NEAR_RANGE
+	near_visual.visibility_range_end=CoastReview.NEAR_RANGE
+	if id in ["GroveGroundCover","CoastalFerns","CoastalShale"]:
+		near_visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+static func batch_one(root:Node3D,id:String,mesh:Mesh,entries:Array[Transform3D],colors:Array[Color],mat:Material) -> MultiMeshInstance3D:
 	var m := MultiMesh.new()
 	m.transform_format = MultiMesh.TRANSFORM_3D
 	m.use_colors = not colors.is_empty()
@@ -298,4 +316,5 @@ static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D]
 	if id in ["GroveGroundCover","CoastalFerns","CoastalShale"]:
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(visual)
+	return visual
 
