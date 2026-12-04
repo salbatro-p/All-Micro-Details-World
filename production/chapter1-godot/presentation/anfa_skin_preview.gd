@@ -1,6 +1,5 @@
 extends Skeleton3D
 ## Opt-in candidate: actual weighted continuous clothing; existing IK is authoritative.
-const Forms=preload("res://presentation/anfa_forms.gd")
 const Cloth=preload("res://presentation/anfa_cloth.gdshader")
 const SIDES:=24
 # Local y, transverse radii; the joint is at -segment length.
@@ -96,8 +95,8 @@ func add_cloth(label:String,rows:Array,upper:int,lower:int,length_value:float,wi
 	var y_top:float=rows[0][0]
 	var y_bottom:float=rows[-1][0]
 	for layer in range(rows.size()-1):
-		var v0:float=(y_top-float(rows[layer][0]))/(y_top-y_bottom)
-		var v1:float=(y_top-float(rows[layer+1][0]))/(y_top-y_bottom)
+		var v0:float=.08+.84*(y_top-float(rows[layer][0]))/(y_top-y_bottom)
+		var v1:float=.08+.84*(y_top-float(rows[layer+1][0]))/(y_top-y_bottom)
 		for i in range(SIDES):
 			var u0:=float(i)/SIDES
 			var u1:=float(i+1)/SIDES
@@ -115,9 +114,13 @@ func add_cloth(label:String,rows:Array,upper:int,lower:int,length_value:float,wi
 		var row:Array=rows[end]
 		var center:=Vector3(0,row[0],0)
 		var direction:=Vector3.UP if end==0 else Vector3.DOWN
-		var v:float=0.0 if end==0 else 1.0
+		var cap_center:=Vector2(.5,.04 if end==0 else .96)
 		for i in range(SIDES):
-			triangle(st,center,point(row,i),point(row,i+1),Vector2(.5,v),Vector2(float(i)/SIDES,v),Vector2(float(i+1)/SIDES,v),direction,upper,lower,length_value,width)
+			var a:=TAU*float(i)/SIDES
+			var b:=TAU*float(i+1)/SIDES
+			var uv_a:=cap_center+Vector2(sin(a),cos(a))*.035
+			var uv_b:=cap_center+Vector2(sin(b),cos(b))*.035
+			triangle(st,center,point(row,i),point(row,i+1),cap_center,uv_a,uv_b,direction,upper,lower,length_value,width)
 	st.generate_normals()
 	var garment:=MeshInstance3D.new()
 	garment.name=label
