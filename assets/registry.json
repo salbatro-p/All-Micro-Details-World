@@ -197,6 +197,38 @@
         "REF_ANFA_FRONT@v1.0",
         "REF_ANFA_REAR@v1.0"
       ]
+    },
+    {
+      "asset_id": "ANFA_SCULPT_REVIEW",
+      "version": "v0.2",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "sculpt",
+        "review"
+      ],
+      "drive_file_id": "1H8yZ0rKHHHFxI_LybHGAAjjy89PRCZTm",
+      "drive_url": "https://drive.google.com/file/d/1H8yZ0rKHHHFxI_LybHGAAjjy89PRCZTm/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.2/ANFA_Sculpt_Review_v0.2.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.2/ANFA_Sculpt_Review_v0.2.zip",
+      "size_bytes": 2270799,
+      "sha256": "ef6b883e9c9240e7efb0ef4cdb7f6bb4f7aeff5f1158d312e0b159b285a3b7df",
+      "source": "original procedural high-density art candidate generated from written Anfa specification; includes GLB, editable Python art source, numerical report, actual offline VTK review render",
+      "rights": "private review only; not approved for public likeness or runtime use",
+      "runtime_allowed": false,
+      "status": "drive_metadata_sha256_and_size_match_review_pending",
+      "format": "ZIP (GLB and reproducible art source)",
+      "mesh": {
+        "parts": 87,
+        "vertices": 145454,
+        "triangles": 290560,
+        "units": "meters, Y up, -Z front",
+        "glb_sha256": "a3ad8b824584d82e6f5ff364a4c40a9783f2210c2c33b6c448abe3084e3d588d",
+        "glb_size_bytes": 3895592,
+        "rigged": false
+      },
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
     }
   ]
 }
