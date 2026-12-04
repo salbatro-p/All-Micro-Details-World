@@ -637,17 +637,28 @@ func build_markers() -> void:
 				"wood":
 					for n in range(4):
 						var t := Vector3((n-1.5)*.072,.075,(n%2)*.086)
-						Art.tube(local_markers,p+t+Vector3(-.31,0,-.11),p+t+Vector3(.33,.055,.20-n*.12),.025+n*.003,"#ab8662")
+						var a:=p+t+Vector3(-.31,0,-.11)
+						var z:=p+t+Vector3(.33,.055,.20-n*.12)
+						Art.tube(local_markers,a,z,.033+n*.003,["#8c6347","#a77b52","#b69a72","#75523e"][n])
+						var along:Vector3=(z-a).normalized()
+						Art.tube(local_markers,z,z+along*.009,.026+n*.003,"#d5b48a",0)
+						if n%2==0:
+							Art.tube(local_markers,a.lerp(z,.48),a.lerp(z,.48)+Vector3(-.12,.10,.09),.016,"#876348",0)
 				"stone":
 					for n in range(6):
 						var angle := n*2.399
-						var t := Vector3(cos(angle)*.21,.038,sin(angle)*.18)
-						Art.sphere(local_markers,p+t,Vector3(.19,.13,.20),"#bfae94",true).rotation.y=angle
+						var t := Vector3(cos(angle)*.19,.055,sin(angle)*.17)
+						var chip:=Art.sphere(local_markers,p+t,Vector3(.24,.12+(n%3)*.025,.17),["#778184","#a6a8a0","#c4ba9f"][n%3],true)
+						chip.rotation=Vector3(.12*(n%3),angle,.18*sin(angle))
 				"fiber":
 					for n in range(6):
 						var angle := n*2.399
-						var t := Vector3(cos(angle),0,sin(angle))*.17
-						Art.tube(local_markers,p+t,p+t*1.9+Vector3.UP*(.29+.055*(n%3)),.015,"#c3af70")
+						var t := Vector3(cos(angle),0,sin(angle))*.15
+						var tip:=p+t*1.65+Vector3.UP*(.39+.065*(n%3))
+						var foot:=p+t
+						Art.tube(local_markers,foot,tip,.013,"#bba767",0)
+						Art.tube(local_markers,foot.lerp(tip,.42),tip+Vector3(cos(angle)*.13,-.14,sin(angle)*.13),.017,"#769369",0)
+						Art.sphere(local_markers,tip,Vector3(.045,.115,.045),"#d6bd79")
 			continue
 		match entry[2]:
 			"wood":
@@ -1022,13 +1033,15 @@ func complete_opening() -> void:
 		return
 	inside_shelter=false
 	state.intro_complete=true
-	yaw.rotation.y=-1.80
-	avatar.rotation.y=-1.80
-	pitch.rotation.x=-.095
+	# Frame the near reed bed and distant sealed arch as separate depth layers.
+	var heading:float=CourseGuide.opening_heading(Vector2.ZERO,Vector2(STARTER[13][0],STARTER[13][1]),GATE)
+	yaw.rotation.y=heading
+	avatar.rotation.y=heading
+	pitch.rotation.x=-.16
 	load_world()
 	camera.make_current()
 	hud.show()
-	set_message("Your shore, your choice. Pick up loose supplies, explore the coast, or open your kit (I) for bearings.")
+	set_message("An old arch stands inland. The shore is yours to explore.")
 	resume_game()
 
 func start_new_expedition() -> void:
@@ -1379,7 +1392,8 @@ func _refresh_ui() -> void:
 				var needed:String="axe" if not owned.has("axe") else ("bench" if not owned.has("bench") else ("hammer" if not owned.has("hammer") else ""))
 				if not needed.is_empty() and not state.craft_status(needed).is_empty() and (state.count("wood")<int(State.RECIPES[needed].get("wood",0)) or state.count("stone")<int(State.RECIPES[needed].get("stone",0))):
 					pin={"title":"Stone Relay • free supplies via east walkway","at":StoneRelay.SIDE_END}
-			bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
+			if not (aimed>=0 and nearby==aimed and CourseGuide.pin_matches_resource(pin,STARTER,aimed)):
+				bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
 	hud.set_bearing(bearing_text)
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
