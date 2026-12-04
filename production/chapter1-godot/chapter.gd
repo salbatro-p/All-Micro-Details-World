@@ -1560,6 +1560,7 @@ func _physics_process(delta: float) -> void:
 			avatar.torso.rotation.x=-.41
 			avatar.arms[0].rotation.x=1.64
 			avatar.arms[1].rotation.x=1.49
+		avatar.sync_production_review(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet,false,integrated and (contact.ducked or not contact.path.is_empty()))
 	soundscape.movement(delta,tide.zone,quiet,player.is_on_floor(),move_aim.length_squared()>.04,feet_speed)
 	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
@@ -1660,6 +1661,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		player.move_and_slide()
 		player.velocity = Motion.remove_clipped_drift(player.velocity,intent,drift)
 		avatar.animate_swim(delta,Vector2(player.velocity.x,player.velocity.z).length(),dive)
+		avatar.sync_production_review(delta,Vector2(player.velocity.x,player.velocity.z).length()/2.75,false,false,true)
 	else:
 		var traction := Tide.walk_multiplier(feet) if tide.zone == Tide.Zone.WADE else 1.0
 		var wind := Vector2.ZERO
