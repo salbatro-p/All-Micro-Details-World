@@ -122,6 +122,7 @@ var shore_art: Node3D
 var gateway_collision: Node3D
 var terrain_material := Art.start_material(true)
 var world_environment: Environment
+var review_sun:DirectionalLight3D
 var ocean: MeshInstance3D
 var entry_splash: CPUParticles3D
 var is_test := false
@@ -198,6 +199,7 @@ func create_lighting() -> void:
 	env.environment = values
 	add_child(env)
 	var sun := DirectionalLight3D.new()
+	review_sun=sun
 	sun.rotation_degrees = Art.FIRST_LIGHT_SUN
 	sun.light_color = Color("#ffd1a0")
 	sun.light_energy = 1.46
@@ -206,6 +208,21 @@ func create_lighting() -> void:
 	add_child(sun)
 	# Godot's directional light shines along local -Z; the sky sun lies along +Z.
 	sky_material.set_shader_parameter("sun_direction",sun.global_transform.basis.z.normalized())
+
+func coast_atmosphere(room:bool,submerged:bool=false) -> void:
+	Art.atmosphere(world_environment,room,submerged)
+	if not CoastReview.enabled or CoastReview.version!="v1.1": return
+	var coast:bool=not room and not submerged and state.occupied=="overworld"
+	if is_instance_valid(review_sun):
+		review_sun.light_energy=1.72 if coast else 1.46
+		review_sun.light_color=Color("#ffd0a0") if coast else Color("#ffd1a0")
+	if coast:
+		world_environment.ambient_light_color=Color("#9fb8d0")
+		world_environment.ambient_light_energy=.47
+		world_environment.fog_light_color=Color("#a0b4be")
+		world_environment.fog_density=.009
+		world_environment.fog_sun_scatter=.24
+		world_environment.fog_aerial_perspective=.22
 
 func create_player() -> void:
 	player = CharacterBody3D.new()
@@ -336,7 +353,7 @@ func start_intro() -> void:
 	pitch.rotation.x = -0.19
 	boom.spring_length = 3.22
 	soundscape.set_room(true)
-	Art.atmosphere(world_environment,true)
+	coast_atmosphere(true)
 	scene_world = Node3D.new()
 	scene_world.name = "FathersLibrary"
 	add_child(scene_world)
@@ -397,7 +414,7 @@ func load_world() -> void:
 	terrain_material.set_shader_parameter("lookout_trails",lookout_available)
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
-	Art.atmosphere(world_environment,false)
+	coast_atmosphere(false)
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
 		scene_world.queue_free()
@@ -1715,7 +1732,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		var now_under := camera.global_position.y<SEA-0.02 and water_at(camera.global_position)
 		if now_under != under_camera:
 			under_camera = now_under
-			Art.atmosphere(world_environment,false,under_camera)
+			coast_atmosphere(false,under_camera)
 
 func store_position() -> void:
 	if not inside_shelter:
