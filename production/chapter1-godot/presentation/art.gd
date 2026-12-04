@@ -2,6 +2,7 @@ extends RefCounted
 ## Original procedural geometry, shaders and palettes. Art-only; no gameplay state.
 const Paint = preload("res://presentation/painterly.gdshader")
 const Water = preload("res://presentation/water.gdshader")
+const CoastReview=preload("res://presentation/coastal_art_review.gd")
 static var materials: Dictionary = {}
 static var meshes: Dictionary = {}
 
@@ -52,6 +53,7 @@ static func geology(color:Color) -> ShaderMaterial:
 	if not materials.has(key):
 		var mat:=surface(color,3.7,.23).duplicate() as ShaderMaterial
 		mat.set_shader_parameter("geological",true)
+		CoastReview.apply_material(mat)
 		materials[key]=mat
 	return materials[key]
 
@@ -60,6 +62,7 @@ static func masonry(color:Color) -> ShaderMaterial:
 	if not materials.has(key):
 		var mat:=surface(color,3.7,.23).duplicate() as ShaderMaterial
 		mat.set_shader_parameter("ruin_masonry",true)
+		CoastReview.apply_material(mat)
 		materials[key]=mat
 	return materials[key]
 
@@ -87,11 +90,12 @@ static func character_surface(color:Color,brush:float=12.0) -> ShaderMaterial:
 		materials[key]=mat
 	return materials[key]
 
-static func canopy(color: Color) -> ShaderMaterial:
-	var key:="close-camera-canopy/"+color.to_html()
+static func canopy(color: Color,authored:bool=false) -> ShaderMaterial:
+	var key:="close-camera-canopy/"+color.to_html()+"/"+str(authored)
 	if not materials.has(key):
 		var mat:=surface(color).duplicate() as ShaderMaterial
 		mat.set_shader_parameter("camera_clearance",true)
+		mat.set_shader_parameter("review_asset_palette",authored)
 		materials[key]=mat
 	return materials[key]
 
