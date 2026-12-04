@@ -252,6 +252,16 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		var hip_y:float=(inverse*avatar.legs[0].global_position).y*.5+(inverse*avatar.legs[1].global_position).y*.5
 		var desired_y:=hip_y-.090+SOLE_DELTA
 		var actual_y:float=(point_at(left).y+point_at(right).y)*.5
+		# Lower the visual pelvis only as needed for both fixed-length chains.
+		for i in range(2):
+			var suffix:="NegX" if i==0 else "PosX"
+			var hip_point:=point_at(ids["Thigh_"+suffix])
+			var shoe:Node3D=avatar.boots[i]
+			var ankle:Vector3=inverse*shoe.to_global(Vector3.UP*SOLE_DELTA)
+			var horizontal:=Vector2(hip_point.x-ankle.x,hip_point.z-ankle.z).length()
+			var reach_cap:=skeleton.get_bone_rest(ids["Shin_"+suffix]).origin.length()+skeleton.get_bone_rest(ids["Foot_"+suffix]).origin.length()-.003
+			var max_y:=ankle.y+sqrt(maxf(0.0,reach_cap*reach_cap-horizontal*horizontal))
+			desired_y=minf(desired_y,max_y-(hip_point.y-actual_y))
 		var pelvis:=pose_at(pelvis_id)
 		pelvis.origin.y+=clampf(desired_y-actual_y,-.12,.12)
 		skeleton.set_bone_global_pose(pelvis_id,pelvis)
@@ -276,9 +286,11 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			var side:="NegX" if hand_index==0 else "PosX"
 			var sign_side:=-1.0 if hand_index==0 else 1.0
 			var clav_id:int=ids["Clavicle_"+side]
-			var clav:=skeleton.get_bone_pose_position(clav_id)
-			clav.x=skeleton.get_bone_rest(clav_id).origin.x+sign_side*.044
-			skeleton.set_bone_pose_position(clav_id,clav)
+			var shoulder_target:Vector3=inverse*avatar.arms[hand_index].global_position
+			var clav:=pose_at(clav_id)
+			# Translate the visual clavicle within a bounded review allowance; no limb scaling.
+			clav.origin+=(shoulder_target-point_at(ids["UpperArm_"+side])).limit_length(.09)
+			skeleton.set_bone_global_pose(clav_id,clav)
 			skeleton.force_update_all_bone_transforms()
 			var palm:=Vector3(sign_side*.023,-.042,0.0) # provisional proxy, not finger/handle contact
 			var forearm:Node3D=avatar.forearms[hand_index]
