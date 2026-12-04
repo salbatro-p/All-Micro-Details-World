@@ -23,6 +23,7 @@ static var reason:="default art"
 static var meshes:Dictionary={}
 static var textures:Dictionary={}
 static var material_cache:Dictionary={}
+static var surface_shader:Shader
 
 static func authorized() -> bool:
 	var project:String=ProjectSettings.get_setting("application/config/name","")
@@ -102,6 +103,17 @@ static func load_requested() -> bool:
 
 static func apply_material(mat:ShaderMaterial) -> void:
 	if not enabled: return
+	if surface_shader==null:
+		surface_shader=load("res://presentation/coastal_review_surface.gdshader") as Shader
+	if surface_shader==null: return
+	if mat.shader!=surface_shader:
+		var saved:Dictionary={}
+		for key:String in ["tint","brush_scale","worn","metal","rough","vertex_palette","geological","object_space_brush","ruin_masonry","camera_clearance","first_shore","headland_trail","lookout_trails"]:
+			var value:Variant=mat.get_shader_parameter(key)
+			if value!=null: saved[key]=value
+		mat.shader=surface_shader
+		for key:String in saved:
+			mat.set_shader_parameter(key,saved[key])
 	for key:String in textures:
 		mat.set_shader_parameter("review_"+key,textures[key])
 	mat.set_shader_parameter("review_materials",true)
@@ -112,9 +124,9 @@ static func asset_material(original:Material,id:String) -> Material:
 	if not id in ["GroveBark","CoastalShale"]: return original
 	if not material_cache.has(id):
 		var result:=original.duplicate() as ShaderMaterial
+		apply_material(result)
 		result.set_shader_parameter("review_asset_palette",true)
 		if id=="CoastalShale":
-			apply_material(result)
 			result.set_shader_parameter("review_stone_surface",true)
 		material_cache[id]=result
 	return material_cache[id]
