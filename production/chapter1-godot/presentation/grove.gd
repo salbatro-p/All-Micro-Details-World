@@ -252,6 +252,19 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 		var shade := (0.25+shore*0.37)*random.randf_range(0.35,1.35)
 		colors.append(Color("#3d7154").lerp(Color("#cbc182"),shade))
 	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material,CoastReview.enabled and game.state.occupied=="overworld")
+	if CoastReview.enabled and CoastReview.version=="v1.1" and game.state.occupied=="overworld":
+		# Reuse a deterministic subset of existing grass transforms, no new random stream or collision.
+		var flowers:Array[Transform3D]=[]
+		for tr in entries:
+			var p:=Vector2(tr.origin.x,tr.origin.z)
+			if sin(p.x*3.17+p.y*2.71)>.84 and detail_clear(p,game.STARTER) and not game.state.terrain_build_protected(p):
+				flowers.append(tr)
+		if not flowers.is_empty():
+			var blooms:Mesh=CoastReview.meshes.get("Bloom")
+			if blooms!=null:
+				var visual:=batch_one(chunk,"CoastalBlooms",blooms,flowers,[],grass_material)
+				visual.visibility_range_end=CoastReview.near_range
+				visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_text:String) -> void:
 	# Separate seed stream: never alter tree locations, collision or existing grass.
@@ -294,8 +307,8 @@ static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D]
 		tones.append(Color.WHITE.lerp(color,.16))
 	var near_visual:=batch_one(root,id+"_Review",replacement,entries,tones,CoastReview.asset_material(mat,id))
 	# Keep existing cheap geometry at distance. Hysteresis/popping must be tested natively.
-	original.visibility_range_begin=CoastReview.NEAR_RANGE
-	near_visual.visibility_range_end=CoastReview.NEAR_RANGE
+	original.visibility_range_begin=CoastReview.near_range
+	near_visual.visibility_range_end=CoastReview.near_range
 	if id in ["GroveGroundCover","CoastalFerns","CoastalShale"]:
 		near_visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
