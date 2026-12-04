@@ -213,3 +213,7 @@ Source-only eyelid scale correction, standalone native character QA, runner and 
 
 ## 2026-12-04 — P01 packet 19 / ANFA_SCULPT_REVIEW@v0.2
 New immutable private review ZIP in 01 - Character Assets/Anfa/v0.2; file ID 1H8yZ0rKHHHFxI_LybHGAAjjy89PRCZTm; folder ID 1M41oluEW29rA4rYDfl4QRf25iPL6tT6z. 2,270,799 bytes and SHA-256 ef6b883e9c9240e7efb0ef4cdb7f6bb4f7aeff5f1158d312e0b159b285a3b7df match Drive metadata. No independent download this pass. Original source-generated candidate, GLB, generator and actual offline render packaged; runtime_allowed=false. No imported reference bytes, previous files overwritten, public sharing or permission changes. No gameplay files changed. Rollback registry/docs via scoped revert, retain Drive binary.
+
+
+## 2026-12-04 — P01 packet 20 / ANFA_SCULPT_REVIEW@v0.3
+New private immutable ZIP 01 - Character Assets/Anfa/v0.3/ANFA_Refinement_v0.3.zip; folder 1CnMbl2edE5c5WvhqKNswHEBm1fKMx9YP; file 1TD1u7SMsQFW5D3v6xvApzpeS1okCIqET; 3,735,166 bytes; SHA-256 b659d379444c8257a8fee960246b99987463a3ca99c2d1e285cdfc02ed4cec6c. Drive metadata matches local archive; no independent remote download. Original procedural art, high/low GLBs, OBJ cage, source, report and real offline render. v0.2 retained. No new public rights, reference bytes, sharing, permission or runtime changes. Review only; scoped rollback of metadata retains binary.
