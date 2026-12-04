@@ -12,6 +12,25 @@ static func route(course:String,has_food:bool,has_water:bool,bridge_missing:bool
 			return ["Explore the coast","Repair the crossing or take the lower path." if bridge_missing else "Follow the coast to a viewpoint. Look for old shore marks."]
 	return ["",""]
 
+## Compose the opening between a nearby usable supply and the distant mystery.
+## Angles use the same -Z forward convention as the gameplay camera.
+static func opening_heading(here:Vector2, supply:Vector2, landmark:Vector2) -> float:
+	var direction:Vector2=(supply-here).normalized()+(landmark-here).normalized()
+	if direction.length_squared()<.001:
+		direction=(landmark-here).normalized()
+	if direction.length_squared()<.001:
+		return 0.0
+	return atan2(-direction.x,-direction.y)
+
+## Only suppress a bearing if the actual aimed action already identifies its target.
+static func pin_matches_resource(pin:Dictionary,supplies:Array,index:int) -> bool:
+	if index<0 or index>=supplies.size() or not pin.has("at"):
+		return false
+	if str(pin.get("title","")).contains("regrows"):
+		return false
+	var row:Array=supplies[index]
+	return pin.at==Vector2(row[0],row[1])
+
 ## Only guide the player to missing consumables; show regrowth rather than a dead pin.
 static func food_target(state:RefCounted,here:Vector2,supplies:Array,indices:Array) -> Dictionary:
 	return supply_target(state,here,supplies,indices,{"berries":1,"water":1})
