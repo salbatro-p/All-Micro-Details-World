@@ -47,3 +47,7 @@ P01 packet 3 adds the existing wildlife regression to the default focused native
 P01 packet 4 adds ocean_test to focused QA (16 suites). Real audio audition and accessibility checks are still required.
 
 P01 packet 5 adds camera_feel_test (17 focused suites). Inspect actual camera and controller behavior in a real renderer before accepting the pass.
+
+
+## Combined native gate (P00/P01)
+From this project directory run `python tools/native_qa.py --campaign` (or add `--godot "C:/path/to/Godot_console.exe"`). This runs import, the 17 existing focused suites, then campaign save and independent Continue in the same isolated temporary QA project with a random 12-hex slot. A failed import stops the run; failed writer skips reader and makes the gate fail. Logs and report.json record all executed jobs, revision, engine and scope. `--suite` remains a selected diagnostic, never the whole gate. `--self-test` and simulated engine tests verify the runner only; neither validates Godot, visual quality, performance or enjoyment. Do not use production saves or promote a release on these results alone.
