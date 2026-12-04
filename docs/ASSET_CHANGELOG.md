@@ -197,3 +197,7 @@ Original water and foliage shader code, runtime-generated visual depth texture a
 
 ## 2026-12-04 — P01 packet 15 / Anfa character foundation
 Original procedural authored profiles for 11 closed character art shell types, source materials, head-only motion, small visual trim, tests and docs. Outfit follows recorded owner visual specification; private reference images remain runtime-disallowed and were not imported or modified. No new binary assets, registry entries, Drive changes or permissions. Native renderer, animation clipping and final production skinning pending; preserve saves and revert scoped commits if needed.
+
+
+## 2026-12-04 — P01 packet 16 / Anfa phase II technical preview
+Original code-native weighted garment geometry, UV procedural shader and Skeleton3D bridge, tests and docs. Opt-in only. No binary files, no Drive or registry changes, no public reference or new permissions. No imported model, final textures or motion capture. Native validation and rights/quality gates pending. Preserve saves, revert scoped commits if needed.
