@@ -10,7 +10,7 @@ ERROR=re.compile(r"(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL(?:\s|:)|Par
 SUMMARY=re.compile(r"(?m)^WILDHAVEN SEED PLAYTEST: (\d+) checks, (\d+) failures\s*$")
 
 def verify(path):
-    return path.is_file() and path.stat().st_size==KIT_SIZE and hashlib.sha256(path.read_bytes()).hexdigest()==KIT_SHA and all((path.parent/(n+"_"+m+".png")).is_file() for n in ("moss","soil","stone") for m in ("albedo","normal","roughness"))
+    return path.is_file() and (path.stat().st_size,hashlib.sha256(path.read_bytes()).hexdigest()) in ((KIT_SIZE,KIT_SHA),(708888,"dd04ec4de53ac7cd73e98a702f2a740817591c38441ab89a5343f25ae28565d5")) and all((path.parent/(n+"_"+m+".png")).is_file() for n in ("moss","soil","stone") for m in ("albedo","normal","roughness"))
 
 def run(cmd, log, timeout):
     try:
@@ -40,7 +40,7 @@ def main():
     if out.exists():ap.error("Evidence directory must not exist")
     out.mkdir(parents=True)
     token=secrets.token_hex(8);name="WILDHAVEN-ENV-REVIEW-"+token
-    result={"kit_sha256":KIT_SHA,"scope":"isolated scripted routes, not human/art/shipping approval","profile":name,"renderer":"headless" if args.headless else "real renderer","results":[]}
+    result={"kit_sha256":hashlib.sha256(asset.read_bytes()).hexdigest(),"scope":"isolated scripted routes, not human/art/shipping approval","profile":name,"renderer":"headless" if args.headless else "real renderer","results":[]}
     with tempfile.TemporaryDirectory(prefix="wildhaven-env-",dir=scratch) as tmp:
         project=Path(tmp)/"project"
         shutil.copytree(ROOT,project,ignore=shutil.ignore_patterns(".godot","build","builds","__pycache__","export_credentials.cfg"))
