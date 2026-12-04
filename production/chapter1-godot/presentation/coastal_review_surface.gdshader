@@ -15,6 +15,8 @@ uniform bool headland_trail = false;
 uniform bool lookout_trails = false;
 // Private look-development maps; normal game uses the original shader branch.
 uniform bool review_materials = false;
+uniform bool review_bark = false;
+uniform bool review_finish = false;
 uniform bool review_stone_surface = false;
 uniform bool review_asset_palette = false;
 uniform sampler2D review_moss_albedo : source_color, filter_linear_mipmap, repeat_enable;
@@ -170,6 +172,25 @@ void fragment(){
 		if(abs(normal_ws.y)<.55) { uv=abs(normal_ws.x)>abs(normal_ws.z) ? position_ws.zy/.95 : position_ws.xy/.95; }
 		base=mix(base,texture(review_stone_albedo,uv).rgb,.46);
 		mapped_rough=texture(review_stone_roughness,uv).r;
+		if (review_finish) {
+			vec3 nmap=texture(review_stone_normal,uv).xyz*2.0-1.0;
+			vec3 axis=abs(normal_ws.x)<.85 ? vec3(1.,0.,0.) : vec3(0.,0.,1.);
+			vec3 tangent=normalize(axis-normal_ws*dot(axis,normal_ws));
+			vec3 bitangent=normalize(cross(normal_ws,tangent));
+			NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(tangent*nmap.x+bitangent*nmap.y)*.40);
+			float moss=smoothstep(.48,.74,broad)*smoothstep(.20,.85,normal_ws.y);
+			base=mix(base,texture(review_moss_albedo,position_ws.xz/1.8).rgb,moss*.48);
+		}
+	}
+	if (review_bark) {
+		float angle=atan(position_local.z,position_local.x);
+		float curve=.7*sin(position_local.y*5.0)+.4*sin(position_local.y*12.0+angle*3.0);
+		float ridge=.5+.5*sin(angle*19.0+curve);
+		float groove=smoothstep(.70,.98,ridge);
+		float root=(1.-smoothstep(-.87,-.35,position_local.y))*smoothstep(.38,.73,marks);
+		base=mix(base*.72,base*1.18,1.-groove);
+		base=mix(base,vec3(.16,.24,.13),root*.60);
+		mapped_rough=.89;
 	}
 	vec3 cool=vec3(0.79,0.90,1.02);
 	vec3 warm=vec3(1.14,1.065,0.92);
