@@ -31,6 +31,10 @@ func build(at: Vector3,detailed: bool,available: bool) -> void:
 	for side in [-1.0,1.0]:
 		Art.box(seal,Vector3(side*0.47,1.03,0.155),Vector3(0.035,1.94,0.03),"#79664d",0.36)
 	Art.emissive(seal,Vector3(0,1.08,0.15),Vector3(0.18,0.036,0.025),Color("#ba7d54"))
+	# The ornament belongs to the moving seal, so it vanishes with the existing unlock.
+	if detailed:
+		for face:float in [-1.0,1.0]:
+			Art.ruin_motif(seal,Vector3(0,1.38,.015+face*.136),Vector3(0,0 if face>0 else PI,0),1.35)
 	var blocker := Solid.body(self,"GatewaySeal")
 	center = Solid.box(blocker,Vector3(0,1.03,0.015),Vector3(1.32,2.12,0.27))
 	center.disabled = available
