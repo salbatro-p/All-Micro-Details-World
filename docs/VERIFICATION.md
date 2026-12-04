@@ -201,3 +201,7 @@ Source-only: changed chapter.gd, presentation/course_guide.gd, presentation/hud.
 
 ## P01 packet 7 — action feedback
 Source edits: HUD receipt lifetime/aggregation/craft illustration, chapter reset and successful craft path, material pitch mapping, field gathering call, successful construction sound, seven new assertions in first_expedition_test.gd and expedition_focus_test.gd. Recipe icon paths checked remotely. No native import or run, renderer/audio audition or human playtest. Previous reported 14/17 cannot certify this revision. No state/schema, collision rules, prices, rewards or canon changes. Drive unchanged — no asset changes requiring external storage. Revert packet commits if regression; preserve player saves.
+
+
+## P01 packet 8 — wildlife anticipation and hearing
+Source edits: woodland_animal.gd, animal_rig.gd, wildlife_test.gd. Six new assertions authored, not executed. Read back source; Godot executable unavailable in this session. No renderer, audio, performance, native regression, or player evidence for this revision. Original clear-ground hearing ranges and actual damage/observation/save rules preserved; obstruction attenuation and pose tuning are provisional game design choices. No new assets, species, rewards, save fields, Drive or registry changes. See ACTIVE_WORK.md for the acceptance gate; revert scoped commits if needed.
