@@ -83,7 +83,7 @@ func run() -> void:
 	await ticks(8)
 	game.camera.look_at(game.resource_contact(11))
 	game._refresh_ui()
-	check(game.aimed_resource()==11 and game.hud.action_label.text.begins_with("Left click"),"aimed loose wood shows Left click")
+	check(game.aimed_resource()==11 and game.hud.action_label.text.begins_with("LMB / E") and game.hud.action_label.text.contains("driftwood"),"aimed loose wood shows current mouse/use controls and resource")
 	await photo("clear-controls-gather")
 	mouse(MOUSE_BUTTON_LEFT,true)
 	await ticks(4)
