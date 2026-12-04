@@ -812,6 +812,7 @@ func synchronize_prop_pause() -> void:
 
 func apply_settings() -> void:
 	mouse_sensitivity = 0.003 * prefs.values.look_speed
+	Grove.set_motion_reduced(prefs.values.reduced_motion)
 	if not inside_shelter and is_instance_valid(ocean):
 		ocean.material_override.set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
 	if is_instance_valid(entry_splash) and prefs.values.reduced_motion:
