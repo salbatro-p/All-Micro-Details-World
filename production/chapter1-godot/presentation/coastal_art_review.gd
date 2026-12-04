@@ -128,6 +128,7 @@ static func apply_material(mat:ShaderMaterial) -> void:
 	for key:String in textures:
 		mat.set_shader_parameter("review_"+key,textures[key])
 	mat.set_shader_parameter("review_materials",true)
+	mat.set_shader_parameter("review_finish",version=="v1.1")
 
 static func asset_material(original:Material,id:String) -> Material:
 	if not enabled or not original is ShaderMaterial: return original
