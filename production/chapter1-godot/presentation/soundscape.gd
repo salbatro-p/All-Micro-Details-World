@@ -192,9 +192,14 @@ static func reward_wave(crafted:bool) -> AudioStreamWAV:
 		data[i]=(sin(TAU*f*phase)*.19+sin(TAU*f*2.0*phase)*.045)*envelope
 	return pcm(data,false)
 
-func reward(crafted:bool) -> void:
+# Restrained, deterministic material distinctions; no random pitch or extra audio files.
+static func pickup_pitch(material:String) -> float:
+	return float({"wood":.87,"stone":1.04,"fiber":1.19,"quartz":1.30,"berries":1.12,"water":.96}.get(material,1.0))
+
+func reward(crafted:bool,material:String="") -> void:
 	if muted or not is_instance_valid(reward_player) or not is_instance_valid(bed) or bed.volume_db<-60.0: return
 	reward_player.stream=craft_sound if crafted else pickup_sound
+	reward_player.pitch_scale=1.0 if crafted else pickup_pitch(material)
 	reward_player.volume_db=bed.volume_db-3.0
 	reward_player.play()
 
