@@ -1,0 +1,181 @@
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+uniform vec4 tint : source_color = vec4(0.55,0.53,0.49,1.0);
+uniform float brush_scale = 6.0;
+uniform float worn = 0.25;
+uniform float metal = 0.0;
+uniform float rough = 0.84;
+uniform bool vertex_palette = false;
+uniform bool geological = false;
+uniform bool object_space_brush = false;
+uniform bool ruin_masonry = false;
+uniform bool camera_clearance = false;
+uniform bool first_shore = false;
+uniform bool headland_trail = false;
+uniform bool lookout_trails = false;
+// Private look-development maps; normal game uses the original shader branch.
+uniform bool review_materials = false;
+uniform bool review_stone_surface = false;
+uniform bool review_asset_palette = false;
+uniform sampler2D review_moss_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_soil_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_stone_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_moss_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_soil_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_stone_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_moss_roughness : filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_soil_roughness : filter_linear_mipmap, repeat_enable;
+uniform sampler2D review_stone_roughness : filter_linear_mipmap, repeat_enable;
+varying vec3 position_ws;
+varying vec3 position_local;
+varying vec3 normal_ws;
+void vertex(){
+	position_local=VERTEX;
+	position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
+	normal_ws=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+}
+float hash(vec3 p) {
+	p=fract(p*0.3183099+vec3(0.11,0.27,0.37))*19.19;
+	return fract(p.x*p.y*p.z*(p.x+p.y+p.z));
+}
+float n(vec3 p) {
+	vec3 i=floor(p), f=fract(p);
+	f=f*f*(3.0-2.0*f);
+	return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),
+		mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
+}
+float trace(vec2 p,vec2 a,vec2 b){
+	vec2 t=b-a;
+	return length(p-a-t*clamp(dot(p-a,t)/dot(t,t),0.0,1.0));
+}
+void fragment(){
+	if (camera_clearance) {
+		float coverage=smoothstep(0.95,1.80,distance(position_ws,CAMERA_POSITION_WORLD));
+		float threshold=fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(0.06711056,0.00583715))));
+		if (coverage<threshold) { discard; }
+	}
+	vec3 p=(object_space_brush ? position_local : position_ws) * brush_scale;
+	float broad=n(p*0.28);
+	float marks=n(p*vec3(1.30,0.48,1.65)+vec3(11.1,2.8,0.0));
+	float grain=n(p*2.3);
+	float tone=mix(broad,marks,0.42)*0.79+grain*0.21;
+	float stroke=smoothstep(0.25,0.72,tone);
+	vec3 base=review_asset_palette ? COLOR.rgb : tint.rgb;
+	float review_path=0.0;
+	// Derive terrain colors continuously in world space so a remeshed chunk does not introduce a square palette edge.
+	if (vertex_palette) {
+		float high=clamp((position_ws.y-1.0)/7.0,0.0,1.0);
+		vec3 vegetation=mix(vec3(0.095,0.221,0.184),vec3(0.285,0.375,0.245),high);
+		float meadow=smoothstep(.30,.73,broad);
+		vegetation=mix(vegetation,vec3(.32,.385,.22),meadow*.26);
+		vec3 sand=vec3(0.52,0.435,0.28);
+		float coast=smoothstep(0.12,1.09,position_ws.y+(broad-0.5)*0.24);
+		base=mix(sand,vegetation,coast);
+		float crag=smoothstep(0.63,0.96,1.0-normal_ws.y);
+		vec3 strata=mix(vec3(.135,.191,.22),vec3(.285,.29,.265),smoothstep(.25,.72,marks));
+		float split=n(position_ws*vec3(1.8,1.45,1.8)+vec3(11.3,8.2,4.0));
+		float slabs=smoothstep(0.55,0.74,split)*smoothstep(0.1,0.64,1.0-normal_ws.y);
+		base=mix(base,strata,max(crag*0.58,slabs*0.72));
+		float pebble=smoothstep(0.66,0.82,n(position_ws*vec3(11.0,8.0,11.0)));
+		float grit=0.55+0.45*n(position_ws*46.0);
+		base=mix(base,vec3(0.28,0.31,0.28)*grit,pebble*(1.0-coast)*0.60);
+		float moss=smoothstep(0.44,0.74,n(position_ws*vec3(3.9,2.8,3.9)));
+		base=mix(base,vec3(0.27,0.34,0.16),moss*coast*0.28);
+		// Coastal material hierarchy: wet mineral shore, warm dry soil, moss and teal slate.
+		// Reuse existing noise samples; no additional texture or noise evaluation.
+		if (first_shore) {
+			float wet=1.0-smoothstep(0.24,0.72,position_ws.y+(broad-.5)*.12);
+			base=mix(base,vec3(.19,.27,.28)*(0.83+grain*.24),wet*.46);
+			float sediment=smoothstep(.40,.65,marks)*smoothstep(.25,.76,1.0-normal_ws.y);
+			base=mix(base,vec3(.28,.34,.34),sediment*.29);
+			float canopy_floor=smoothstep(.52,.76,broad)*coast*smoothstep(.45,.82,normal_ws.y);
+			base=mix(base,vec3(.15,.27,.20),canopy_floor*.28);
+		}
+		// Uneven, cool shale at the rock ridge; a lighter apron makes the split silhouette readable.
+		if (first_shore) {
+			float approach=1.0-smoothstep(1.7,7.5,length((position_ws.xz-vec2(-10.1,-17.8))*vec2(1.08,.82))+(broad-.5)*2.0);
+			float bands=smoothstep(.25,.72,marks);
+			base=mix(base,mix(vec3(.155,.196,.203),vec3(.365,.36,.298),bands),approach*.66);
+		}
+	}
+	if(first_shore && position_ws.x > -4.0 && position_ws.x < 21.0 && position_ws.z > -3.0 && position_ws.z < 13.0 && normal_ws.y > .45){
+		vec2 r=position_ws.xz;
+		float route=min(min(trace(r,vec2(-1,0),vec2(2,2)),trace(r,vec2(2,2),vec2(6,2.6))),
+			min(min(trace(r,vec2(6,2.6),vec2(9,5.7)),trace(r,vec2(9,5.7),vec2(13,7.4))),trace(r,vec2(13,7.4),vec2(18,10))));
+		float blend=1.0-smoothstep(.55,1.4,route+(marks-.5)*.48);
+		base=mix(base,vec3(.29,.229,.156)*(0.88+grain*.27),blend*.82);
+		review_path=max(review_path,blend);
+	}
+	if(headland_trail && normal_ws.y>.60 && position_ws.x>8. && position_ws.x<29. && abs(position_ws.z-4.)<3.){
+		vec2 t=position_ws.xz;
+		float d=min(trace(t,vec2(9.,5.7),vec2(14.,3.4)),min(trace(t,vec2(14.,3.4),vec2(19.,2.8)),trace(t,vec2(19.,2.8),vec2(27.,4.))));
+		float edge=1.-smoothstep(.39,1.14,d+(marks-.5)*.52);
+		base=mix(base,mix(vec3(.22,.27,.25),vec3(.38,.34,.25),grain),edge*.83);
+		review_path=max(review_path,edge);
+	}
+	if(lookout_trails && normal_ws.y > .55 && position_ws.x > 28. && position_ws.x < 71. && position_ws.z > 4.6 && position_ws.z < 15.5){
+		vec2 t=position_ws.xz;
+		float approach=min(trace(t,vec2(29.,5.5),vec2(31.,6.95)),
+			min(trace(t,vec2(31.,6.95),vec2(40.5,6.95)),trace(t,vec2(40.5,6.95),vec2(40.2,12.1))));
+		float low=min(trace(t,vec2(40.2,12.1),vec2(43.6,9.1)),
+			min(trace(t,vec2(43.6,9.1),vec2(49.,7.5)),min(trace(t,vec2(49.,7.5),vec2(56.,7.65)),
+			min(trace(t,vec2(56.,7.65),vec2(62.,9.)),trace(t,vec2(62.,9.),vec2(67.,12.5))))));
+		float ridge=trace(t,vec2(41.,12.5),vec2(69.5,12.5));
+		float edge=1.-smoothstep(.52,1.32,min(approach,low)+(marks-.5)*.49);
+		float chalk=1.-smoothstep(.36,1.02,ridge+(marks-.5)*.52);
+		base=mix(base,mix(vec3(.27,.215,.145),vec3(.39,.315,.22),grain),edge*.90);
+		base=mix(base,mix(vec3(.32,.34,.29),vec3(.53,.49,.36),grain),chalk*.88);
+		review_path=max(review_path,max(edge,chalk));
+	}
+	// Coherent inclined bedding across the coastal outcrop, not painted brick joints.
+	if (geological) {
+		float bedding=position_ws.y*2.9+position_ws.x*.72-position_ws.z*.39+(broad-.5)*.24;
+		float band=fract(bedding);
+		float seam=1.0-smoothstep(.035,.12,min(band,1.0-band));
+		float shelf=smoothstep(.18,.30,band)*(1.0-smoothstep(.63,.85,band));
+		base=mix(base,base*vec3(.61,.75,.82),seam*.62);
+		base=mix(base,base*vec3(1.28,1.17,.96),shelf*.25);
+		float lichen=smoothstep(.61,.79,marks)*smoothstep(.38,.90,normal_ws.y);
+		base=mix(base,vec3(.27,.32,.21),lichen*.46);
+	}
+	// Weathered worked stone: irregular stains, not natural bedding or false structural cracks.
+	if (ruin_masonry) {
+		float patina=smoothstep(.38,.72,broad)*(.35+.65*smoothstep(.12,.85,normal_ws.y));
+		float runoff=smoothstep(.55,.78,marks)*(1.0-smoothstep(.30,.82,abs(normal_ws.y)));
+		base=mix(base,base*vec3(.77,.88,.83),runoff*.48);
+		base=mix(base,vec3(.25,.32,.26),patina*.34);
+		base=mix(base,base*vec3(1.12,1.08,.94),smoothstep(.55,.77,grain)*.18);
+	}
+	float mapped_rough=rough-0.18*stroke;
+	// The existing route, wet shore and slope masks remain authoritative.
+	if (review_materials && vertex_palette) {
+		float soil=max(review_path,1.0-smoothstep(.20,1.12,position_ws.y));
+		float rock=smoothstep(.16,.65,1.0-normal_ws.y)*(1.0-review_path);
+		vec2 uv=position_ws.xz/2.4;
+		vec3 m=texture(review_moss_albedo,uv).rgb;
+		vec3 d=texture(review_soil_albedo,uv*.91).rgb;
+		vec3 r=texture(review_stone_albedo,uv*.78).rgb;
+		vec3 painted=mix(mix(m,d,soil),r,rock);
+		base=mix(base,painted,.60);
+		vec3 map_n=mix(mix(texture(review_moss_normal,uv).xyz,texture(review_soil_normal,uv*.91).xyz,soil),texture(review_stone_normal,uv*.78).xyz,rock)*2.0-1.0;
+		// World-projected micro normal; no dependency on generated terrain tangents.
+		vec3 axis=abs(normal_ws.x)<.95 ? vec3(1.0,0.0,0.0) : vec3(0.0,0.0,1.0);
+		vec3 tangent=normalize(axis-normal_ws*dot(axis,normal_ws));
+		vec3 bitangent=normalize(cross(normal_ws,tangent));
+		NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(tangent*map_n.x+bitangent*map_n.y)*.30);
+		mapped_rough=mix(mix(texture(review_moss_roughness,uv).r,texture(review_soil_roughness,uv*.91).r,soil),texture(review_stone_roughness,uv*.78).r,rock);
+	}
+	if (review_materials && (geological || ruin_masonry || review_stone_surface)) {
+		vec2 uv=position_ws.xz/.95;
+		if(abs(normal_ws.y)<.55) { uv=abs(normal_ws.x)>abs(normal_ws.z) ? position_ws.zy/.95 : position_ws.xy/.95; }
+		base=mix(base,texture(review_stone_albedo,uv).rgb,.46);
+		mapped_rough=texture(review_stone_roughness,uv).r;
+	}
+	vec3 cool=vec3(0.79,0.90,1.02);
+	vec3 warm=vec3(1.14,1.065,0.92);
+	ALBEDO=base*mix(cool,warm,stroke)*(1.0+worn*(2.0*tone-1.0));
+	ROUGHNESS=clamp(mapped_rough,0.22,1.0);
+	METALLIC=metal;
+	AO=mix(0.78,1.0,stroke);
+	AO_LIGHT_AFFECT=0.15;
+}
