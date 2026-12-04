@@ -185,3 +185,7 @@ Original procedural stone mesh variants and painterly geological shader source, 
 
 ## 2026-12-04 — P01 packet 12 / ancient architectural identity
 Original source-defined double-chevron ornament, weathered masonry shader, existing path fragments and landmark appearance, tests and documentation. No new imported assets, binary files, asset registry entries, Drive uploads or permission changes. Existing concept references remain runtime-disallowed. Native/render verification pending; revert scoped commits on regression.
+
+
+## 2026-12-04 — P01 packet 13 / cinematic atmosphere
+Original sky shader and authored lighting profiles, tests and documentation only. No external assets, binaries, new registry entries, Drive changes or permission changes. Native render validation pending; preserve saves and revert scoped commits if needed.
