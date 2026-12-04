@@ -249,3 +249,7 @@ Added presentation/anfa_face_preview.gd; modified anfa.gd and expedition_focus_t
 
 ## P01 packet 18 — Anfa quality gate source preparation
 Fixed eyelid scale multiplication in anfa_face_preview.gd and added tests/anfa_quality_test.gd; native runner now has 18 focused suites and one additional wrapper test. New fixture authors 27 headless assertions across 10 motions plus initial/rest/blink/fallback checks, optional 18 actual-render PNG captures (36 capture assertions). No test run, PNG or FPS measured: Godot/Blender not found in available execution environment; no baseline push workflow run. Source review and repository readback only. Keep phase II/III opt-in; P00/P01 remain blocked. Use canonical project README for commands and evidence folder. No new assets, registry or Drive changes; preserve saves.
+
+
+## P01 packet 19 — actual offline sculpt candidate
+Generated and reopened GLB v0.2 using trimesh, 87 watertight separate parts, 145454 vertices, 290560 triangles. Generated geometry checked finite coordinates and positive face areas. Offline VTK four-view render reviewed, first candidate improved to v0.2; remaining art defects documented in package README. GLB SHA-256 a3ad8b824584d82e6f5ff364a4c40a9783f2210c2c33b6c448abe3084e3d588d. ZIP integrity tested; local 2270799 bytes, SHA-256 ef6b883e9c9240e7efb0ef4cdb7f6bb4f7aeff5f1158d312e0b159b285a3b7df matches Drive metadata. No independent remote-byte readback, Godot import, Blender render, skinning or FPS verification. No runtime change. P00/P01 remain open; art candidate not accepted.
