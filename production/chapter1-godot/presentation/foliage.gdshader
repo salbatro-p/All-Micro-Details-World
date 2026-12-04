@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode diffuse_burley, cull_disabled, specular_disabled;
 uniform float wind = 0.035;
+uniform float motion_scale = 1.0;
 uniform bool camera_clearance = false;
 varying vec3 world;
 varying float blade;
@@ -8,8 +9,8 @@ void vertex() {
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	blade=max(VERTEX.y,0.0);
 	float sway=sin(world.x*0.27+world.z*0.17+TIME*1.3)+sin(world.z*0.47-TIME*1.75)*0.38;
-	VERTEX.x+=sway*blade*wind;
-	VERTEX.z+=cos(world.x*0.19+TIME*1.2)*blade*wind*0.62;
+	VERTEX.x+=sway*blade*wind*motion_scale;
+	VERTEX.z+=cos(world.x*0.19+TIME*1.2)*blade*wind*0.62*motion_scale;
 }
 float mark(vec3 p) {
 	return fract(sin(dot(p,vec3(36.72,58.41,35.1)))*1324.234);
