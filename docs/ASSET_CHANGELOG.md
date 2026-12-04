@@ -1,5 +1,10 @@
 # Asset transaction log
 
+## 2026-12-04 — packet 26 / actual native evidence v0.7.1
+- Added only `ANFA_NATIVE_PLAYTEST_EVIDENCE@v0.7.1`: private Drive file `1GsFf-AC160wB6xrvVBZNohG4hiPchTnf`, `01 - Character Assets/Anfa/v0.7.1-native-20261204/v0.7.1/ANFA_Native_Playtest_v0.7.1.zip`, 29,482,892 bytes, SHA-256 `a977e556f347f4876bd9d3d0bef482472dc30502e70542628afc9bea786dc947`. Actual metadata owner-only, independent download byte-identical, ZIP integrity 85/85 files. No public sharing or overwrite. Two new private version folders under the existing Anfa folder; all old versions retained.
+- Evidence contains actual Windows Godot logs/captures, final-source hashes, before/after weighted-sole measurements and GitHub graphics audit. Model v0.7, original references, geometry/UV/textures/weights/bind remain unchanged. Code-only private tool rendering/wrist correction has no new binary model. Runtime disallowed for both source model and evidence; final anatomy/topology/art/performance acceptance pending.
+- Native regression 772 assertions and exact-asset fixture 60 assertions pass; actual GUI/scripted ten-minute run plus actual duck/mantle/menu spot review. Not an unaided player study or AAA approval. [Detailed results and rollback](P01_NATIVE_PLAYTEST_20261204.md). Revert scoped code/registry/docs to roll back; preserve immutable evidence and old assets.
+
 ## 2026-12-01 — AM-001 / Central Asset Management v1.0
 - Owner approved hybrid GitHub/Drive/free-first architecture and mandatory two-system workflow for future updates.
 - Created private project library in Primary account; 12 category folders; Character References/v1.0; reverse START_HERE index.

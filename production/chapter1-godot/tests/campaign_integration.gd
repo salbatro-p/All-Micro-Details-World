@@ -111,7 +111,8 @@ func writer() -> void:
 	ok(game.shell.current=="kit" and click("craft-axe"),"actual Field Kit button assembles the axe")
 	ok(game.state.world().buildings.has("axe") and game.state.count("wood")==2 and game.state.count("stone")==4,"recipe pays genuine gathered stock")
 	game.resume_game()
-	ok(await walk([Vector2(2.72,3.0)]),"walk to standing tree")
+	# Leave room for walk()'s .18m stopping tolerance inside the 1.36m bark reach.
+	ok(await walk([Vector2(3.05,3.0)]),"walk to standing tree")
 	face(-PI*.5)
 	ok(game.fieldcraft.axe_in_reach(0),"standing timber is within actual axe bark reach")
 	for i in range(3):

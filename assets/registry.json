@@ -468,6 +468,44 @@
         "native_engine_tested": false
       },
       "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
+    },
+    {
+      "asset_id": "ANFA_NATIVE_PLAYTEST_EVIDENCE",
+      "version": "v0.7.1",
+      "category": "character",
+      "tags": [
+        "characters",
+        "native",
+        "qa",
+        "evidence",
+        "review"
+      ],
+      "drive_file_id": "1GsFf-AC160wB6xrvVBZNohG4hiPchTnf",
+      "drive_url": "https://drive.google.com/file/d/1GsFf-AC160wB6xrvVBZNohG4hiPchTnf/view",
+      "remote_path": "01 - Character Assets/Anfa/v0.7.1-native-20261204/v0.7.1/ANFA_Native_Playtest_v0.7.1.zip",
+      "local_path": "01 - Character Assets/Anfa/v0.7.1-native-20261204/v0.7.1/ANFA_Native_Playtest_v0.7.1.zip",
+      "size_bytes": 29482892,
+      "sha256": "a977e556f347f4876bd9d3d0bef482472dc30502e70542628afc9bea786dc947",
+      "source": "Actual Windows Godot 4.7.2 native regression, scripted world captures, independent weighted-surface measurements and GitHub graphics audit; no new GLB/texture/rig. Source hashes and scope in bundle manifest.",
+      "rights": "private review evidence only; no public likeness, branding, runtime or AAA approval",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "ANFA_ADVANCED_MOTION_REVIEW@v0.7"
+      ],
+      "verification": {
+        "native_regression_checks": 772,
+        "native_candidate_checks": 60,
+        "renderer_seconds": 607.191,
+        "viewport": [
+          1280,
+          720
+        ],
+        "device": "NVIDIA Quadro P1000 / Intel Core i7-8850H",
+        "normal_saves_used": false,
+        "source_binary_unchanged": true,
+        "final_art_approved": false
+      }
     }
   ]
 }

@@ -17,6 +17,8 @@ func check(ok:bool,detail:String) -> void:
 		failures+=1
 		printerr("FAIL: "+detail)
 func _initialize() -> void:
+	call_deferred("run")
+func run() -> void:
 	check(Guide.route("food",false,false,false)[0]=="Find food & water","forage")
 	check(Guide.route("food",true,true,false)[0]=="Establish a camp","no nonexistent garden")
 	check(Guide.route("food",true,true,false,true)[0]=="Plant your first crop","plant")
@@ -83,9 +85,9 @@ func _initialize() -> void:
 	check(chip.get_aabb().size.x<=1.0 and chip.get_aabb().size.y<=1.0 and chip.get_aabb().size.z<=1.0,"secondary chip fits its original scale")
 	var tint:=Color("#596970")
 	check(Art.geology(tint)==Art.geology(tint) and bool(Art.geology(tint).get_shader_parameter("geological")),"geological material is cached and enabled")
-	check(not bool(Art.surface(tint,3.7,.23).get_shader_parameter("geological")),"masonry material remains unchanged")
+	check(Art.surface(tint,3.7,.23).get_shader_parameter("geological") != true,"masonry material remains unchanged")
 	check(Art.masonry(tint)==Art.masonry(tint) and bool(Art.masonry(tint).get_shader_parameter("ruin_masonry")),"worked masonry has its own cached material")
-	check(not bool(Art.masonry(tint).get_shader_parameter("geological")) and not bool(Art.geology(tint).get_shader_parameter("ruin_masonry")),"natural strata and worked stone remain separate")
+	check(Art.masonry(tint).get_shader_parameter("geological") != true and Art.geology(tint).get_shader_parameter("ruin_masonry") != true,"natural strata and worked stone remain separate")
 	var ornament_root:=Node3D.new()
 	var motif:=Art.ruin_motif(ornament_root,Vector3.ZERO,Vector3(-PI*.5,0,0),.86)
 	check(motif.get_child_count()==4,"two chevrons have bounded four visual bars")
@@ -129,7 +131,7 @@ func _initialize() -> void:
 	check(valid_shells,"all shell meshes have bounded triangle counts and reuse cache")
 	check(Forms.shape("jacket").get_aabb().size.x<.60 and Forms.shape("head").get_aabb().size.y<.40,"jacket and head preserve stand-in envelope")
 	var cloth:=Art.character_surface(Color("#dedbd0"))
-	check(bool(cloth.get_shader_parameter("object_space_brush")) and not bool(Art.surface(Color("#dedbd0")).get_shader_parameter("object_space_brush")),"character brush coordinates isolated from world material")
+	check(bool(cloth.get_shader_parameter("object_space_brush")) and Art.surface(Color("#dedbd0")).get_shader_parameter("object_space_brush") != true,"character brush coordinates isolated from world material")
 	var avatar:=Anfa.new()
 	root.add_child(avatar)
 	check(avatar.torso.has_node("Jacket") and avatar.torso.has_node("Pack") and avatar.head_art.has_node("Head"),"actual avatar builds tailored torso, pack and head")

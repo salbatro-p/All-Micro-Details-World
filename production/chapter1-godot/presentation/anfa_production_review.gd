@@ -5,7 +5,9 @@ const EXPECTED_BYTES=7026076
 const CLIPS:Array[String]=["Idle","Walk","Run","Sneak","WalkToRun","JumpLand","Swim","Axe_NegX","Axe_PosX","Hammer"]
 const LOOPS:Array[String]=["Idle","Walk","Run","Sneak","Swim"]
 const TOLERANCE:=0.010
+const WRIST_LIMIT:=0.21 # 12 degrees from the solved forearm; private tool grip only.
 const SOLE_DELTA:=0.056 # v0.7 rest sole-to-ankle .130m minus stand-in .074m
+const ReviewTools=preload("res://presentation/anfa_review_tools.gd")
 var imported:Node3D
 var skeleton:Skeleton3D
 var player:AnimationPlayer
@@ -21,7 +23,11 @@ var valid_frames:=0
 var transition_left:=0.0
 var foot_error:=0.0
 var grip_error:=0.0
+var sole_surfaces:Array[Dictionary]=[]
 var loaded:=false
+var tool_art:Array[Dictionary]=[]
+var grip_weight:Array[float]=[0.0,0.0]
+var wrist_angle:=0.0
 
 static func authorized() -> bool:
 	var project:String=ProjectSettings.get_setting("application/config/name","")
@@ -69,8 +75,19 @@ func build(avatar:Node3D,path:String) -> bool:
 	if meshes.size()!=65: return reject("unexpected mesh count")
 	for mesh in meshes:
 		if (mesh as MeshInstance3D).skin==null: return reject("unskinned imported mesh")
+	for side in ["-1","1"]:
+		var sole:=imported.find_child("Sole"+side,true,false) as MeshInstance3D
+		if sole==null: return reject("missing sole surface")
+		var arrays:=sole.mesh.surface_get_arrays(0)
+		sole_surfaces.append({"skin":sole.skin,"vertices":arrays[Mesh.ARRAY_VERTEX],"bones":arrays[Mesh.ARRAY_BONES],"weights":arrays[Mesh.ARRAY_WEIGHTS]})
 	for i in range(skeleton.get_bone_count()):
 		ids[String(skeleton.get_bone_name(i))]=i
+	# The exact v0.7 file has mesh nodes and joints both named Head/Neck.
+	# Godot 4.7.2 uniquifies the joints during glTF import, including tracks.
+	# Resolve only these verified aliases; never rename bones after import.
+	for bone_name in ["Head","Neck"]:
+		if not ids.has(bone_name) and ids.has(bone_name+"_2"):
+			ids[bone_name]=ids[bone_name+"_2"]
 	for name_value in ["Root","Pelvis","Chest","Head"]:
 		if not ids.has(name_value): return reject("missing "+name_value)
 	for side in ["NegX","PosX"]:
@@ -129,6 +146,7 @@ func build(avatar:Node3D,path:String) -> bool:
 		original_meshes.append(mesh)
 		original_visibility.append(mesh.visible)
 	if original_meshes.is_empty(): return reject("no fallback mesh")
+	tool_art=ReviewTools.setup(avatar)
 	loaded=true
 	reason="loaded; waiting for valid contacts"
 	return true
@@ -141,6 +159,7 @@ func reject(why:String) -> bool:
 func show_candidate(active:bool) -> void:
 	if is_instance_valid(imported): imported.visible=active
 	if displayed==active: return
+	ReviewTools.show(tool_art,active)
 	for i in range(original_meshes.size()):
 		if is_instance_valid(original_meshes[i]):
 			original_meshes[i].visible=false if active else original_visibility[i]
@@ -207,6 +226,40 @@ func solve_limb(a:int,b:int,c:int,target:Vector3,pole:Vector3,end_basis:Basis) -
 	skeleton.force_update_all_bone_transforms()
 	return point_at(c).distance_to(target)
 
+func lowest_sole(i:int,origin:Vector3=Vector3.ZERO,normal:Vector3=Vector3.UP) -> Vector3:
+	var surface:Dictionary=sole_surfaces[i]
+	var skin:Skin=surface.skin
+	var palette:Array[Transform3D]=[]
+	for j in range(skin.get_bind_count()):
+		var bone:=skin.get_bind_bone(j)
+		if bone<0: bone=skeleton.find_bone(skin.get_bind_name(j))
+		palette.append(pose_at(bone)*skin.get_bind_pose(j))
+	var lowest:=Vector3(0,INF,0)
+	var clearance:=INF
+	for v in range(surface.vertices.size()):
+		var point:=Vector3.ZERO
+		for j in range(4):
+			var index:=v*4+j
+			point+=(palette[surface.bones[index]]*surface.vertices[v])*surface.weights[index]
+		point=skeleton.to_global(point)
+		var gap:float=(point-origin).dot(normal)
+		if gap<clearance:
+			clearance=gap
+			lowest=point
+	return lowest
+
+func close_fingers(side:String,weight:float) -> void:
+	var sign_side:=-1.0 if side=="NegX" else 1.0
+	var hand_axis:=skeleton.get_bone_rest(ids["Hand_"+side]).origin.normalized()
+	var curl_axis:=hand_axis.cross(Vector3.BACK).normalized()
+	for digit in ["Index","Middle","Ring","Little","Thumb"]:
+		for joint in range(1,4):
+			var id:int=ids[digit+str(joint)+"_"+side]
+			var degrees:float=[35.0,55.0,35.0][joint-1]*(.45 if digit=="Thumb" else 1.0)
+			var goal:=Quaternion(curl_axis,deg_to_rad(degrees)*sign_side)
+			skeleton.set_bone_pose_rotation(id,skeleton.get_bone_pose_rotation(id).slerp(goal,weight))
+	skeleton.force_update_all_bone_transforms()
+
 func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimming:bool,unsupported:bool) -> void:
 	if not loaded: return
 	if unsupported:
@@ -244,6 +297,7 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	var inverse:=skeleton.global_transform.affine_inverse()
 	foot_error=0.0
 	grip_error=0.0
+	wrist_angle=0.0
 	if not swimming and grounded:
 		# Match the existing solver's ankle-plus-sole proxy, not a new terrain query.
 		var pelvis_id:int=ids["Pelvis"]
@@ -272,8 +326,33 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			var target:Vector3=inverse*boot.to_global(Vector3.UP*SOLE_DELTA)
 			var pole:Vector3=inverse*avatar.knees[i].global_position
 			var basis_value:=inverse.basis*boot.global_basis
-			foot_error=maxf(foot_error,solve_limb(ids["Thigh_"+side],ids["Shin_"+side],ids["Foot_"+side],target,pole,basis_value))
+			var thigh:int=ids["Thigh_"+side]
+			var shin:int=ids["Shin_"+side]
+			var foot:int=ids["Foot_"+side]
+			foot_error=maxf(foot_error,solve_limb(thigh,shin,foot,target,pole,basis_value))
 			skeleton.reset_bone_pose(ids["Toe_"+side])
+			# Native v0.7 review found up to 67mm of sole penetration despite
+			# sub-mm ankle proxy error. Correct the actual weighted sole, bounded
+			# to 80mm, without changing the authoritative boot or terrain.
+			var correction:=0.0
+			# Keep the source ankle's floor plane stable through refinement;
+			# re-querying under a changing lowest vertex can jump between faces.
+			var probe:=boot.global_position
+			var ray:=PhysicsRayQueryParameters3D.create(probe+Vector3.UP*.45,probe-Vector3.UP*.55,1)
+			var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+			if hit.is_empty() or hit.normal.y<.45: continue
+			for iteration in range(4):
+				var lowest:=lowest_sole(i,hit.position,hit.normal)
+				var gap:float=(lowest-hit.position).dot(hit.normal)
+				# Never lower below the source gait. Damped signed refinement can
+				# remove an earlier overshoot as the weighted sole changes shape.
+				var needed:float=(.003-gap)*.8/hit.normal.y
+				if absf(needed)<.001: break
+				var step_y:=clampf(correction+needed,0.0,.08)-correction
+				if absf(step_y)<.0001: break
+				correction+=step_y
+				target+=inverse.basis*Vector3.UP*step_y
+				foot_error=maxf(foot_error,solve_limb(thigh,shin,foot,target,pole,basis_value))
 	if not swimming:
 		var tool:Node3D=null
 		var hand_index:=1
@@ -296,11 +375,28 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			var forearm:Node3D=avatar.forearms[hand_index]
 			var hand_basis:Basis=(inverse.basis*forearm.global_basis*Basis(Quaternion(palm.normalized(),Vector3.DOWN))).orthonormalized()
 			var handle:Vector3=inverse*tool.global_position
-			var target:=handle-hand_basis*palm
 			var pole:Vector3=inverse*forearm.global_position
-			var residual:=solve_limb(ids["UpperArm_"+side],ids["Forearm_"+side],ids["Hand_"+side],target,pole,hand_basis)
+			var upper:int=ids["UpperArm_"+side]
+			var lower:int=ids["Forearm_"+side]
+			var hand:int=ids["Hand_"+side]
+			var wanted_basis:=hand_basis
+			var residual:=0.0
+			# Fit the palm and the wrist together; forcing the source orientation
+			# independently of the solved forearm produced a visibly bent wrist.
+			for iteration in range(4):
+				var target:=handle-hand_basis*palm
+				residual=solve_limb(upper,lower,hand,target,pole,hand_basis)
+				var straight:=pose_at(lower).basis.get_rotation_quaternion()
+				var wanted:=wanted_basis.get_rotation_quaternion()
+				var angle:=straight.angle_to(wanted)
+				if iteration<3:
+					hand_basis=Basis(straight.slerp(wanted,minf(1.0,WRIST_LIMIT/maxf(angle,.00001))))
+			wrist_angle=pose_at(lower).basis.get_rotation_quaternion().angle_to(pose_at(hand).basis.get_rotation_quaternion())
 			var actual:=pose_at(ids["Hand_"+side])*palm
 			grip_error=maxf(residual,actual.distance_to(handle))
+		for i in range(2):
+			grip_weight[i]=move_toward(grip_weight[i],1.0 if is_instance_valid(tool) and i==hand_index else 0.0,dt*9.0)
+			if grip_weight[i]>0.0: close_fingers("NegX" if i==0 else "PosX",grip_weight[i])
 	if not is_finite(foot_error) or not is_finite(grip_error) or maxf(foot_error,grip_error)>TOLERANCE:
 		suspend("contact proxy exceeds 10mm")
 		return

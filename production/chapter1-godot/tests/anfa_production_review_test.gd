@@ -63,6 +63,8 @@ func motion(label:String,pace:float,grounded:bool,careful:bool,swim:bool,tool:St
 	var unchanged:=true
 	var worst_foot:=0.0
 	var worst_grip:=0.0
+	var worst_wrist:=0.0
+	var dropouts:=0
 	for tick in range(frames):
 		await physics_frame
 		for avatar in [a,b]:
@@ -70,16 +72,19 @@ func motion(label:String,pace:float,grounded:bool,careful:bool,swim:bool,tool:St
 			else: avatar.animate(DT,pace,grounded,careful)
 		b.sync_production_review(DT,pace,grounded,careful,swim)
 		unchanged=unchanged and parity()
+		if tick>=6 and not review.displayed: dropouts+=1
 		var actual_state:bool=review.playback.get_current_node()==label
 		seen=seen or actual_state
 		if review.displayed and actual_state:
 			shown+=1
 			worst_foot=maxf(worst_foot,review.foot_error)
 			worst_grip=maxf(worst_grip,review.grip_error)
+			worst_wrist=maxf(worst_wrist,review.wrist_angle)
 	check(unchanged,label+" authoritative transform parity")
 	check(seen,label+" actual playback state")
-	check(shown>0 and worst_foot<=Review.TOLERANCE and worst_grip<=Review.TOLERANCE,label+" visible candidate proxy contacts")
-	print("ANFA REVIEW ",label," shown=",shown,"/",frames," foot=",worst_foot," grip=",worst_grip)
+	check(dropouts==0,label+" no fallback flicker after warmup")
+	check(shown>0 and worst_foot<=Review.TOLERANCE and worst_grip<=Review.TOLERANCE and worst_wrist<=Review.WRIST_LIMIT+.03,label+" visible candidate contacts and bounded wrist")
+	print("ANFA REVIEW ",label," shown=",shown,"/",frames," foot=",worst_foot," grip=",worst_grip," wrist_degrees=",rad_to_deg(worst_wrist))
 
 func run() -> void:
 	check(Review.choose_state(.01,true,false,false,"",false,1,false,"Idle")=="Idle","idle")
@@ -115,6 +120,9 @@ func run() -> void:
 	check(review.tree.active and review.player.get_animation_list().size()>=10,"active tree and clips")
 	check(review.original_meshes.size()>0 and not review.displayed,"old avatar visible until valid")
 	await motion("Idle",0.0,true,false,false,"",1.0,48)
+	for i in range(2):
+		var sole_y:=review.lowest_sole(i).y
+		check(sole_y>=-.003 and sole_y<=.010,"actual skinned sole on flat native collider "+str(i)+": "+str(sole_y))
 	await motion("Walk",.45,true,false,false,"",1.0,90)
 	await motion("WalkToRun",.9,true,false,false,"",1.0,100)
 	await motion("Run",.9,true,false,false,"",1.0,100)
@@ -125,6 +133,6 @@ func run() -> void:
 	await motion("Hammer",0.0,true,false,false,"hammer",1.0,24)
 	await motion("Swim",1.0,false,false,true,"",1.0,90)
 	b.sync_production_review(DT,0.0,true,false,false,true)
-	check(not review.displayed and review.original_meshes[0].visible,"unsupported state restores fallback")
+	check(not review.displayed and review.original_meshes[0].visible and review.tool_art[0].mesh.transform.is_equal_approx(review.tool_art[0].original),"unsupported state restores avatar and original tool art")
 	check(parity(),"fallback never modifies authoritative joints")
 	finish()

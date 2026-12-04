@@ -60,6 +60,8 @@ func click(id: String) -> bool:
 func supply(i: int) -> void:
 	var at: Vector3=game.resource_foot(i)
 	await relocate(Vector2(at.x,at.z+.60))
+	game.camera.look_at(game.resource_contact(i))
+	check(game.aimed_resource()==i and game.resource_reachable(i),"explicit visible loose supply "+str(i))
 	game.handle_key(KEY_E)
 
 func run() -> void:
@@ -134,6 +136,9 @@ func run() -> void:
 	game.player.position=Vector3(10,game.stone_relay.top+.02,-8.54)
 	game.player.force_update_transform()
 	await ticks(6)
+	# A nearby resource under the old camera ray has priority over the relay.
+	game.camera.look_at(game.player.position+Vector3.UP*12.0)
+	check(game.interaction_choice(game.aimed_resource()).get("kind")=="relay","normal E resolves the salvage cache")
 	game.handle_key(KEY_E)
 	check(game.state.count("wood")==8 and game.state.count("stone")==9,"real salvage and loose materials supply workbench and hammer")
 	game.handle_key(KEY_I)
@@ -145,6 +150,8 @@ func run() -> void:
 	game._refresh_ui()
 	await photo("quartz-lookout-sample")
 	for n in range(2):
+		game.camera.look_at(game.resource_contact(Look.SAMPLE_ID))
+		check(game.aimed_resource()==Look.SAMPLE_ID,"normal E selects actual quartz sample")
 		game.handle_key(KEY_E)
 		for i in range(29):
 			game.fieldcraft.tick(DT,false)
