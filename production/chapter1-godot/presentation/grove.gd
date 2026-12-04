@@ -306,7 +306,12 @@ static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D]
 	for color in colors:
 		tones.append(Color.WHITE.lerp(color,.16))
 	var near_visual:=batch_one(root,id+"_Review",replacement,entries,tones,CoastReview.asset_material(mat,id))
-	# Keep existing cheap geometry at distance. Hysteresis/popping must be tested natively.
+	# Godot measures range from the batch AABB centre. Different asset bounds
+	# must not introduce a gap or overlap at the LOD threshold.
+	var common_bounds:=original.multimesh.get_aabb().merge(near_visual.multimesh.get_aabb()).grow(.65)
+	original.multimesh.custom_aabb=common_bounds
+	near_visual.multimesh.custom_aabb=common_bounds
+	# Keep existing cheap geometry at distance. Actual popping still needs a native review.
 	original.visibility_range_begin=CoastReview.near_range
 	near_visual.visibility_range_end=CoastReview.near_range
 	if id in ["GroveGroundCover","CoastalFerns","CoastalShale"]:
