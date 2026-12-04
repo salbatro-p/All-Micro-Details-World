@@ -4,6 +4,8 @@ const Bearing=preload("res://expedition/field_bearing.gd")
 const State=preload("res://state.gd")
 const Audio=preload("res://presentation/soundscape.gd")
 const Grove=preload("res://presentation/grove.gd")
+const Shore=preload("res://presentation/first_shore.gd")
+const Art=preload("res://presentation/art.gd")
 var failures:=0
 var checks:=0
 func check(ok:bool,detail:String) -> void:
@@ -70,5 +72,14 @@ func _initialize() -> void:
 	Grove.setup()
 	check(Grove.fern_mesh.get_surface_count()==1 and Grove.slate_mesh.get_surface_count()==1,"original detail meshes remain single surface")
 	check(Grove.DETAIL_SAMPLES==24,"per-chunk detail candidate budget fixed")
+	var chip: ArrayMesh=Shore.natural_stone(0)
+	check(chip==Shore.natural_stone(Shore.ROCK_VARIANTS),"reusable geological mesh cache wraps the variant")
+	check(chip!=Shore.natural_stone(1) and chip!=Shore.stone_mesh(),"natural stones vary and remain separate from collision mesh")
+	var vertices:PackedVector3Array=chip.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	check(vertices.size()==180,"closed chip has bounded 60 triangles")
+	check(chip.get_aabb().size.x<=1.0 and chip.get_aabb().size.y<=1.0 and chip.get_aabb().size.z<=1.0,"secondary chip fits its original scale")
+	var tint:=Color("#596970")
+	check(Art.geology(tint)==Art.geology(tint) and bool(Art.geology(tint).get_shader_parameter("geological")),"geological material is cached and enabled")
+	check(not bool(Art.surface(tint,3.7,.23).get_shader_parameter("geological")),"masonry material remains unchanged")
 	print("EXPEDITION FOCUS: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
