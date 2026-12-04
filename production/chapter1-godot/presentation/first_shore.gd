@@ -2,6 +2,7 @@ extends RefCounted
 ## Authored wind-worn coast. No gameplay IDs, paths, prop collision or gateway clearances move.
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
+const CoastReview=preload("res://presentation/coastal_art_review.gd")
 const GUIDE := [Vector2(-1,0),Vector2(2,2),Vector2(6,2.6),Vector2(9,5.7),Vector2(13,7.4),Vector2(18,10)]
 const ARC_POS := Vector2(18,10)
 const SPLIT_RIDGE := [Vector2(-11.0,-17.8),Vector2(-8.63,-18.23)]
@@ -102,8 +103,9 @@ static func rock(stage: Node3D, p: Vector3,size: Vector3,tint: String,rot := Vec
 	var shape := Art.attach(stage,stone_mesh(),p,size,Art.surface(Color(tint),3.7,.23))
 	shape.rotation = rot
 
-static func masonry_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:=Vector3.ZERO) -> void:
-	var shape:=Art.attach(stage,stone_mesh(),p,size,Art.masonry(Color(tint)))
+static func masonry_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:=Vector3.ZERO,decorative:bool=false) -> void:
+	var mesh:Mesh=CoastReview.meshes.get("Ashlar") if decorative and CoastReview.enabled else stone_mesh()
+	var shape:=Art.attach(stage,mesh,p,size,Art.masonry(Color(tint)))
 	shape.rotation=rot
 
 static func geological_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:Vector3,variant:int=-1) -> void:
@@ -188,7 +190,7 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 			var y: float = game.ground(p.x,p.y)
 			# Reuse selected existing low roadside stones as buried worked fragments.
 			if j==1 and i in [1,3,4]:
-				masonry_rock(stage,Vector3(p.x,y+.025,p.y),Vector3(.42,.15,.30),"#777d70",Vector3(.08*j,i+j*.42,.06*i))
+				masonry_rock(stage,Vector3(p.x,y+.025,p.y),Vector3(.42,.15,.30),"#777d70",Vector3(.08*j,i+j*.42,.06*i),true)
 			else:
 				geological_rock(stage,Vector3(p.x,y+.038,p.y),Vector3(.30+j*.12,.19,.30),["#6c7474","#83816e","#595f68"][(i+j)%3],Vector3(.08*j,i+j*.42,.06*i),i+j)
 	# Bronze waymarks at the turns: chevrons indicate the next leg, not colour alone.
