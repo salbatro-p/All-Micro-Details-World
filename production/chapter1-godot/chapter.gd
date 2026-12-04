@@ -188,20 +188,18 @@ func create_lighting() -> void:
 	values.background_mode = Environment.BG_SKY
 	values.sky = sky
 	values.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	values.ambient_light_color = Color("#aebfd3")
-	values.ambient_light_energy = 0.66
-	values.fog_enabled = true
-	values.fog_light_color = Color("#9caeae")
-	values.fog_density = 0.0058
-	values.fog_sky_affect = 0.12
+	Art.atmosphere(values,false)
 	env.environment = values
 	add_child(env)
 	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-27, -48, 0)
-	sun.light_color = Color("#ffcf9e")
-	sun.light_energy = 1.42
+	sun.rotation_degrees = Art.FIRST_LIGHT_SUN
+	sun.light_color = Color("#ffd1a0")
+	sun.light_energy = 1.46
 	sun.shadow_enabled = true
+	sun.directional_shadow_max_distance=90.0
 	add_child(sun)
+	# Godot's directional light shines along local -Z; the sky sun lies along +Z.
+	sky_material.set_shader_parameter("sun_direction",sun.global_transform.basis.z.normalized())
 
 func create_player() -> void:
 	player = CharacterBody3D.new()
@@ -329,8 +327,7 @@ func start_intro() -> void:
 	pitch.rotation.x = -0.19
 	boom.spring_length = 3.22
 	soundscape.set_room(true)
-	world_environment.ambient_light_energy = 0.13
-	world_environment.fog_density = 0.001
+	Art.atmosphere(world_environment,true)
 	scene_world = Node3D.new()
 	scene_world.name = "FathersLibrary"
 	add_child(scene_world)
@@ -388,9 +385,7 @@ func load_world() -> void:
 	terrain_material.set_shader_parameter("lookout_trails",lookout_available)
 	boom.spring_length = 5.6
 	soundscape.set_room(false)
-	world_environment.ambient_light_energy = 0.66
-	world_environment.fog_light_color = Color("#9caeae")
-	world_environment.fog_density = 0.0058
+	Art.atmosphere(world_environment,false)
 	if is_instance_valid(scene_world):
 		remove_child(scene_world)
 		scene_world.queue_free()
@@ -1685,9 +1680,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		var now_under := camera.global_position.y<SEA-0.02 and water_at(camera.global_position)
 		if now_under != under_camera:
 			under_camera = now_under
-			world_environment.fog_light_color = Color("#3e8d90") if under_camera else Color("#9caeae")
-			world_environment.fog_sky_affect = 1.0 if under_camera else 0.12
-			world_environment.fog_density = 0.15 if under_camera else 0.0058
+			Art.atmosphere(world_environment,false,under_camera)
 
 func store_position() -> void:
 	if not inside_shelter:
