@@ -188,3 +188,6 @@ P00 additional wrapper-only evidence: exact committed Python blob ba8367f71a5228
 
 ## P01 packet 5
 85 source checks passed. 13 camera and one menu-cancellation native check sites authored, not run. No native import, visual or human playtest evidence. [Review](P01_FIRST_EXPEDITION_PACKET_5.md).
+
+## P00 owner-reported native recovery (2026-12-04)
+At baseline 7ca335ce6fb816da80703371b3f192c784d76146, owner reports 14/17 focused suites passed on actual Godot, remaining three passed after temporary text expectation corrections; full logs and third failing test identity not supplied. Owner reports real gather, craft axe/bench, place deck, save and reopen retained inventory, deck and collision after correcting aim and bark approach. Source fixes committed to clear_controls_test.gd, fieldcraft_v16_test.gd and campaign_integration.gd; retain production interactions and assertions, add explicit target and axe range checks. These edits were inspected against current prompt/target code, not run in Godot by this agent. No claim of 17/17 on main. Native rerun, third-suite identification, two-process campaign rerun and graphical/player review pending. Drive unchanged — no asset changes; registry and save format unchanged. Revert the test/doc commits if needed; no player data mutation. See ACTIVE_WORK.md for acceptance and next slice.
