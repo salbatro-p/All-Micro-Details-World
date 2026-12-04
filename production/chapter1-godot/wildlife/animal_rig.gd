@@ -3,6 +3,9 @@ extends Node3D
 const Art = preload("res://presentation/art.gd")
 var body_root: Node3D
 var neck: Node3D
+var ears: Array[Node3D] = []
+var ear_rest: Array[Vector3] = []
+var tail: Node3D
 var hips: Array[Node3D] = []
 var knees: Array[Node3D] = []
 var hooves: Array[Node3D] = []
@@ -41,7 +44,8 @@ func setup(is_boar: bool) -> void:
 	else:
 		Art.sphere(body_root,Vector3(0,-0.10,0.48),Vector3(0.35,0.39,0.29),"#d7b899",true)
 	var tail_at := Vector3(0,0.20,0.74)
-	Art.sphere(body_root,tail_at,Vector3(0.12,0.13,0.28),dark,true).rotation.x=0.30
+	tail=pivot(body_root,tail_at)
+	Art.sphere(tail,Vector3.ZERO,Vector3(0.12,0.13,0.28),dark,true).rotation.x=0.30
 	neck=pivot(body_root,Vector3(0,0.13,-0.44))
 	var head_y := 0.02 if broad else 0.45
 	Art.sphere(neck,Vector3(0,head_y*0.54,-0.13),Vector3(0.45,0.44,0.70) if broad else Vector3(0.29,0.66,0.38),coat,true).rotation.x=-0.25
@@ -50,6 +54,8 @@ func setup(is_boar: bool) -> void:
 	for side in [-1.0,1.0]:
 		var ear := Art.sphere(neck,Vector3(side*0.145,head_y+0.175,-0.20),Vector3(0.145,0.22,0.093) if broad else Vector3(0.13,0.30,0.12),coat,true)
 		ear.rotation.z=side*-0.62
+		ears.append(ear)
+		ear_rest.append(ear.rotation)
 		Art.sphere(neck,Vector3(side*0.171,head_y+0.034,-0.37),Vector3(0.038,0.037,0.041),"#1b1916")
 		if broad:
 			Art.tube(neck,Vector3(side*0.155,-0.12,-0.43),Vector3(side*0.22,0.018,-0.49),0.024,"#c1ad87",0.13)
@@ -73,10 +79,28 @@ func animate(dt: float,speed: float,mode: int,grounded: bool) -> void:
 	var weight := clampf(speed/4.5,0.0,1.0)
 	step_rate=move_toward(step_rate,speed,dt*11.0)
 	stride += dt * step_rate * (3.65 if broad else 3.1)
+	var alert := mode==1
 	var warn := mode==2
 	var charge := mode==3
-	neck.rotation.x=lerpf(neck.rotation.x,-0.32 if warn else (0.27 if charge else -0.06+sin(breath*2.0)*0.025),minf(1.0,dt*9.0))
-	neck.rotation.y=lerpf(neck.rotation.y,sin(breath*2.0)*0.12 if mode==0 else 0.0,minf(1.0,dt*8.0))
+	var recover := mode==4
+	var flee := mode==5
+	# Pose changes precede the response: feed, listen, brace, rush/escape, recover.
+	var head_pitch:float=-0.18+sin(breath*1.8)*.08
+	if alert: head_pitch=.16
+	elif warn: head_pitch=-.32
+	elif charge: head_pitch=.27
+	elif recover: head_pitch=-.19
+	elif flee: head_pitch=.12
+	neck.rotation.x=lerpf(neck.rotation.x,head_pitch,minf(1.0,dt*9.0))
+	neck.rotation.y=lerpf(neck.rotation.y,sin(breath*2.0)*.18 if mode==0 else 0.0,minf(1.0,dt*8.0))
+	for i in range(ears.size()):
+		var side:float=-1.0 if i==0 else 1.0
+		var target:Vector3=ear_rest[i]
+		target.x+=(-.38 if warn or charge else (.18 if alert else .04*sin(breath*2.1+i)))
+		target.z+=side*(.20 if alert else (-.22 if warn or charge else 0.0))
+		ears[i].rotation=ears[i].rotation.lerp(target,minf(1.0,dt*8.0))
+	tail.rotation.x=lerpf(tail.rotation.x,-.66 if flee else (.22 if warn else .06*sin(breath*3.0)),minf(1.0,dt*8.0))
+	tail.rotation.y=sin(stride)*weight*.13
 	var low := -0.065 if warn else 0.0
 	body_root.position.y=(0.73 if broad else 0.96)+low+sin(stride*2.0)*weight*0.034+sin(breath*3.1)*0.009
 	body_root.rotation.x=sin(stride)*weight*0.047+(0.09 if charge else 0.0)
