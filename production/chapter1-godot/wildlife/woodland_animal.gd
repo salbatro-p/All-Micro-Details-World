@@ -116,6 +116,13 @@ func signal_state(mode: int,duration: float=0.0) -> void:
 	else:
 		alert_label.modulate=Color("#e8dfc7")
 
+# Solid cover attenuates noise, but does not grant magical silence.
+# Keep clear-ground ranges unchanged; crouching is still the quiet approach.
+static func hearing_range(stealth:bool,sprint:bool,move_speed:float,clear_path:bool) -> float:
+	if stealth or move_speed<=0.8: return 0.0
+	var radius:float=10.5 if sprint else 4.2
+	return radius if clear_path else radius*0.45
+
 static func observation_window(animal_at:Vector3,actor_at:Vector3) -> bool:
 	var distance:float=Vector2(actor_at.x-animal_at.x,actor_at.z-animal_at.z).length()
 	return absf(actor_at.y-animal_at.y)<OBSERVE_LEVEL and distance>=OBSERVE_MIN and distance<=OBSERVE_MAX
@@ -145,7 +152,7 @@ func advance(dt: float,actor: CharacterBody3D,stealth: bool,sprint: bool,move_sp
 	nearby=true
 	var same_level := absf(actor.position.y-position.y)<2.35
 	var line := same_level and dist<13.0 and unobstructed(position+Vector3.UP*0.90,actor.position+Vector3.UP*(0.92 if stealth else 1.32))
-	var heard := same_level and not stealth and move_speed>0.8 and dist<(10.5 if sprint else 4.2)
+	var heard := same_level and dist<hearing_range(stealth,sprint,move_speed,line)
 	var facing := Vector2(-sin(rotation.y),-cos(rotation.y))
 	var visible := line and dist<(2.35 if stealth else 7.3) and (dist<2.0 or facing.dot(toward.normalized())>-0.18)
 	last_sensed=visible or heard
@@ -175,6 +182,7 @@ func advance(dt: float,actor: CharacterBody3D,stealth: bool,sprint: bool,move_sp
 		Mood.WARN:
 			direction=toward.normalized()
 			if not line or dist>7.2:
+				# Retreat and cover work before commitment; charge direction still locks at launch.
 				signal_state(Mood.RECOVER,1.9)
 			elif phase_left<=0.0:
 				charge_vector=direction
