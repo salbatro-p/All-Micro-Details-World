@@ -168,3 +168,7 @@ Baseline 5e48a08d57f30c1e173bd877e3026a774766d996. Added presentation/anfa_produ
 
 ## Anfa packet 28 Work evidence and consolidated v0.9 correction
 See [consolidated review](ANFA_CONSOLIDATED_REVIEW_20261204.md). Actual v0.8 Blender/GLB/evidence registered; Work native 1198+70+240 pass, art/deformation/grip fail. v0.9 GLB actual offline correction, restored v0.7 sleeves and optimized trousers, bounded facial geometry/pigment and backpack color; 130 same-grid 723→62 compression, 366→32 stretch; 200 distinct 1147→109 and 592→54. 22-file private immutable byte-verified ZIP. No new native or artistic approval, no hand/sole/tool repair; runtime disallowed. One isolated native acceptance runner in bundle, four Python tests pass. No production source or normal saves changed. Do not advance features or certify AAA; retain canonical main and actual art/native gates.
+
+
+## Coastal environment look-development — v1.0 private candidate
+See [actual coastal art kit](COASTAL_ART_REVIEW_V1.md). Seven original GLB meshes, nine original maps, actual standalone offline views, exact-byte private loader, near/far MultiMesh review, separate terrain/stone shader and optional water color/foam. Existing seeded transforms, collision, route masks, normal launch, character and saves preserved in source. 25-file private byte-verified archive registered, runtime disallowed. Art still polygonal and below target, native import/render/QA/FPS unverified; no final approval. Next actual native comparison and artist correction; do not treat preview as gameplay.
