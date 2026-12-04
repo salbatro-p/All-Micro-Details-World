@@ -146,6 +146,12 @@ static func setup() -> void:
 	grass_material.shader = Leaf
 	grass_material.set_shader_parameter("wind",0.21)
 
+static func set_motion_reduced(reduced:bool) -> void:
+	setup()
+	var amount:float=.28 if reduced else 1.0
+	leaf_material.set_shader_parameter("motion_scale",amount)
+	grass_material.set_shader_parameter("motion_scale",amount)
+
 static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft: RefCounted=null,edited: bool=false) -> void:
 	setup()
 	var seed_text := "%d/%s/%d/%d" % [game.state.seed_value,game.state.occupied,id.x,id.y]
