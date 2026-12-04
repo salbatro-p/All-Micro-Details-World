@@ -6,6 +6,7 @@ const Audio=preload("res://presentation/soundscape.gd")
 const Grove=preload("res://presentation/grove.gd")
 const Shore=preload("res://presentation/first_shore.gd")
 const Art=preload("res://presentation/art.gd")
+const Gateway=preload("res://physics/gateway.gd")
 var failures:=0
 var checks:=0
 func check(ok:bool,detail:String) -> void:
@@ -92,5 +93,15 @@ func _initialize() -> void:
 		all_visual=all_visual and child is MeshInstance3D
 	check(all_visual,"ornament adds no collision or interaction bodies")
 	ornament_root.free()
+	var gate:=Gateway.new()
+	gate.build(Vector3.ZERO,true,false)
+	var ornaments:int=0
+	for child in gate.seal.get_children():
+		if child.name.begins_with("RuinMotif") or child.get_child_count()==4:
+			ornaments+=1
+	check(gate.seal.visible and ornaments==2 and not gate.center.disabled,"sealed gateway has two face motifs and existing blocker")
+	gate.set_access(true)
+	check(not gate.seal.visible and gate.can_pass,"opening hides the entire decorated seal")
+	gate.free()
 	print("EXPEDITION FOCUS: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)
