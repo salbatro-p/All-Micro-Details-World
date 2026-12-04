@@ -738,6 +738,56 @@
         "final_art_approved": false
       },
       "visual_spec": "docs/ART_DIRECTION.md"
+    },
+    {
+      "asset_id": "COASTAL_ENVIRONMENT_ART_REVIEW",
+      "version": "v1.1",
+      "category": "environment",
+      "tags": [
+        "environment",
+        "coast",
+        "vegetation",
+        "terrain",
+        "materials",
+        "look-development",
+        "review"
+      ],
+      "drive_file_id": "16kwCWYl7H9FKekVrlhA9yiZ-N2kweduv",
+      "drive_url": "https://drive.google.com/file/d/16kwCWYl7H9FKekVrlhA9yiZ-N2kweduv/view",
+      "remote_path": "02 - Environment Assets/Coastal Art Kit/v1.1/WILDHAVEN_Coastal_Art_Kit_v1.1.zip",
+      "local_path": "02 - Environment Assets/Coastal Art Kit/v1.1/WILDHAVEN_Coastal_Art_Kit_v1.1.zip",
+      "size_bytes": 6677283,
+      "sha256": "7732c4fcf57d3da1a09b4e87e0bb42a60b4062eb9ba8e65b9508e453b3153075",
+      "source": "Original procedural art refinement of v1.0: connected boughs, layered leaves, bark/root form, dense grass and fern, small flower clusters; actual GLB and standalone VTK views; existing material map bytes retained. Native candidate source authored, not executed.",
+      "rights": "original private review assets; not public or runtime approved",
+      "runtime_allowed": false,
+      "status": "verified_remote_readback_bytes_review_pending",
+      "dependencies": [
+        "COASTAL_ENVIRONMENT_ART_REVIEW@v1.0"
+      ],
+      "mesh": {
+        "assets": 8,
+        "triangles": 11713,
+        "glb_bytes": 708888,
+        "glb_sha256": "dd04ec4de53ac7cd73e98a702f2a740817591c38441ab89a5343f25ae28565d5"
+      },
+      "materials": {
+        "sets": 3,
+        "images": 9,
+        "resolution": [
+          512,
+          512
+        ],
+        "unchanged_from_v1_0": true
+      },
+      "verification": {
+        "zip_entries": 25,
+        "manifest_hashes_verified": 24,
+        "offline_views": 4,
+        "engine_tested": false,
+        "final_art_approved": false
+      },
+      "visual_spec": "docs/ART_DIRECTION.md"
     }
   ]
 }
