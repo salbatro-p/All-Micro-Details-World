@@ -1,6 +1,7 @@
 extends SceneTree
 ## Scripted native-input route coverage. No normal saves and no unaided-player claim.
 const Chapter=preload("res://chapter.gd")
+const CoastReview=preload("res://presentation/coastal_art_review.gd")
 var game:Node3D
 var seed_value:=54321
 var checks:=0
@@ -151,9 +152,37 @@ func measure_surfaces(label:String) -> void:
 		surface_contacts.append({"checkpoint":label,"side":side,"minimum_all_vertices_gap_m":minimum,"hits":hits,"vertices":points.size(),"grounded":game.player.is_on_floor(),"wrist_degrees":rad_to_deg(review.wrist_angle),"palm_proxy_m":review.grip_error})
 		check(hits==points.size() and minimum>=-.010 and minimum<=.010,label+" actual settled sole within 10mm on native terrain "+side)
 
+func environment_checks() -> void:
+	var requested:=false
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--environment-review-asset="): requested=true
+	if not requested: return
+	check(CoastReview.enabled and CoastReview.meshes.size()==7 and CoastReview.textures.size()==9,"exact environment kit and maps actually imported")
+	check(game.terrain_material.get_shader_parameter("review_materials")==true,"private terrain shader enabled")
+	var pairs:=0
+	var aligned:=true
+	for chunk:Node3D in game.chunks.values():
+		for item in chunk.find_children("*_Review","MultiMeshInstance3D",false,false):
+			var near_visual:=item as MultiMeshInstance3D
+			var old_name:=String(near_visual.name).trim_suffix("_Review")
+			var far_visual:=chunk.get_node_or_null(NodePath(old_name)) as MultiMeshInstance3D
+			pairs+=1
+			if far_visual==null or far_visual.multimesh.instance_count!=near_visual.multimesh.instance_count:
+				aligned=false
+				continue
+			if far_visual.visibility_range_begin!=CoastReview.NEAR_RANGE or near_visual.visibility_range_end!=CoastReview.NEAR_RANGE:
+				aligned=false
+			for i in range(near_visual.multimesh.instance_count):
+				if not near_visual.multimesh.get_instance_transform(i).is_equal_approx(far_visual.multimesh.get_instance_transform(i)):
+					aligned=false
+	check(pairs>0 and aligned,"private near/far batches retain identical seeded transforms and ranges")
+	check((game.ocean.material_override as ShaderMaterial).get_shader_parameter("review_style")==true,"private water style actually enabled")
+	print("COAST ART REVIEW PAIRS: ",pairs)
+
 func finish() -> void:
 	clear_input()
 	record=false
+	environment_checks()
 	if profile=="candidate":
 		check(not states.keys().any(func(k:String): return k.ends_with("/fallback")),"no candidate fallback flicker during recorded routes")
 	var result:Dictionary={"seed":seed_value,"checks":checks,"failures":failures,"movement_frames":movement_frames,"states":states,"profile":profile,"scope":"scripted native input/physics routes, not unaided human acceptance","renderer":RenderingServer.get_current_rendering_method(),"viewport":[root.size.x,root.size.y],"slow_frames":slow_frames,"surface_contacts":surface_contacts}
