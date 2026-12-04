@@ -255,3 +255,7 @@ v0.8 .blend, GLB and evidence ZIP independently retrieved, hashes matched and re
 
 ## 2026-12-05 — COASTAL_ENVIRONMENT_ART_REVIEW@v1.0
 Private immutable first coastal kit ZIP, 25 entries, 8,163,567 bytes SHA-256 02a590c7c6cd206cb96ad1ffd2c7b0524d7c1acce0a245a636b5111adf222d21; Drive 100ybPK9FFoF-e-wEqxZ8ycy1z0rEII8P, folder 11cOPmDeT9dS7UMQp8b-gwZPqu-SC90ke, independent retrieved bytes identical. Seven GLB assets, nine maps, sources and actual offline preview. Original authored procedural assets, no external imagery, runtime disallowed, no new public permissions. Scoped code/docs rollback, keep archive.
+
+
+## 2026-12-05 — COASTAL_ENVIRONMENT_ART_REVIEW@v1.1
+Private immutable ZIP `WILDHAVEN_Coastal_Art_Kit_v1.1.zip`, Drive 16kwCWYl7H9FKekVrlhA9yiZ-N2kweduv, folder 1EkCGXNppew9RIJ08YqXzL3gQIod8I5rO, 6677283 bytes SHA-256 7732c4fcf57d3da1a09b4e87e0bb42a60b4062eb9ba8e65b9508e453b3153075. Retrieved bytes match, 24 manifest checks pass. Eight GLB meshes, nine unchanged maps, actual offline render and source. Private review only, no public or runtime permission, no normal saves or character modifications. Retain v1.0 and v1.1.
