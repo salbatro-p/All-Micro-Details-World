@@ -9,6 +9,7 @@ static var face_cache:ArrayMesh
 var face:MeshInstance3D
 var face_root:Node3D
 var lids:Array[MeshInstance3D]=[]
+var lid_base_scales:Array[Vector3]=[]
 var eyes:Array[Node3D]=[]
 var brows:Array[Node3D]=[]
 var hands:Array[Node3D]=[]
@@ -136,6 +137,8 @@ func build(avatar:Node3D) -> void:
 		Art.sphere(eye,Vector3(0,0,-.014),Vector3(.016,.016,.009),"#3d4035")
 		var lid:=Art.sphere(eye,Vector3(0,0,-.019),Vector3(.049,.023,.010),"#9e7153")
 		lids.append(lid)
+		lid_base_scales.append(lid.scale)
+		lid.hide()
 		var brow:=pivot(face_root,"Brow",Vector3(side*.054,.056,-.125))
 		brows.append(brow)
 		Art.tube(brow,Vector3(-.026,0,0),Vector3(.026,.003,0),.0065,"#332f29",0)
@@ -194,7 +197,7 @@ func update_pose(avatar:Node3D,delta:float,effort:float,careful:bool,swimming:bo
 	face.set_blend_shape_value(2,.25*focus)
 	for i in range(2):
 		lids[i].visible=blink>.05
-		lids[i].scale.y=maxf(.05,blink)
+		lids[i].scale=Vector3(lid_base_scales[i].x,lid_base_scales[i].y*maxf(.05,blink),lid_base_scales[i].z)
 		brows[i].rotation.z=(1.0 if i==0 else -1.0)*focus*.16
 		var tool:Node3D=null
 		if not swimming:
