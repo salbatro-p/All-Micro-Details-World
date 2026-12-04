@@ -22,6 +22,7 @@ SUITES = {
     'fieldcraft_v16_test': False, 'axe_contact_test': True,
     'quartz_lookout_test': True, 'shore_span_test': True, 'wind_survey_test': False,
     'wildlife_test': False, 'ocean_test': False, 'camera_feel_test': False,
+    'anfa_quality_test': False,
 }
 SUMMARY = re.compile(r'\b(\d+)\s+checks,\s*(\d+)\s+failures\b', re.I)
 ERROR = re.compile(r'(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL(?:\s|:)|Parse Error:)')
@@ -144,6 +145,9 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual([name for name, _ in jobs], ['campaign_write', 'campaign_read'])
         self.assertEqual(jobs[0][1][-3:], ['--qa-fresh', '--qa-campaign', '--campaign-slot=012345abcdef'])
         self.assertEqual(jobs[1][1], jobs[0][1] + ['--campaign-read'])
+    def test_anfa_default_gate(self):
+        self.assertIn('anfa_quality_test', SUITES)
+        self.assertEqual(command('godot', Path('game'), 'anfa_quality_test')[-3:], ['res://tests/anfa_quality_test.gd', '--', '--qa-fresh'])
     def test_campaign_bad_slot(self):
         with self.assertRaises(ValueError): campaign_commands('godot', Path('game'), '../profile')
     def test_campaign_fail_marker(self):
