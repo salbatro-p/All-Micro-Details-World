@@ -217,3 +217,7 @@ New immutable private review ZIP in 01 - Character Assets/Anfa/v0.2; file ID 1H8
 
 ## 2026-12-04 — P01 packet 20 / ANFA_SCULPT_REVIEW@v0.3
 New private immutable ZIP 01 - Character Assets/Anfa/v0.3/ANFA_Refinement_v0.3.zip; folder 1CnMbl2edE5c5WvhqKNswHEBm1fKMx9YP; file 1TD1u7SMsQFW5D3v6xvApzpeS1okCIqET; 3,735,166 bytes; SHA-256 b659d379444c8257a8fee960246b99987463a3ca99c2d1e285cdfc02ed4cec6c. Drive metadata matches local archive; no independent remote download. Original procedural art, high/low GLBs, OBJ cage, source, report and real offline render. v0.2 retained. No new public rights, reference bytes, sharing, permission or runtime changes. Review only; scoped rollback of metadata retains binary.
+
+
+## 2026-12-04 — P01 packet 21 / ANFA_UV_BAKE_REVIEW@v0.4
+New private immutable ZIP 01 - Character Assets/Anfa/v0.4/ANFA_UV_Bake_v0.4.zip; folder 1FSKWh3lSR2pYEqn_aK8adZr5wfxkyEmg; file 1-ipbhHYexmr8HS0xGafS1bgyj8l7j-ZT; 6,789,850 bytes; SHA-256 bd72a88811eaa8ac994c73878f27b31ba5263b337cc973b2cb25d5399952dcb8. Metadata matches local archive; no independent download. Static GLB, six texture map PNGs, actual UV layout and VTK render, source/reproduction/verification files. Depends on ANFA_SCULPT_REVIEW@v0.3. runtime_allowed=false. No new permissions, imported reference bytes or runtime changes. Prior assets preserved. Rollback registry/docs, retain Drive binary.
