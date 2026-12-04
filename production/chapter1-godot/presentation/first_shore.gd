@@ -102,6 +102,10 @@ static func rock(stage: Node3D, p: Vector3,size: Vector3,tint: String,rot := Vec
 	var shape := Art.attach(stage,stone_mesh(),p,size,Art.surface(Color(tint),3.7,.23))
 	shape.rotation = rot
 
+static func masonry_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:=Vector3.ZERO) -> void:
+	var shape:=Art.attach(stage,stone_mesh(),p,size,Art.masonry(Color(tint)))
+	shape.rotation=rot
+
 static func geological_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:Vector3,variant:int=-1) -> void:
 	var mesh:Mesh=stone_mesh() if variant<0 else natural_stone(variant)
 	var shape:=Art.attach(stage,mesh,p,size,Art.geology(Color(tint)))
@@ -126,11 +130,11 @@ static func install_cap_collisions(body: StaticBody3D) -> void:
 
 static func arch(stage: Node3D,origin: Vector3) -> void:
 	for s in [-1.0,1.0]:
-		rock(stage,origin+Vector3(s*1.02,.14,0),Vector3(1.14,.28,1.15),"#4d5962")
+		masonry_rock(stage,origin+Vector3(s*1.02,.14,0),Vector3(1.14,.28,1.15),"#4d5962")
 		for step in range(5):
 			var shift := (sin(float(step)*2.3+s)*.030)
 			var tone: String = ["#686c72","#687678","#76817a","#6a737b","#7c7c74"][step]
-			rock(stage,origin+Vector3(s*.945+shift,.29+.365*step+.178,0),Vector3(.76-.012*step,.366,.72),tone,Vector3(0,shift,shift*.31))
+			masonry_rock(stage,origin+Vector3(s*.945+shift,.29+.365*step+.178,0),Vector3(.76-.012*step,.366,.72),tone,Vector3(0,shift,shift*.31))
 
 		for face in [-1.0,1.0]:
 			# Patinated bronze strips are recessed into the visible stone faces.
@@ -138,12 +142,13 @@ static func arch(stage: Node3D,origin: Vector3) -> void:
 			for pin in [0.76,1.39,1.93]:
 				Art.box(stage,origin+Vector3(s*.963,pin,face*.381),Vector3(.105,.056,.012),"#ba9861",.49)
 	for piece in CAP_STONES:
-		rock(stage,origin+piece[0],piece[1],piece[2],piece[3])
+		masonry_rock(stage,origin+piece[0],piece[1],piece[2],piece[3])
 	for face in [-1.0,1.0]:
 		Art.box(stage,origin+Vector3(0,2.53,face*.43),Vector3(.21,.21,.032),"#c19a61",.55).rotation.z=PI*.25
 		Art.box(stage,origin+Vector3(0,2.53,face*.45),Vector3(.096,.096,.021),"#446465",.52).rotation.z=PI*.25
+		Art.ruin_motif(stage,origin+Vector3(0,2.53,face*.469),Vector3(0,0 if face>0 else PI,0),.66)
 	# Threshold is flush with the path. Decorative only, no phantom step into the seal.
-	rock(stage,origin+Vector3(0,-.075,0.30),Vector3(1.37,.15,1.74),"#726e64")
+	masonry_rock(stage,origin+Vector3(0,-.075,0.30),Vector3(1.37,.15,1.74),"#726e64")
 
 static func split_ridge(game: Node3D,stage: Node3D) -> void:
 	var terrain := Solid.body(stage,"SplitRidgeStone")
@@ -181,7 +186,11 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 			var f := .24+j*.241+sin(i*1.4+j*2.1)*.067
 			var p := a.lerp(b,f)+side*((1.27+.28*sin(j+i*2.0))*(1.0 if (i+j)%2==0 else -1.0))
 			var y: float = game.ground(p.x,p.y)
-			geological_rock(stage,Vector3(p.x,y+.038,p.y),Vector3(.30+j*.12,.19,.30),["#6c7474","#83816e","#595f68"][(i+j)%3],Vector3(.08*j,i+j*.42,.06*i),i+j)
+			# Reuse selected existing low roadside stones as buried worked fragments.
+			if j==1 and i in [1,3,4]:
+				masonry_rock(stage,Vector3(p.x,y+.025,p.y),Vector3(.42,.15,.30),"#777d70",Vector3(.08*j,i+j*.42,.06*i))
+			else:
+				geological_rock(stage,Vector3(p.x,y+.038,p.y),Vector3(.30+j*.12,.19,.30),["#6c7474","#83816e","#595f68"][(i+j)%3],Vector3(.08*j,i+j*.42,.06*i),i+j)
 	# Bronze waymarks at the turns: chevrons indicate the next leg, not colour alone.
 	for index in [1,3,4]:
 		var at: Vector2 = GUIDE[index]
@@ -192,10 +201,9 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 		sign_root.position=Vector3(p.x,y,p.y)
 		sign_root.rotation.y=atan2(-leg.x,-leg.y)
 		stage.add_child(sign_root)
-		rock(sign_root,Vector3(0,.10,0),Vector3(.42,.25,.38),"#5f6867")
+		masonry_rock(sign_root,Vector3(0,.10,0),Vector3(.42,.25,.38),"#5f6867")
 		Art.box(sign_root,Vector3(0,.23,0),Vector3(.26,.031,.26),"#506c67",.44)
-		for s in [-1.0,1.0]:
-			Art.box(sign_root,Vector3(s*.042,.251,-.031),Vector3(.023,.012,.122),"#d2ae70",.38).rotation.y=s*.63
+		Art.ruin_motif(sign_root,Vector3(0,.253,0),Vector3(-PI*.5,0,0),.86)
 	var ridge_rocks := Solid.body(stage,"RidgeBoulders")
 	for p in [Vector2(4.5,7.2),Vector2(11,2.8),Vector2(13,9.9),Vector2(16.0,10.7),Vector2(19.0,8.0)]:
 		var y: float = game.ground(p.x,p.y)
