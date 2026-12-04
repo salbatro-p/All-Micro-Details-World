@@ -101,15 +101,15 @@ static func water_depth(state:RefCounted,columns:Dictionary,start:Vector2i,sea:f
 			var cell:=start+Vector2i(x*2,z*2)
 			var index:int=(z*WATER_DEPTH_SIDE+x)*2
 			pixels[index]=depth_byte(state.height(cell.x,cell.y,world),sea)
-			var valid:=true
-			if not columns.is_empty():
-				for dz in range(-2,3):
-					for dx in range(-2,3):
-						if columns.has(cell+Vector2i(dx,dz)):
-							valid=false
-							break
-					if not valid: break
-			pixels[index+1]=255 if valid else 0
+			pixels[index+1]=255
+	# Mark only affected grid samples instead of probing 25 neighbours at every pixel.
+	for col:Vector2i in columns:
+		var local:Vector2i=col-start
+		var lo:=Vector2i(ceili(float(local.x-2)/2.0),ceili(float(local.y-2)/2.0))
+		var hi:=Vector2i(floori(float(local.x+2)/2.0),floori(float(local.y+2)/2.0))
+		for z in range(maxi(0,lo.y),mini(WATER_DEPTH_SIDE-1,hi.y)+1):
+			for x in range(maxi(0,lo.x),mini(WATER_DEPTH_SIDE-1,hi.x)+1):
+				pixels[(z*WATER_DEPTH_SIDE+x)*2+1]=0
 	return Image.create_from_data(WATER_DEPTH_SIDE,WATER_DEPTH_SIDE,false,Image.FORMAT_RG8,pixels)
 
 static func wake_amount(zone:int,velocity:Vector3) -> float:
