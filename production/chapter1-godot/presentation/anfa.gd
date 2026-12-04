@@ -4,6 +4,8 @@ const Art = preload("res://presentation/art.gd")
 const Forms = preload("res://presentation/anfa_forms.gd")
 const SkinPreview=preload("res://presentation/anfa_skin_preview.gd")
 var skin_preview:SkinPreview
+const FacePreview=preload("res://presentation/anfa_face_preview.gd")
+var face_preview:FacePreview
 var head_art:Node3D
 var torso: Node3D
 var arms: Array[Node3D] = []
@@ -94,6 +96,15 @@ func _ready() -> void:
 
 	if "--anfa-skin-preview" in OS.get_cmdline_user_args():
 		enable_skin_preview()
+	if "--anfa-face-preview" in OS.get_cmdline_user_args():
+		enable_face_preview()
+
+func enable_face_preview() -> FacePreview:
+	if is_instance_valid(face_preview): return face_preview
+	face_preview=FacePreview.new()
+	add_child(face_preview)
+	face_preview.build(self)
+	return face_preview
 
 func enable_skin_preview() -> SkinPreview:
 	if is_instance_valid(skin_preview): return skin_preview
@@ -282,6 +293,8 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 	# Head-only counter-motion: does not move shoulder, tools, or gameplay contacts.
 	head_art.rotation.x=lerpf(head_art.rotation.x,-torso.rotation.x*.28,minf(delta*6.0,1.0))
 	head_art.rotation.y=lerpf(head_art.rotation.y,-torso.rotation.y*.18,minf(delta*6.0,1.0))
+	if is_instance_valid(face_preview):
+		face_preview.update_pose(self,delta,pace,careful,false)
 	sync_skin_preview()
 
 func animate_swim(delta: float, speed: float, diving: bool) -> void:
@@ -312,4 +325,6 @@ func animate_swim(delta: float, speed: float, diving: bool) -> void:
 		legs[i].rotation.x = sin(phase+0.56)*lerpf(0.24,0.35,drive)
 		knees[i].rotation.x = -maxf(0.0,cos(phase))*0.36
 		boots[i].rotation.x = 0.12
+	if is_instance_valid(face_preview):
+		face_preview.update_pose(self,delta,drive,false,true)
 	sync_skin_preview()
