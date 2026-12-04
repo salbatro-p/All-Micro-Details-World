@@ -4,6 +4,7 @@ const State = preload("res://state.gd")
 const Audio = preload("res://presentation/soundscape.gd")
 const Hud = preload("res://presentation/hud.gd")
 const Art = preload("res://presentation/art.gd")
+const Grove = preload("res://presentation/grove.gd")
 const DT := 1.0/60.0
 var game: Node3D
 var total := 0
@@ -41,6 +42,10 @@ func run() -> void:
 	var depth_img:=Art.water_depth(depth_state,{Vector2i.ZERO:true},Vector2i.ZERO,Tide.SURFACE)
 	check(depth_img.get_width()==81 and depth_img.get_height()==81 and depth_img.get_format()==Image.FORMAT_RG8,"bounded depth grid")
 	check(depth_img.get_pixel(0,0).g==0.0 and depth_img.get_pixel(3,3).g==1.0,"edited columns suppress decorative depth confidence")
+	Grove.set_motion_reduced(true)
+	check(is_equal_approx(float(Grove.grass_material.get_shader_parameter("motion_scale")),.28) and is_equal_approx(float(Grove.leaf_material.get_shader_parameter("motion_scale")),.28),"reduced motion also applies to foliage")
+	Grove.set_motion_reduced(false)
+	check(is_equal_approx(float(Grove.grass_material.get_shader_parameter("motion_scale")),1.0),"normal foliage motion restores")
 	check(Audio.movement_profile(Tide.Zone.DRY,false,true,true,4.1).kind=="walk","grounded walk profile")
 	check(Audio.movement_profile(Tide.Zone.DRY,true,true,true,1.8).offset<-10.0,"quiet steps are quieter, not absent")
 	check(Audio.movement_profile(Tide.Zone.WADE,false,true,true,2.0).kind=="wade","wade splash profile")
