@@ -78,6 +78,15 @@ static func ruin_motif(parent:Node3D,at:Vector3,orientation:Vector3,scale_value:
 			bar.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return root
 
+# Character brushwork follows the moving shell rather than sliding through world space.
+static func character_surface(color:Color,brush:float=12.0) -> ShaderMaterial:
+	var key:String="character/%s/%f" % [color.to_html(),brush]
+	if not materials.has(key):
+		var mat:=surface(color,brush,.19).duplicate() as ShaderMaterial
+		mat.set_shader_parameter("object_space_brush",true)
+		materials[key]=mat
+	return materials[key]
+
 static func canopy(color: Color) -> ShaderMaterial:
 	var key:="close-camera-canopy/"+color.to_html()
 	if not materials.has(key):
