@@ -55,6 +55,8 @@ func _initialize() -> void:
 	check(not Guide.crossing_ahead(Vector2(41,12),true,false,38.3),"lower route does not send player back")
 	check(not Guide.crossing_ahead(Vector2(25,4),true,true,38.3),"repaired bridge no longer a task")
 	check(not Guide.crossing_ahead(Vector2(25,4),false,false,38.3),"incompatible bridge not offered")
+	check(Audio.pickup_pitch("wood")<Audio.pickup_pitch("stone") and Audio.pickup_pitch("stone")<Audio.pickup_pitch("fiber"),"material cues have distinct restrained pitches")
+	check(Audio.pickup_pitch("unknown")==1.0,"unknown pickup uses neutral sound")
 	var pick:AudioStreamWAV=Audio.reward_wave(false)
 	var craft:AudioStreamWAV=Audio.reward_wave(true)
 	check(pick.data.size()==2560 and craft.data.size()==5760,"bounded mono PCM")
