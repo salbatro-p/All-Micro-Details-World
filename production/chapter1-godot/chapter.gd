@@ -295,6 +295,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	hud.clear_gather_receipt()
 	garden=null
 	stone_relay=null
 	terrain_epoch+=1
@@ -359,6 +360,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	hud.clear_gather_receipt()
 	stone_relay=null
 	terrain_epoch+=1
 	reset_contact()
@@ -1186,7 +1188,7 @@ func route_menu(action: String) -> void:
 func craft_feedback(id:String) -> String:
 	var earned:String="Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
 	if id in ["axe","hammer"]: avatar.carry(id)
-	hud.clear_gather_receipt()
+	hud.craft_receipt(id)
 	if id!="axe" or not finish_opening_course("tools",earned): set_message(earned)
 	soundscape.reward(true)
 	return earned
