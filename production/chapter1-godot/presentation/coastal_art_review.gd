@@ -3,6 +3,8 @@ extends RefCounted
 ## Exact bytes, isolated namespace; never creates collision or changes the seed.
 const KIT_BYTES:=241556
 const KIT_SHA:="4a5e7542099b541eb2436871ca2253775cc8ea4d18c7784f454c5bdbade27982"
+const KIT_V11_BYTES:=708888
+const KIT_V11_SHA:="dd04ec4de53ac7cd73e98a702f2a740817591c38441ab89a5343f25ae28565d5"
 const NAMES:=["Bark","Broadleaf","Cedar","Grass","Fern","Shale","Ashlar"]
 const MAPS:={
 	"moss_albedo":[255769,"c1d24d7325cdceedfdd048d29117ef5c9b3abaab3fdc26227f0804ca26ab841e"],
@@ -18,6 +20,8 @@ const MAPS:={
 const BATCH_ASSET:={"GroveBark":"Bark","GroveBroadleaf":"Broadleaf","GroveCedar":"Cedar","GroveGroundCover":"Grass","CoastalFerns":"Fern","CoastalShale":"Shale"}
 const NEAR_RANGE:=34.0
 static var enabled:=false
+static var version:="v1.0"
+static var near_range:=34.0
 static var attempted:=false
 static var reason:="default art"
 static var meshes:Dictionary={}
@@ -58,7 +62,14 @@ static func load_requested() -> bool:
 		if arg.begins_with("--environment-review-asset="): path=arg.trim_prefix("--environment-review-asset=")
 	if path.is_empty() or not path.is_absolute_path() or path.get_extension().to_lower()!="glb":
 		return fail("explicit absolute private GLB required")
-	var bytes:=verified(path,KIT_BYTES,KIT_SHA)
+	var bytes:=verified(path,KIT_V11_BYTES,KIT_V11_SHA)
+	var expected_names:Array=NAMES.duplicate()
+	if not bytes.is_empty():
+		version="v1.1"
+		near_range=24.0
+		expected_names.append("Bloom")
+	else:
+		bytes=verified(path,KIT_BYTES,KIT_SHA)
 	if bytes.is_empty(): return fail("kit digest/size mismatch")
 	for key:String in MAPS:
 		var spec:Array=MAPS[key]
@@ -77,13 +88,13 @@ static func load_requested() -> bool:
 		if is_instance_valid(root): root.free()
 		return fail("invalid root")
 	var found:=root.find_children("*","MeshInstance3D",true,false)
-	if found.size()!=NAMES.size():
+	if found.size()!=expected_names.size():
 		root.free()
 		return fail("wrong number of mesh assets")
 	for item in found:
 		var node:=item as MeshInstance3D
 		var name_value:=String(node.name)
-		if not name_value in NAMES or meshes.has(name_value) or node.mesh==null or node.mesh.get_surface_count()!=1 or not node.transform.is_equal_approx(Transform3D.IDENTITY):
+		if not name_value in expected_names or meshes.has(name_value) or node.mesh==null or node.mesh.get_surface_count()!=1 or not node.transform.is_equal_approx(Transform3D.IDENTITY):
 			root.free()
 			return fail("unrecognized mesh: "+name_value)
 		var arrays:=node.mesh.surface_get_arrays(0)
@@ -94,10 +105,10 @@ static func load_requested() -> bool:
 			return fail("missing vertex palette: "+name_value)
 		meshes[name_value]=node.mesh
 	root.free()
-	for name_value in NAMES:
+	for name_value in expected_names:
 		if not meshes.has(name_value): return fail("missing "+name_value)
 	enabled=true
-	reason="verified kit + 9 maps; private review only"
+	reason="verified "+version+" kit + 9 maps; private review only"
 	print("COAST ART REVIEW: ",reason)
 	return true
 
@@ -128,5 +139,7 @@ static func asset_material(original:Material,id:String) -> Material:
 		result.set_shader_parameter("review_asset_palette",true)
 		if id=="CoastalShale":
 			result.set_shader_parameter("review_stone_surface",true)
+		if id=="GroveBark" and version=="v1.1":
+			result.set_shader_parameter("review_bark",true)
 		material_cache[id]=result
 	return material_cache[id]
