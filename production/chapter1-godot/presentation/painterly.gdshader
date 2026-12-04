@@ -6,6 +6,7 @@ uniform float worn = 0.25;
 uniform float metal = 0.0;
 uniform float rough = 0.84;
 uniform bool vertex_palette = false;
+uniform bool geological = false;
 uniform bool camera_clearance = false;
 uniform bool first_shore = false;
 uniform bool headland_trail = false;
@@ -104,6 +105,17 @@ void fragment(){
 		float chalk=1.-smoothstep(.36,1.02,ridge+(marks-.5)*.52);
 		base=mix(base,mix(vec3(.27,.215,.145),vec3(.39,.315,.22),grain),edge*.90);
 		base=mix(base,mix(vec3(.32,.34,.29),vec3(.53,.49,.36),grain),chalk*.88);
+	}
+	// Coherent inclined bedding across the coastal outcrop, not painted brick joints.
+	if (geological) {
+		float bedding=position_ws.y*2.9+position_ws.x*.72-position_ws.z*.39+(broad-.5)*.24;
+		float band=fract(bedding);
+		float seam=1.0-smoothstep(.035,.12,min(band,1.0-band));
+		float shelf=smoothstep(.18,.30,band)*(1.0-smoothstep(.63,.85,band));
+		base=mix(base,base*vec3(.61,.75,.82),seam*.62);
+		base=mix(base,base*vec3(1.28,1.17,.96),shelf*.25);
+		float lichen=smoothstep(.61,.79,marks)*smoothstep(.38,.90,normal_ws.y);
+		base=mix(base,vec3(.27,.32,.21),lichen*.46);
 	}
 	vec3 cool=vec3(0.79,0.90,1.02);
 	vec3 warm=vec3(1.14,1.065,0.92);
