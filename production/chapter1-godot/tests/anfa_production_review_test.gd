@@ -1,0 +1,128 @@
+extends SceneTree
+## Native opt-in review; deliberately fails when asset, import, or contacts are absent.
+const Anfa=preload("res://presentation/anfa.gd")
+const Review=preload("res://presentation/anfa_production_review.gd")
+const DT:=1.0/60.0
+var checks:=0
+var failures:=0
+var stage:Node3D
+var a:Anfa
+var b:Anfa
+var review:Review
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func check(ok:bool,label:String) -> void:
+	checks+=1
+	if not ok:
+		failures+=1
+		printerr("FAIL: ",label)
+
+func finish() -> void:
+	print("ANFA PRODUCTION REVIEW: ",checks," checks, ",failures," failures")
+	quit(1 if failures else 0)
+
+func parity() -> bool:
+	if a.axe_edge_world().distance_to(b.axe_edge_world())>.0001: return false
+	if a.hammer_model.global_position.distance_to(b.hammer_model.global_position)>.0001: return false
+	for i in range(2):
+		if a.boots[i].global_position.distance_to(b.boots[i].global_position)>.0001: return false
+		if a.forearms[i].global_position.distance_to(b.forearms[i].global_position)>.0001: return false
+	return true
+
+func fixture_floor() -> void:
+	stage=Node3D.new()
+	root.add_child(stage)
+	var floor_body:=StaticBody3D.new()
+	floor_body.position.y=-.1
+	floor_body.collision_layer=1
+	stage.add_child(floor_body)
+	var shape:=CollisionShape3D.new()
+	var box:=BoxShape3D.new()
+	box.size=Vector3(20,.2,20)
+	shape.shape=box
+	floor_body.add_child(shape)
+	a=Anfa.new()
+	b=Anfa.new()
+	stage.add_child(a)
+	stage.add_child(b)
+	a.hide()
+
+func motion(label:String,pace:float,grounded:bool,careful:bool,swim:bool,tool:String,side:float,frames:int) -> void:
+	for avatar in [a,b]:
+		avatar.cancel_harvest()
+		avatar.carry(tool,side)
+		if label.begins_with("Axe"):
+			avatar.harvest_gesture("axe")
+			avatar.axe_contact=Vector3(side*.22,1.04,-.65)
+		elif label=="Hammer":
+			avatar.harvest_gesture("hammer")
+	var seen:=false
+	var shown:=0
+	var unchanged:=true
+	var worst_foot:=0.0
+	var worst_grip:=0.0
+	for tick in range(frames):
+		await physics_frame
+		for avatar in [a,b]:
+			if swim: avatar.animate_swim(DT,pace*2.75,true)
+			else: avatar.animate(DT,pace,grounded,careful)
+		b.sync_production_review(DT,pace,grounded,careful,swim)
+		unchanged=unchanged and parity()
+		seen=seen or review.current==label
+		if review.displayed:
+			shown+=1
+			worst_foot=maxf(worst_foot,review.foot_error)
+			worst_grip=maxf(worst_grip,review.grip_error)
+	check(unchanged,label+" authoritative transform parity")
+	check(seen,label+" state requested")
+	check(shown>0 and worst_foot<=Review.TOLERANCE and worst_grip<=Review.TOLERANCE,label+" visible candidate proxy contacts")
+	print("ANFA REVIEW ",label," shown=",shown,"/",frames," foot=",worst_foot," grip=",worst_grip)
+
+func run() -> void:
+	check(Review.choose_state(.01,true,false,false,"",false,1,false,"Idle")=="Idle","idle")
+	check(Review.choose_state(.5,true,true,false,"",false,1,false,"Walk")=="Sneak","sneak")
+	check(Review.choose_state(.7,true,false,false,"",false,1,false,"Walk")=="Walk","walk upper hysteresis")
+	check(Review.choose_state(.7,true,false,false,"",false,1,false,"Run")=="Run","run lower hysteresis")
+	check(Review.choose_state(.9,false,false,false,"axe",true,1,false,"Run")=="JumpLand","airborne priority")
+	check(Review.choose_state(.9,true,false,true,"axe",true,1,false,"Run")=="Swim","water priority")
+	check(Review.choose_state(.2,true,false,false,"axe",true,0,false,"Idle")=="Axe_NegX","negative side")
+	var solved:=Review.endpoint_solution(Vector3.ZERO,Vector3(.2,-.4,0),Vector3.FORWARD,.315,.345)
+	check(not solved.is_empty() and (solved["middle"] as Vector3).length()>.3149,"analytic upper length")
+	var far:=Review.endpoint_solution(Vector3.ZERO,Vector3(1,0,0),Vector3.FORWARD,.315,.345)
+	check(float(far.get("residual",0.0))>.34,"unreachable target reported")
+	var path:=""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--anfa-review-test-asset="): path=arg.trim_prefix("--anfa-review-test-asset=")
+	check(not path.is_empty() and Review.authorized(),"explicit private test asset required")
+	if path.is_empty() or not Review.authorized():
+		finish()
+		return
+	fixture_floor()
+	await physics_frame
+	check(not is_instance_valid(a.production_review),"baseline has no review")
+	check(not b.enable_production_review(path+".missing") and not is_instance_valid(b.production_review),"missing asset safely refused")
+	var ok:=b.enable_production_review(path)
+	check(ok,"verified GLB imported")
+	if not ok:
+		finish()
+		return
+	review=b.production_review
+	check(review.skeleton.get_bone_count()==61,"61 imported bones")
+	check(review.tree.active and review.player.get_animation_list().size()>=10,"active tree and clips")
+	check(review.original_meshes.size()>0 and not review.displayed,"old avatar visible until valid")
+	await motion("Idle",0.0,true,false,false,"",1.0,48)
+	await motion("Walk",.45,true,false,false,"",1.0,90)
+	await motion("WalkToRun",.9,true,false,false,"",1.0,100)
+	await motion("Run",.9,true,false,false,"",1.0,100)
+	await motion("Sneak",.25,true,true,false,"",1.0,90)
+	await motion("JumpLand",.45,false,false,false,"",1.0,36)
+	await motion("Axe_NegX",0.0,true,false,false,"axe",-1.0,24)
+	await motion("Axe_PosX",0.0,true,false,false,"axe",1.0,24)
+	await motion("Hammer",0.0,true,false,false,"hammer",1.0,24)
+	await motion("Swim",1.0,false,false,true,"",1.0,90)
+	b.sync_production_review(DT,0.0,true,false,false,true)
+	check(not review.displayed and review.original_meshes[0].visible,"unsupported state restores fallback")
+	check(parity(),"fallback never modifies authoritative joints")
+	finish()
