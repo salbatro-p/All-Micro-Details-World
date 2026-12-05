@@ -55,7 +55,7 @@ def main():
     out.mkdir(parents=True)
     token=secrets.token_hex(8)
     # Interactive owner preview has persistent private saves; test runs remain unique.
-    name="WILDHAVEN-ENV-REVIEW-owner" if args.play else "WILDHAVEN-ENV-REVIEW-"+token
+    name="WILDHAVEN-ENV-REVIEW-owner" if args.play and asset.stat().st_size==708888 else "WILDHAVEN-ENV-REVIEW-"+token
     result={"kit_sha256":hashlib.sha256(asset.read_bytes()).hexdigest(),"scope":"isolated scripted routes, not human/art/shipping approval","profile":name,"renderer":"headless" if args.headless else "real renderer","results":[]}
     with tempfile.TemporaryDirectory(prefix="wildhaven-env-",dir=scratch) as tmp:
         project=Path(tmp)/"project"
