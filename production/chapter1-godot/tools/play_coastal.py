@@ -57,7 +57,7 @@ def main():
         args.kit = next((p for p in candidates if p.is_file()), None)
     if not args.kit or not args.kit.is_file():
         print("Download the private coastal kit first:", DRIVE_URL)
-        print("Then drag the ZIP onto PLAY-WILDHAVEN-COASTAL.cmd.")
+        print("Then drag the ZIP onto PLAY-WILDHAVEN.cmd.")
         return 2
     if not args.godot:
         print("Set GODOT_EXE to your installed Godot 4 executable.")
@@ -70,7 +70,7 @@ def main():
             asset = unpack(args.kit, scratch)
             report = evidence / scratch.name
             print("Verified v1.1 coastal GLB and 9 maps; opening private playable review.", flush=True)
-            print("Normal saves are unchanged. Import log:", report / "import.log", flush=True)
+            print("Private review progress is retained between launches; normal saves are unchanged. Import log:", report / "import.log", flush=True)
             # Run the existing isolated native launcher. No second permanent game project.
             original = sys.argv[:]
             try:
