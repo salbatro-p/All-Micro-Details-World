@@ -67,6 +67,10 @@ All ten historic non-main heads are ancestors of current main with zero unique c
 
 The owner's top-AAA target is not reached: some architecture/props and terrain remain stylized or visibly simple; tree/biome variety and artistic composition still need independent review. Distant terrain is a coarse visual height LOD without far vegetation or full distant volumetric edits. Initial far geometry appears incrementally; hard tree LOD transitions remain. No new true volumetric fog, screen-space reflections/GI, day/night or regional seasons were completed. Actual 60 FPS consistency, frame hitches, Android/device tiers and human art/playability acceptance remain open. Two ObjectDB shutdown warnings occur in both baseline and candidate; they are recorded, not claimed fixed. No P00/P01/P04 or AAA gate is promoted by these checks.
 
+## Committed source verification
+
+The original source manifest preserves exact tested working-tree bytes. Git normalized Windows CRLF line endings in `project.godot` and `tests/seed_playtest.gd`; all 22 committed source files match tested content after line-ending normalization. [Committed blob digests](evidence/godot/environment-20261205/committed-source-sha256.json) and the [comparison result](evidence/godot/environment-20261205/source-verification.json) make this distinction explicit. The executable source commit is `bde6e2fc86cc03bcc2b39ab660f710eee0487bd7`; the follow-up changes evidence only.
+
 ## Evidence, reproduction and rollback
 
 [Summary](evidence/godot/environment-20261205/summary.json) · [paired measurements](evidence/godot/environment-20261205/paired-render-report.json) · [native gate](evidence/godot/environment-20261205/native-regression/report.json) · [source digests](evidence/godot/environment-20261205/source-sha256.json) · [ancestry audit](evidence/godot/environment-20261205/branch-audit.json).
@@ -77,4 +81,4 @@ From the canonical project, use the installed Windows Godot console executable a
 python tools/environment_qa.py --godot "ABSOLUTE_GODOT_CONSOLE.exe" --evidence-dir "NEW_ABSOLUTE_EVIDENCE_DIR" --regression --captures --routes --asset "ABSOLUTE_VERIFIED_V11_GLB"
 ```
 
-Omit `--asset` for built-in art. `--headless-routes` is functional coverage only, not render/performance evidence. The tool isolates user data without copying or renaming the project. Roll back by reverting the source/document commit containing this report; retain all saves, immutable binaries and historical evidence.
+Omit `--asset` for built-in art. `--headless-routes` is functional coverage only, not render/performance evidence. The tool isolates user data without copying or renaming the project. Roll back by reverting the evidence-only follow-up and then source commit `bde6e2fc86cc03bcc2b39ab660f710eee0487bd7` in reverse order; retain all saves, immutable binaries and historical evidence.

@@ -1,0 +1,11 @@
+{
+  "source_commit": "bde6e2fc86cc03bcc2b39ab660f710eee0487bd7",
+  "verified_source_files": 22,
+  "byte_identical_files": 20,
+  "line_endings_only": [
+    "production/chapter1-godot/project.godot",
+    "production/chapter1-godot/tests/seed_playtest.gd"
+  ],
+  "all_identical_after_CRLF_to_LF_normalization": true,
+  "note": "Original manifest preserves the bytes actually tested; the additional manifest pins normalized committed blobs."
+}

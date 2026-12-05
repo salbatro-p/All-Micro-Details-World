@@ -44,5 +44,7 @@
   },
   "source_manifest": "source-sha256.json",
   "asset_changes": "Drive unchanged; registry and v1.1 kit bytes unchanged; original geometry/mask generated from source code",
-  "quality_status": "Development improvement; top-tier AAA target not achieved or certified"
+  "quality_status": "Development improvement; top-tier AAA target not achieved or certified",
+  "committed_source_manifest": "committed-source-sha256.json",
+  "source_line_endings_verified": true
 }
