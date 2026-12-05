@@ -301,3 +301,7 @@ ZIP 25 entries, all 24 manifest hashes independently verified, retrieved Drive b
 
 ## 2026-12-05 — playable coastal review convenience and reference palette
 Source changes: private v1.1 review shader only; Windows launcher and Python wrapper verify registered ZIP SHA-256, GLB and nine map hashes before calling existing isolated review; chapter rejects explicitly requested invalid review. No collision, terrain geometry, resource, save schema or normal-game art changes. No native execution or screenshot obtained in this chat; do not claim the concept image is gameplay or visual parity. Acceptance: launch via root command with exact ZIP, actual engine import/GLB marker, five paired native seed routes, native captures and frame timings, confirm standard save remains unchanged. Drive unchanged — no asset changes. Rollback: scoped revert of these source/doc changes; retain immutable kit.
+
+
+## 2026-12-05 — unified version audit
+All ten non-main GitHub branch comparisons returned behind, ahead_by=0. [Detailed audit and selected assets](UNIFIED_VERSION.md). Root launcher now auto-selects only registered v1.1 ZIP, previous coastal launcher forwards, owner v1.1 profile stable across play sessions; QA and legacy v1.0 profiles random. Native execution and actual Windows batch behavior not verified here. No change to default character, save schema, asset bytes, registry clearance or Drive. Existing ordinary and historical review saves retained.
