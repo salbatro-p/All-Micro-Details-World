@@ -297,3 +297,7 @@ Independent GLB readback seven named meshes, 3937 triangles total, finite nondeg
 
 ## Coastal v1.1 review completion
 ZIP 25 entries, all 24 manifest hashes independently verified, retrieved Drive bytes identical. GLB eight meshes, 11713 triangles, 708888 bytes, all faces finite/nondegenerate, maps identical to v1.0. Actual VTK comparison, illustrative placement/lighting, not Godot. Native source uses shared conservative AABB and optional 24m LOD, paired five-seed runner verifies all map hashes and requires actual captures in renderer mode. No native compile/playtest, FPS or art signoff. See [coastal review](COASTAL_ART_REVIEW_V1.md).
+
+
+## 2026-12-05 — playable coastal review convenience and reference palette
+Source changes: private v1.1 review shader only; Windows launcher and Python wrapper verify registered ZIP SHA-256, GLB and nine map hashes before calling existing isolated review; chapter rejects explicitly requested invalid review. No collision, terrain geometry, resource, save schema or normal-game art changes. No native execution or screenshot obtained in this chat; do not claim the concept image is gameplay or visual parity. Acceptance: launch via root command with exact ZIP, actual engine import/GLB marker, five paired native seed routes, native captures and frame timings, confirm standard save remains unchanged. Drive unchanged — no asset changes. Rollback: scoped revert of these source/doc changes; retain immutable kit.
