@@ -159,6 +159,14 @@ void fragment(){
 		vec3 r=texture(review_stone_albedo,uv*.78).rgb;
 		vec3 painted=mix(mix(m,d,soil),r,rock);
 		base=mix(base,painted,.60);
+		// Owner's sunlit limestone and meadow reference: retain mapped detail and route masks.
+		if (review_finish) {
+			vec3 meadow_color=mix(vec3(.19,.34,.075),vec3(.38,.53,.12),smoothstep(.22,.76,broad));
+			vec3 chalk_color=mix(vec3(.38,.41,.43),vec3(.76,.72,.61),smoothstep(.21,.79,marks));
+			vec3 sand_color=mix(vec3(.48,.36,.21),vec3(.82,.72,.49),smoothstep(.19,.77,broad));
+			vec3 dry=mix(mix(meadow_color,sand_color,soil),chalk_color,rock);
+			base=mix(base,dry,.48*(1.0-review_path));
+		}
 		vec3 map_n=mix(mix(texture(review_moss_normal,uv).xyz,texture(review_soil_normal,uv*.91).xyz,soil),texture(review_stone_normal,uv*.78).xyz,rock)*2.0-1.0;
 		// World-projected micro normal; no dependency on generated terrain tangents.
 		vec3 axis=abs(normal_ws.x)<.95 ? vec3(1.0,0.0,0.0) : vec3(0.0,0.0,1.0);
@@ -178,6 +186,9 @@ void fragment(){
 			vec3 tangent=normalize(axis-normal_ws*dot(axis,normal_ws));
 			vec3 bitangent=normalize(cross(normal_ws,tangent));
 			NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(tangent*nmap.x+bitangent*nmap.y)*.40);
+			// Warm exposed planes and cool weathered seams, without flattening the texture.
+			vec3 limestone=mix(vec3(.39,.43,.46),vec3(.75,.71,.61),smoothstep(.18,.82,marks));
+			base=mix(base,limestone,.42);
 			float moss=smoothstep(.48,.74,broad)*smoothstep(.20,.85,normal_ws.y);
 			base=mix(base,texture(review_moss_albedo,position_ws.xz/1.8).rgb,moss*.48);
 		}
