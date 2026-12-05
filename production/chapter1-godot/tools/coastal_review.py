@@ -53,7 +53,9 @@ def main():
     if not scratch.is_dir() or shutil.disk_usage(scratch).free<1024**3:ap.error("Existing scratch directory with at least 1 GiB free required")
     if out.exists():ap.error("Evidence directory must not exist")
     out.mkdir(parents=True)
-    token=secrets.token_hex(8);name="WILDHAVEN-ENV-REVIEW-"+token
+    token=secrets.token_hex(8)
+    # Interactive owner preview has persistent private saves; test runs remain unique.
+    name="WILDHAVEN-ENV-REVIEW-owner" if args.play else "WILDHAVEN-ENV-REVIEW-"+token
     result={"kit_sha256":hashlib.sha256(asset.read_bytes()).hexdigest(),"scope":"isolated scripted routes, not human/art/shipping approval","profile":name,"renderer":"headless" if args.headless else "real renderer","results":[]}
     with tempfile.TemporaryDirectory(prefix="wildhaven-env-",dir=scratch) as tmp:
         project=Path(tmp)/"project"
