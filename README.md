@@ -10,6 +10,9 @@ An original third-person survival and science-driven rebuilding game. Anfa emerg
 
 WASD + mouse · Space jump · Shift sprint · Ctrl sneak/dive · E/right-click use · LMB gather · I Field Kit · J ASAG · F1 controls · Esc pause. Optional route choices in Field Kit guide tools, food or coastal exploration; they never force a quest. [Controls / engine details](production/chapter1-godot/README.md).
 
+## Play the coastal graphics review (private)
+Download [Coastal Art Kit v1.1](https://drive.google.com/file/d/16kwCWYl7H9FKekVrlhA9yiZ-N2kweduv/view) to Downloads and run `PLAY-WILDHAVEN-COASTAL.cmd` (Python 3.10+ and Godot 4). Alternatively drag the ZIP onto that launcher. It checks the archive and all ten runtime files, opens the same game source in a disposable private review session, and leaves normal saves untouched. If Godot is not detected, set GODOT_EXE or pass --godot with its executable path. This is a playable candidate, not a certified graphics release; the generated reference image is not an engine capture.
+
 ## Develop
 - **Game source:** [production/chapter1-godot/](production/chapter1-godot/). Do not create another runtime project or treat pilot scenes as separate games.
 - **Current work and acceptance:** [ACTIVE_WORK.md](docs/ACTIVE_WORK.md) — first ten minutes, player evidence, prioritized backlog.
