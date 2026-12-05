@@ -143,7 +143,15 @@ func _ready() -> void:
 	if CoastReview.load_requested():
 		CoastReview.apply_material(terrain_material)
 	elif CoastReview.authorized():
-		print("COAST ART REVIEW fallback: ",CoastReview.reason)
+		for arg in OS.get_cmdline_user_args():
+			if arg.begins_with("--environment-review-asset="):
+				push_error("COAST ART REVIEW refused: "+CoastReview.reason)
+				set_process(false)
+				set_physics_process(false)
+				set_process_input(false)
+				get_tree().quit(1)
+				return
+		print("COAST ART REVIEW baseline: ",CoastReview.reason)
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
 	integrated=not is_test or "--qa-campaign" in OS.get_cmdline_user_args()
 	Bindings.install()
