@@ -51,17 +51,17 @@ void fragment(){
 	// Derive terrain colors continuously in world space so a remeshed chunk does not introduce a square palette edge.
 	if (vertex_palette) {
 		float high=clamp((position_ws.y-1.0)/7.0,0.0,1.0);
-		vec3 vegetation=mix(vec3(0.095,0.221,0.184),vec3(0.285,0.375,0.245),high);
+		vec3 vegetation=mix(vec3(.14,.30,.105),vec3(.36,.49,.16),high);
 		float meadow=smoothstep(.30,.73,broad);
-		vegetation=mix(vegetation,vec3(.32,.385,.22),meadow*.26);
-		vec3 sand=vec3(0.52,0.435,0.28);
+		vegetation=mix(vegetation,vec3(.47,.57,.18),meadow*.32);
+		vec3 sand=vec3(.74,.64,.44);
 		float coast=smoothstep(0.12,1.09,position_ws.y+(broad-0.5)*0.24);
 		base=mix(sand,vegetation,coast);
 		float crag=smoothstep(0.63,0.96,1.0-normal_ws.y);
-		vec3 strata=mix(vec3(.135,.191,.22),vec3(.285,.29,.265),smoothstep(.25,.72,marks));
+		vec3 strata=mix(vec3(.36,.41,.44),vec3(.73,.70,.61),smoothstep(.25,.72,marks));
 		float split=n(position_ws*vec3(1.8,1.45,1.8)+vec3(11.3,8.2,4.0));
 		float slabs=smoothstep(0.55,0.74,split)*smoothstep(0.1,0.64,1.0-normal_ws.y);
-		base=mix(base,strata,max(crag*0.58,slabs*0.72));
+		base=mix(base,strata,max(crag*.90,slabs*.85));
 		float pebble=smoothstep(0.66,0.82,n(position_ws*vec3(11.0,8.0,11.0)));
 		float grit=0.55+0.45*n(position_ws*46.0);
 		base=mix(base,vec3(0.28,0.31,0.28)*grit,pebble*(1.0-coast)*0.60);
@@ -71,9 +71,9 @@ void fragment(){
 		// Reuse existing noise samples; no additional texture or noise evaluation.
 		if (first_shore) {
 			float wet=1.0-smoothstep(0.24,0.72,position_ws.y+(broad-.5)*.12);
-			base=mix(base,vec3(.19,.27,.28)*(0.83+grain*.24),wet*.46);
+			base=mix(base,vec3(.37,.43,.37)*(0.83+grain*.24),wet*.35);
 			float sediment=smoothstep(.40,.65,marks)*smoothstep(.25,.76,1.0-normal_ws.y);
-			base=mix(base,vec3(.28,.34,.34),sediment*.29);
+			base=mix(base,vec3(.54,.56,.49),sediment*.25);
 			float canopy_floor=smoothstep(.52,.76,broad)*coast*smoothstep(.45,.82,normal_ws.y);
 			base=mix(base,vec3(.15,.27,.20),canopy_floor*.28);
 		}
@@ -89,7 +89,7 @@ void fragment(){
 		float route=min(min(trace(r,vec2(-1,0),vec2(2,2)),trace(r,vec2(2,2),vec2(6,2.6))),
 			min(min(trace(r,vec2(6,2.6),vec2(9,5.7)),trace(r,vec2(9,5.7),vec2(13,7.4))),trace(r,vec2(13,7.4),vec2(18,10))));
 		float blend=1.0-smoothstep(.55,1.4,route+(marks-.5)*.48);
-		base=mix(base,vec3(.29,.229,.156)*(0.88+grain*.27),blend*.82);
+		base=mix(base,vec3(.48,.35,.20)*(0.88+grain*.27),blend*.82);
 	}
 	if(headland_trail && normal_ws.y>.60 && position_ws.x>8. && position_ws.x<29. && abs(position_ws.z-4.)<3.){
 		vec2 t=position_ws.xz;
@@ -107,11 +107,12 @@ void fragment(){
 		float ridge=trace(t,vec2(41.,12.5),vec2(69.5,12.5));
 		float edge=1.-smoothstep(.52,1.32,min(approach,low)+(marks-.5)*.49);
 		float chalk=1.-smoothstep(.36,1.02,ridge+(marks-.5)*.52);
-		base=mix(base,mix(vec3(.27,.215,.145),vec3(.39,.315,.22),grain),edge*.90);
+		base=mix(base,mix(vec3(.39,.29,.16),vec3(.56,.44,.28),grain),edge*.90);
 		base=mix(base,mix(vec3(.32,.34,.29),vec3(.53,.49,.36),grain),chalk*.88);
 	}
 	// Coherent inclined bedding across the coastal outcrop, not painted brick joints.
 	if (geological) {
+		base=mix(base,mix(vec3(.38,.42,.45),vec3(.74,.70,.59),smoothstep(.18,.82,broad)),.48);
 		float bedding=position_ws.y*2.9+position_ws.x*.72-position_ws.z*.39+(broad-.5)*.24;
 		float band=fract(bedding);
 		float seam=1.0-smoothstep(.035,.12,min(band,1.0-band));
@@ -123,6 +124,7 @@ void fragment(){
 	}
 	// Weathered worked stone: irregular stains, not natural bedding or false structural cracks.
 	if (ruin_masonry) {
+		base=mix(base,vec3(.70,.66,.55),.35);
 		float patina=smoothstep(.38,.72,broad)*(.35+.65*smoothstep(.12,.85,normal_ws.y));
 		float runoff=smoothstep(.55,.78,marks)*(1.0-smoothstep(.30,.82,abs(normal_ws.y)));
 		base=mix(base,base*vec3(.77,.88,.83),runoff*.48);

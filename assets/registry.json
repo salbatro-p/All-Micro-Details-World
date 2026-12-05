@@ -759,7 +759,7 @@
       "size_bytes": 6677283,
       "sha256": "7732c4fcf57d3da1a09b4e87e0bb42a60b4062eb9ba8e65b9508e453b3153075",
       "source": "Original procedural art refinement of v1.0: connected boughs, layered leaves, bark/root form, dense grass and fern, small flower clusters; actual GLB and standalone VTK views; existing material map bytes retained. Native candidate source authored, not executed.",
-      "rights": "original private review assets; not public or runtime approved",
+      "rights": "original project assets; owner-authorized private canonical development use only; public/shipping approval withheld",
       "runtime_allowed": false,
       "status": "verified_remote_readback_bytes_review_pending",
       "dependencies": [
@@ -785,9 +785,11 @@
         "manifest_hashes_verified": 24,
         "offline_views": 4,
         "engine_tested": false,
-        "final_art_approved": false
+        "final_art_approved": false,
+        "previous_native_import_report": "bca933ff5e988531bbc3cff0e2925f614a6035f0 reports successful Windows import and graphical kit/map verification; new canonical integration not yet native-tested"
       },
-      "visual_spec": "docs/ART_DIRECTION.md"
+      "visual_spec": "docs/ART_DIRECTION.md",
+      "private_development_runtime_allowed": true
     }
   ]
 }

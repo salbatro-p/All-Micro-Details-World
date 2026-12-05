@@ -77,6 +77,8 @@ func run() -> void:
 	Grove.setup()
 	check(Grove.fern_mesh.get_surface_count()==1 and Grove.slate_mesh.get_surface_count()==1,"original detail meshes remain single surface")
 	check(Grove.DETAIL_SAMPLES==24,"per-chunk detail candidate budget fixed")
+	check(Grove.bloom_mesh.get_surface_count()==1 and Grove.bloom_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==270,"default flowering mesh is cached and bounded")
+	check(Grove.grass_mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX].size()==171,"default grass has nineteen sculpted blades")
 	var chip: ArrayMesh=Shore.natural_stone(0)
 	check(chip==Shore.natural_stone(Shore.ROCK_VARIANTS),"reusable geological mesh cache wraps the variant")
 	check(chip!=Shore.natural_stone(1) and chip!=Shore.stone_mesh(),"natural stones vary and remain separate from collision mesh")

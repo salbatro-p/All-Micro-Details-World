@@ -1,6 +1,6 @@
 extends RefCounted
 ## Original coastal mesh and material pack, private look-development only.
-## Exact bytes, isolated namespace; never creates collision or changes the seed.
+## Exact bytes; normal private owner play accepts only v1.1. QA retains isolated namespaces.
 const KIT_BYTES:=241556
 const KIT_SHA:="4a5e7542099b541eb2436871ca2253775cc8ea4d18c7784f454c5bdbade27982"
 const KIT_V11_BYTES:=708888
@@ -31,7 +31,12 @@ static var surface_shader:Shader
 
 static func authorized() -> bool:
 	var project:String=ProjectSettings.get_setting("application/config/name","")
-	return project.begins_with("WILDHAVEN-ENV-REVIEW-")
+	return project.begins_with("WILDHAVEN-ENV-REVIEW-") or (project=="WILDHAVEN – Chapter I" and main_requested())
+
+static func main_requested() -> bool:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--environment-main-asset="): return true
+	return false
 
 static func verified(path:String,size:int,digest:String) -> PackedByteArray:
 	var f:=FileAccess.open(path,FileAccess.READ)
@@ -60,6 +65,7 @@ static func load_requested() -> bool:
 	var path:=""
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--environment-review-asset="): path=arg.trim_prefix("--environment-review-asset=")
+		if arg.begins_with("--environment-main-asset="): path=arg.trim_prefix("--environment-main-asset=")
 	if path.is_empty() or not path.is_absolute_path() or path.get_extension().to_lower()!="glb":
 		return fail("explicit absolute private GLB required")
 	var bytes:=verified(path,KIT_V11_BYTES,KIT_V11_SHA)
@@ -69,6 +75,7 @@ static func load_requested() -> bool:
 		near_range=24.0
 		expected_names.append("Bloom")
 	else:
+		if main_requested(): return fail("main requires exact v1.1 kit")
 		bytes=verified(path,KIT_BYTES,KIT_SHA)
 	if bytes.is_empty(): return fail("kit digest/size mismatch")
 	for key:String in MAPS:
@@ -108,7 +115,7 @@ static func load_requested() -> bool:
 	for name_value in expected_names:
 		if not meshes.has(name_value): return fail("missing "+name_value)
 	enabled=true
-	reason="verified "+version+" kit + 9 maps; private review only"
+	reason="verified "+version+" kit + 9 maps; private owner development" if main_requested() else "verified "+version+" kit + 9 maps; private review only"
 	print("COAST ART REVIEW: ",reason)
 	return true
 

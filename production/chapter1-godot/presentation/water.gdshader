@@ -46,8 +46,8 @@ void fragment(){
 		(1.0-smoothstep(.3,1.65,wake_d))*pow(.5+.5*sin(wake_d*8.0-t*5.2),3.0),
 		trail*wedge*pow(.5+.5*sin(back*8.0-t*4.7),2.0));
 	float glancing=pow(1.0-abs(dot(normalize(NORMAL),normalize(VIEW))),3.0);
-	vec3 deep=mix(vec3(.018,.095,.132),vec3(.10,.25,.31),ripple*.65+glancing*.28);
-	vec3 shallow=mix(vec3(.10,.28,.27),vec3(.37,.58,.49),ripple*.65+glancing*.28);
+	vec3 deep=mix(vec3(.012,.075,.22),vec3(.035,.24,.46),ripple*.65+glancing*.28);
+	vec3 shallow=mix(vec3(.025,.38,.39),vec3(.12,.73,.67),ripple*.65+glancing*.28);
 	float shallows=(1.0-smoothstep(.45,2.4,depth))*confidence;
 	vec3 color=mix(deep,shallow,shallows);
 	// Intermittent painted surf confined to the approximate terrain depth, never a collision effect.
@@ -57,16 +57,16 @@ void fragment(){
 	if (review_style) {
 		// Painted wave bands on the existing visual depth grid; no displacement.
 		float wash=.5+.5*sin(p.x*.18+p.y*.31+a*.70);
-		color=mix(color,mix(vec3(.045,.18,.22),vec3(.20,.47,.40),shallows),.27+.12*wash);
+		color=mix(color,mix(vec3(.025,.18,.36),vec3(.08,.59,.53),shallows),.27+.12*wash);
 		float break_line=smoothstep(.52,.79,.5+.5*sin(depth*15.5-t*1.1+b*.66));
 		float shore_edge=confidence*smoothstep(.035,.12,depth)*(1.0-smoothstep(.42,.80,depth));
 		foam=clamp(max(foam,shore_edge*break_line*(.44+.34*ripple)),0.0,.88);
 	}
-	ALBEDO=mix(color,vec3(.76,.86,.76),foam);
+	ALBEDO=mix(color,vec3(.88,.95,.93),foam);
 	float silk=pow(max(0.0,sin(dot(p,vec2(2.66,-1.48))+t*0.88+a*1.08)),9.0);
 	float chop=pow(0.5+0.5*sin(dot(p,vec2(5.1,3.07))+t*1.2+b*2.1),7.0);
 	ALBEDO+=vec3(0.09,0.15,0.17)*silk*(0.15+0.60*glancing)*(0.40+0.60*a*a);
-	ALPHA=clamp(mix(mix(.54,.79,1.0-shallows),.90,glancing)+chop*.035+foam*.12,0.0,.96);
+	ALPHA=clamp(mix(mix(.43,.82,1.0-shallows),.90,glancing)+chop*.035+foam*.12,0.0,.96);
 	EMISSION=vec3(0.01,0.03,0.033)+vec3(0.031,0.068,0.056)*smoothstep(0.83,1.0,ripple);
 	ROUGHNESS=mix(.23+.20*ripple,.79,foam);
 	METALLIC=0.35;

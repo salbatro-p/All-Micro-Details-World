@@ -30,3 +30,7 @@ One root entry: PLAY-WILDHAVEN.cmd. When the exact v1.1 ZIP is present in Downlo
 
 ## Acceptance / rollback
 Source and compare audit only; actual Windows launch, v1.1 material import, five paired seed captures and performance, owner save/Continue twice, baseline save preservation, and candidate v0.9 rig/contacts remain required. No AAA certification. No new asset binaries or Drive changes. Roll back scoped source changes; preserve all save directories and immutable archives.
+
+
+## Owner follow-up — default main graphics
+The preceding isolated owner play policy is superseded for new owner launches: use the normal canonical project with exact v1.1 GLB/maps via the root launcher. No new save profile. Normal launch without the kit still has the enhanced built-in environment. Historical private review/testing namespaces are retained, not migrated. Owner authorizes private development use, not public release or final art approval. No new branches.

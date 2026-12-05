@@ -144,7 +144,7 @@ func _ready() -> void:
 		CoastReview.apply_material(terrain_material)
 	elif CoastReview.authorized():
 		for arg in OS.get_cmdline_user_args():
-			if arg.begins_with("--environment-review-asset="):
+			if arg.begins_with("--environment-review-asset=") or arg.begins_with("--environment-main-asset="):
 				push_error("COAST ART REVIEW refused: "+CoastReview.reason)
 				set_process(false)
 				set_physics_process(false)
@@ -219,16 +219,15 @@ func create_lighting() -> void:
 
 func coast_atmosphere(room:bool,submerged:bool=false) -> void:
 	Art.atmosphere(world_environment,room,submerged)
-	if not CoastReview.enabled or CoastReview.version!="v1.1": return
 	var coast:bool=not room and not submerged and state.occupied=="overworld"
 	if is_instance_valid(review_sun):
-		review_sun.light_energy=1.72 if coast else 1.46
-		review_sun.light_color=Color("#ffd0a0") if coast else Color("#ffd1a0")
+		review_sun.light_energy=1.62 if coast else 1.46
+		review_sun.light_color=Color("#ffe1b8") if coast else Color("#ffd1a0")
 	if coast:
 		world_environment.ambient_light_color=Color("#9fb8d0")
-		world_environment.ambient_light_energy=.47
+		world_environment.ambient_light_energy=.57
 		world_environment.fog_light_color=Color("#a0b4be")
-		world_environment.fog_density=.009
+		world_environment.fog_density=.006
 		world_environment.fog_sun_scatter=.24
 		world_environment.fog_aerial_perspective=.22
 
@@ -453,7 +452,7 @@ func load_world() -> void:
 	ocean.mesh = sea_mesh
 	ocean.position = Vector3(where.x,SEA,where.z)
 	ocean.material_override = Art.start_material(false)
-	(ocean.material_override as ShaderMaterial).set_shader_parameter("review_style",CoastReview.enabled and state.occupied=="overworld")
+	(ocean.material_override as ShaderMaterial).set_shader_parameter("review_style",state.occupied=="overworld")
 	(ocean.material_override as ShaderMaterial).set_shader_parameter("motion_scale",.28 if prefs.values.reduced_motion else 1.0)
 	scene_world.add_child(ocean)
 	if DisplayServer.get_name()!="headless":

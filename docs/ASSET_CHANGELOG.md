@@ -259,3 +259,7 @@ Private immutable first coastal kit ZIP, 25 entries, 8,163,567 bytes SHA-256 02a
 
 ## 2026-12-05 — COASTAL_ENVIRONMENT_ART_REVIEW@v1.1
 Private immutable ZIP `WILDHAVEN_Coastal_Art_Kit_v1.1.zip`, Drive 16kwCWYl7H9FKekVrlhA9yiZ-N2kweduv, folder 1EkCGXNppew9RIJ08YqXzL3gQIod8I5rO, 6677283 bytes SHA-256 7732c4fcf57d3da1a09b4e87e0bb42a60b4062eb9ba8e65b9508e453b3153075. Retrieved bytes match, 24 manifest checks pass. Eight GLB meshes, nine unchanged maps, actual offline render and source. Private review only, no public or runtime permission, no normal saves or character modifications. Retain v1.0 and v1.1.
+
+
+## 2026-12-05 — private owner canonical use of existing v1.1
+Owner explicitly requests graphics in main. Existing immutable kit and nine map hashes unchanged; allow exact v1.1 in private canonical development play only. Public/shipping runtime clearance remains false; no new bytes, Drive changes or sharing. Original built-in geometry/material source improvements are GitHub code. Prior native import reported at bca933f; new code native verification pending.

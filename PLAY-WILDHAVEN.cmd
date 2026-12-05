@@ -1,7 +1,7 @@
 @echo off
 setlocal
 pushd "%~dp0"
-rem One public entry point. Private v1.1 art is selected when its exact ZIP is available.
+rem One public entry point. Private owner v1.1 art is selected in the canonical game when its exact ZIP is available.
 set "KIT=WILDHAVEN_Coastal_Art_Kit_v1.1.zip"
 set "ROOT=%~dp0"
 if /i "%~1"=="--baseline" goto baseline_explicit
@@ -10,7 +10,7 @@ if /i "%~1"=="--coastal" goto coastal
 if /i "%~x1"==".exe" set "GODOT_EXE=%~1"
 if exist "%USERPROFILE%\Downloads\%KIT%" goto coastal_auto
 if exist "%ROOT%%KIT%" goto coastal_auto
-echo Coastal v1.1 private kit not installed. Opening standard art and normal saves.
+echo Coastal v1.1 private kit not installed. Opening improved built-in coastal art and normal saves.
 echo For enhanced art, download the exact v1.1 ZIP to Downloads and use this same launcher.
 goto baseline
 :coastal_auto
@@ -24,7 +24,7 @@ if /i "%~1"=="--coastal" (
 )
 goto finish
 :baseline_explicit
-echo Standard art explicitly selected; normal saves.
+echo Built-in coastal art explicitly selected; normal saves.
 :baseline
 call "%ROOT%production\chapter1-godot\PLAY-WILDHAVEN.cmd"
 goto finish

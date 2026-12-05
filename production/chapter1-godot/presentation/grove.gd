@@ -10,6 +10,7 @@ static var cedar_mesh: ArrayMesh
 static var grass_mesh: ArrayMesh
 static var fern_mesh: ArrayMesh
 static var slate_mesh: ArrayMesh
+static var bloom_mesh: ArrayMesh
 const DETAIL_SAMPLES:=24
 const DETAIL_RADIUS:=48.0
 static var leaf_material: ShaderMaterial
@@ -55,10 +56,10 @@ static func grasses() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	st.set_smooth_group(-1)
-	for i in range(7):
+	for i in range(19):
 		var a := i*2.4
 		var axis := Vector3(cos(a),0,sin(a))
-		var side := axis.cross(Vector3.UP)*0.039
+		var side := axis.cross(Vector3.UP)*0.027
 		var low := axis*0.034
 		var middle := low+axis*0.10+Vector3.UP*(0.22+0.035*(i%3))
 		var tip := low+axis*0.29+Vector3.UP*(0.31+0.037*(i%3))
@@ -125,12 +126,41 @@ static func detail_clear(p:Vector2,resources:Array) -> bool:
 		return false
 	return true
 
+# Original 3D flowering groundcover, with stems and two-tone petal geometry.
+static func blooms() -> ArrayMesh:
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	for stem in range(5):
+		var a:float=float(stem)*2.39996
+		var radial:=Vector3(cos(a),0,sin(a))
+		var side:=radial.cross(Vector3.UP)*.012
+		var foot:=radial*.035
+		var tip:=radial*(.12+.025*float(stem))+Vector3.UP*(.23+.045*float(stem%3))
+		face(st,foot-side,foot+side,tip+side*.6,Color("#528b36"))
+		face(st,foot-side,tip+side*.6,tip-side*.6,Color("#65983e"))
+		face(st,foot.lerp(tip,.45),foot.lerp(tip,.72)+radial*.10,foot.lerp(tip,.82),Color("#80a84b"))
+		var petal:Color=Color("#e77bab") if stem%3==0 else (Color("#a58adf") if stem%3==1 else Color("#fff3d1"))
+		for j in range(5):
+			var angle:float=float(j)*TAU/5.0+a
+			var dir:=Vector3(cos(angle),0,sin(angle))
+			var cross_dir:=dir.cross(Vector3.UP)*.026
+			var outer:=tip+dir*.065+Vector3.UP*.022
+			var shoulder:=tip+dir*.042
+			face(st,tip,shoulder-cross_dir,outer,petal)
+			face(st,tip,outer,shoulder+cross_dir,petal.lightened(.14))
+			var center:=tip+Vector3.UP*.007
+			var next_angle:float=angle+TAU/5.0
+			face(st,center,center+dir*.017,center+Vector3(cos(next_angle),0,sin(next_angle))*.017,Color("#edb849"))
+	st.generate_normals()
+	return st.commit()
+
 static func setup() -> void:
 	if bark_mesh != null:
 		return
 	bark_mesh = CylinderMesh.new()
-	bark_mesh.radial_segments = 8
-	bark_mesh.rings = 1
+	bark_mesh.radial_segments = 20
+	bark_mesh.rings = 5
 	bark_mesh.top_radius = 0.075
 	bark_mesh.bottom_radius = 0.16
 	bark_mesh.height = 1.85
@@ -139,6 +169,7 @@ static func setup() -> void:
 	grass_mesh = grasses()
 	fern_mesh = ferns()
 	slate_mesh = slates()
+	bloom_mesh = blooms()
 	leaf_material = ShaderMaterial.new()
 	leaf_material.shader = Leaf
 	leaf_material.set_shader_parameter("wind",0.035)
@@ -207,17 +238,17 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 				tr.origin+=extension*.925
 				stalks[-1]=tr
 		if evergreen and not removed:
-			needles.append(Transform3D(Basis(Vector3.UP,index*0.43).scaled_local(Vector3(height*1.37,height*1.13,height*1.29)),base+Vector3(0,height*1.18+lift,0)))
-			needle_colors.append(Color("#245344").lerp(Color("#657d47"),variance*0.72))
+			needles.append(Transform3D(Basis(Vector3.UP,index*0.43).scaled_local(Vector3(height*.78,height*1.35,height*.76)),base+Vector3(0,height*1.18+lift,0)))
+			needle_colors.append(Color("#275b31").lerp(Color("#7b9b43"),variance*.75))
 		for lobe in range(3):
 			var heading := lobe*TAU/3.0+index*0.35
 			var depth := random.randf_range(0.77,1.20)*height
 			if evergreen or removed:
 				continue
 			var where := base+Vector3(cos(heading)*height*0.52,height*(1.50+lobe*0.20)+lift,sin(heading)*height*0.49)
-			var wings := Vector3(depth*1.28,depth*0.92,depth*1.16)
+			var wings := Vector3(depth*1.52,depth*.76,depth*1.40)
 			crowns.append(Transform3D(Basis(Vector3.UP,heading).scaled_local(wings),where))
-			crown_colors.append(Color("#355f49").lerp(Color("#70824a"),variance))
+			crown_colors.append(Color("#386839").lerp(Color("#91ad49"),variance))
 	if not stalks.is_empty():
 		var wood := Solid.body(chunk,"GroveTrunks")
 		for tr in stalks:
@@ -250,20 +281,20 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 		entries.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3.ONE*size),Vector3(x,height-0.014,z)))
 		var shore := clampf(1.0-(height-0.65)*0.48,0,1)
 		var shade := (0.25+shore*0.37)*random.randf_range(0.35,1.35)
-		colors.append(Color("#3d7154").lerp(Color("#cbc182"),shade))
+		colors.append(Color("#628d32").lerp(Color("#d4cc74"),shade))
 	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material,CoastReview.enabled and game.state.occupied=="overworld")
-	if CoastReview.enabled and CoastReview.version=="v1.1" and game.state.occupied=="overworld":
+	if game.state.occupied=="overworld":
 		# Reuse a deterministic subset of existing grass transforms, no new random stream or collision.
 		var flowers:Array[Transform3D]=[]
 		for tr in entries:
 			var p:=Vector2(tr.origin.x,tr.origin.z)
-			if sin(p.x*3.17+p.y*2.71)>.84 and detail_clear(p,game.STARTER) and not game.state.terrain_build_protected(p):
+			if sin(p.x*.75+p.y*.62)+.55*sin(p.x*3.17+p.y*2.71)>.85 and detail_clear(p,game.STARTER) and not game.state.terrain_build_protected(p):
 				flowers.append(tr)
 		if not flowers.is_empty():
-			var blooms:Mesh=CoastReview.meshes.get("Bloom")
-			if blooms!=null:
-				var visual:=batch_one(chunk,"CoastalBlooms",blooms,flowers,[],grass_material)
-				visual.visibility_range_end=CoastReview.near_range
+			var bloom_shape:Mesh=CoastReview.meshes.get("Bloom",bloom_mesh) if CoastReview.enabled else bloom_mesh
+			if bloom_shape!=null:
+				var visual:=batch_one(chunk,"CoastalBlooms",bloom_shape,flowers,[],grass_material)
+				visual.visibility_range_end=24.0
 				visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_text:String) -> void:

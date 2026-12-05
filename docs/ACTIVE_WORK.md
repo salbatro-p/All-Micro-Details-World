@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Canonical coastal art — owner direction 2026-12-05
+Normal main and editor F5 now use brighter limestone/soil/meadows, a dense nineteen-blade grass mesh, original pink/purple/cream flower clusters, slim cypress and broad pine silhouettes, blue sky and turquoise water. Existing exact v1.1 ZIP enhancement is loaded into the canonical project by the single launcher, under the owner's explicit private development authorization; no temporary project or separate save namespace in owner play. Baseline QA and historical isolated review still available. Source changes only in this packet, native rerun and visual parity pending. Prior bca933f commit reports successful Windows Godot import and graphical v1.1 kit/map verification; not proof of this new packet. Retain all old saves and no public release.
+
 ## Unified version — owner direction 2026-12-05
 [Branch and asset audit](UNIFIED_VERSION.md): all ten historic branches are ancestors of main (zero unique commits); no duplicate merges. One active Godot project, one root PLAY-WILDHAVEN.cmd; auto-select verified v1.1 private coastal kit, persistent isolated owner review saves, explicit baseline recovery. v0.9 sole forward Anfa art candidate, v0.7 regression reference, standard avatar until native acceptance. No runtime clearance or art parity claim. Next: actual unified Windows launch, persistence, visual/performance and character acceptance, not competing new versions.
 

@@ -4,6 +4,7 @@ import hashlib
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -62,23 +63,14 @@ def main():
     if not args.godot:
         print("Set GODOT_EXE to your installed Godot 4 executable.")
         return 2
-    evidence = Path.home() / "WILDHAVEN-coastal-reviews"
-    evidence.mkdir(exist_ok=True)
     try:
         with tempfile.TemporaryDirectory(prefix="wildhaven-kit-") as tmp:
-            scratch = Path(tmp)
-            asset = unpack(args.kit, scratch)
-            report = evidence / scratch.name
-            print("Verified v1.1 coastal GLB and 9 maps; opening private playable review.", flush=True)
-            print("Private review progress is retained between launches; normal saves are unchanged. Import log:", report / "import.log", flush=True)
-            # Run the existing isolated native launcher. No second permanent game project.
-            original = sys.argv[:]
-            try:
-                sys.argv = [original[0], "--asset", str(asset), "--godot", args.godot,
-                            "--scratch", str(scratch), "--evidence-dir", str(report), "--play"]
-                return coastal_review.main()
-            finally:
-                sys.argv = original
+            asset = unpack(args.kit, Path(tmp))
+            print("Verified v1.1 coastal GLB and 9 maps; opening canonical main game.", flush=True)
+            print("New expedition and Continue use the normal WILDHAVEN save namespace.", flush=True)
+            project = Path(__file__).resolve().parents[1]
+            return subprocess.run([args.godot, "--path", str(project), "--",
+                                   "--environment-main-asset=" + str(asset)], check=False).returncode
     except (OSError, ValueError, zipfile.BadZipFile) as exc:
         print("Coastal launch failed:", exc, file=sys.stderr)
         return 1
