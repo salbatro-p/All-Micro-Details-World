@@ -36,6 +36,7 @@ const Art = preload("res://presentation/art.gd")
 const Anfa = preload("res://presentation/anfa.gd")
 const Grove = preload("res://presentation/grove.gd")
 const CoastReview=preload("res://presentation/coastal_art_review.gd")
+const LimestoneLandmarks=preload("res://presentation/limestone_landmarks.gd")
 const Soundscape = preload("res://presentation/soundscape.gd")
 const FieldHud = preload("res://presentation/hud.gd")
 const CourseGuide=preload("res://presentation/course_guide.gd")
@@ -467,6 +468,8 @@ func load_world() -> void:
 		loose_props.place(self,state.world().physics)
 		synchronize_prop_pause()
 	refresh_shore()
+	if integrated and state.occupied=="overworld":
+		LimestoneLandmarks.place(self,scene_world)
 	build_gateway()
 	build_markers()
 	if state.occupied=="overworld":

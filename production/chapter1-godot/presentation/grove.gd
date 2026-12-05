@@ -11,6 +11,8 @@ static var grass_mesh: ArrayMesh
 static var fern_mesh: ArrayMesh
 static var slate_mesh: ArrayMesh
 static var bloom_mesh: ArrayMesh
+static var shrub_mesh: ArrayMesh
+const SHRUB_SAMPLES:=32
 const DETAIL_SAMPLES:=24
 const DETAIL_RADIUS:=48.0
 static var leaf_material: ShaderMaterial
@@ -155,6 +157,38 @@ static func blooms() -> ArrayMesh:
 	st.generate_normals()
 	return st.commit()
 
+# Rounded flowering shrubs: green leaf faces and petal faces in one mesh.
+static func flowering_shrubs() -> ArrayMesh:
+	var st:=SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	st.set_smooth_group(-1)
+	for branch in range(11):
+		var a:float=float(branch)*2.39996
+		var axis:=Vector3(cos(a),0,sin(a))
+		var side:=axis.cross(Vector3.UP)
+		var height:float=.28+.24*(.5+.5*sin(branch*2.2))
+		var tip:=axis*(.17+.12*sin(branch*1.8))+Vector3.UP*height
+		var base:=axis*.035
+		face(st,base-side*.015,base+side*.015,tip,Color("#547d35"))
+		for l in range(4):
+			var t:float=.35+float(l)*.15
+			var c:=base.lerp(tip,t)
+			var sign_value:float=1.0 if l%2==0 else -1.0
+			var v:=side*sign_value*.12+axis*.035
+			face(st,c,c+v+Vector3.UP*.065,c+axis*.075,Color("#719644"))
+			face(st,c,c+axis*.075,c+v-Vector3.UP*.025,Color("#416f37"))
+		for flower in range(3):
+			var center:=tip+side*(float(flower)-1.0)*.062+Vector3.UP*(.036*sin(flower*2.0))
+			var tint:Color=Color("#d77eae") if branch%3!=0 else Color("#a78cda")
+			for petal in range(5):
+				var theta:float=float(petal)*TAU/5.0+a
+				var radial:=Vector3(cos(theta),.20,sin(theta))
+				var cross_dir:=Vector3(-sin(theta),0,cos(theta))*.021
+				face(st,center,center+radial*.040-cross_dir,center+radial*.066,tint)
+				face(st,center,center+radial*.066,center+radial*.040+cross_dir,tint.lightened(.18))
+	st.generate_normals()
+	return st.commit()
+
 static func setup() -> void:
 	if bark_mesh != null:
 		return
@@ -170,6 +204,7 @@ static func setup() -> void:
 	fern_mesh = ferns()
 	slate_mesh = slates()
 	bloom_mesh = blooms()
+	shrub_mesh = flowering_shrubs()
 	leaf_material = ShaderMaterial.new()
 	leaf_material.shader = Leaf
 	leaf_material.set_shader_parameter("wind",0.035)
@@ -262,6 +297,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 		ground_cover(game,chunk,id,width,random)
 		if game.state.occupied=="overworld":
 			coastal_details(game,chunk,id,width,seed_text)
+			meadow_clusters(game,chunk,id,width,seed_text)
 
 static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,random: RandomNumberGenerator) -> void:
 	var entries: Array[Transform3D] = []
@@ -324,6 +360,39 @@ static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 			stones.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3(size*.72,size*.46,size*.83)),at))
 	batch(chunk,"CoastalFerns",fern_mesh,plants,tones,grass_material,CoastReview.enabled)
 	batch(chunk,"CoastalShale",slate_mesh,stones,[],Art.surface(Color("#657479"),4.4,.32),CoastReview.enabled)
+
+# Independent local RNG, no changes to trees, resources or collision.
+static func meadow_clusters(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_text:String) -> void:
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=(seed_text+"/flower-meadow").hash()
+	var shrubs:Array[Transform3D]=[]
+	var grass:Array[Transform3D]=[]
+	var tones:Array[Color]=[]
+	for i in range(SHRUB_SAMPLES):
+		var p:=Vector2(id*width)+Vector2(rng.randf_range(.5,width-.5),rng.randf_range(.5,width-.5))
+		if not detail_clear(p,game.STARTER) or game.state.terrain_build_protected(p): continue
+		if is_instance_valid(game.stone_relay) and game.stone_relay.clearance(p): continue
+		if game.lookout_available and p.x>41.5 and p.x<71.1 and p.y>6.0 and p.y<15.5: continue
+		if game.headland_available and p.x>9.0 and p.x<29.0 and p.y>1.0 and p.y<6.5: continue
+		var y:float=game.ground(p.x,p.y)
+		if y<.68 or maxf(absf(game.ground(p.x+.3,p.y)-y),absf(game.ground(p.x,p.y+.3)-y))>.16: continue
+		var patch:float=sin(p.x*.41+cos(p.y*.28))*cos(p.y*.34)
+		var angle:float=rng.randf_range(0.0,TAU)
+		var size:float=rng.randf_range(.8,1.45)
+		var tr:=Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3.ONE*size),Vector3(p.x,y-.015,p.y))
+		if patch>.32:
+			shrubs.append(tr)
+		elif patch>-.35:
+			grass.append(tr)
+			tones.append(Color("#62953b").lerp(Color("#d5c65b"),rng.randf_range(.1,.6)))
+	if not shrubs.is_empty():
+		var shrub:=batch_one(chunk,"CoastalFlowerShrubs",shrub_mesh,shrubs,[],grass_material)
+		shrub.visibility_range_end=24.0
+		shrub.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if not grass.is_empty():
+		var meadow:=batch_one(chunk,"CoastalMeadowTufts",grass_mesh,grass,tones,grass_material)
+		meadow.visibility_range_end=24.0
+		meadow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D],colors: Array[Color],mat: Material,review:bool=false) -> void:
 	if entries.is_empty(): return

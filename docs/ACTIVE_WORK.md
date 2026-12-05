@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Limestone landmarks and flowering meadow — 2026-12-05
+Canonical overworld: original irregular natural arch (approx. 16.7 m wide, 15.5 m total mesh height including buried foot), eroded coastal stack, exact triangle static colliders, and clustered flowering shrubs/grass with fixed 32-candidate per-chunk budget. Keep existing gateway, terrain heights, route/costs, and save schema. New landmark sites skip incompatible saved construction or terrain edits and unsafe resume positions; they can be absent on such saves. This is a source implementation, not a native visual or performance signoff. No new binaries or Drive changes. Native collision, placement, terrain edits, persistence and visual acceptance must be checked.
+
 ## Canonical coastal art — owner direction 2026-12-05
 Normal main and editor F5 now use brighter limestone/soil/meadows, a dense nineteen-blade grass mesh, original pink/purple/cream flower clusters, slim cypress and broad pine silhouettes, blue sky and turquoise water. Existing exact v1.1 ZIP enhancement is loaded into the canonical project by the single launcher, under the owner's explicit private development authorization; no temporary project or separate save namespace in owner play. Baseline QA and historical isolated review still available. Source changes only in this packet, native rerun and visual parity pending. Prior bca933f commit reports successful Windows Godot import and graphical v1.1 kit/map verification; not proof of this new packet. Retain all old saves and no public release.
 
