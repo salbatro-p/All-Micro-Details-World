@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+MOTION speed=4.100 first_step=0.383 stop_m=0.303 held_jump_m=0.849 tap_jump_m=0.265 impact_ms=4.012 light_delta=1.000 heavy_delta=0.333 low_x=7.826 high_x=1.878 shallow_apex=1.420 steep_apex=0.001 crate_displacement=1.185
+WILDHAVEN PHYSICS: 25 checks, 0 failures

@@ -34,3 +34,7 @@ Source and compare audit only; actual Windows launch, v1.1 material import, five
 
 ## Owner follow-up — default main graphics
 The preceding isolated owner play policy is superseded for new owner launches: use the normal canonical project with exact v1.1 GLB/maps via the root launcher. No new save profile. Normal launch without the kit still has the enhanced built-in environment. Historical private review/testing namespaces are retained, not migrated. Owner authorizes private development use, not public release or final art approval. No new branches.
+
+
+## Fresh native environment audit — 2026-12-05
+Main baseline 4dcd8f8, all ten current historical branch heads rechecked with complete local history: all ancestors, zero ahead. No merge or branch change. The same canonical project now has source-generated detailed crowns/needle sprays and batched distant terrain; retained v1.1 kit supplies its existing additional meshes/maps. Five matched seed captures, native regressions, original save preservation and explicit performance/art limits are recorded in [environment verification](ENVIRONMENT_NATIVE_20261205.md). No parallel game project or new binary asset was created.

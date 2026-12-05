@@ -263,3 +263,7 @@ Private immutable ZIP `WILDHAVEN_Coastal_Art_Kit_v1.1.zip`, Drive 16kwCWYl7H9FKe
 
 ## 2026-12-05 — private owner canonical use of existing v1.1
 Owner explicitly requests graphics in main. Existing immutable kit and nine map hashes unchanged; allow exact v1.1 in private canonical development play only. Public/shipping runtime clearance remains false; no new bytes, Drive changes or sharing. Original built-in geometry/material source improvements are GitHub code. Prior native import reported at bca933f; new code native verification pending.
+
+
+## 2026-12-05 — canonical source environment refinement
+Original procedural canopy geometry and runtime-generated needle artwork, shaders, distant visual terrain, weather and native evidence were updated on main. Existing COASTAL_ENVIRONMENT_ART_REVIEW@v1.1 GLB/maps and all registered versions remain unchanged; no new Drive item or binary upload, permission or runtime clearance change. Asset checker now accepts an exact version followed by a descriptive directory suffix while rejecting version-prefix collisions and version-only filenames (10 tests pass, 23-entry registry validates). [Native evidence and rollback](ENVIRONMENT_NATIVE_20261205.md).

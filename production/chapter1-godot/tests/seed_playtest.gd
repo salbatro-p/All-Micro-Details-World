@@ -155,7 +155,7 @@ func measure_surfaces(label:String) -> void:
 func environment_checks() -> void:
 	var requested:=false
 	for arg in OS.get_cmdline_user_args():
-		if arg.begins_with("--environment-review-asset="): requested=true
+		if arg.begins_with("--environment-review-asset=") or arg.begins_with("--environment-main-asset="): requested=true
 	if not requested: return
 	check(CoastReview.enabled and CoastReview.meshes.size()==(8 if CoastReview.version=="v1.1" else 7) and CoastReview.textures.size()==9,"exact environment kit and maps actually imported")
 	check(game.terrain_material.get_shader_parameter("review_materials")==true,"private terrain shader enabled")

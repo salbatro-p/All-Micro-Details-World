@@ -1,5 +1,7 @@
 shader_type sky;
 render_mode use_debanding;
+uniform float overcast = 0.0;
+uniform vec2 cloud_offset = vec2(0.0);
 uniform vec3 sun_direction = vec3(-0.650,0.485,0.585);
 
 float hash21(vec2 p) {
@@ -23,7 +25,7 @@ void sky() {
 	vec3 mist = mix(vec3(.60,.78,.89),vec3(.89,.79,.62),pow(facing,4.0));
 	vec3 color = mix(mist,ink,smoothstep(-.025,.67,d.y));
 	// A painted cloud sheet. Direction-only projection, no horizon poles or time-dependent game state.
-	vec2 q = d.xz / max(h+.24,.24);
+	vec2 q = d.xz / max(h+.24,.24)+cloud_offset;
 	float mass = brush(q*vec2(1.5,2.2)+vec2(2.0,9.3));
 	float stroke = brush(q*vec2(4.5,12.1)+vec2(7.1,2.0));
 	float fringe = brush(q*vec2(13.,32.));
@@ -38,5 +40,7 @@ void sky() {
 	color = mix(color,vec3(.63,.72,.73), (1.-smoothstep(.015,.14,h))*.13*(1.-pow(facing,4.0)));
 	color += vec3(.35,.20,.075)*pow(facing,34.);
 	color += vec3(.98,.74,.38)*smoothstep(.9993,.99978,facing);
-	COLOR = color;
+	vec3 rain_sky=mix(vec3(.45,.53,.60),vec3(.20,.29,.38),smoothstep(0.0,.8,h));
+	rain_sky+=vec3(.11,.10,.08)*f;
+	COLOR=mix(color,rain_sky,overcast*.88);
 }

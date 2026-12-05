@@ -3,6 +3,7 @@ render_mode diffuse_burley, cull_disabled, depth_prepass_alpha;
 uniform vec3 disturbance = vec3(0.0,0.0,0.0);
 uniform vec2 wake_velocity = vec2(0.0);
 uniform float motion_scale = 1.0;
+uniform float rain_amount = 0.0;
 uniform bool review_style = false;
 uniform bool has_visual_depth = false;
 uniform sampler2D visual_depth : filter_linear, repeat_disable;
@@ -45,6 +46,19 @@ void fragment(){
 	float wake=disturbance.z*motion_scale*max(
 		(1.0-smoothstep(.3,1.65,wake_d))*pow(.5+.5*sin(wake_d*8.0-t*5.2),3.0),
 		trail*wedge*pow(.5+.5*sin(back*8.0-t*4.7),2.0));
+	vec2 gradient=cos(dot(p,vec2(.64,1.03))+t*.31)*vec2(.64,1.03)*.047;
+	gradient+=cos(dot(p,vec2(-1.27,.39))-t*.42)*vec2(-1.27,.39)*.034;
+	gradient+=cos(2.82*p.x+.33*p.y+t*.37+a)*vec2(2.82,.33)*.012;
+	// Local rain rings use periodic cells, no screen/depth-buffer reads or extra pass.
+	vec2 cell=floor(p*1.5);
+	float phase=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453);
+	vec2 local=fract(p*1.5)-vec2(.5);
+	float radius=length(local);
+	float age=fract(t*1.1+phase);
+	float ring=sin((radius-age*.7)*37.0)*exp(-abs(radius-age*.7)*24.0)*(1.0-age);
+	gradient+=local/max(radius,.02)*ring*rain_amount*.05*motion_scale;
+	vec3 wave_normal=normalize(vec3(-gradient.x,1.0,-gradient.y));
+	NORMAL=normalize(mat3(VIEW_MATRIX)*wave_normal);
 	float glancing=pow(1.0-abs(dot(normalize(NORMAL),normalize(VIEW))),3.0);
 	vec3 deep=mix(vec3(.012,.075,.22),vec3(.035,.24,.46),ripple*.65+glancing*.28);
 	vec3 shallow=mix(vec3(.025,.38,.39),vec3(.12,.73,.67),ripple*.65+glancing*.28);
@@ -69,5 +83,6 @@ void fragment(){
 	ALPHA=clamp(mix(mix(.43,.82,1.0-shallows),.90,glancing)+chop*.035+foam*.12,0.0,.96);
 	EMISSION=vec3(0.01,0.03,0.033)+vec3(0.031,0.068,0.056)*smoothstep(0.83,1.0,ripple);
 	ROUGHNESS=mix(.23+.20*ripple,.79,foam);
-	METALLIC=0.35;
+	METALLIC=0.0;
+	SPECULAR=.5;
 }

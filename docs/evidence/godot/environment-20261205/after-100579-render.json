@@ -1,0 +1,92 @@
+{
+	"gpu": "Quadro P1000",
+	"renderer": "gl_compatibility",
+	"scope": "fixed cameras, warmed real renderer; not traversal or shipping performance",
+	"seed": 100579,
+	"viewport": [
+		1920,
+		1080
+	],
+	"views": [
+		{
+			"capture_ok": true,
+			"chunks": 25,
+			"collision_sha256": "e1d42d08e63798d3dc20b1039552dd83df4ae4250cb1639d2607f9df5fe824d7",
+			"draw_calls": 960.0,
+			"frame_ms": {
+				"n": 180,
+				"p50": 13.788,
+				"p95": 15.049,
+				"p99": 15.227
+			},
+			"horizon_warmup_ms": 9423.762,
+			"primitives": 1154345.0,
+			"state_sha256": "8821f98bf494e4a65a49e40b65763c320ae9a3a9a37af30002fedae7524d34a8",
+			"view": "opening"
+		},
+		{
+			"capture_ok": true,
+			"chunks": 25,
+			"collision_sha256": "b77f4922104d5ffd5cc1d779a4bcc35c4cf3a8404f6e22d556731360fae2e4f0",
+			"draw_calls": 369.0,
+			"frame_ms": {
+				"n": 180,
+				"p50": 15.712,
+				"p95": 16.876,
+				"p99": 17.138
+			},
+			"horizon_warmup_ms": 355.759,
+			"primitives": 857941.0,
+			"state_sha256": "8821f98bf494e4a65a49e40b65763c320ae9a3a9a37af30002fedae7524d34a8",
+			"view": "meadow"
+		},
+		{
+			"capture_ok": true,
+			"chunks": 25,
+			"collision_sha256": "5807899d0587b78b7126f590346003984746bcfcf24bc44205ddce2c4368a01c",
+			"draw_calls": 635.0,
+			"frame_ms": {
+				"n": 180,
+				"p50": 16.634,
+				"p95": 16.977,
+				"p99": 17.13
+			},
+			"horizon_warmup_ms": 464.859,
+			"primitives": 1408525.0,
+			"state_sha256": "8821f98bf494e4a65a49e40b65763c320ae9a3a9a37af30002fedae7524d34a8",
+			"view": "arch"
+		},
+		{
+			"capture_ok": true,
+			"chunks": 25,
+			"collision_sha256": "1246a3b94f56c2ee3834da575799ed9d3a5da84bd3542b7673fe14c998f9c94c",
+			"draw_calls": 537.0,
+			"frame_ms": {
+				"n": 180,
+				"p50": 16.704,
+				"p95": 17.769,
+				"p99": 18.105
+			},
+			"horizon_warmup_ms": 685.032,
+			"primitives": 1371945.0,
+			"state_sha256": "8821f98bf494e4a65a49e40b65763c320ae9a3a9a37af30002fedae7524d34a8",
+			"view": "coast"
+		},
+		{
+			"capture_ok": true,
+			"chunks": 25,
+			"collision_sha256": "988e334ed77aa857172a12b8076d5013d81cb603c0a665ef87cf9284ab0364c9",
+			"draw_calls": 1462.0,
+			"frame_ms": {
+				"n": 180,
+				"p50": 22.792,
+				"p95": 23.094,
+				"p99": 23.456
+			},
+			"horizon_warmup_ms": 2831.909,
+			"primitives": 2739686.0,
+			"state_sha256": "8821f98bf494e4a65a49e40b65763c320ae9a3a9a37af30002fedae7524d34a8",
+			"view": "inlet"
+		}
+	]
+}

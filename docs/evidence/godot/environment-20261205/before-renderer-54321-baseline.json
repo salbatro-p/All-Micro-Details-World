@@ -1,0 +1,86 @@
+{
+	"checks": 41,
+	"failures": 0,
+	"frame_ms": {
+		"max": 1223.462,
+		"n": 1828,
+		"p50": 16.741,
+		"p95": 20.361,
+		"p99": 25.71
+	},
+	"movement_frames": 1530,
+	"phase_frame_ms": {
+		"axe": {
+			"max": 1223.462,
+			"n": 214,
+			"p50": 17.252,
+			"p95": 24.116
+		},
+		"coast_lower": {
+			"max": 43.769,
+			"n": 763,
+			"p50": 16.614,
+			"p95": 20.189
+		},
+		"coast_ridge": {
+			"max": 43.5,
+			"n": 524,
+			"p50": 17.576,
+			"p95": 20.183
+		},
+		"gather": {
+			"max": 82.455,
+			"n": 327,
+			"p50": 13.572,
+			"p95": 18.026
+		}
+	},
+	"profile": "baseline",
+	"renderer": "gl_compatibility",
+	"scope": "scripted native input/physics routes, not unaided human acceptance",
+	"seed": 54321,
+	"slow_frames": [
+		{
+			"chunks": 23,
+			"ms": 82.455,
+			"phase": "gather",
+			"physics_ms": 10.424,
+			"position": [
+				-0.0645674616098404,
+				5.98516368865967,
+				-0.215933352708817
+			],
+			"process_ms": 16.705
+		},
+		{
+			"chunks": 25,
+			"ms": 55.333,
+			"phase": "gather",
+			"physics_ms": 27.647,
+			"position": [
+				-0.0197640154510736,
+				6.44966602325439,
+				2.73780250549316
+			],
+			"process_ms": 13.609
+		},
+		{
+			"chunks": 25,
+			"ms": 1223.462,
+			"phase": "axe",
+			"physics_ms": 4.128,
+			"position": [
+				3.07921957969666,
+				6.98800230026245,
+				3.00132298469543
+			],
+			"process_ms": 16.119
+		}
+	],
+	"states": {},
+	"surface_contacts": [],
+	"viewport": [
+		1920,
+		1080
+	]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "branch": "chapter-i/godot-production",
+    "sha": "2f64838669c283846f09f9520db965c7a8990abc",
+    "ancestor_of_main": true,
+    "behind": 258,
+    "ahead": 0
+  },
+  {
+    "branch": "design/asag-hybrid-v08",
+    "sha": "6e84f211ee95831485b616c5743420ccea98d08b",
+    "ancestor_of_main": true,
+    "behind": 318,
+    "ahead": 0
+  },
+  {
+    "branch": "design/pmws-v07",
+    "sha": "0a43861e2f8fd3c7b1aead58b848609ae9e8e4a2",
+    "ancestor_of_main": true,
+    "behind": 319,
+    "ahead": 0
+  },
+  {
+    "branch": "design/qa-v081",
+    "sha": "9996d1dd3fd315bfc741aefbdbebe0b54a8cad1c",
+    "ancestor_of_main": true,
+    "behind": 317,
+    "ahead": 0
+  },
+  {
+    "branch": "design/world-core-v06",
+    "sha": "439f4bc8468ff00bee7c10b97e3a646e3551957d",
+    "ancestor_of_main": true,
+    "behind": 320,
+    "ahead": 0
+  },
+  {
+    "branch": "implementation/chapter1-spike-01",
+    "sha": "de223f180d47d4853b578444693d192bab7cf38d",
+    "ancestor_of_main": true,
+    "behind": 314,
+    "ahead": 0
+  },
+  {
+    "branch": "implementation/chapter1-spike-02",
+    "sha": "ec6fbf4722734d307f3d7ecf12d3aa8d5b8791bf",
+    "ancestor_of_main": true,
+    "behind": 309,
+    "ahead": 0
+  },
+  {
+    "branch": "implementation/chapter1-spike-03",
+    "sha": "3d883a23dfd19da2d12ade6b8b0358d0f3f78832",
+    "ancestor_of_main": true,
+    "behind": 303,
+    "ahead": 0
+  },
+  {
+    "branch": "implementation/native-godot-foundation",
+    "sha": "021561e23c9d1db9ad29c5964ccc5d43aaf69cc6",
+    "ancestor_of_main": true,
+    "behind": 298,
+    "ahead": 0
+  },
+  {
+    "branch": "review/player-pass-v24",
+    "sha": "0e0d2a84aa9a4b5df6c609cdc463536d2574cbc3",
+    "ancestor_of_main": true,
+    "behind": 254,
+    "ahead": 0
+  }
+]

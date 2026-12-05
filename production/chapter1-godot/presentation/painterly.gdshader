@@ -11,6 +11,7 @@ uniform bool object_space_brush = false;
 uniform bool ruin_masonry = false;
 uniform bool camera_clearance = false;
 uniform bool first_shore = false;
+uniform float environment_wetness = 0.0;
 uniform bool headland_trail = false;
 uniform bool lookout_trails = false;
 varying vec3 position_ws;
@@ -131,10 +132,22 @@ void fragment(){
 		base=mix(base,vec3(.25,.32,.26),patina*.34);
 		base=mix(base,base*vec3(1.12,1.08,.94),smoothstep(.55,.77,grain)*.18);
 	}
+	float wet_surface=0.0;
+	if(vertex_palette || geological || ruin_masonry) {
+		float tidal=(1.0-smoothstep(.20,.68,position_ws.y))*float(vertex_palette);
+		wet_surface=max(tidal*.70,environment_wetness*smoothstep(.05,.70,normal_ws.y));
+		base*=1.0-wet_surface*.23;
+		// Foot-scale relief fades before it can shimmer in the distance.
+		float relief=(1.0-smoothstep(8.0,27.0,distance(position_ws,CAMERA_POSITION_WORLD)))*.055;
+		vec3 grain_gradient=vec3(cos(position_ws.x*19.0+position_ws.z*7.0),0.0,sin(position_ws.z*21.0-position_ws.x*5.0));
+		grain_gradient-=normal_ws*dot(grain_gradient,normal_ws);
+		NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*grain_gradient*relief);
+	}
 	vec3 cool=vec3(0.79,0.90,1.02);
 	vec3 warm=vec3(1.14,1.065,0.92);
 	ALBEDO=base*mix(cool,warm,stroke)*(1.0+worn*(2.0*tone-1.0));
 	ROUGHNESS=clamp(rough-0.18*stroke,0.22,1.0);
+	ROUGHNESS=mix(ROUGHNESS,.27,wet_surface*.75);
 	METALLIC=metal;
 	AO=mix(0.78,1.0,stroke);
 	AO_LIGHT_AFFECT=0.15;

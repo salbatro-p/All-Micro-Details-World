@@ -1,0 +1,552 @@
+[
+  {
+    "seed": 54321,
+    "view": "opening",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 11.511,
+      "p95": 12.132,
+      "p99": 12.282
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 13.921,
+      "p95": 14.978,
+      "p99": 15.286
+    },
+    "before_draws": 926.0,
+    "after_draws": 961.0,
+    "before_triangles": 971428.0,
+    "after_triangles": 1146643.0
+  },
+  {
+    "seed": 54321,
+    "view": "meadow",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 11.578,
+      "p95": 12.559,
+      "p99": 13.272
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 16.639,
+      "p95": 17.074,
+      "p99": 17.422
+    },
+    "before_draws": 328.0,
+    "after_draws": 360.0,
+    "before_triangles": 821579.0,
+    "after_triangles": 852675.0
+  },
+  {
+    "seed": 54321,
+    "view": "arch",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 12.886,
+      "p95": 14.119,
+      "p99": 14.345
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 16.689,
+      "p95": 17.739,
+      "p99": 18.29
+    },
+    "before_draws": 608.0,
+    "after_draws": 635.0,
+    "before_triangles": 1283849.0,
+    "after_triangles": 1521880.0
+  },
+  {
+    "seed": 54321,
+    "view": "coast",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 14.276,
+      "p95": 15.075,
+      "p99": 15.339
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 17.616,
+      "p95": 18.035,
+      "p99": 18.187
+    },
+    "before_draws": 502.0,
+    "after_draws": 531.0,
+    "before_triangles": 1451695.0,
+    "after_triangles": 1590750.0
+  },
+  {
+    "seed": 54321,
+    "view": "inlet",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 18.609,
+      "p95": 19.094,
+      "p99": 19.163
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 21.785,
+      "p95": 22.408,
+      "p99": 22.879
+    },
+    "before_draws": 1425.0,
+    "after_draws": 1455.0,
+    "before_triangles": 2817402.0,
+    "after_triangles": 2833154.0
+  },
+  {
+    "seed": 100579,
+    "view": "opening",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 10.76,
+      "p95": 11.874,
+      "p99": 11.976
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 13.788,
+      "p95": 15.049,
+      "p99": 15.227
+    },
+    "before_draws": 924.0,
+    "after_draws": 960.0,
+    "before_triangles": 893313.0,
+    "after_triangles": 1154345.0
+  },
+  {
+    "seed": 100579,
+    "view": "meadow",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 10.601,
+      "p95": 11.766,
+      "p99": 12.105
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 15.712,
+      "p95": 16.876,
+      "p99": 17.138
+    },
+    "before_draws": 331.0,
+    "after_draws": 369.0,
+    "before_triangles": 665907.0,
+    "after_triangles": 857941.0
+  },
+  {
+    "seed": 100579,
+    "view": "arch",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 11.567,
+      "p95": 12.569,
+      "p99": 12.74
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 16.634,
+      "p95": 16.977,
+      "p99": 17.13
+    },
+    "before_draws": 597.0,
+    "after_draws": 635.0,
+    "before_triangles": 992236.0,
+    "after_triangles": 1408525.0
+  },
+  {
+    "seed": 100579,
+    "view": "coast",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 13.307,
+      "p95": 14.037,
+      "p99": 14.324
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 16.704,
+      "p95": 17.769,
+      "p99": 18.105
+    },
+    "before_draws": 512.0,
+    "after_draws": 537.0,
+    "before_triangles": 1232161.0,
+    "after_triangles": 1371945.0
+  },
+  {
+    "seed": 100579,
+    "view": "inlet",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 16.873,
+      "p95": 17.924,
+      "p99": 18.156
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 22.792,
+      "p95": 23.094,
+      "p99": 23.456
+    },
+    "before_draws": 1435.0,
+    "after_draws": 1462.0,
+    "before_triangles": 2696006.0,
+    "after_triangles": 2739686.0
+  },
+  {
+    "seed": 29764,
+    "view": "opening",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 11.612,
+      "p95": 12.519,
+      "p99": 12.843
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 13.996,
+      "p95": 15.236,
+      "p99": 15.859
+    },
+    "before_draws": 927.0,
+    "after_draws": 960.0,
+    "before_triangles": 1029087.0,
+    "after_triangles": 1174835.0
+  },
+  {
+    "seed": 29764,
+    "view": "meadow",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 10.318,
+      "p95": 11.005,
+      "p99": 11.142
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 15.886,
+      "p95": 16.459,
+      "p99": 19.583
+    },
+    "before_draws": 327.0,
+    "after_draws": 359.0,
+    "before_triangles": 537165.0,
+    "after_triangles": 646799.0
+  },
+  {
+    "seed": 29764,
+    "view": "arch",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 12.573,
+      "p95": 12.978,
+      "p99": 13.437
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 16.415,
+      "p95": 17.055,
+      "p99": 17.181
+    },
+    "before_draws": 598.0,
+    "after_draws": 631.0,
+    "before_triangles": 1207936.0,
+    "after_triangles": 1359270.0
+  },
+  {
+    "seed": 29764,
+    "view": "coast",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 12.569,
+      "p95": 13.508,
+      "p99": 14.073
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 16.669,
+      "p95": 17.584,
+      "p99": 18.127
+    },
+    "before_draws": 514.0,
+    "after_draws": 542.0,
+    "before_triangles": 1187984.0,
+    "after_triangles": 1354709.0
+  },
+  {
+    "seed": 29764,
+    "view": "inlet",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 18.695,
+      "p95": 19.167,
+      "p99": 19.841
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 22.828,
+      "p95": 23.851,
+      "p99": 25.001
+    },
+    "before_draws": 1431.0,
+    "after_draws": 1467.0,
+    "before_triangles": 2881202.0,
+    "after_triangles": 2968458.0
+  },
+  {
+    "seed": 8063,
+    "view": "opening",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 9.73,
+      "p95": 10.811,
+      "p99": 10.976
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 13.624,
+      "p95": 15.735,
+      "p99": 16.668
+    },
+    "before_draws": 917.0,
+    "after_draws": 957.0,
+    "before_triangles": 700210.0,
+    "after_triangles": 983282.0
+  },
+  {
+    "seed": 8063,
+    "view": "meadow",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 11.511,
+      "p95": 12.021,
+      "p99": 12.61
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 17.637,
+      "p95": 19.74,
+      "p99": 20.75
+    },
+    "before_draws": 326.0,
+    "after_draws": 360.0,
+    "before_triangles": 801108.0,
+    "after_triangles": 840312.0
+  },
+  {
+    "seed": 8063,
+    "view": "arch",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 12.405,
+      "p95": 12.905,
+      "p99": 13.005
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 16.635,
+      "p95": 17.815,
+      "p99": 19.168
+    },
+    "before_draws": 606.0,
+    "after_draws": 640.0,
+    "before_triangles": 1100595.0,
+    "after_triangles": 1404361.0
+  },
+  {
+    "seed": 8063,
+    "view": "coast",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 13.67,
+      "p95": 14.985,
+      "p99": 15.118
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 18.729,
+      "p95": 21.537,
+      "p99": 21.952
+    },
+    "before_draws": 503.0,
+    "after_draws": 533.0,
+    "before_triangles": 1433200.0,
+    "after_triangles": 1557348.0
+  },
+  {
+    "seed": 8063,
+    "view": "inlet",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 17.598,
+      "p95": 17.993,
+      "p99": 18.16
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 22.9,
+      "p95": 24.245,
+      "p99": 27.579
+    },
+    "before_draws": 1435.0,
+    "after_draws": 1463.0,
+    "before_triangles": 2573007.0,
+    "after_triangles": 2576197.0
+  },
+  {
+    "seed": 29774,
+    "view": "opening",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 11.826,
+      "p95": 12.887,
+      "p99": 13.145
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 14.651,
+      "p95": 15.669,
+      "p99": 16.348
+    },
+    "before_draws": 924.0,
+    "after_draws": 958.0,
+    "before_triangles": 1126679.0,
+    "after_triangles": 1307134.0
+  },
+  {
+    "seed": 29774,
+    "view": "meadow",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 11.193,
+      "p95": 12.213,
+      "p99": 12.334
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 17.653,
+      "p95": 18.311,
+      "p99": 19.916
+    },
+    "before_draws": 318.0,
+    "after_draws": 349.0,
+    "before_triangles": 724157.0,
+    "after_triangles": 761332.0
+  },
+  {
+    "seed": 29774,
+    "view": "arch",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 10.64,
+      "p95": 11.729,
+      "p99": 12.003
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 17.795,
+      "p95": 19.056,
+      "p99": 19.293
+    },
+    "before_draws": 594.0,
+    "after_draws": 635.0,
+    "before_triangles": 778869.0,
+    "after_triangles": 1316706.0
+  },
+  {
+    "seed": 29774,
+    "view": "coast",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 13.39,
+      "p95": 14.066,
+      "p99": 14.228
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 17.675,
+      "p95": 19.645,
+      "p99": 22.95
+    },
+    "before_draws": 506.0,
+    "after_draws": 529.0,
+    "before_triangles": 1199797.0,
+    "after_triangles": 1245624.0
+  },
+  {
+    "seed": 29774,
+    "view": "inlet",
+    "static_collisions_equal": true,
+    "state_equal": true,
+    "before_ms": {
+      "n": 180,
+      "p50": 16.67,
+      "p95": 17.771,
+      "p99": 18.151
+    },
+    "after_ms": {
+      "n": 180,
+      "p50": 23.586,
+      "p95": 24.212,
+      "p99": 24.843
+    },
+    "before_draws": 1409.0,
+    "after_draws": 1443.0,
+    "before_triangles": 2380809.0,
+    "after_triangles": 2466431.0
+  }
+]

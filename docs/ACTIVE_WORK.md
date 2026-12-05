@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Native environment refinement — 2026-12-05
+[Verified implementation and evidence](ENVIRONMENT_NATIVE_20261205.md): detailed source crowns/needle sprays, bounded batched distant terrain, wet surfaces, water normals and passing squalls. 1231 native assertions and 29 graphical environment assertions pass; five native-input seeds and matched renderer routes pass. All 25 paired static collision/state signatures match; original normal saves/settings unchanged. Final source is on the sole main project. Actual timing costs, frame hitches, incremental horizon appearance, stylized art and AAA/Android acceptance gaps remain explicit; no final art or shipping certification. Drive unchanged.
+
 ## Limestone landmarks and flowering meadow — 2026-12-05
 Canonical overworld: original irregular natural arch (approx. 16.7 m wide, 15.5 m total mesh height including buried foot), eroded coastal stack, exact triangle static colliders, and clustered flowering shrubs/grass with fixed 32-candidate per-chunk budget. Keep existing gateway, terrain heights, route/costs, and save schema. New landmark sites skip incompatible saved construction or terrain edits and unsafe resume positions; they can be absent on such saves. This is a source implementation, not a native visual or performance signoff. No new binaries or Drive changes. Native collision, placement, terrain edits, persistence and visual acceptance must be checked.
 

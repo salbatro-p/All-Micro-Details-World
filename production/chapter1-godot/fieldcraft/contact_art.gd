@@ -7,7 +7,7 @@ static var core: CylinderMesh
 static var point: CylinderMesh
 
 static func quartz(parent: Node3D,at: Vector3,id: int) -> void:
-	var rock:=Art.attach(parent,Shore.stone_mesh(),at+Vector3(0,.20,0),Vector3(.89,.47,.74),Art.surface(Color("#4a6263"),4.1,.29))
+	var rock:=Art.attach(parent,Shore.natural_stone(id%3),at+Vector3(0,.20,0),Vector3(.89,.47,.74),Art.geology(Color("#5a7470")))
 	rock.rotation.y=.38
 	if core==null:
 		core=CylinderMesh.new()
@@ -39,9 +39,9 @@ static func quartz(parent: Node3D,at: Vector3,id: int) -> void:
 	Solid.box(body,at+Vector3.UP*.54,Vector3(.21,.64,.21))
 
 static func seam(parent: Node3D,at: Vector3,id: int) -> void:
-	var base:=Art.attach(parent,Shore.stone_mesh(),at+Vector3.UP*.235,Vector3(.79,.54,.66),Art.surface(Color("#60626a"),4.1,.31))
+	var base:=Art.attach(parent,Shore.natural_stone(id%3),at+Vector3.UP*.235,Vector3(.79,.54,.66),Art.geology(Color("#73756b")))
 	base.rotation.y=sin(float(id))*1.91
 	for k in range(3):
-		var strip:=Art.box(parent,at+Vector3(-.035+.017*k,.16+.086*k,.302-.009*k),Vector3(.51-.06*k,.032,.025),"#a99374",.05)
+		var strip:=Art.box(parent,at+Vector3(-.035+.017*k,.16+.086*k,.211-.009*k),Vector3(.38-.04*k,.026,.020),"#a99374",.05)
 		strip.rotation.z=.15
 	Solid.box(Solid.body(parent,"ResourceRock_%d" % id),at+Vector3.UP*.19,Vector3(.59,.37,.52))

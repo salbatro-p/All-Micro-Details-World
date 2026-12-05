@@ -31,6 +31,21 @@ class AssetTests(unittest.TestCase):
     def test_real_registry(self):
         self.assertGreaterEqual(len(assets.load_registry()["assets"]), 6)
 
+    def test_descriptive_version_directory(self):
+        self.a["remote_path"] = "Concept/v1.0-review/file.bin"
+        self.a["local_path"] = "Concept/v1.0-review/file.bin"
+        self.assertEqual(self.registry(self.doc)["assets"], [self.a])
+
+    def test_version_prefix_is_not_an_exact_version(self):
+        self.a["remote_path"] = "Concept/v1.00-review/file.bin"
+        with self.assertRaises(ValueError):
+            self.registry(self.doc)
+
+    def test_version_in_filename_is_not_a_versioned_directory(self):
+        self.a["remote_path"] = "Concept/file-v1.0.bin"
+        with self.assertRaises(ValueError):
+            self.registry(self.doc)
+
     def test_registry_and_select(self):
         self.assertEqual(assets.choose(self.registry(self.doc), "characters"), [self.a])
         with self.assertRaises(ValueError):

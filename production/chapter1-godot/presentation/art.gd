@@ -188,8 +188,8 @@ static func sphere(parent: Node3D, at: Vector3, size: Vector3, tint: String, fac
 	var key := "stone" if faceted else "sphere"
 	if not meshes.has(key):
 		var mesh := SphereMesh.new()
-		mesh.radial_segments = 8 if faceted else 18
-		mesh.rings = 4 if faceted else 9
+		mesh.radial_segments = 24 if faceted else 18
+		mesh.rings = 12 if faceted else 9
 		meshes[key] = mesh
 	return attach(parent,meshes[key],at,size,surface(Color(tint)))
 

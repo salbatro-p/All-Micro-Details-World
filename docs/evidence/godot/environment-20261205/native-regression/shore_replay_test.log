@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS automatic guidance off
+PASS opening to lookout continuously via free bridge bypass
+PASS view can be used with no lens
+PASS continuous shelter route to inlet
+PASS pass through open inlet to the mark without lens
+PASS inscription readable using existing interaction
+PASS no quest, bridge, lens or tech dependency
+SHORE REPLAY shelter: 7 checks, 0 failures, 1278 movement frames

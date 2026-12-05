@@ -22,7 +22,7 @@ SUITES = {
     'fieldcraft_v16_test': False, 'axe_contact_test': True,
     'quartz_lookout_test': True, 'shore_span_test': True, 'wind_survey_test': False,
     'wildlife_test': False, 'ocean_test': False, 'camera_feel_test': False,
-    'anfa_quality_test': False,
+    'anfa_quality_test': False, 'environment_visual_test': False,
 }
 EXTENDED_SUITES = {
     'contact_route_test': False, 'object_collision_test': False,

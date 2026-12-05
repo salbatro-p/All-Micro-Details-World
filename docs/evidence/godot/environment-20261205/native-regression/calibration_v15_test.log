@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+CALIBRATION method expected=high actual={ "method": "high", "filed": false } position=(-14.0, 4.22935, -0.480157) mode= message=High sight measured. Return to the field station.
+CALIBRATION method expected=screen actual={ "method": "screen", "filed": false } position=(-17.3975, 2.737768, -10.41089) mode= message=Windbreak measured through a real gust. Return to the field station.
+WILDHAVEN CALIBRATION V15: 38 checks, 0 failures

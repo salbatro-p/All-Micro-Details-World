@@ -1,0 +1,48 @@
+{
+  "baseline_commit": "4dcd8f852c0ce90680065d5b94ba5a0aab31638f",
+  "native_checks": 1231,
+  "native_commands": 37,
+  "native_passed": true,
+  "graphical_environment_checks": 29,
+  "input_routes_passed": true,
+  "paired_views": 25,
+  "static_collision_matches": 25,
+  "saved_state_matches": 25,
+  "saved_files_preserved": {
+    "existing_save_and_settings_files": 110,
+    "all_unchanged": true,
+    "note": "Godot diagnostic logs excluded; initial rendering touched logs but never saved-game/settings bytes."
+  },
+  "gpu": "NVIDIA Quadro P1000",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "before_p95_ms_range": [
+    10.811,
+    19.167
+  ],
+  "after_p95_ms_range": [
+    14.978,
+    24.245
+  ],
+  "after_views_meeting_60fps_p95": 6,
+  "median_after_before_p95_ratio": 1.34746845995665,
+  "before_actual_route_frame_ms": {
+    "max": 1223.462,
+    "n": 1828,
+    "p50": 16.741,
+    "p95": 20.361,
+    "p99": 25.71
+  },
+  "after_actual_route_frame_ms": {
+    "max": 355.919,
+    "n": 1453,
+    "p50": 20.743,
+    "p95": 25.153,
+    "p99": 43.126
+  },
+  "source_manifest": "source-sha256.json",
+  "asset_changes": "Drive unchanged; registry and v1.1 kit bytes unchanged; original geometry/mask generated from source code",
+  "quality_status": "Development improvement; top-tier AAA target not achieved or certified"
+}

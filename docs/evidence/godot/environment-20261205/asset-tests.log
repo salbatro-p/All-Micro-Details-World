@@ -1,0 +1,15 @@
+test_bad_download_not_published (test_assets.AssetTests.test_bad_download_not_published) ... ok
+test_descriptive_version_directory (test_assets.AssetTests.test_descriptive_version_directory) ... ok
+test_duplicate (test_assets.AssetTests.test_duplicate) ... ok
+test_local_change_not_overwritten (test_assets.AssetTests.test_local_change_not_overwritten) ... ok
+test_pull_and_reuse (test_assets.AssetTests.test_pull_and_reuse) ... ok
+test_real_registry (test_assets.AssetTests.test_real_registry) ... ok
+test_registry_and_select (test_assets.AssetTests.test_registry_and_select) ... ok
+test_traversal (test_assets.AssetTests.test_traversal) ... ok
+test_version_in_filename_is_not_a_versioned_directory (test_assets.AssetTests.test_version_in_filename_is_not_a_versioned_directory) ... ok
+test_version_prefix_is_not_an_exact_version (test_assets.AssetTests.test_version_prefix_is_not_an_exact_version) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.101s
+
+OK

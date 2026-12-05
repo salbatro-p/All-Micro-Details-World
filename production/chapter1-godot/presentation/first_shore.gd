@@ -69,7 +69,7 @@ static func natural_stone(variant:int) -> ArrayMesh:
 	if natural_meshes.has(style): return natural_meshes[style]
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)
+	st.set_smooth_group(0)
 	var levels:Array[Array]=[]
 	for layer in range(4):
 		var row:Array[Vector3]=[]

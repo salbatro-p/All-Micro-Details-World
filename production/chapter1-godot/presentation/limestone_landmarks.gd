@@ -34,7 +34,7 @@ static func natural_arch() -> ArrayMesh:
 	if arch_mesh!=null: return arch_mesh
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)
+	st.set_smooth_group(0)
 	var rings:Array[Array]=[]
 	for i in range(ARC_SEGMENTS+3): rings.append(arch_ring(i))
 	for i in range(rings.size()-1):
@@ -60,7 +60,7 @@ static func sea_stack() -> ArrayMesh:
 	if stack_mesh!=null: return stack_mesh
 	var st:=SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)
+	st.set_smooth_group(0)
 	var rings:Array[Array]=[]
 	var heights:Array[float]=[-3.0,-.8,.45,2.5,4.0,5.9,7.2,8.3,9.0]
 	var radii:Array[float]=[3.2,3.7,3.45,2.85,3.1,2.55,2.20,2.42,1.55]

@@ -37,6 +37,9 @@ const Anfa = preload("res://presentation/anfa.gd")
 const Grove = preload("res://presentation/grove.gd")
 const CoastReview=preload("res://presentation/coastal_art_review.gd")
 const LimestoneLandmarks=preload("res://presentation/limestone_landmarks.gd")
+const DistantCoast=preload("res://presentation/distant_coast.gd")
+const CoastalWeather=preload("res://presentation/coastal_weather.gd")
+var coastal_weather:Node3D
 const Soundscape = preload("res://presentation/soundscape.gd")
 const FieldHud = preload("res://presentation/hud.gd")
 const CourseGuide=preload("res://presentation/course_guide.gd")
@@ -192,6 +195,9 @@ func _ready() -> void:
 	if not inside_shelter:
 		set_message("Anfa • The shelter is behind you. Explore, gather and rebuild.")
 	_refresh_ui()
+	coastal_weather=CoastalWeather.new()
+	add_child(coastal_weather)
+	coastal_weather.setup(self)
 
 func create_lighting() -> void:
 	var env := WorldEnvironment.new()
@@ -304,6 +310,8 @@ func settle_shoulder(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	prepare_next_chunk()
+	if is_instance_valid(coastal_weather):
+		coastal_weather.tick(delta)
 	if not is_instance_valid(camera_mount):
 		return
 	# SpringArm places its mount from the native sweep. The render camera only moves toward the pivot.
@@ -449,7 +457,7 @@ func load_world() -> void:
 	player.velocity = Vector3.ZERO
 	ocean = MeshInstance3D.new()
 	var sea_mesh := PlaneMesh.new()
-	sea_mesh.size = Vector2(132,132)
+	sea_mesh.size = Vector2(600,600)
 	ocean.mesh = sea_mesh
 	ocean.position = Vector3(where.x,SEA,where.z)
 	ocean.material_override = Art.start_material(false)
@@ -467,6 +475,10 @@ func load_world() -> void:
 		scene_world.add_child(loose_props)
 		loose_props.place(self,state.world().physics)
 		synchronize_prop_pause()
+	if state.occupied=="overworld":
+		var horizon:=DistantCoast.new()
+		scene_world.add_child(horizon)
+		horizon.setup(self)
 	refresh_shore()
 	if integrated and state.occupied=="overworld":
 		LimestoneLandmarks.place(self,scene_world)
@@ -722,19 +734,17 @@ func build_markers() -> void:
 				Art.tube(wood,p+Vector3(0.14,1.38,0.02),p+Vector3(0.64,2.14,-0.37),0.066,"#685543",0.02)
 				# Same harvestable trunk and contact pose, new sculpted foliage shelves.
 				Grove.setup()
-				var authored_crown:bool=CoastReview.enabled and state.occupied=="overworld"
-				var crown_mesh:Mesh=CoastReview.meshes.get("Broadleaf") if authored_crown else Grove.leaf_mesh
+				var crown_mesh:Mesh=Grove.Botanical.mesh(false)
 				for lobe in range(4):
 					var angle := float(i)*0.8 + lobe*TAU/4.0
 					var offset := Vector3(cos(angle)*0.57,2.1+(lobe%3)*0.26,sin(angle)*0.62)
 					if int(entry[0]) == -3 and int(entry[1]) == 3:
 						offset.y += 0.9
-					var leaves: String=["#426c54","#51745c","#315848","#547557"][lobe]
-					var cluster:=Art.attach(wood,crown_mesh,p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),Art.canopy(Color(leaves),authored_crown))
+					var cluster:=Art.attach(wood,crown_mesh,p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),Grove.leaf_material)
 					cluster.rotation.y=angle
 					# Upper branching only: keep the lower bark surface and swing reach unchanged.
 					Art.tube(wood,top-Vector3.UP*.43,p+offset-Vector3.UP*.24,.040,"#685543",.02)
-				var cap:=Art.attach(wood,crown_mesh,p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),Art.canopy(Color("#507761"),authored_crown))
+				var cap:=Art.attach(wood,crown_mesh,p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),Grove.leaf_material)
 				cap.rotation.y=float(i)*.41
 			"stone":
 				ContactArt.seam(local_markers,p,i)

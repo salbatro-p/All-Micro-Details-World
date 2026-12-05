@@ -50,8 +50,11 @@ def load_registry(path=REGISTRY):
             raise ValueError("invalid Drive file ID")
         safe_rel(a["remote_path"])
         safe_rel(a["local_path"])
-        if a["version"] not in PurePosixPath(a["remote_path"]).parts or a["version"] not in PurePosixPath(a["local_path"]).parts:
-            raise ValueError("version missing from immutable path: " + key)
+        # Registered descriptive folders (e.g. v0.8-blender-review) retain an exact version token.
+        version_folder = re.compile(re.escape(a["version"]) + r"(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?")
+        for field in ("remote_path", "local_path"):
+            if not any(version_folder.fullmatch(folder) for folder in PurePosixPath(a[field]).parts[:-1]):
+                raise ValueError("version missing from immutable path: " + key)
         if type(a["size_bytes"]) is not int or a["size_bytes"] <= 0 or not re.fullmatch(r"[0-9a-f]{64}", a["sha256"]):
             raise ValueError("invalid size or digest: " + key)
         if not isinstance(a["runtime_allowed"], bool) or not a["rights"] or not a["category"] or not isinstance(a["tags"], list):

@@ -34,3 +34,7 @@ Before broad asset production or multi-island scale, prove the 15 pending World 
 
 ## Current production sequence (2026-12-04)
 [AAA production roadmap](AAA_PRODUCTION_ROADMAP.md) defines P00–P09 and current work. Older browser and engine-choice plans above are historical. One Godot project, main only. P00 is not signed off.
+
+
+## Executed environment refinement — 2026-12-05
+[Actual native changes and measured results](ENVIRONMENT_NATIVE_20261205.md). Source foliage, distant terrain, material/water/weather refinements are implemented and tested in the sole main project. This records completed work, not completion of the AAA environment, shipping performance or human acceptance gates.

@@ -2,20 +2,40 @@ shader_type spatial;
 render_mode diffuse_burley, cull_disabled, specular_disabled;
 uniform float wind = 0.035;
 uniform float motion_scale = 1.0;
+uniform float weather_wind = 1.0;
+uniform float detail_distance = 0.0;
 uniform bool camera_clearance = false;
+uniform bool needle_pattern = false;
+uniform sampler2D needle_mask : filter_linear_mipmap, repeat_disable;
 varying vec3 world;
 varying float blade;
 void vertex() {
 	world=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	blade=max(VERTEX.y,0.0);
 	float sway=sin(world.x*0.27+world.z*0.17+TIME*1.3)+sin(world.z*0.47-TIME*1.75)*0.38;
-	VERTEX.x+=sway*blade*wind*motion_scale;
-	VERTEX.z+=cos(world.x*0.19+TIME*1.2)*blade*wind*0.62*motion_scale;
+	// Bend from the root; cap canopy movement so branches remain attached.
+	float bend=min(blade,1.8);
+	float gust=.78+.22*sin(world.x*.08+world.z*.11+TIME*.43);
+	VERTEX.x+=sway*bend*wind*motion_scale*weather_wind*gust;
+	VERTEX.z+=cos(world.x*0.19+TIME*1.2)*bend*wind*.62*motion_scale*weather_wind*gust;
 }
 float mark(vec3 p) {
 	return fract(sin(dot(p,vec3(36.72,58.41,35.1)))*1324.234);
 }
 void fragment() {
+	if(needle_pattern && UV.x>=0.0) {
+		vec2 mask=texture(needle_mask,UV).rg;
+		float distant=smoothstep(12.0,32.0,distance(world,CAMERA_POSITION_WORLD));
+		// Stable distant coverage instead of disappearing subpixel needles.
+		float coverage=mix(mask.r,mask.g*.70,distant);
+		if(coverage<.42) { discard; }
+	}
+	// Opaque screen-door fade keeps depth writes and works in Compatibility.
+	if(detail_distance>0.0) {
+		float coverage=1.0-smoothstep(detail_distance-7.0,detail_distance,distance(world,CAMERA_POSITION_WORLD));
+		float threshold=fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(.06711056,.00583715))));
+		if(coverage<threshold) { discard; }
+	}
 	if(camera_clearance) {
 		float distance_to_camera = distance(world,CAMERA_POSITION_WORLD);
 		float coverage = smoothstep(.59,1.10,distance_to_camera);
@@ -29,5 +49,6 @@ void fragment() {
 	float lit=clamp(blade*0.67,0.0,1.0);
 	ALBEDO=COLOR.rgb*strokes*mix(vec3(0.63,0.84,0.82),vec3(1.21,1.13,0.80),lit);
 	EMISSION=COLOR.rgb*(0.014+0.035*lit);
+	BACKLIGHT=COLOR.rgb*.18;
 	ROUGHNESS=0.91;
 }

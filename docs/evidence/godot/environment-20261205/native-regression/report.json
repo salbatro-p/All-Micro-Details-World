@@ -1,0 +1,318 @@
+{
+  "project": "C:\\Users\\dipoo\\WILDHAVEN\\production\\chapter1-godot",
+  "engine": "4.7.2.stable.official.ed1daf0bf",
+  "isolation": "per-process APPDATA; sole official project, no project copies",
+  "results": [
+    {
+      "name": "chapter_test",
+      "passed": true,
+      "checks": 139,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 17.54
+    },
+    {
+      "name": "interaction_test",
+      "passed": true,
+      "checks": 9,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 3.18
+    },
+    {
+      "name": "physics_test",
+      "passed": true,
+      "checks": 25,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 12.16
+    },
+    {
+      "name": "recovery_test",
+      "passed": true,
+      "checks": 9,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 3.02
+    },
+    {
+      "name": "player_pass_v24_test",
+      "passed": true,
+      "checks": 11,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.89
+    },
+    {
+      "name": "expedition_focus_test",
+      "passed": true,
+      "checks": 89,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 0.69
+    },
+    {
+      "name": "first_expedition_test",
+      "passed": true,
+      "checks": 63,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.99
+    },
+    {
+      "name": "clear_controls_test",
+      "passed": true,
+      "checks": 14,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 3.09
+    },
+    {
+      "name": "field_kit_layout_test",
+      "passed": true,
+      "checks": 15,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 2.27
+    },
+    {
+      "name": "fieldcraft_v16_test",
+      "passed": true,
+      "checks": 39,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 9.1
+    },
+    {
+      "name": "axe_contact_test",
+      "passed": true,
+      "checks": 108,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 6.89
+    },
+    {
+      "name": "quartz_lookout_test",
+      "passed": true,
+      "checks": 31,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 24.01
+    },
+    {
+      "name": "shore_span_test",
+      "passed": true,
+      "checks": 19,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 10.78
+    },
+    {
+      "name": "wind_survey_test",
+      "passed": true,
+      "checks": 59,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 57.81
+    },
+    {
+      "name": "wildlife_test",
+      "passed": true,
+      "checks": 29,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 14.41
+    },
+    {
+      "name": "ocean_test",
+      "passed": true,
+      "checks": 35,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 16.16
+    },
+    {
+      "name": "camera_feel_test",
+      "passed": true,
+      "checks": 13,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 0.32
+    },
+    {
+      "name": "anfa_quality_test",
+      "passed": true,
+      "checks": 27,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 5.6
+    },
+    {
+      "name": "environment_visual_test",
+      "passed": true,
+      "checks": 27,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.85
+    },
+    {
+      "name": "contact_route_test",
+      "passed": true,
+      "checks": 9,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 2.01
+    },
+    {
+      "name": "object_collision_test",
+      "passed": true,
+      "checks": 15,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.9
+    },
+    {
+      "name": "presentation_test",
+      "passed": true,
+      "checks": 17,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.7
+    },
+    {
+      "name": "spatial_integrity_test",
+      "passed": true,
+      "checks": 8,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 2.54
+    },
+    {
+      "name": "coastal_flow_test",
+      "passed": true,
+      "checks": 19,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.99
+    },
+    {
+      "name": "mesh_fidelity_test",
+      "passed": true,
+      "checks": 50,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.15
+    },
+    {
+      "name": "async_terrain_test",
+      "passed": true,
+      "checks": 20,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 3.1
+    },
+    {
+      "name": "stone_relay_test",
+      "passed": true,
+      "checks": 16,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 8.75
+    },
+    {
+      "name": "relay_chart_test",
+      "passed": true,
+      "checks": 48,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 42.26
+    },
+    {
+      "name": "lantern_headland_test",
+      "passed": true,
+      "checks": 8,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 10.32
+    },
+    {
+      "name": "shore_replay_test",
+      "passed": true,
+      "checks": 7,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 23.37
+    },
+    {
+      "name": "calibration_v15_test",
+      "passed": true,
+      "checks": 38,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 8.93
+    },
+    {
+      "name": "contact_v17_test",
+      "passed": true,
+      "checks": 13,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 3.47
+    },
+    {
+      "name": "first_light_v14_test",
+      "passed": true,
+      "checks": 26,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 1.43
+    },
+    {
+      "name": "foundation_v12_test",
+      "passed": true,
+      "checks": 98,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 25.41
+    },
+    {
+      "name": "modular_v13_test",
+      "passed": true,
+      "checks": 34,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 8.84
+    },
+    {
+      "name": "campaign_write",
+      "passed": true,
+      "checks": 33,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 18.19
+    },
+    {
+      "name": "campaign_read",
+      "passed": true,
+      "checks": 11,
+      "reason": "assertions reported",
+      "exit": 0,
+      "seconds": 2.45
+    }
+  ],
+  "passed": true,
+  "checks": 1231,
+  "fixture_correction": {
+    "name": "environment_visual_test",
+    "previous_attempt": {
+      "name": "environment_visual_test",
+      "passed": false,
+      "checks": 0,
+      "reason": "exit or engine error",
+      "exit": 4294967295,
+      "seconds": 83.15
+    },
+    "fix": "Guard the renderer-only frame signal in headless mode; corrected script independently rerun and passed."
+  },
+  "environment_followup": "Final needle material, shared-boundary terrain sectors and unchanged collision/state checks independently rerun."
+}

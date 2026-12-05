@@ -1,0 +1,61 @@
+{
+  "scope": "actual native-input routes in the official project; headless timing excluded from performance claims",
+  "results": [
+    {
+      "mode": "headless",
+      "seed": 54321,
+      "passed": true,
+      "reason": "assertions reported",
+      "checks": 36,
+      "exit": 0,
+      "seconds": 6.43
+    },
+    {
+      "mode": "headless",
+      "seed": 100579,
+      "passed": true,
+      "reason": "assertions reported",
+      "checks": 36,
+      "exit": 0,
+      "seconds": 6.81
+    },
+    {
+      "mode": "headless",
+      "seed": 29764,
+      "passed": true,
+      "reason": "assertions reported",
+      "checks": 36,
+      "exit": 0,
+      "seconds": 6.34
+    },
+    {
+      "mode": "headless",
+      "seed": 8063,
+      "passed": true,
+      "reason": "assertions reported",
+      "checks": 36,
+      "exit": 0,
+      "seconds": 6.43
+    },
+    {
+      "mode": "headless",
+      "seed": 29774,
+      "passed": true,
+      "reason": "assertions reported",
+      "checks": 36,
+      "exit": 0,
+      "seconds": 6.43
+    },
+    {
+      "mode": "renderer",
+      "seed": 54321,
+      "passed": true,
+      "reason": "assertions reported",
+      "checks": 41,
+      "exit": 0,
+      "seconds": 41.32
+    }
+  ],
+  "performance_run_note": "Final renderer route run alone after all source changes; earlier concurrent renderer timing superseded.",
+  "passed": true
+}

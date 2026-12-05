@@ -3,6 +3,7 @@ extends RefCounted
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
 const Leaf = preload("res://presentation/foliage.gdshader")
+const Botanical=preload("res://presentation/botanical_canopy.gd")
 const CoastReview=preload("res://presentation/coastal_art_review.gd")
 static var bark_mesh: CylinderMesh
 static var leaf_mesh: ArrayMesh
@@ -17,6 +18,7 @@ const DETAIL_SAMPLES:=24
 const DETAIL_RADIUS:=48.0
 static var leaf_material: ShaderMaterial
 static var grass_material: ShaderMaterial
+static var cedar_material: ShaderMaterial
 
 static func face(st: SurfaceTool,a: Vector3,b: Vector3,c: Vector3,color: Color) -> void:
 	for p in [a,b,c]:
@@ -209,14 +211,19 @@ static func setup() -> void:
 	leaf_material.shader = Leaf
 	leaf_material.set_shader_parameter("wind",0.035)
 	leaf_material.set_shader_parameter("camera_clearance",true)
+	cedar_material=leaf_material.duplicate()
+	cedar_material.set_shader_parameter("needle_pattern",true)
+	cedar_material.set_shader_parameter("needle_mask",Botanical.needle_mask())
 	grass_material = ShaderMaterial.new()
 	grass_material.shader = Leaf
 	grass_material.set_shader_parameter("wind",0.21)
+	grass_material.set_shader_parameter("detail_distance",38.0)
 
 static func set_motion_reduced(reduced:bool) -> void:
 	setup()
 	var amount:float=.28 if reduced else 1.0
 	leaf_material.set_shader_parameter("motion_scale",amount)
+	cedar_material.set_shader_parameter("motion_scale",amount)
 	grass_material.set_shader_parameter("motion_scale",amount)
 
 static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft: RefCounted=null,edited: bool=false) -> void:
@@ -291,7 +298,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 			Solid.trunk(wood,tr.origin-axis,tr.origin+axis,0.137*tr.basis.x.length())
 	var review:bool=CoastReview.enabled and game.state.occupied=="overworld"
 	batch(chunk,"GroveBark",bark_mesh,stalks,[],Art.surface(Color("#594035"),5.7,0.55),review)
-	batch(chunk,"GroveCedar",cedar_mesh,needles,needle_colors,leaf_material,review)
+	batch(chunk,"GroveCedar",cedar_mesh,needles,needle_colors,cedar_material,review)
 	batch(chunk,"GroveBroadleaf",leaf_mesh,crowns,crown_colors,leaf_material,review)
 	if not edits:
 		ground_cover(game,chunk,id,width,random)
@@ -396,24 +403,29 @@ static func meadow_clusters(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 
 static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D],colors: Array[Color],mat: Material,review:bool=false) -> void:
 	if entries.is_empty(): return
-	var original:=batch_one(root,id,mesh,entries,colors,mat)
-	if not review or not CoastReview.BATCH_ASSET.has(id): return
-	var asset_name:String=CoastReview.BATCH_ASSET[id]
-	var replacement:Mesh=CoastReview.meshes.get(asset_name)
+	var tree:bool=id in ["GroveBroadleaf","GroveCedar"]
+	var far_mesh:Mesh=Botanical.mesh(id=="GroveCedar",false) if tree else mesh
+	var far_colors:Array[Color]=[]
+	if not tree: far_colors=colors
+	var original:=batch_one(root,id,far_mesh,entries,far_colors,mat)
+	if not tree and (not review or not CoastReview.BATCH_ASSET.has(id)): return
+	var replacement:Mesh=Botanical.mesh(id=="GroveCedar") if tree else CoastReview.meshes.get(CoastReview.BATCH_ASSET[id])
 	if replacement==null: return
 	# Exact original transforms in both batches. Only visual range/mesh changes.
 	var tones:Array[Color]=[]
-	for color in colors:
-		tones.append(Color.WHITE.lerp(color,.16))
-	var near_visual:=batch_one(root,id+"_Review",replacement,entries,tones,CoastReview.asset_material(mat,id))
+	if not tree:
+		for color in colors:
+			tones.append(Color.WHITE.lerp(color,.16))
+	var near_visual:=batch_one(root,id+("_Review" if review else "_Detail"),replacement,entries,tones,CoastReview.asset_material(mat,id))
 	# Godot measures range from the batch AABB centre. Different asset bounds
 	# must not introduce a gap or overlap at the LOD threshold.
 	var common_bounds:=original.multimesh.get_aabb().merge(near_visual.multimesh.get_aabb()).grow(.65)
 	original.multimesh.custom_aabb=common_bounds
 	near_visual.multimesh.custom_aabb=common_bounds
 	# Keep existing cheap geometry at distance. Actual popping still needs a native review.
-	original.visibility_range_begin=CoastReview.near_range
-	near_visual.visibility_range_end=CoastReview.near_range
+	var switch_distance:float=CoastReview.near_range if review else 24.0
+	original.visibility_range_begin=switch_distance
+	near_visual.visibility_range_end=switch_distance
 	if id in ["GroveGroundCover","CoastalFerns","CoastalShale"]:
 		near_visual.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
@@ -431,6 +443,13 @@ static func batch_one(root:Node3D,id:String,mesh:Mesh,entries:Array[Transform3D]
 	visual.name = id
 	visual.multimesh = m
 	visual.material_override = mat
+	# Shader sway can exceed the rest mesh bounds; include its conservative envelope.
+	m.custom_aabb=m.get_aabb().grow(.65)
+	visual.extra_cull_margin=.20
+	if id in ["GroveGroundCover","CoastalFerns"]:
+		visual.visibility_range_end=38.0
+	elif id=="CoastalShale":
+		visual.visibility_range_end=55.0
 	if id in ["GroveGroundCover","CoastalFerns","CoastalShale"]:
 		visual.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(visual)
