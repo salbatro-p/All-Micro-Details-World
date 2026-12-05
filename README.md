@@ -10,8 +10,8 @@ An original third-person survival and science-driven rebuilding game. Anfa emerg
 
 WASD + mouse · Space jump · Shift sprint · Ctrl sneak/dive · E/right-click use · LMB gather · I Field Kit · J ASAG · F1 controls · Esc pause. Optional route choices in Field Kit guide tools, food or coastal exploration; they never force a quest. [Controls / engine details](production/chapter1-godot/README.md).
 
-## Play the coastal graphics review (private)
-Download [Coastal Art Kit v1.1](https://drive.google.com/file/d/16kwCWYl7H9FKekVrlhA9yiZ-N2kweduv/view) to Downloads and run `PLAY-WILDHAVEN-COASTAL.cmd` (Python 3.10+ and Godot 4). Alternatively drag the ZIP onto that launcher. It checks the archive and all ten runtime files, opens the same game source in a disposable private review session, and leaves normal saves untouched. If Godot is not detected, set GODOT_EXE or pass --godot with its executable path. This is a playable candidate, not a certified graphics release; the generated reference image is not an engine capture.
+## Enhanced coastal art — same launcher, same game
+Download [Coastal Art Kit v1.1](https://drive.google.com/file/d/16kwCWYl7H9FKekVrlhA9yiZ-N2kweduv/view) once to Downloads. **Use the same `PLAY-WILDHAVEN.cmd`** (Python 3.10+ and Godot 4); it automatically selects the exact kit if installed. Dragging the ZIP onto the same launcher also works. The private review profile retains progress between launches, isolated from normal saves. Missing kit is explicitly reported and opens standard art; corrupt kit fails rather than silently falling back. Use `PLAY-WILDHAVEN.cmd --baseline` to open existing normal checkpoints. Old coastal command is a compatibility alias only. The art is still a private review candidate, not a certified release. [Unified version audit and selected asset policy](docs/UNIFIED_VERSION.md).
 
 ## Develop
 - **Game source:** [production/chapter1-godot/](production/chapter1-godot/). Do not create another runtime project or treat pilot scenes as separate games.
