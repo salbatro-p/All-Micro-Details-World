@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Owner-requested playable coastal preview — 2026-12-05
+Use the root `PLAY-WILDHAVEN-COASTAL.cmd` with the exact private v1.1 ZIP in Downloads or dropped onto the launcher. The existing isolated Godot review path loads eight verified meshes and nine mapped textures; no new permanent project or asset clearance. Updated v1.1 review shader favors sunlit limestone, saturated meadow greens and warm sand while retaining material maps, route masks and geometry. An explicitly requested invalid kit now fails instead of silently presenting baseline art. Owner requests actual playable visuals matching the provided coastal reference; generated image remains a target only. Native verification and measured visual parity pending for this change. Normal launch and saves remain unchanged.
+
 ## Latest native execution — packet 27 (2026-12-04)
 [Expanded native results and measured polish](P01_NATIVE_EXPANDED_20261204.md): actual Windows import, 34 current-main suites and separate save/Continue processes pass (1198 assertions); exact private candidate 70 assertions; five sequential 1080p input routes pass (240 assertions). Corrected measured triangle-seam sole hover, reduced exact sole evaluator work, fixed immediate hint refresh and repaired stale/timing fixtures. Timed terrain/water stress and frame metrics recorded. Default avatar and runtime clearance unchanged. Art quality, physical controller/Android, independent acceptance and shipping performance remain open; no AAA promotion.
 
