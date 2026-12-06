@@ -57,6 +57,23 @@ func run() -> void:
 	check(motor.output_w == 60.0 and motor.efficiency == 0.75 and Book.motor(2,30,10).is_empty(),"motor power and efficiency fixture")
 	var audio := Sound.foot(true)
 	check(audio.data.size() == 2400 and audio.mix_rate == 8000 and audio.loop_mode == AudioStreamWAV.LOOP_DISABLED, "bounded native footstep PCM")
+	# Batching must match earned one-tick survival, including the depletion boundary.
+	for fixture: Array in [[0,1,100,100],[0,100,1,100],[23,100,1,25],[34,1,1,36],[12,0,100,100],[0,0,0,3600],[999999950,2,1,100]]:
+		var batched := S.new()
+		var stepped := S.new()
+		batched.start(54321)
+		stepped.start(54321)
+		batched.advance(0)
+		for clock in [batched,stepped]:
+			clock.tick = int(fixture[0])
+			clock.world().cursor = clock.tick
+			clock.world().factory.reference_tick = clock.tick
+			clock.food = int(fixture[1])
+			clock.water = int(fixture[2])
+		batched.advance(int(fixture[3]))
+		for step in range(int(fixture[3])):
+			stepped.advance(1)
+		check(batched.food == stepped.food and batched.water == stepped.water and batched.health == stepped.health and batched.tick == stepped.tick,"survival batch equals single earned ticks: %s" % str(fixture))
 	var a := S.new()
 	var b := S.new()
 	a.start(54321)

@@ -282,12 +282,15 @@ func advance(steps: int) -> void:
 	var elapsed := next_tick - tick
 	if elapsed == 0:
 		return
-	if next_tick / 35 > tick / 35:
-		food = maxi(0, food - (next_tick / 35 - tick / 35))
-	if next_tick / 24 > tick / 24:
-		water = maxi(0, water - (next_tick / 24 - tick / 24))
-	if (food == 0 or water == 0) and next_tick / 12 > tick / 12:
-		health = maxi(0, health - (next_tick / 12 - tick / 12))
+	# Damage begins at the first exhausted tick, not at the start of a batch.
+	# Preserve the existing rates and the ordering of an individual earned tick.
+	var food_empty_tick: int = tick + 1 if food == 0 else (tick / 35 + food) * 35
+	var water_empty_tick: int = tick + 1 if water == 0 else (tick / 24 + water) * 24
+	var first_empty_tick := mini(food_empty_tick, water_empty_tick)
+	food = maxi(0, food - (next_tick / 35 - tick / 35))
+	water = maxi(0, water - (next_tick / 24 - tick / 24))
+	if first_empty_tick <= next_tick:
+		health = maxi(0, health - (next_tick / 12 - (first_empty_tick - 1) / 12))
 	for key in worlds:
 		var entry: Dictionary = worlds[key]
 		var farm: Dictionary = entry.farm

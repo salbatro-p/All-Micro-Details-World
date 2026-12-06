@@ -317,3 +317,7 @@ Independent JavaScript reconstruction of source ring coordinates: natural arch 8
 
 ## 2026-12-05 — actual environment refinement and native verification
 [Full results](ENVIRONMENT_NATIVE_20261205.md): 1231 native assertions, 29 graphical environment assertions, five functional input seeds, matched real-renderer route, 25 paired static camera views with identical collision/state signatures. Original normal saves/settings unchanged. Includes original source foliage/needle masks, bounded sector-batched distant terrain, wet materials, water normals and deterministic optical weather. Performance costs/hitches, shutdown warnings and AAA/art/Android gaps explicitly recorded; no gate certification. Drive and registry asset bytes unchanged. Scoped source revert preserves saves.
+
+
+## 2026-12-06 — survival interaction and earned clock
+See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic reference: 2,500 cases, zero failures; Godot runtime and authored native regressions not executed in this session. No visual/performance/AAA signoff. Drive unchanged — no asset changes.

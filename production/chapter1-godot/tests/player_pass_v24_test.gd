@@ -61,5 +61,32 @@ func run() -> void:
 	check(is_instance_valid(game.shell.stock_grid) and game.shell.stock_grid.get_child_count()==State.ITEMS.size(),"pack shows every item category")
 	var axe:Button=game.shell.actions.get("craft-axe")
 	check(is_instance_valid(axe) and axe.icon!=null and axe.text.contains("Need"),"recipe has a real illustration and readable shortage")
+	# Controller-accessible supply actions use the same amounts and costs as hotkeys.
+	game.state.food = 91
+	game.state.water = 60
+	game.state.add("berries",2)
+	game.state.add("water",2)
+	game.show_shell("kit")
+	var eat: Button=game.shell.actions.get("kit-eat")
+	var drink: Button=game.shell.actions.get("kit-drink")
+	check(is_instance_valid(eat) and not eat.disabled and eat.icon != null,"illustrated eat action available in field kit")
+	check(is_instance_valid(drink) and not drink.disabled and drink.icon != null,"illustrated drink action available in field kit")
+	var berries_before: int=game.state.count("berries")
+	var water_before: int=game.state.count("water")
+	if is_instance_valid(eat):
+		eat.pressed.emit()
+	check(game.state.food == 100 and game.state.count("berries")==berries_before-1,"eat caps food and spends exactly one berry")
+	var full_eat: Button=game.shell.actions.get("kit-eat")
+	check(is_instance_valid(full_eat) and full_eat.disabled,"full food disables eat action")
+	game.route_menu("kit-eat")
+	check(game.state.count("berries")==berries_before-1,"repeated full food request spends nothing")
+	drink=game.shell.actions.get("kit-drink")
+	if is_instance_valid(drink):
+		drink.pressed.emit()
+	check(game.state.water==95 and game.state.count("water")==water_before-1,"drink restores 35 and spends one water")
+	game.route_menu("kit-drink")
+	check(game.state.water==100 and game.state.count("water")==water_before-2,"second drink caps at full")
+	game.route_menu("kit-drink")
+	check(game.state.count("water")==water_before-2,"full hydration spends nothing")
 	print("WILDHAVEN PLAYER PASS v24: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)

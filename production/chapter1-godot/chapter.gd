@@ -951,6 +951,15 @@ func show_shell(page: String) -> void:
 		if not inside_shelter and state.occupied=="overworld":
 			shell.button("opening-routes","Choose a direction (optional)","⌖")
 		shell.stock_summary(state)
+		if not inside_shelter:
+			var eat_button: Button = shell.button("kit-eat","Eat berries  |  Food %d/100  |  +20" % state.food,"")
+			eat_button.icon = preload("res://presentation/icons/berries.svg")
+			eat_button.disabled = state.food >= 100 or state.count("berries") < 1
+			eat_button.tooltip_text = "Food already full." if state.food >= 100 else ("No berries in pack." if state.count("berries") < 1 else "Consume one berry.")
+			var drink_button: Button = shell.button("kit-drink","Drink water  |  Water %d/100  |  +35" % state.water,"")
+			drink_button.icon = preload("res://presentation/icons/water.svg")
+			drink_button.disabled = state.water >= 100 or state.count("water") < 1
+			drink_button.tooltip_text = "Hydration already full." if state.water >= 100 else ("No water in pack." if state.count("water") < 1 else "Consume one water.")
 		if integrated and FieldChart.known(state):
 			shell.button("relay-chart","Field chart | Wind Survey","+")
 		if is_instance_valid(builder) and state.world().buildings.has("bench"):
@@ -1175,6 +1184,15 @@ func route_menu(action: String) -> void:
 				quartz_lookout.view(zoom)
 				shell.badge.text="Quartz lens fitted | Same position, narrower field of view." if zoom else "Unaided view | Survey the headland."
 		"garden-plant","garden-harvest","garden-drink": camp_garden_action(action)
+		"kit-eat","kit-drink":
+			if shell.current == "kit" and not inside_shelter:
+				var detail := consume_supply("berries" if action == "kit-eat" else "water")
+				set_message(detail)
+				show_shell("kit")
+				shell.badge.text = detail
+				var supply_button: Button = shell.actions.get(action)
+				if is_instance_valid(supply_button) and not supply_button.disabled:
+					supply_button.grab_focus.call_deferred()
 		"relay-unpin":
 			relay_course=""
 			resume_game()
@@ -1675,7 +1693,7 @@ func recover_exhausted() -> bool:
 		create_chunk(center_chunk)
 		wanted.erase(center_chunk)
 	store_position()
-	var cost := "No packed food or water left." if consumed.is_empty() else "Used one of each: %s." % ", ".join(consumed)
+	var cost := "No packed food or water left." if consumed.is_empty() else "Used one unit of each listed supply: %s." % ", ".join(consumed)
 	set_message(("Collapsed. Recovered near the fire. " if camp else "Collapsed. Recovered near the refuge. ")+cost)
 	return true
 
@@ -1952,18 +1970,9 @@ func handle_key(key: int) -> void:
 			set_message("Optics evidence recorded." if state.experiment_optics() else "Optics lab needs a lens and one quartz sample.")
 			asag.refresh_page()
 		KEY_H:
-			if CampGarden.drink(state):
-				set_message("Drank one water.")
-			else:
-				set_message("Hydration already full." if state.water>=100 else "No water in the pack.")
+			set_message(consume_supply("water"))
 		KEY_R:
-			if state.food>=100:
-				set_message("Nourishment already full.")
-			elif state.spend({"berries": 1}):
-				state.food = mini(100,state.food + 20)
-				set_message("Ate berries · nourishment restored.")
-			else:
-				set_message("No berries in the pack. Look for low berry shrubs.")
+			set_message(consume_supply("berries"))
 		KEY_P:
 			if Vector2(player.position.x-2,player.position.z-1).length() < 3.0 and state.plant():
 				if is_instance_valid(garden):
@@ -1984,6 +1993,21 @@ func handle_key(key: int) -> void:
 			set_message("Wait for the terrain edit before saving." if terrain_job!=null else ("Checkpoint saved." if request_save() else "Checkpoint failed."))
 	_refresh_ui()
 
+
+# The keyboard and illustrated Field Kit share the same inventory transaction.
+func consume_supply(item: String) -> String:
+	if item == "water":
+		if CampGarden.drink(state):
+			return "Drank one water."
+		return "Hydration already full." if state.water >= 100 else "No water in the pack."
+	if item == "berries":
+		if state.food >= 100:
+			return "Nourishment already full."
+		if state.spend({"berries": 1}):
+			state.food = mini(100,state.food + 20)
+			return "Ate berries · nourishment restored."
+		return "No berries in the pack. Look for low berry shrubs."
+	return "Unknown supply."
 
 # At most one pending edit; state, material accounting and collision all remain old until commit.
 func request_terrain_edit(at: Vector3i,fill: bool) -> bool:

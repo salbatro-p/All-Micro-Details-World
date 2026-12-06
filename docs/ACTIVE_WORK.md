@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Survival interaction and clock correctness — 2026-12-06
+[Scoped implementation and limits](SURVIVAL_INTERACTION_20261206.md): illustrated food/water actions in the existing Field Kit; shared keyboard/menu consumption; survival batch damage corrected. 2,500 independent arithmetic reference cases pass; native Godot tests authored, not executed here. No economy/save/asset changes or gate promotion. Drive unchanged.
+
 ## Native environment refinement — 2026-12-05
 [Verified implementation and evidence](ENVIRONMENT_NATIVE_20261205.md): detailed source crowns/needle sprays, bounded batched distant terrain, wet surfaces, water normals and passing squalls. 1231 native assertions and 29 graphical environment assertions pass; five native-input seeds and matched renderer routes pass. All 25 paired static collision/state signatures match; original normal saves/settings unchanged. Final source is on the sole main project. Actual timing costs, frame hitches, incremental horizon appearance, stylized art and AAA/Android acceptance gaps remain explicit; no final art or shipping certification. Drive unchanged.
 
