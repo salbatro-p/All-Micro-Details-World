@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Field Kit dashboard — 2026-12-06
+[Implementation and verification limits](FIELD_KIT_DASHBOARD_20261206.md): full-width responsive illustrated inventory, selected-item detail, live vitals/tools, real recipes and supply actions. Existing controls and save schema retained. Native rendering and regression pending; Drive unchanged.
+
 ## Survival interaction and clock correctness — 2026-12-06
 [Scoped implementation and limits](SURVIVAL_INTERACTION_20261206.md): illustrated food/water actions in the existing Field Kit; shared keyboard/menu consumption; survival batch damage corrected. 2,500 independent arithmetic reference cases pass; native Godot tests authored, not executed here. No economy/save/asset changes or gate promotion. Drive unchanged.
 

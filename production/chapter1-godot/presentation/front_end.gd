@@ -23,6 +23,25 @@ var motion_reduced := false
 var last_action := ""
 var fade: Tween
 var stock_grid:GridContainer
+var kit_layout: BoxContainer
+var kit_columns: Dictionary = {}
+var kit_target: VBoxContainer
+var kit_items: Dictionary = {}
+var kit_state: RefCounted
+var kit_selected := ""
+var kit_detail_icon: TextureRect
+var kit_detail_title: Label
+var kit_detail_copy: Label
+const ITEM_NOTES := {
+	"wood": "Timber for tools and construction.",
+	"stone": "Stone for tools, structures and terrain work.",
+	"fiber": "Plant fiber for early tool crafting.",
+	"quartz": "Mineral sample for lenses and optics experiments.",
+	"berries": "Food. One berry restores up to 20 nourishment.",
+	"water": "Drinkable supply. One water restores up to 35 hydration.",
+	"glass": "Optics output used in the beacon recipe.",
+	"ceramic": "Material produced by the kiln."
+}
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -89,18 +108,27 @@ func _ready() -> void:
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
 	var top:=25. if size.y<750. else 44.
-	var width:=minf(size.x-left-20.,680. if current=="kit" else (660. if current=="controls" else 550.))
+	var width:=maxf(220.,size.x-left*2.) if current=="kit" else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
 	region.offset_bottom=-22.
-	headline.add_theme_font_size_override("font_size",48 if size.y<750. else 62)
+	headline.add_theme_font_size_override("font_size",34 if current=="kit" else (48 if size.y<750. else 62))
 	chart_caption.visible = current=="title" and size.x >= 960.0
-	chart.visible = chart_caption.visible
-	if is_instance_valid(stock_grid): stock_grid.columns=4 if size.x>=780 else 2
+	chart.visible = chart_caption.visible or current=="kit"
+	if is_instance_valid(kit_layout): kit_layout.vertical = width < 1010.
+	if is_instance_valid(stock_grid): stock_grid.columns=4 if width>=400. else 2
 
 func clear_rows() -> void:
 	stock_grid=null
+	kit_layout=null
+	kit_target=null
+	kit_columns.clear()
+	kit_items.clear()
+	kit_state=null
+	kit_detail_icon=null
+	kit_detail_title=null
+	kit_detail_copy=null
 	for child in body.get_children():
 		body.remove_child(child)
 		child.queue_free()
@@ -108,42 +136,158 @@ func clear_rows() -> void:
 
 func button(id: String, name_of_action: String, icon: String, primary: bool = false) -> Button:
 	var item := Button.new()
-	item.text = "%s   %s" % [icon,name_of_action]
+	item.text = name_of_action if icon.is_empty() else "%s   %s" % [icon,name_of_action]
 	item.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	item.custom_minimum_size = Vector2(220,45)
 	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	item.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	item.add_theme_font_size_override("font_size",19)
 	Look.button_style(item,primary)
-	body.add_child(item)
+	var destination: Control = kit_target if current=="kit" and is_instance_valid(kit_target) else body
+	destination.add_child(item)
 	actions[id] = item
 	item.pressed.connect(func() -> void:
 		last_action = id
 		command.emit(id))
 	return item
 
+# One scroll surface, three live columns; narrow windows stack the same controls.
+func begin_kit(state: RefCounted) -> void:
+	kit_state = state
+	kit_layout = BoxContainer.new()
+	kit_layout.name = "FieldKitDashboard"
+	kit_layout.add_theme_constant_override("separation",12)
+	kit_layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_child(kit_layout)
+	kit_columns["pack"] = kit_section("PACK  /  MATERIALS",300.)
+	kit_columns["craft"] = kit_section("CRAFT  /  BLUEPRINTS",330.)
+	kit_columns["survivor"] = kit_section("ANFA  /  SURVIVAL",250.)
+	kit_target = kit_columns["pack"]
+	reflow()
+
+func kit_section(title: String, minimum: float) -> VBoxContainer:
+	var frame := PanelContainer.new()
+	frame.custom_minimum_size.x = minimum
+	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	frame.add_theme_stylebox_override("panel",Look.panel(Color("#101f29"),Look.EDGE,8,12))
+	kit_layout.add_child(frame)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",8)
+	frame.add_child(stack)
+	Look.label(stack,title,14,Look.MINT)
+	stack.add_child(HSeparator.new())
+	return stack
+
+func kit_column(id: String) -> void:
+	kit_target = kit_columns.get(id)
+
 func stock_summary(state:RefCounted) -> void:
 	var grid:=GridContainer.new()
 	stock_grid=grid
-	grid.columns=4 if size.x>=780 else 2
-	grid.add_theme_constant_override("h_separation",5)
-	grid.add_theme_constant_override("v_separation",5)
-	body.add_child(grid)
-	for id in state.ITEMS:
-		var cell:=PanelContainer.new()
-		cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-		cell.add_theme_stylebox_override("panel",Look.panel(Look.SURFACE,Look.EDGE,7,4))
+	grid.columns=4
+	grid.add_theme_constant_override("h_separation",6)
+	grid.add_theme_constant_override("v_separation",6)
+	kit_target.add_child(grid)
+	for id: String in state.ITEMS:
+		var cell := Button.new()
+		cell.text = "%s\n×%d" % [id.capitalize(),state.count(id)]
+		cell.icon = load("res://presentation/icons/%s.svg"%id)
+		cell.expand_icon = true
+		cell.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		cell.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		cell.custom_minimum_size = Vector2(64,90)
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cell.add_theme_constant_override("icon_max_width",44)
+		cell.add_theme_font_size_override("font_size",13)
+		cell.tooltip_text = "%s · %d in pack" % [id.capitalize(),state.count(id)]
 		grid.add_child(cell)
-		var line:=HBoxContainer.new()
-		cell.add_child(line)
-		var pic:=TextureRect.new()
-		pic.texture=load("res://presentation/icons/%s.svg"%id)
-		pic.custom_minimum_size=Vector2(27,27)
-		pic.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		line.add_child(pic)
-		var amount:int=state.count(id)
-		Look.label(line,"%s %d"%[id.capitalize(),amount],14,Look.PAPER if amount>0 else Look.MUTED)
+		kit_items[id] = cell
+		actions["stock-"+id] = cell
+		cell.focus_entered.connect(func() -> void: select_stock(id))
+		cell.pressed.connect(func() -> void:
+			last_action = "stock-"+id
+			select_stock(id))
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel",Look.panel(Color("#172c35"),Look.EDGE,7,10))
+	kit_target.add_child(card)
+	var detail := VBoxContainer.new()
+	card.add_child(detail)
+	var row := HBoxContainer.new()
+	detail.add_child(row)
+	kit_detail_icon = TextureRect.new()
+	kit_detail_icon.custom_minimum_size = Vector2(72,72)
+	kit_detail_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	kit_detail_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	row.add_child(kit_detail_icon)
+	var text_stack := VBoxContainer.new()
+	text_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(text_stack)
+	kit_detail_title = Look.label(text_stack,"",20,Look.PAPER)
+	kit_detail_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	kit_detail_copy = Look.label(text_stack,"",14,Look.MUTED)
+	kit_detail_copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if not kit_items.has(kit_selected):
+		kit_selected = "wood"
+		for id: String in state.ITEMS:
+			if state.count(id)>0:
+				kit_selected = id
+				break
+	select_stock(kit_selected)
+	reflow()
+
+func select_stock(id: String) -> void:
+	if not kit_items.has(id) or not is_instance_valid(kit_detail_title) or kit_state==null:
+		return
+	kit_selected = id
+	for key: String in kit_items:
+		var cell: Button = kit_items[key]
+		Look.button_style(cell,key==id)
+		cell.add_theme_color_override("font_color",Look.PAPER if kit_state.count(key)>0 or key==id else Look.MUTED)
+	kit_detail_icon.texture = load("res://presentation/icons/%s.svg"%id)
+	kit_detail_title.text = "%s  ×%d" % [id.capitalize(),kit_state.count(id)]
+	var uses := PackedStringArray()
+	for recipe: String in kit_state.RECIPES:
+		if kit_state.RECIPES[recipe].has(id):
+			uses.append(recipe.capitalize())
+	kit_detail_copy.text = str(ITEM_NOTES.get(id,"Material.")) + ("\nRecipes: "+", ".join(uses) if not uses.is_empty() else "")
+
+func survivor_summary(state: RefCounted) -> void:
+	for entry: Array in [["VITALITY",state.health,Color("#e09b8b")],["FOOD",state.food,Look.WARM],["WATER",state.water,Color("#76c8db")],["BREATH",state.breath,Look.MINT]]:
+		var line := HBoxContainer.new()
+		kit_target.add_child(line)
+		var name_label := Look.label(line,entry[0],13,Look.MUTED)
+		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Look.label(line,"%d / 100" % roundi(float(entry[1])),14,Look.PAPER)
+		var meter := ProgressBar.new()
+		meter.max_value = 100.
+		meter.value = float(entry[1])
+		meter.show_percentage = false
+		meter.custom_minimum_size.y = 8
+		meter.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Color("#253640"),4,0))
+		meter.add_theme_stylebox_override("fill",Look.panel(entry[2],entry[2],4,0))
+		kit_target.add_child(meter)
+	kit_target.add_child(HSeparator.new())
+	Look.label(kit_target,"FIELD TOOLS",13,Look.MINT)
+	var tools := HBoxContainer.new()
+	tools.add_theme_constant_override("separation",8)
+	kit_target.add_child(tools)
+	for id: String in ["axe","hammer"]:
+		var owned: bool = state.world().buildings.has(id)
+		var cell := VBoxContainer.new()
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tools.add_child(cell)
+		var pic := TextureRect.new()
+		pic.texture = load("res://presentation/icons/%s.svg"%id)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		pic.custom_minimum_size = Vector2(44,44)
+		pic.modulate.a = 1. if owned else .32
+		cell.add_child(pic)
+		var tag := Look.label(cell,id.capitalize()+("\nOwned" if owned else "\nNot crafted"),13,Look.PAPER if owned else Look.MUTED)
+		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kit_target.add_child(HSeparator.new())
 
 func style_recipe(item:Button,id:String,ready:bool) -> void:
 	item.icon=load("res://presentation/icons/%s.svg"%id)
@@ -151,7 +295,7 @@ func style_recipe(item:Button,id:String,ready:bool) -> void:
 	item.add_theme_constant_override("icon_max_width",46)
 	item.add_theme_constant_override("h_separation",10)
 	Look.button_style(item,ready)
-	item.custom_minimum_size.y=66
+	item.custom_minimum_size.y=58 if current=="kit" else 66
 
 func restore_focus() -> void:
 	var retained:BaseButton=actions.get(last_action) if current=="kit" else null
@@ -159,10 +303,18 @@ func restore_focus() -> void:
 		retained.grab_focus()
 		scroller.ensure_control_visible.call_deferred(retained)
 		return
-	for child in body.get_children():
+	var first := first_enabled_button(body)
+	if is_instance_valid(first):
+		first.grab_focus()
+
+func first_enabled_button(parent: Node) -> BaseButton:
+	for child in parent.get_children():
 		if child is BaseButton and not child.disabled:
-			child.grab_focus()
-			return
+			return child
+		var nested := first_enabled_button(child)
+		if is_instance_valid(nested):
+			return nested
+	return null
 
 func control_column(grid: Control, title: String, rows: Array) -> void:
 	var group := PanelContainer.new()
@@ -267,6 +419,11 @@ func page(id: String, available_save: bool) -> void:
 		"wildlife":
 			headline.text = "Wildlife notes"
 			standfirst.text = "Observations from this island, kept with your expedition."
+		"kit":
+			kicker.text = "◆  W I L D H A V E N    /    EXPEDITION"
+			headline.text = "Field Kit"
+			standfirst.text = "PACK     ·     CRAFT     ·     SURVIVAL"
+			hint.text = "↑ ↓ ← →  Navigate    ·    Enter / A  Select    ·    Esc / B  Return"
 		_:
 			headline.text = "Field Kit"
 			standfirst.text = "Review stock and choose a recipe without leaving the game."

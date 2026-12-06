@@ -1,0 +1,10 @@
+# Field Kit dashboard — 2026-12-06
+
+Base d2e46cd263e63fdfc7ca6d4b74fb5f635fc40e6e. Single canonical Godot project on main. The owner requested a Palworld-caliber, image-led interface, not concept screenshots. This is a scoped working-source redesign of the current Field Kit, not an AAA certification.
+
+- Full-width responsive dashboard: real material tiles, illustrated selection details, craft blueprint column, Anfa survival and tool column. Uses the existing eight material icons, existing recipe icons and existing player state. No fictional inventory slots, weight, XP, currency, equipment systems or synthetic stats.
+- Selection by focus or activation, persistent selected ID, live inventory count after crafting, actual food/water actions, four current vital meters, axe/hammer ownership, optional expedition actions and existing real crafting transaction. Locked recipes remain explainable; no economy or save schema changes.
+- The same scroll container holds all interactive controls; narrow layouts stack the same columns. Existing focus restoration extended to nested controls. Back from route/chart/garden pages repaired.
+- Extended existing field kit layout test with selection, stock invariance, count refresh and Back checks. Source review and icon path audit performed. No Godot import, rendering, GUI/controller interaction or native test execution here; layout and styling remain hypotheses until rendered. No concept art is installed or represented as game footage.
+- Acceptance: run existing field_kit_layout_test with --qa-fresh --qa-campaign, player_pass_v24_test, extended native campaign, keyboard/mouse/physical gamepad, screenshots at 720p/1080p and narrow aspect ratios. Verify all controls reachable, no clipped tiles, correct focused recipe, and state unchanged on failed craft. The avatar preview and broader HUD/menu/ASAG overhaul remain outstanding. No P00/P01/AAA promotion.
+- Drive unchanged — no asset changes; registry and save files untouched. Revert scoped commit if regressions appear.

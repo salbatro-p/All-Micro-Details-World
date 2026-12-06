@@ -321,3 +321,7 @@ Independent JavaScript reconstruction of source ring coordinates: natural arch 8
 
 ## 2026-12-06 — survival interaction and earned clock
 See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic reference: 2,500 cases, zero failures; Godot runtime and authored native regressions not executed in this session. No visual/performance/AAA signoff. Drive unchanged — no asset changes.
+
+
+## 2026-12-06 — Field Kit dashboard
+[Source and acceptance scope](FIELD_KIT_DASHBOARD_20261206.md). Authored layout/selection/count/navigation checks; not executed in Godot here. No render or AAA acceptance. Drive unchanged.

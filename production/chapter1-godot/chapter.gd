@@ -948,9 +948,10 @@ func show_shell(page: String) -> void:
 		shell.button("back-kit","Back to Field Kit","‹")
 		shell.restore_focus.call_deferred()
 	if page == "kit":
-		if not inside_shelter and state.occupied=="overworld":
-			shell.button("opening-routes","Choose a direction (optional)","⌖")
+		shell.begin_kit(state)
 		shell.stock_summary(state)
+		shell.kit_column("survivor")
+		shell.survivor_summary(state)
 		if not inside_shelter:
 			var eat_button: Button = shell.button("kit-eat","Eat berries  |  Food %d/100  |  +20" % state.food,"")
 			eat_button.icon = preload("res://presentation/icons/berries.svg")
@@ -960,10 +961,15 @@ func show_shell(page: String) -> void:
 			drink_button.icon = preload("res://presentation/icons/water.svg")
 			drink_button.disabled = state.water >= 100 or state.count("water") < 1
 			drink_button.tooltip_text = "Hydration already full." if state.water >= 100 else ("No water in pack." if state.count("water") < 1 else "Consume one water.")
+		if not inside_shelter and state.occupied=="overworld":
+			shell.button("opening-routes","Choose a direction (optional)","⌖")
 		if integrated and FieldChart.known(state):
 			shell.button("relay-chart","Field chart | Wind Survey","+")
 		if is_instance_valid(builder) and state.world().buildings.has("bench"):
 			shell.button("build-mode","Field construction","▧")
+		shell.button("wildlife","Wildlife notes","•")
+		shell.button("resume","Back to expedition","↩")
+		shell.kit_column("craft")
 		for recipe in State.RECIPES:
 			if state.world().buildings.has(recipe):
 				continue
@@ -982,8 +988,11 @@ func show_shell(page: String) -> void:
 			part.focus_entered.connect(func() -> void:
 				shell.badge.text = ("Ready to craft."+caution if reason.is_empty() else reason))
 			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
-		shell.button("wildlife","Wildlife notes","•")
-		shell.button("resume","Back to expedition","↩")
+		if state.world().buildings.size() == State.RECIPES.size():
+			var done := Label.new()
+			done.text = "All current blueprints completed."
+			done.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			shell.kit_target.add_child(done)
 		shell.restore_focus.call_deferred()
 
 func fill_relay_chart() -> void:
@@ -1286,7 +1295,8 @@ func back_or_pause() -> void:
 	if shell.visible:
 		match shell.current:
 			"pause","kit","shore-view": resume_game()
-			"wildlife": show_shell("kit")
+			"wildlife","opening-routes","relay-chart": show_shell("kit")
+			"camp-garden": resume_game()
 			"works","foundation-finale": resume_game()
 			"works-ops": show_shell("works")
 			"settings","controls","saves": show_shell(shell.return_page)
