@@ -38,6 +38,7 @@ var lab_panel: PanelContainer
 var lab_toggle: Button
 var close_button: Button
 var optics_button: Button
+var optics_plate: TextureRect
 var lab_open := false
 
 func button(parent: Control,text: String) -> Button:
@@ -173,6 +174,14 @@ func configure(state: RefCounted) -> void:
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("line_spacing",5)
 	body.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	optics_plate=TextureRect.new()
+	optics_plate.texture=preload("res://presentation/skin/optics_plate.svg")
+	optics_plate.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	optics_plate.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	optics_plate.custom_minimum_size.y=125
+	optics_plate.tooltip_text="Illustrative converging lens ray diagram; not a measured experiment."
+	text_column.add_child(optics_plate)
+	optics_plate.hide()
 	evidence_box = VBoxContainer.new()
 	text_column.add_child(evidence_box)
 	specimen = Specimen.new()
@@ -256,6 +265,7 @@ func refresh_page() -> void:
 		evidence_box.remove_child(child)
 		child.queue_free()
 	specimen.visible = selected == "MIN_QUARTZ" and not entry.is_empty()
+	optics_plate.visible=selected=="MIN_QUARTZ" and not entry.is_empty()
 	article_scroll.set_deferred("scroll_vertical",0)
 	optics_button.visible = selected == "MIN_QUARTZ"
 	if entry.is_empty():

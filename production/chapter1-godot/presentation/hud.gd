@@ -97,6 +97,7 @@ func label(group: Control, text: String, size: int, color: Color) -> Label:
 	var item := Label.new()
 	item.text = text
 	item.add_theme_font_size_override("font_size",size)
+	item.add_theme_font_override("font",Look.typeface(size>=20))
 	item.add_theme_color_override("font_color",color)
 	group.add_child(item)
 	return item

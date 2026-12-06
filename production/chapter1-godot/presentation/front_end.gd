@@ -116,6 +116,11 @@ var kit_recipe_query := ""
 var kit_sort := 0
 var kit_preview_tool := ""
 var kit_selection_signature := ""
+var stock_studio: PanelContainer
+var recipe_studio: PanelContainer
+var stock_inspect: Button
+var recipe_inspect: Button
+const Studio = preload("res://presentation/item_studio.gd")
 var tech_atlas: VBoxContainer
 var recipe_cards: Dictionary = {}
 var recipe_ready: Dictionary = {}
@@ -363,6 +368,10 @@ func clear_rows() -> void:
 	completed_strip=null
 	completed_count=null
 	kit_selection_signature=""
+	stock_studio=null
+	recipe_studio=null
+	stock_inspect=null
+	recipe_inspect=null
 	tech_atlas=null
 	recipe_cards.clear()
 	recipe_ready.clear()
@@ -438,6 +447,13 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_recipe_count = Look.label(kit_columns["craft"],"",13,Look.MUTED)
 	kit_recipe_detail = Look.label(kit_columns["craft"],"Select a blueprint to inspect its purpose.",13,Look.MUTED)
 	kit_recipe_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	recipe_inspect=Button.new()
+	recipe_inspect.text="Inspect 3D model"
+	recipe_inspect.custom_minimum_size.y=36
+	Look.button_style(recipe_inspect)
+	kit_columns["craft"].add_child(recipe_inspect)
+	recipe_inspect.hide()
+	recipe_inspect.pressed.connect(func() -> void: toggle_studio(true))
 	recipe_progress = ProgressBar.new()
 	recipe_progress.show_percentage = false
 	recipe_progress.custom_minimum_size.y = 7
@@ -657,6 +673,12 @@ func stock_summary(state:RefCounted) -> void:
 	Look.button_style(kit_use,true)
 	detail.add_child(kit_use)
 	kit_use.pressed.connect(use_selected_supply)
+	stock_inspect=Button.new()
+	stock_inspect.text="Inspect 3D model"
+	stock_inspect.custom_minimum_size.y=36
+	Look.button_style(stock_inspect)
+	detail.add_child(stock_inspect)
+	stock_inspect.pressed.connect(func() -> void: toggle_studio(false))
 	if not kit_items.has(kit_selected):
 		kit_selected = "wood"
 		for id: String in state.ITEMS:
@@ -728,6 +750,10 @@ func select_stock(id: String) -> void:
 		var cell: Button = kit_items[key]
 		Look.button_style(cell,key==id)
 		cell.add_theme_color_override("font_color",Look.PAPER if kit_state.count(key)>0 or key==id else Look.MUTED)
+	stock_inspect.visible=id in Studio.SUPPORTED
+	if is_instance_valid(stock_studio):
+		stock_studio.hide()
+		stock_inspect.text="Inspect 3D model"
 	kit_detail_icon.texture = load("res://presentation/icons/%s.svg"%id)
 	kit_detail_title.text = "%s  ×%d" % [id.capitalize(),kit_state.count(id)]
 	kit_detail_copy.text = str(ITEM_NOTES.get(id,"Material."))
@@ -778,9 +804,36 @@ func inspect_blueprint(id: String) -> void:
 		reveal_control.call_deferred(target)
 
 func select_blueprint(id: String) -> void:
+	if kit_recipe_selected!=id and is_instance_valid(recipe_studio):
+		recipe_studio.hide()
 	kit_recipe_selected = id
 	if is_instance_valid(kit_recipe_detail):
 		kit_recipe_detail.text = str(RECIPE_NOTES.get(id,"Field blueprint."))
+	if is_instance_valid(recipe_inspect):
+		recipe_inspect.visible=id in Studio.SUPPORTED
+		recipe_inspect.text="Hide 3D model" if is_instance_valid(recipe_studio) and recipe_studio.visible else "Inspect 3D model"
+
+func toggle_studio(recipe: bool) -> void:
+	var id := kit_recipe_selected if recipe else kit_selected
+	if id not in Studio.SUPPORTED:
+		return
+	var existing: PanelContainer=recipe_studio if recipe else stock_studio
+	var trigger: Button=recipe_inspect if recipe else stock_inspect
+	if is_instance_valid(existing) and existing.visible and existing.selected==id:
+		existing.hide()
+		trigger.text="Inspect 3D model"
+		return
+	if not is_instance_valid(existing):
+		existing=Studio.new()
+		trigger.get_parent().add_child(existing)
+		trigger.get_parent().move_child(existing,trigger.get_index()+1)
+		if recipe:
+			recipe_studio=existing
+		else:
+			stock_studio=existing
+	existing.show()
+	existing.show_item(id)
+	trigger.text="Hide 3D model"
 
 # Ingredient chips reflect authoritative costs, never grant resources.
 func decorate_recipe(item: Button, id: String, reason: String, state: RefCounted) -> void:

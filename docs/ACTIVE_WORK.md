@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## UI studio and typography — 2026-12-07
+[Scope and limits](UI_STUDIO_TYPOGRAPHY_20261207.md): six original procedural inspection models, optics plate and shared display/reading typography. Native QA pending; Drive unchanged.
+
 ## Original item art revision — 2026-12-07
 [Scope and limits](UI_ITEM_ART_20261207.md): all 15 material/blueprint source icons redrawn at 256 px, stable paths; native visual QA pending. Drive unchanged.
 

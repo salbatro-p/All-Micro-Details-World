@@ -16,6 +16,22 @@ const SKINS := {
 	"panel":preload("res://presentation/skin/panel.svg")
 }
 static var shared_theme: Theme
+static var display_font: FontVariation
+static var reading_font: FontVariation
+
+# Uses Godot's bundled fallback; no external font file or machine-specific font dependency.
+static func typeface(display: bool = false) -> FontVariation:
+	if display:
+		if display_font==null:
+			display_font=FontVariation.new()
+			display_font.base_font=ThemeDB.fallback_font
+			display_font.variation_embolden=.35
+			display_font.spacing_glyph=1
+		return display_font
+	if reading_font==null:
+		reading_font=FontVariation.new()
+		reading_font.base_font=ThemeDB.fallback_font
+	return reading_font
 static var cached_surfaces: Dictionary = {}
 
 static func surface(id: String, padding: int = 10) -> StyleBoxTexture:
@@ -44,6 +60,8 @@ static func theme_for_game() -> Theme:
 		return shared_theme
 	var out := Theme.new()
 	out.default_font_size=16
+	out.default_font=typeface()
+	out.set_constant("line_spacing","Label",4)
 	out.set_color("font_color","Label",PAPER)
 	for type: String in ["Button","OptionButton","CheckButton","LineEdit","ItemList","PopupMenu"]:
 		out.set_color("font_color",type,PAPER)
@@ -91,6 +109,7 @@ static func label(parent: Control, value: String, point: int, tone: Color) -> La
 	var control := Label.new()
 	control.text = value
 	control.add_theme_font_size_override("font_size",point)
+	control.add_theme_font_override("font",typeface(point>=20))
 	control.add_theme_color_override("font_color",tone)
 	parent.add_child(control)
 	return control

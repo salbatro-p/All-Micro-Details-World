@@ -88,6 +88,17 @@ func run() -> void:
 	await wait_frames(8)
 	check(is_instance_valid(g.shell.kit_layout) and g.shell.kit_layout.get_child_count()==3,"one dashboard contains pack, craft and survivor columns")
 	check(g.shell.stock_grid.get_child_count()==g.state.ITEMS.size(),"every real material has exactly one tile")
+	var studio_before: Dictionary=g.state.snapshot()
+	g.shell.select_stock("quartz")
+	g.shell.toggle_studio(false)
+	var studio=g.shell.stock_studio
+	check(studio.selected=="quartz" and studio.view.own_world_3d and studio.model.get_child_count()==6,"quartz inspection builds isolated 3D geometry")
+	var old_angle: float=studio.angle
+	studio.rotate_item(.48)
+	check(not is_equal_approx(old_angle,studio.angle) and g.state.snapshot()==studio_before,"3D inspection rotates without world mutation")
+	g.shell.toggle_studio(false)
+	check(not studio.visible,"inspection closes without leaving inventory")
+	check(g.shell.theme.default_font!=null and g.shell.headline.get_theme_font("font")!=g.shell.theme.default_font,"display and reading typography are distinct")
 	for id: String in g.state.ITEMS:
 		check(g.shell.kit_items[id].icon.get_size()==Vector2(256,256),"material illustration imports at authored resolution: "+id)
 	for id: String in g.state.RECIPES:

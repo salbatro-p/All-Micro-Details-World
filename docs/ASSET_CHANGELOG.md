@@ -1,5 +1,8 @@
 # Asset transaction log
 
+## 2026-12-07 — UI studio source art
+- Original procedural mesh source `presentation/item_studio.gd` and small `presentation/skin/optics_plate.svg`; uses engine bundled font variations, no external binaries or font files. Git-managed source only; Drive registry unchanged. [Scope](UI_STUDIO_TYPOGRAPHY_20261207.md).
+
 ## 2026-12-07 — original UI item SVG source art
 - Git-only small original source illustrations: 15 existing `production/chapter1-godot/presentation/icons/*.svg` item/recipe paths revised at 256 px. No Drive binary transaction, external sources, new asset IDs or registry changes. See [scope](UI_ITEM_ART_20261207.md); native review pending. Revert scoped commit to restore former art.
 
