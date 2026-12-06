@@ -16,11 +16,13 @@ var state_label: Label
 func _ready() -> void:
 	name = "ConstructionPalette"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_theme_stylebox_override("panel",Look.panel(Color(.046,.093,.12,.96),Look.EDGE,9,10))
+	theme=Look.theme_for_game()
+	add_theme_stylebox_override("panel",Look.surface("panel",10))
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",6)
 	add_child(stack)
 	Look.label(stack,"FIELD CONSTRUCTION",14,Look.MINT)
+	Look.rule(stack)
 	var grid := HBoxContainer.new()
 	grid.add_theme_constant_override("separation",5)
 	stack.add_child(grid)

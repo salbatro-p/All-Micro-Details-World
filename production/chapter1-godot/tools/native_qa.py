@@ -137,7 +137,7 @@ def main():
             status, output = invoke(cmd, args.timeout)
             passed, reason, checks = verdict(status, output, name != 'import')
             if name == 'ui_capture':
-                expected = ('title-art.jpg', 'opening-art.jpg', 'pause-art.jpg', 'survival-hud.jpg', 'settings-art.jpg', 'kit-art.jpg', 'kit-locked.jpg', 'kit-scrolled.jpg', 'kit-ready.jpg', 'technology-art.jpg')
+                expected = ('title-art.jpg', 'opening-art.jpg', 'pause-art.jpg', 'survival-hud.jpg', 'settings-art.jpg', 'kit-art.jpg', 'kit-locked.jpg', 'kit-scrolled.jpg', 'kit-ready.jpg', 'technology-art.jpg', 'asag-art.jpg')
                 captured = []
                 for filename in expected:
                     source = project / 'build' / filename

@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Unified UI art direction — 2026-12-07
+[Scope and limits](UI_ART_DIRECTION_20261207.md): native shared original nine-slice skins, static atlas background, theme and ornament pass across UI roots. Native QA pending; Drive unchanged.
+
 ## Technology Atlas — 2026-12-07
 [Scope and limits](TECHNOLOGY_ATLAS_UX_20261207.md): native nine-node atlas, real prerequisites and costs, safe navigation to existing recipe/ASAG, search typing guard. Native QA pending; Drive unchanged.
 

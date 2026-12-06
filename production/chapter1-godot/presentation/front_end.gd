@@ -50,6 +50,7 @@ var title_detail_copy: Label
 var pause_status: Label
 var pause_detail: PanelContainer
 var chart: ColorRect
+var atlas_surface: ColorRect
 var chart_caption: Label
 var motion_reduced := false
 var last_action := ""
@@ -128,6 +129,7 @@ const ITEM_NOTES := {
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	theme=Look.theme_for_game()
 	title_art = TextureRect.new()
 	title_art.name = "TitleCoastalIllustration"
 	title_art.texture = preload("res://presentation/title_coast.svg")
@@ -155,6 +157,14 @@ func _ready() -> void:
 	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
+	atlas_surface=ColorRect.new()
+	atlas_surface.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var atlas_material := ShaderMaterial.new()
+	atlas_material.shader=preload("res://presentation/skin/atlas_backdrop.gdshader")
+	atlas_surface.material=atlas_material
+	add_child(atlas_surface)
+	atlas_surface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	atlas_surface.hide()
 	chart = ColorRect.new()
 	add_child(chart)
 	chart.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -222,7 +232,7 @@ func _ready() -> void:
 	standfirst = Look.label(region,"",18,Look.MUTED)
 	standfirst.custom_minimum_size.y = 28
 	standfirst.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	region.add_child(HSeparator.new())
+	Look.rule(region)
 	kit_fixed_nav = VBoxContainer.new()
 	kit_fixed_nav.hide()
 	region.add_child(kit_fixed_nav)
@@ -237,7 +247,7 @@ func _ready() -> void:
 	body.add_theme_constant_override("separation",7)
 	scroller.add_child(body)
 	# Feedback and navigation are fixed siblings, never on top of recipe rows.
-	region.add_child(HSeparator.new())
+	Look.rule(region)
 	feedback_frame = PanelContainer.new()
 	feedback_frame.add_theme_stylebox_override("panel",Look.panel(Color("#13252e"),Look.EDGE,5,6))
 	region.add_child(feedback_frame)
@@ -281,6 +291,7 @@ func reflow() -> void:
 	title_detail.visible = current=="title" and size.x>=1080.0 and size.y>=620.0
 	pause_detail.visible = current=="pause" and size.x>=1080.0 and size.y>=600.0
 	chart_caption.visible = title_detail.visible
+	atlas_surface.visible=current in ["kit","technology","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","works","works-ops","foundation-finale"]
 	chart.visible = current in ["kit","technology"]
 	if is_instance_valid(kit_layout):
 		kit_compact = width < 1010.
@@ -432,7 +443,7 @@ func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 	frame.custom_minimum_size.x = minimum
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	frame.add_theme_stylebox_override("panel",Look.panel(Color("#101f29"),Look.EDGE,8,10))
+	frame.add_theme_stylebox_override("panel",Look.surface("panel",10))
 	kit_layout.add_child(frame)
 	var station := VBoxContainer.new()
 	station.add_theme_constant_override("separation",7)
@@ -446,7 +457,7 @@ func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 	section_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	heading.add_child(section_icon)
 	Look.label(heading,title,14,Look.MINT)
-	station.add_child(HSeparator.new())
+	Look.rule(station)
 	var lane := ScrollContainer.new()
 	lane.name = "StationScroll_"+id
 	lane.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -593,7 +604,7 @@ func stock_summary(state:RefCounted) -> void:
 	stock_empty.hide()
 	var card := PanelContainer.new()
 	kit_detail_card=card
-	card.add_theme_stylebox_override("panel",Look.panel(Color("#172c35"),Look.EDGE,7,10))
+	card.add_theme_stylebox_override("panel",Look.surface("panel",10))
 	kit_target.add_child(card)
 	var detail := VBoxContainer.new()
 	card.add_child(detail)
@@ -1097,7 +1108,7 @@ func page(id: String, available_save: bool) -> void:
 		"kit":
 			kicker.text = "W I L D H A V E N    /    EXPEDITION"
 			headline.text = "Field Kit"
-			standfirst.text = "PACK     ·     CRAFT     ·     SURVIVAL"
+			standfirst.text = "PACK     /     ANFA     /     BLUEPRINTS"
 			hint.text = "↑ ↓ ← →  Navigate    ·    Enter / A  Select    ·    Esc / B  Return"
 		_:
 			headline.text = "Field Kit"

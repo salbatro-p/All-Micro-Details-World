@@ -66,7 +66,7 @@ func card(parent: Control) -> VBoxContainer:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override("panel",Look.panel(Color("#142630"),Look.EDGE,8,10))
+	panel.add_theme_stylebox_override("panel",Look.surface("panel",10))
 	parent.add_child(panel)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",7)
@@ -75,13 +75,20 @@ func card(parent: Control) -> VBoxContainer:
 
 func configure(state: RefCounted) -> void:
 	game_state = state
-	add_theme_stylebox_override("panel",Look.panel(Color("#0c1922"),Look.EDGE,10,14))
+	theme=Look.theme_for_game()
+	add_theme_stylebox_override("panel",Look.surface("panel",14))
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation",9)
 	add_child(column)
 	var header := HBoxContainer.new()
 	column.add_child(header)
-	var title := Look.label(header,"◆  ASAG  /  FIELD ATLAS",24,Look.PAPER)
+	var crest := TextureRect.new()
+	crest.texture=preload("res://presentation/expedition_crest.svg")
+	crest.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	crest.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	crest.custom_minimum_size=Vector2(38,38)
+	header.add_child(crest)
+	var title := Look.label(header,"ASAG  /  FIELD ATLAS",24,Look.PAPER)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	lab_toggle = button(header,"Field lab")
 	lab_toggle.pressed.connect(func() -> void: set_lab_open(not lab_open))
@@ -89,6 +96,7 @@ func configure(state: RefCounted) -> void:
 	close_button.pressed.connect(func() -> void: close_requested.emit())
 	var subtitle := Look.label(column,"ALL SCIENCE & ARCHITECTURE GUIDE  ·  Knowledge is not a crafting unlock",13,Look.MUTED)
 	subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Look.rule(column)
 	var filters := HBoxContainer.new()
 	column.add_child(filters)
 	search = LineEdit.new()

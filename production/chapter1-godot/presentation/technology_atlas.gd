@@ -44,6 +44,7 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 	add_child(progress)
 	for stage: Array in Stages:
 		Look.label(self,stage[0],13,Look.MINT)
+		Look.rule(self)
 		var grid := HFlowContainer.new()
 		grid.add_theme_constant_override("h_separation",8)
 		grid.add_theme_constant_override("v_separation",8)
@@ -66,7 +67,7 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 			cards[id]=card
 			card.pressed.connect(func() -> void: select(id))
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel",Look.panel(Color("#172c35"),Look.EDGE,8,12))
+	frame.add_theme_stylebox_override("panel",Look.surface("panel",12))
 	add_child(frame)
 	var stack := VBoxContainer.new()
 	frame.add_child(stack)
@@ -103,6 +104,8 @@ func select(id: String) -> void:
 	detail.text=Notes[id]
 	for key: String in cards:
 		Look.button_style(cards[key],key==id)
+		if status_by_id[key] in ["LOCKED","NEEDS MATERIALS"]:
+			cards[key].add_theme_color_override("font_color",Look.WARM)
 	for child in requirement_box.get_children():
 		requirement_box.remove_child(child)
 		child.queue_free()

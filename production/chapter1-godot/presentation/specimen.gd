@@ -7,7 +7,7 @@ var is_reduced := false
 
 func _ready() -> void:
 	custom_minimum_size.x = 224
-	add_theme_stylebox_override("panel",Look.panel(Color("#14242d"),Look.EDGE,5,11))
+	add_theme_stylebox_override("panel",Look.surface("panel",11))
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",4)
 	add_child(stack)

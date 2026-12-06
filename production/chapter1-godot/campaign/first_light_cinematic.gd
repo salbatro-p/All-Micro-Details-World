@@ -27,6 +27,7 @@ func _ready() -> void:
 	layer.layer=30
 	add_child(layer)
 	panel_root=Control.new()
+	panel_root.theme=Look.theme_for_game()
 	layer.add_child(panel_root)
 	panel_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	panel_root.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -74,7 +75,7 @@ func _ready() -> void:
 	style.border_color=Color("#617970")
 	for side in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]:
 		style.set_content_margin(side,14)
-	bar.add_theme_stylebox_override("panel",style)
+	bar.add_theme_stylebox_override("panel",Look.surface("panel",14))
 	copy=Look.label(bar,"",19,Look.PAPER)
 	copy.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	copy.vertical_alignment=VERTICAL_ALIGNMENT_CENTER

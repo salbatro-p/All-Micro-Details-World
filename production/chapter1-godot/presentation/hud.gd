@@ -119,6 +119,7 @@ func panel(free: Control, rect: Vector4, anchor: Vector4) -> PanelContainer:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	theme=Look.theme_for_game()
 	mission_box = panel(self,Vector4(26,25,369,25),Vector4.ZERO)
 	var mission := mission_box
 	var card := box(Color(0.035,0.071,0.094,0.91),Color("#40594e"),12,8)
@@ -131,7 +132,14 @@ func _ready() -> void:
 	mission_brand = brand
 	brand.add_theme_constant_override("separation",12)
 	stack.add_child(brand)
-	label(brand,"◆   W I L D H A V E N",16,GOLD)
+	var crest := TextureRect.new()
+	crest.texture=preload("res://presentation/expedition_crest.svg")
+	crest.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	crest.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	crest.custom_minimum_size=Vector2(25,25)
+	crest.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	brand.add_child(crest)
+	label(brand,"W I L D H A V E N",15,GOLD)
 	chapter = label(brand," /  I",14,MUTED)
 	objective = label(stack,"",23,PAPER)
 	objective.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
@@ -175,7 +183,7 @@ func _ready() -> void:
 	build_palette.offset_top = 84
 	build_palette.hide()
 	var nav := panel(self,Vector4(-164,23,164,23),Vector4(0.5,0,0.5,0))
-	nav.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.74),Color("#4e5b57"),7))
+	nav.add_theme_stylebox_override("panel",Look.surface("panel",7))
 	var navigation := VBoxContainer.new()
 	navigation.add_theme_constant_override("separation",2)
 	nav.add_child(navigation)
@@ -189,7 +197,7 @@ func _ready() -> void:
 	bearing.hide()
 	var bottom := panel(self,Vector4(26,-106,400,-26),Vector4(0,1,0,1))
 	vital_panel=bottom
-	bottom.add_theme_stylebox_override("panel",Look.panel(Color(.035,.075,.10,.92),Look.EDGE,8,9))
+	bottom.add_theme_stylebox_override("panel",Look.surface("panel",9))
 	var vital_stack := VBoxContainer.new()
 	bottom.add_child(vital_stack)
 	screen_status = HBoxContainer.new()

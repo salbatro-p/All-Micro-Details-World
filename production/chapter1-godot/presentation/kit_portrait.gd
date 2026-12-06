@@ -15,7 +15,7 @@ func setup(owned: Dictionary, active: String) -> void:
 	owned_tools=owned.duplicate()
 	tool = active if active in ["axe","hammer"] and owned.has(active) else ""
 	var frame := PanelContainer.new()
-	frame.add_theme_stylebox_override("panel",Look.panel(Color("#0b1921"),Look.EDGE,7,3))
+	frame.add_theme_stylebox_override("panel",Look.surface("panel",7))
 	add_child(frame)
 	var image := TextureRect.new()
 	image.custom_minimum_size = Vector2(0,220)

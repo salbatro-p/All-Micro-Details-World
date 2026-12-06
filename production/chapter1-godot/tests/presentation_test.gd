@@ -57,6 +57,9 @@ func run() -> void:
 		if game.chunks.has(id):
 			edited_clean = edited_clean and game.chunks[id].get_node_or_null("GroveGroundCover")==null
 	check(edited_clean,"ground cover does not float above fresh excavation")
+	var Skin = preload("res://presentation/palette.gd")
+	check(game.hud.theme==Skin.theme_for_game() and game.shell.theme==game.hud.theme and game.asag.theme==game.hud.theme,"all three UI roots share the same visual theme resource")
+	check(Skin.surface("idle")==Skin.surface("idle") and Skin.surface("idle").texture!=Skin.surface("primary").texture,"nine-slice states reuse cached source artwork")
 	game.hud.exploration_hints=false
 	game.hud.set_survey_line("")
 	game.hud.set_wildlife_line("")
