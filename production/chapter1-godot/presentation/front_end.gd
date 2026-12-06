@@ -28,6 +28,18 @@ var game_has_save := false
 var current := ""
 var return_page := "title"
 var preferences := {}
+var settings_controls: Dictionary = {}
+var settings_grid: BoxContainer
+var settings_notes := {
+	"field_of_view":"Wider view reveals more of the surroundings.",
+	"look_speed":"Adjust camera response to mouse or right stick.",
+	"volume":"Master level for environment and interaction audio.",
+	"hud_scale":"Change HUD text size for readability.",
+	"invert_y":"Reverse vertical camera movement.",
+	"reduced_motion":"Reduce nonessential transitions and effects.",
+	"toggle_gather":"Tap once to begin repeated gathering; tap again to stop.",
+	"exploration_hints":"Optional guidance only. Safety warnings remain available."
+}
 var actions: Dictionary = {}
 var shade: TextureRect
 var title_art: TextureRect
@@ -277,6 +289,8 @@ func clear_rows() -> void:
 	kit_portrait=null
 	kit_nav=null
 	kit_frames.clear()
+	settings_controls.clear()
+	settings_grid=null
 	kit_scrolls.clear()
 	kit_link_buttons.clear()
 	kit_links=null
@@ -775,6 +789,10 @@ func restore_focus() -> void:
 			selected.grab_focus()
 			reveal_control.call_deferred(selected)
 			return
+	if current=="settings" and settings_controls.has("field_of_view"):
+		var first_setting: Control = settings_controls["field_of_view"]
+		first_setting.grab_focus()
+		return
 	var first := first_enabled_button(body)
 	if is_instance_valid(first):
 		first.grab_focus()
@@ -880,18 +898,21 @@ func page(id: String, available_save: bool) -> void:
 			button("title","Save & return to title","↩")
 		"settings":
 			headline.text = "Settings"
-			standfirst.text = "Make the expedition comfortable for you."
-			Look.label(body,"01  /  CAMERA",13,Look.MINT)
+			standfirst.text = "Changes apply immediately. No restart required."
+			settings_section("01  /  CAMERA")
 			slider("field_of_view","Field of view",55,90,1)
 			slider("look_speed","Look sensitivity",0.4,2,0.05)
 			tick("invert_y","Invert vertical look")
-			Look.label(body,"02  /  AUDIO & DISPLAY",13,Look.MINT)
+			settings_section("02  /  AUDIO & DISPLAY")
 			slider("volume","Game volume",0,1,0.05)
 			slider("hud_scale","HUD scale",0.8,1.25,0.05)
-			Look.label(body,"03  /  ACCESSIBILITY",13,Look.MINT)
-			tick("reduced_motion","Reduce menu motion")
-			tick("toggle_gather","Tap again to stop gathering")
-			button("back","Back","↩")
+			settings_section("03  /  ACCESSIBILITY")
+			tick("reduced_motion","Reduce motion and effects")
+			tick("toggle_gather","Toggle repeated gathering")
+			tick("exploration_hints","Optional exploration hints")
+			button("reset-settings","Restore default settings","↺")
+			button("back","Back","↩",true)
+			badge.text="Changes apply to your current session."
 		"controls":
 			headline.text = "Controls"
 			standfirst.text = "Aim at what you want to gather. Use the prompt beside the reticle."
@@ -964,26 +985,59 @@ func page(id: String, available_save: bool) -> void:
 func update_pause_snapshot(state: RefCounted) -> void:
 	pause_status.text = "HP   %d / 100\nFood   %d / 100\nWater   %d / 100\n\nBlueprints   %d / %d" % [state.health,state.food,state.water,state.world().buildings.size(),state.RECIPES.size()]
 
-func profile_button(id: String, name_of_profile: String) -> void:
-	var item := button("profile-"+id,name_of_profile,"◇")
+func profile_button(id: String, name_of_profile: String, detail: String = "", active: bool = false) -> void:
+	var item := button("profile-"+id,name_of_profile+("  ·  ACTIVE" if active else ""),"",active)
+	item.icon = preload("res://presentation/icons/ui_save.svg")
+	item.expand_icon = true
+	item.add_theme_constant_override("icon_max_width",28)
+	item.custom_minimum_size.y=64
+	if not detail.is_empty():
+		item.text += "\n"+detail
 	item.pressed.connect(func() -> void: profile_selected.emit(id))
 
-func slider(id: String,title: String,low: float,high: float,increment: float) -> void:
+func settings_section(title: String) -> void:
 	var row := HBoxContainer.new()
-	row.custom_minimum_size = Vector2(525,41)
 	body.add_child(row)
+	Look.label(row,title,13,Look.MINT)
+	var divider := HSeparator.new()
+	divider.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	row.add_child(divider)
+
+func settings_card(id: String) -> VBoxContainer:
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel",Look.panel(Color("#142730"),Look.EDGE,7,9))
+	body.add_child(frame)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",5)
+	frame.add_child(stack)
+	return stack
+
+func setting_note(stack: VBoxContainer,id: String) -> void:
+	var note := Look.label(stack,str(settings_notes.get(id,"")),13,Look.MUTED)
+	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+
+func slider(id: String,title: String,low: float,high: float,increment: float) -> void:
+	var stack := settings_card(id)
+	var row := HBoxContainer.new()
+	stack.add_child(row)
 	var caption := Look.label(row,title,17,Look.PAPER)
-	caption.custom_minimum_size.x = 184
+	caption.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	var knob := HSlider.new()
 	knob.min_value = low
 	knob.max_value = high
 	knob.step = increment
 	knob.value = preferences.get(id,low)
 	knob.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(knob)
+	knob.custom_minimum_size.y=30
+	knob.add_theme_stylebox_override("slider",Look.panel(Color("#263b44"),Look.EDGE,4,0))
+	knob.add_theme_stylebox_override("grabber_area",Look.panel(Color("#3c7e6e"),Look.MINT.darkened(.3),4,0))
+	knob.add_theme_stylebox_override("grabber_area_highlight",Look.panel(Color("#4d9a84"),Look.MINT,4,0))
 	var number := Look.label(row,display_value(id,knob.value),16,Look.MINT)
 	number.custom_minimum_size.x = 66
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	stack.add_child(knob)
+	setting_note(stack,id)
+	settings_controls[id]=knob
 	knob.value_changed.connect(func(value: float) -> void:
 		number.text = display_value(id,value)
 		preference.emit(id,value))
@@ -995,10 +1049,13 @@ func display_value(key: String,value: float) -> String:
 	return "%.2f×" % value
 
 func tick(id: String,title: String) -> void:
+	var stack := settings_card(id)
 	var control := CheckButton.new()
 	control.text = title
 	control.button_pressed = preferences.get(id,false)
-	control.custom_minimum_size.y = 30
-	control.add_theme_color_override("font_color",Look.PAPER)
-	body.add_child(control)
+	control.custom_minimum_size.y = 40
+	Look.button_style(control)
+	stack.add_child(control)
+	setting_note(stack,id)
+	settings_controls[id]=control
 	control.toggled.connect(func(value: bool) -> void: preference.emit(id,value))

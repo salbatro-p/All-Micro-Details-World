@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Settings and checkpoint UX closure — 2026-12-06
+[Scope and limits](SETTINGS_CHECKPOINT_UX_20261206.md): native setting cards, all eight preferences, reset, active save summary and explicit feedback. Native QA pending; Drive unchanged.
+
 ## Motion, cinematic and interaction effects — 2026-12-06
 [Scope and limits](MOTION_CINEMATIC_20261206.md): opening letterbox/cut fades, real shot progress, bounded menu motion and impact feedback. Native QA pending; Drive unchanged.
 

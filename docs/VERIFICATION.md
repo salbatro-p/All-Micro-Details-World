@@ -377,3 +377,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — motion and cinematic effects
 [Scope and limits](MOTION_CINEMATIC_20261206.md). Native checks and seventh screenshot requirement authored, not run. Drive unchanged.
+
+
+## 2026-12-06 — settings and checkpoint UX closure
+[Scope and limits](SETTINGS_CHECKPOINT_UX_20261206.md). Native assertions and eight-image capture requirement authored, not executed. Drive unchanged.

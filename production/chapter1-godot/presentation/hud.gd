@@ -295,8 +295,9 @@ func _ready() -> void:
 	add_child(impact_fx)
 	move_child(impact_fx,0)
 	impact_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	impact_fx.material = ShaderMaterial.new()
-	impact_fx.material.shader = preload("res://presentation/impact_edge.gdshader")
+	var edge_material := ShaderMaterial.new()
+	edge_material.shader = preload("res://presentation/impact_edge.gdshader")
+	impact_fx.material = edge_material
 	var damage := panel(self,Vector4(-160,-100,160,-62),Vector4(0.5,0.5,0.5,0.5))
 	damage.add_theme_stylebox_override("panel",Look.panel(Color(0.10,0.065,0.065,0.91),Color("#bc756a"),5,7))
 	impact_text = label(damage,"",16,Look.WARM)

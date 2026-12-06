@@ -62,6 +62,22 @@ func run() -> void:
 	check(not g.shell.title_art.visible and g.shell.pause_status.text.contains("HP") and g.shell.pause_status.text.contains("Blueprints"),"pause uses live expedition summary instead of title art")
 	await wait_frames(12)
 	await photo("pause-art")
+	var old_settings: Dictionary = g.prefs.values.duplicate(true)
+	var old_state: Dictionary = g.state.snapshot()
+	g.route_menu("settings")
+	await wait_frames(12)
+	check(g.shell.settings_controls.size()==8,"every existing preference has an accessible visible control")
+	check(root.gui_get_focus_owner()==g.shell.settings_controls["field_of_view"],"settings opens with first slider focused")
+	var volume: HSlider = g.shell.settings_controls["volume"]
+	volume.value=.35
+	check(is_equal_approx(g.prefs.values.volume,.35),"slider applies the real preference")
+	await photo("settings-art")
+	g.route_menu("reset-settings")
+	check(g.prefs.values==g.prefs.OPTIONS and g.state.snapshot()==old_state,"reset restores only settings, not expedition state")
+	for setting: String in old_settings:
+		g.update_preference(setting,old_settings[setting])
+	g.back_or_pause()
+	check(g.shell.current=="pause","settings returns to originating pause")
 	g.resume_game()
 	g.handle_key(KEY_I)
 	await wait_frames(8)

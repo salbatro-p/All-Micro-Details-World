@@ -929,7 +929,9 @@ func show_shell(page: String) -> void:
 			candidate.folder = prefs.folder(id)
 			var trial := State.new()
 			if candidate.load_data(trial):
-				shell.profile_button(id,"%s  ·  checkpoint %d" % [("Original expedition" if id=="legacy" else "Expedition %s" % id.right(6)),candidate.revision])
+				shell.profile_button(id,"%s  ·  checkpoint %d" % [("Original expedition" if id=="legacy" else "Expedition %s" % id.right(6)),candidate.revision],"Chapter I  ·  %s" % ("Shore expedition" if trial.intro_complete else "Opening"),id==prefs.active_profile)
+		if shell.actions.is_empty():
+			shell.badge.text="No verified local checkpoints available."
 		shell.button("back","Back","↩")
 		shell.restore_focus.call_deferred()
 	if page=="wildlife":
@@ -1250,15 +1252,23 @@ func route_menu(action: String) -> void:
 			var toggle: Button=shell.actions["toggle-guidance"]
 			toggle.grab_focus.call_deferred()
 		"back": show_shell(shell.return_page)
+		"reset-settings":
+			if shell.current=="settings":
+				for key: String in Prefs.OPTIONS:
+					prefs.update(key,Prefs.OPTIONS[key])
+				apply_settings()
+				show_shell("settings")
+				var saved: bool = is_test or prefs.write()
+				shell.action_feedback("success" if saved else "blocked","Default settings restored." if saved else "Defaults applied for this session; could not save.")
 		"save":
 			if terrain_job!=null:
 				shell.badge.text="Resume briefly to finish the terrain edit before saving."
 			elif request_save():
-				shell.badge.text="Checkpoint saved."
+				shell.action_feedback("success","Checkpoint saved.")
 			elif integrated and not save_pose_clear():
 				shell.badge.text="Stand clear of the low roof or finish climbing before saving."
 			else:
-				shell.badge.text="Could not write checkpoint."
+				shell.action_feedback("blocked","Could not write checkpoint.")
 		"title":
 			if terrain_job!=null:
 				shell.badge.text="Resume briefly to finish the terrain edit before saving."
@@ -1266,7 +1276,7 @@ func route_menu(action: String) -> void:
 				expedition_started = false
 				show_shell("title")
 			else:
-				shell.badge.text = "The checkpoint was not written. You are still in your expedition."
+				shell.action_feedback("blocked","The checkpoint was not written. You are still in your expedition.")
 		"quit":
 			get_tree().quit()
 		_:
