@@ -140,6 +140,7 @@ func configure(state: RefCounted) -> void:
 	topic_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	topic_status = Look.label(heading,"",13,Look.MINT)
 	topic_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Look.rule(right)
 	var switches := HBoxContainer.new()
 	right.add_child(switches)
 	tabs = OptionButton.new()

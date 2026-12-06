@@ -16,6 +16,15 @@ const MENU_ICONS := {
 }
 var headline: Label
 var standfirst: Label
+var page_heading: HBoxContainer
+var page_intro: VBoxContainer
+var page_illustration: TextureRect
+const PAGE_ART := {
+	"kit":"workshop","technology":"science","settings":"system","controls":"system",
+	"saves":"expedition","pause":"expedition","wildlife":"wildlife","opening-routes":"navigation",
+	"relay-chart":"navigation","camp-garden":"workshop","works":"workshop","works-ops":"workshop",
+	"shore-view":"expedition","foundation-finale":"expedition"
+}
 var badge: Label
 var feedback_frame: PanelContainer
 var feedback_icon: TextureRect
@@ -228,8 +237,22 @@ func _ready() -> void:
 	brand_row.add_child(brand_crest)
 	kicker = Look.label(brand_row,"W I L D H A V E N",22,Look.MINT)
 	kicker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	headline = Look.label(region,"",68,Look.PAPER)
-	standfirst = Look.label(region,"",18,Look.MUTED)
+	page_heading=HBoxContainer.new()
+	page_heading.add_theme_constant_override("separation",12)
+	region.add_child(page_heading)
+	page_intro=VBoxContainer.new()
+	page_intro.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	page_heading.add_child(page_intro)
+	headline = Look.label(page_intro,"",68,Look.PAPER)
+	headline.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	standfirst = Look.label(page_intro,"",18,Look.MUTED)
+	page_illustration=TextureRect.new()
+	page_illustration.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	page_illustration.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	page_illustration.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	page_illustration.custom_minimum_size=Vector2(140,70)
+	page_heading.add_child(page_illustration)
+	page_illustration.hide()
 	standfirst.custom_minimum_size.y = 28
 	standfirst.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Look.rule(region)
@@ -281,6 +304,8 @@ func reflow() -> void:
 	brand_row.visible = current!="kit" or size.y>=750.
 	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
 	standfirst.visible = current!="kit" or size.y>=750.
+	page_illustration.visible=PAGE_ART.has(current) and size.x>=980. and size.y>=690. and (current!="kit" or size.y>=820.)
+	page_illustration.custom_minimum_size=Vector2(174,87) if current in ["kit","technology"] else Vector2(116,58)
 	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
 	scroller.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
 	scroller.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
@@ -1002,6 +1027,7 @@ func page(id: String, available_save: bool) -> void:
 	if previous=="kit":
 		remember_kit_scroll()
 	current = id
+	page_illustration.texture=load("res://presentation/skin/banner_%s.svg"%PAGE_ART[id]) if PAGE_ART.has(id) else null
 	if current!=previous:
 		scroller.set_deferred("scroll_vertical",0)
 		if current=="kit" and previous!="kit":
@@ -1132,7 +1158,11 @@ func page(id: String, available_save: bool) -> void:
 	restore_focus.call_deferred()
 
 func update_pause_snapshot(state: RefCounted) -> void:
-	pause_status.text = "HP   %d / 100\nFood   %d / 100\nWater   %d / 100\n\nBlueprints   %d / %d" % [state.health,state.food,state.water,state.world().buildings.size(),state.RECIPES.size()]
+	var completed := 0
+	for id: String in state.RECIPES:
+		if state.world().buildings.has(id):
+			completed+=1
+	pause_status.text = "HP   %d / 100\nFood   %d / 100\nWater   %d / 100\n\nBlueprints   %d / %d" % [state.health,state.food,state.water,completed,state.RECIPES.size()]
 
 func profile_button(id: String, name_of_profile: String, detail: String = "", active: bool = false) -> void:
 	var item := button("profile-"+id,name_of_profile+("  ·  ACTIVE" if active else ""),"",active)

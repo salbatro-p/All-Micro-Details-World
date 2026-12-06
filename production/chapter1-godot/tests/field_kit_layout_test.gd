@@ -75,6 +75,7 @@ func run() -> void:
 	var volume: HSlider = g.shell.settings_controls["volume"]
 	volume.value=.35
 	check(is_equal_approx(g.prefs.values.volume,.35),"slider applies the real preference")
+	check(g.shell.page_illustration.texture!=null,"settings owns a distinct illustration")
 	await photo("settings-art")
 	g.route_menu("reset-settings")
 	check(g.prefs.values==g.prefs.OPTIONS and g.state.snapshot()==old_state,"reset restores only settings, not expedition state")
@@ -187,6 +188,7 @@ func run() -> void:
 	g.shell.tech_atlas.select("lens")
 	check(g.shell.tech_atlas.selected=="lens" and g.state.snapshot()==tech_state,"technology inspection never changes state")
 	check(g.shell.atlas_surface.visible and g.shell.tech_atlas.cards["lens"].get_theme_stylebox("normal") is StyleBoxTexture,"technology uses shared artistic surface")
+	check(g.shell.page_illustration.texture!=null and g.shell.page_illustration.visible,"technology has its own wide-screen visual heading")
 	await photo("technology-art")
 	g.shell.tech_atlas.action.pressed.emit()
 	await wait_frames(5)
@@ -241,6 +243,7 @@ func run() -> void:
 	check(not g.shell.scroller.is_ancestor_of(g.shell.kit_nav),"navigation stays outside the scrolling content")
 	g.shell.focus_kit_section("pack")
 	check(g.shell.kit_frames["pack"].visible and not g.shell.kit_frames["craft"].visible,"pack tab restores the same inventory controls")
+	check(not g.shell.page_illustration.visible,"compact layout suppresses optional art to preserve interaction space")
 	layout("compact")
 	print("FIELD KIT: ",ok," checks, ",bad," failures")
 	quit(1 if bad else 0)

@@ -397,3 +397,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — unified UI art direction
 [Scope and limits](UI_ART_DIRECTION_20261207.md). Shared theme checks and eleven-image capture authored; no engine execution or rendered evidence. Drive unchanged.
+
+
+## 2026-12-07 — illustrated interface headings
+[Scope and limits](INTERFACE_ILLUSTRATION_20261207.md). Native assertions authored, no Godot or renderer execution. Drive unchanged.

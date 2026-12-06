@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Illustrated interface headings — 2026-12-07
+[Scope and limits](INTERFACE_ILLUSTRATION_20261207.md): six context-specific artwork families, responsive headings, exact pause blueprint count. Native QA pending; Drive unchanged.
+
 ## Unified UI art direction — 2026-12-07
 [Scope and limits](UI_ART_DIRECTION_20261207.md): native shared original nine-slice skins, static atlas background, theme and ornament pass across UI roots. Native QA pending; Drive unchanged.
 

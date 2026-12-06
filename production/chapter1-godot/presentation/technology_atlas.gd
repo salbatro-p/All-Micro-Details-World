@@ -71,7 +71,17 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 	add_child(frame)
 	var stack := VBoxContainer.new()
 	frame.add_child(stack)
-	title_line=Look.label(stack,"",21,Look.PAPER)
+	var detail_header := HBoxContainer.new()
+	stack.add_child(detail_header)
+	var banner := TextureRect.new()
+	banner.texture=preload("res://presentation/skin/banner_science.svg")
+	banner.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	banner.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	banner.custom_minimum_size=Vector2(94,47)
+	detail_header.add_child(banner)
+	title_line=Look.label(detail_header,"",21,Look.PAPER)
+	title_line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	title_line.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	detail=Look.label(stack,"",14,Look.MUTED)
 	detail.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	requirement_box=VBoxContainer.new()
