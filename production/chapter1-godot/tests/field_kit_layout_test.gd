@@ -138,6 +138,18 @@ func run() -> void:
 	root.size=Vector2i(1600,900)
 	await wait_frames(6)
 	layout("900p")
+	root.size=Vector2i(900,600)
+	await wait_frames(8)
+	# Force the layout's own logical size as project stretch can retain a larger canvas.
+	g.shell.size=Vector2(900,600)
+	g.shell.reflow()
+	g.shell.focus_kit_section("craft")
+	await wait_frames(4)
+	check(g.shell.kit_compact and g.shell.kit_frames["craft"].visible and not g.shell.kit_frames["pack"].visible,"compact navigation presents a single real section")
+	check(not g.shell.scroller.is_ancestor_of(g.shell.kit_nav),"navigation stays outside the scrolling content")
+	g.shell.focus_kit_section("pack")
+	check(g.shell.kit_frames["pack"].visible and not g.shell.kit_frames["craft"].visible,"pack tab restores the same inventory controls")
+	layout("compact")
 	print("FIELD KIT: ",ok," checks, ",bad," failures")
 	quit(1 if bad else 0)
 

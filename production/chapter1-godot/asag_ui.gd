@@ -32,6 +32,7 @@ var evidence_box: VBoxContainer
 var article_scroll: ScrollContainer
 var main: BoxContainer
 var article: BoxContainer
+var text_column: VBoxContainer
 var lab_controls: BoxContainer
 var lab_panel: PanelContainer
 var lab_toggle: Button
@@ -154,7 +155,7 @@ func configure(state: RefCounted) -> void:
 	article_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	article_scroll.custom_minimum_size.y = 100
 	article.add_child(article_scroll)
-	var text_column := VBoxContainer.new()
+	text_column = VBoxContainer.new()
 	text_column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	text_column.add_theme_constant_override("separation",10)
 	article_scroll.add_child(text_column)
@@ -202,7 +203,13 @@ func reflow() -> void:
 	if not is_instance_valid(main):
 		return
 	main.vertical = size.x < 760.
-	article.vertical = size.x < 1020.
+	# Keep the reading surface usable: on smaller screens the specimen scrolls with text.
+	var compact := size.x < 1020.
+	if is_instance_valid(specimen):
+		var destination: Node = text_column if compact else article
+		if specimen.get_parent()!=destination:
+			specimen.reparent(destination,false)
+	article.vertical = false
 	lab_controls.vertical = size.x < 640.
 	entries.custom_minimum_size.y = 100 if main.vertical else 140
 

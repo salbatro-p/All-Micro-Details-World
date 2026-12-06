@@ -341,3 +341,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — craft flow and navigation
 [Scope and limits](CRAFT_FLOW_UX_20261206.md). Regression fixtures authored, native runtime not executed. Drive unchanged.
+
+
+## 2026-12-06 — responsive interaction
+[Scope and limitations](RESPONSIVE_UX_20261206.md). Authored compact-layout checks; engine unavailable, no native execution or visual certification. Drive unchanged.

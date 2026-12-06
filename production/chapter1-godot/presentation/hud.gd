@@ -225,7 +225,7 @@ func _ready() -> void:
 	action_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	action_label.custom_minimum_size.x=250
 	action_panel.hide()
-	var damage := panel(self,Vector4(-160,119,160,157),Vector4(0.5,0.5,0.5,0.5))
+	var damage := panel(self,Vector4(-160,-100,160,-62),Vector4(0.5,0.5,0.5,0.5))
 	damage.add_theme_stylebox_override("panel",Look.panel(Color(0.10,0.065,0.065,0.91),Color("#bc756a"),5,7))
 	impact_text = label(damage,"",16,Look.WARM)
 	impact_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -360,8 +360,15 @@ func reflow() -> void:
 	mission_box.offset_right = 313.0 if tight else 369.0
 	kit_panel.offset_left = -222.0 if tight else -315.0
 	pickup_panel.offset_left=kit_panel.offset_left
-	breath_panel.offset_bottom = -126.0 if tight else -47.0
-	breath_panel.offset_top = -180.0 if tight else -109.0
+	# Reserve separate vertical lanes for vitals, tools and underwater air.
+	var narrow := size.x < 1120.0
+	tool_panel.offset_top = -182.0 if narrow else -139.0
+	tool_panel.offset_bottom = -126.0 if narrow else -83.0
+	breath_panel.offset_bottom = -191.0 if narrow else -47.0
+	breath_panel.offset_top = -245.0 if narrow else -109.0
+	var short_screen := size.y < 620.0
+	action_panel.offset_top = 55.0 if short_screen else 96.0
+	action_panel.offset_bottom = 92.0 if short_screen else 133.0
 	controls_group.visible = not tight
 	if tight:
 		compass.get_parent().get_parent().hide()

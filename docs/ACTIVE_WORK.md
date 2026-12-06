@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Responsive interaction pass — 2026-12-06
+[Source and limits](RESPONSIVE_UX_20261206.md): persistent Field Kit navigation, compact tabs, less header space, atlas specimen scroll, separate HUD lanes and contextual tool visibility. Native QA pending; Drive unchanged.
+
 ## Craft flow and menu continuity — 2026-12-06
 [Source and limits](CRAFT_FLOW_UX_20261206.md): illustrated live ingredient cards, blueprint progress/readiness filters, responsive inventory, atlas return, real survival shortcuts and corrected craft/portrait ordering. Native QA pending; Drive unchanged.
 

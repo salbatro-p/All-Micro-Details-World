@@ -35,6 +35,11 @@ var kit_detail_title: Label
 var kit_detail_copy: Label
 var kit_portrait: Portrait
 var kit_nav: HBoxContainer
+var kit_nav_buttons: Dictionary = {}
+var kit_frames: Dictionary = {}
+var kit_active_section := "pack"
+var kit_compact := false
+var kit_fixed_nav: VBoxContainer
 var kit_filter := "all"
 var kit_filter_buttons: Dictionary = {}
 var kit_count: Label
@@ -100,6 +105,9 @@ func _ready() -> void:
 	standfirst.custom_minimum_size.y = 28
 	standfirst.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	region.add_child(HSeparator.new())
+	kit_fixed_nav = VBoxContainer.new()
+	kit_fixed_nav.hide()
+	region.add_child(kit_fixed_nav)
 	scroller=ScrollContainer.new()
 	scroller.name="MenuRows"
 	scroller.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -123,18 +131,24 @@ func _ready() -> void:
 
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
-	var top:=25. if size.y<750. else 44.
+	var top:=18. if size.y<750. else 36.
 	var width:=maxf(220.,size.x-left*2.) if current=="kit" else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
 	region.offset_bottom=-22.
-	headline.add_theme_font_size_override("font_size",34 if current=="kit" else (48 if size.y<750. else 62))
+	headline.add_theme_font_size_override("font_size",(28 if size.y<750. else 36) if current=="kit" else (48 if size.y<750. else 62))
+	kicker.visible = current!="kit" or size.y>=750.
+	standfirst.visible = current!="kit" or size.y>=750.
+	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
 	chart_caption.visible = current=="title" and size.x >= 960.0
 	chart.visible = chart_caption.visible or current=="kit"
-	if is_instance_valid(kit_layout): kit_layout.vertical = width < 1010.
+	if is_instance_valid(kit_layout):
+		kit_compact = width < 1010.
+		kit_layout.vertical = kit_compact
+		update_kit_sections()
 	if is_instance_valid(stock_grid):
-		var pack_width := width if kit_layout.vertical else maxf(300.,(width-24.)/3.)
+		var pack_width := width if kit_compact else maxf(300.,(width-24.)/3.)
 		stock_grid.columns=4 if pack_width>=350. else (3 if pack_width>=270. else 2)
 
 func clear_rows() -> void:
@@ -149,6 +163,12 @@ func clear_rows() -> void:
 	kit_detail_copy=null
 	kit_portrait=null
 	kit_nav=null
+	kit_frames.clear()
+	kit_nav_buttons.clear()
+	for child in kit_fixed_nav.get_children():
+		kit_fixed_nav.remove_child(child)
+		child.queue_free()
+	kit_fixed_nav.hide()
 	kit_filter_buttons.clear()
 	kit_count=null
 	kit_use=null
@@ -177,6 +197,8 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 	actions[id] = item
 	item.pressed.connect(func() -> void:
 		last_action = id
+		if current=="kit":
+			kit_active_section = "craft" if id.begins_with("craft-") else "survivor"
 		command.emit(id))
 	return item
 
@@ -186,8 +208,9 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_can_consume = allow_consumption
 	kit_nav = HBoxContainer.new()
 	kit_nav.add_theme_constant_override("separation",8)
-	body.add_child(kit_nav)
-	for tab: Array in [["pack","01   PACK"],["survivor","02   ANFA"],["craft","03   CRAFT"]]:
+	kit_fixed_nav.add_child(kit_nav)
+	kit_fixed_nav.show()
+	for tab: Array in [["pack","Pack"],["survivor","Anfa"],["craft","Craft"]]:
 		var jump := Button.new()
 		jump.text = tab[1]
 		jump.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -195,6 +218,7 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 		Look.button_style(jump)
 		kit_nav.add_child(jump)
 		var section: String = tab[0]
+		kit_nav_buttons[section] = jump
 		jump.pressed.connect(func() -> void: focus_kit_section(section))
 	var return_button := Button.new()
 	return_button.text = "↩ Return"
@@ -207,9 +231,9 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_layout.add_theme_constant_override("separation",12)
 	kit_layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(kit_layout)
-	kit_columns["pack"] = kit_section("PACK  /  MATERIALS",300.)
-	kit_columns["survivor"] = kit_section("ANFA  /  SURVIVAL",250.)
-	kit_columns["craft"] = kit_section("CRAFT  /  BLUEPRINTS",330.)
+	kit_columns["pack"] = kit_section("pack","PACK  /  MATERIALS",300.)
+	kit_columns["survivor"] = kit_section("survivor","ANFA  /  SURVIVAL",250.)
+	kit_columns["craft"] = kit_section("craft","CRAFT  /  BLUEPRINTS",330.)
 	kit_recipe_count = Look.label(kit_columns["craft"],"",13,Look.MUTED)
 	recipe_progress = ProgressBar.new()
 	recipe_progress.show_percentage = false
@@ -231,8 +255,9 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_target = kit_columns["pack"]
 	reflow()
 
-func kit_section(title: String, minimum: float) -> VBoxContainer:
+func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 	var frame := PanelContainer.new()
+	kit_frames[id] = frame
 	frame.custom_minimum_size.x = minimum
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
@@ -248,11 +273,24 @@ func kit_section(title: String, minimum: float) -> VBoxContainer:
 func kit_column(id: String) -> void:
 	kit_target = kit_columns.get(id)
 
+func update_kit_sections() -> void:
+	for id: String in kit_frames:
+		var frame: PanelContainer = kit_frames[id]
+		frame.visible = not kit_compact or id==kit_active_section
+	for id: String in kit_nav_buttons:
+		Look.button_style(kit_nav_buttons[id],id==kit_active_section)
+
 func focus_kit_section(id: String) -> void:
 	if not kit_columns.has(id):
 		return
+	kit_active_section = id
+	update_kit_sections()
 	var section: VBoxContainer = kit_columns[id]
-	var target := first_enabled_button(section)
+	var target: BaseButton
+	if id=="pack":
+		target = actions.get("stock-"+kit_selected)
+	if not is_instance_valid(target) or not target.is_visible_in_tree():
+		target = first_enabled_button(section)
 	if is_instance_valid(target):
 		target.grab_focus()
 		scroller.ensure_control_visible.call_deferred(target)
@@ -518,6 +556,9 @@ func restore_focus() -> void:
 		scroller.ensure_control_visible.call_deferred(retained)
 		return
 	if current=="kit":
+		if kit_compact and kit_active_section!="pack":
+			focus_kit_section(kit_active_section)
+			return
 		var selected: BaseButton = actions.get("stock-"+kit_selected)
 		if is_instance_valid(selected) and selected.is_visible_in_tree():
 			selected.grab_focus()
