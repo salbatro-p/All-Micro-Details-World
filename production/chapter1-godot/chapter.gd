@@ -1508,6 +1508,7 @@ func _refresh_ui() -> void:
 	else:
 		hud.show_build_catalog(false,state)
 	var bearing_text := ""
+	var bearing_measurement: Dictionary = {}
 	var calibration_title := ""
 	if is_instance_valid(field_survey) and build_hint.is_empty():
 		calibration_title=field_survey.calibration.focus_title(player.position)
@@ -1525,7 +1526,8 @@ func _refresh_ui() -> void:
 					pin={"title":"Stone Relay • free supplies via east walkway","at":StoneRelay.SIDE_END}
 			if not (aimed>=0 and nearby==aimed and CourseGuide.pin_matches_resource(pin,STARTER,aimed)):
 				bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
-	hud.set_bearing(bearing_text)
+				bearing_measurement=Bearing.measurement(here,yaw.rotation.y,pin)
+	hud.set_bearing(bearing_text,float(bearing_measurement.get("relative",0.)),float(bearing_measurement.get("distance",-1.)))
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
 	var field_note:String=""

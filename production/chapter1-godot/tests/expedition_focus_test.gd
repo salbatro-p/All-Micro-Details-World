@@ -37,6 +37,12 @@ func run() -> void:
 	check(not Guide.pin_matches_resource({"title":"Arch","at":Vector2(18,10)},resource_rows,0),"unrelated landmark bearing stays")
 	check(not Guide.pin_matches_resource({"title":"Fiber regrows in 5s","at":Vector2(0,3)},resource_rows,0),"renewal bearing stays")
 	check(not Guide.pin_matches_resource({},resource_rows,-1),"invalid target never suppresses bearing")
+	var west := Bearing.measurement(Vector2.ZERO,0.,{"title":"West","at":Vector2(-20,0)})
+	var east := Bearing.measurement(Vector2.ZERO,0.,{"title":"East","at":Vector2(20,0)})
+	check(is_equal_approx(west.relative,PI/2.) and is_equal_approx(east.relative,-PI/2.) and west.distance==20.,"compass uses the camera's signed left/right convention")
+	var Compass = preload("res://presentation/field_compass.gd")
+	check(Compass.marker_x(west.relative,240.)<120. and Compass.marker_x(east.relative,240.)>120.,"marker appears on the correct side and clips to the scale")
+	check(Bearing.measurement(Vector2.ZERO,0.,{}).is_empty(),"no fake waypoint when guidance is absent")
 	var state:=State.new()
 	state.start(54321)
 	var supplies:Array=[[10,0,"wood",4,"far driftwood"],[1,0,"stone",6,"near flint"]]

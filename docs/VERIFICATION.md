@@ -369,3 +369,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — construction visual catalog
 [Source and limits](CONSTRUCTION_UX_20261206.md). Authored native assertions; no import, renderer or performance result. Drive unchanged.
+
+
+## 2026-12-06 — exploration navigation and wildlife feedback
+[Source and limits](NAVIGATION_UX_20261206.md). Native checks authored; no engine execution or visual/performance certification. Drive unchanged.

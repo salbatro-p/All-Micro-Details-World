@@ -29,6 +29,14 @@ var status_labels: Array[Label] = []
 var meters: Array[ProgressBar] = []
 var compass: Label
 var bearing: Label
+var compass_strip: Control
+var compact_bearing: Label
+var bearing_angle := 0.
+var bearing_distance := -1.
+var bearing_reading := ""
+var wildlife_card: PanelContainer
+var wildlife_icon: TextureRect
+var wildlife_signature := ""
 var controls: Label
 var pickup_label: Label
 var pickup_icon:TextureRect
@@ -129,9 +137,25 @@ func _ready() -> void:
 	survey_line = label(stack,"",13,Look.MINT)
 	survey_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	survey_line.hide()
-	wildlife_line=label(stack,"",13,Look.WARM)
-	wildlife_line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	compact_bearing = label(stack,"",12,Look.WARM)
+	compact_bearing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	compact_bearing.hide()
+	wildlife_card = PanelContainer.new()
+	wildlife_card.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stack.add_child(wildlife_card)
+	var wildlife_row := HBoxContainer.new()
+	wildlife_card.add_child(wildlife_row)
+	wildlife_icon = TextureRect.new()
+	wildlife_icon.custom_minimum_size = Vector2(24,24)
+	wildlife_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	wildlife_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	wildlife_icon.texture = preload("res://presentation/icons/ui_wildlife.svg")
+	wildlife_row.add_child(wildlife_icon)
+	wildlife_line=label(wildlife_row,"",13,Look.WARM)
+	wildlife_line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	wildlife_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	wildlife_line.hide()
+	wildlife_card.hide()
 	build_line=label(stack,"",13,Look.MINT)
 	build_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	build_line.hide()
@@ -142,14 +166,17 @@ func _ready() -> void:
 	build_palette.offset_right = -28
 	build_palette.offset_top = 84
 	build_palette.hide()
-	var nav := panel(self,Vector4(-124,29,124,63),Vector4(0.5,0,0.5,0))
+	var nav := panel(self,Vector4(-164,23,164,23),Vector4(0.5,0,0.5,0))
 	nav.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.74),Color("#4e5b57"),7))
 	var navigation := VBoxContainer.new()
 	navigation.add_theme_constant_override("separation",2)
 	nav.add_child(navigation)
-	compass = label(navigation,"W    ·    N    ·    E",14,GOLD)
+	compass = label(navigation,"N  000°",11,GOLD)
 	compass.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	bearing = label(navigation,"",13,Look.WARM)
+	compass_strip = preload("res://presentation/field_compass.gd").new()
+	navigation.add_child(compass_strip)
+	bearing = label(navigation,"",12,Look.WARM)
+	bearing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bearing.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bearing.hide()
 	var bottom := panel(self,Vector4(34,-104,408,-32),Vector4(0,1,0,1))
@@ -345,10 +372,16 @@ func update_receipt_total(total: int) -> void:
 	if pickup_label.text!=reading:
 		pickup_label.text=reading
 
-func set_bearing(reading: String) -> void:
+func set_bearing(reading: String, relative: float = 0., distance: float = -1.) -> void:
+	bearing_reading = reading
+	bearing_angle = relative
+	bearing_distance = distance if not reading.is_empty() else -1.
 	if bearing.text!=reading:
 		bearing.text=reading
 		bearing.visible=not reading.is_empty()
+	if compact_bearing.text!=reading:
+		compact_bearing.text=reading
+	compact_bearing.visible = size.x<900. and not reading.is_empty()
 
 func set_survey_line(value: String) -> void:
 	if survey_line.text!=value: survey_line.text=value
@@ -366,12 +399,21 @@ func set_build_line(value: String) -> void:
 		build_line.add_theme_font_size_override("font_size",12)
 
 func set_wildlife_line(value: String) -> void:
-	if wildlife_line.text!=value:
-		wildlife_line.text=value
+	wildlife_card.visible=not value.is_empty()
 	wildlife_line.visible=not value.is_empty()
+	if wildlife_signature==value:
+		return
+	wildlife_signature=value
+	wildlife_line.text=value
 	var danger:bool=value.contains("CHARGE") or value.contains("WARNING")
-	var tone:Color=Color("#ffad92") if danger else (Look.MINT if value.contains("Observ") else Look.WARM)
-	if wildlife_line.get_theme_color("font_color")!=tone: wildlife_line.add_theme_color_override("font_color",tone)
+	var observing:bool=value.contains("Observ")
+	var tone:Color=Color("#ffad92") if danger else (Look.MINT if observing else Look.WARM)
+	wildlife_line.add_theme_color_override("font_color",tone)
+	wildlife_icon.modulate=tone
+	var background := Color("#402726") if danger else (Color("#193831") if observing else Color("#302e26"))
+	var treatment := Look.panel(background,tone.darkened(.35),5,5)
+	treatment.border_width_left=3
+	wildlife_card.add_theme_stylebox_override("panel",treatment)
 
 func water_status(swimming: bool,air: float,under: bool,pad: bool) -> void:
 	breath_panel.visible = swimming or air < 99.9
@@ -450,6 +492,7 @@ func reflow() -> void:
 		compass.get_parent().get_parent().hide()
 	else:
 		compass.get_parent().get_parent().show()
+	compact_bearing.visible = tight and not bearing_reading.is_empty()
 
 func announce(value:String) -> void:
 	last_notice=value
@@ -462,7 +505,7 @@ func _process(delta:float) -> void:
 		notice_remaining=maxf(0.0,notice_remaining-delta)
 		if notice_remaining<=0.0 and is_instance_valid(notice):
 			notice.hide()
-			if not objective.visible and not survey_line.visible and not wildlife_line.visible and not build_line.visible:
+			if not objective.visible and not survey_line.visible and not wildlife_line.visible and not build_line.visible and not compact_bearing.visible:
 				mission_box.hide()
 
 func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false, focused_task: String = "", course:Array=[]) -> void:
@@ -505,7 +548,8 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	if event_text!=last_notice: announce(event_text)
 	if notice.text!=event_text: notice.text=event_text
 	notice.visible = not interior and notice_remaining>0.0 and not event_text.is_empty() and event_text!=receipt_event
-	mission_box.visible = guidance or notice.visible or survey_line.visible or wildlife_line.visible or build_line.visible
+	compact_bearing.visible = not interior and size.x<900. and not bearing_reading.is_empty()
+	mission_box.visible = guidance or notice.visible or survey_line.visible or wildlife_line.visible or build_line.visible or compact_bearing.visible
 	mission_brand.visible = guidance
 	screen_status.get_parent().visible = not interior
 	kit_panel.visible = not interior and size.x >= 690.0
@@ -538,7 +582,11 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	controls.text = "RT Gather   X Use   View Pack   Y ASAG" if pad else "LMB Gather   R Eat   H Drink   I Pack   F1 Help"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]
 	var mid := posmod(roundi(facing / TAU * 8.0),8)
-	compass.text = "%s      ·      %s      ·      %s" % [directions[posmod(mid-1,8)],directions[mid],directions[posmod(mid+1,8)]]
+	var degrees := posmod(roundi(-rad_to_deg(facing)),360)
+	var heading_copy := "%s  %03d°" % [directions[mid],degrees]
+	if compass.text!=heading_copy:
+		compass.text=heading_copy
+	compass_strip.update_reading(facing,bearing_angle,bearing_distance)
 
 
 static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) -> Array:

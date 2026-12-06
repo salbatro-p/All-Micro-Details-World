@@ -48,12 +48,20 @@ static func target(state: RefCounted, here: Vector2, arch: Vector2, quartz: Vect
 		return {"title":"Quartz outcrop","at":quartz}
 	return {}
 
-static func reading(here: Vector2, facing: float, waypoint: Dictionary) -> String:
-	if waypoint.is_empty():
-		return ""
+static func measurement(here: Vector2, facing: float, waypoint: Dictionary) -> Dictionary:
+	if waypoint.is_empty() or not waypoint.has("at"):
+		return {}
 	var delta: Vector2 = waypoint.at-here
 	var d := delta.length()
-	var relative := wrapf(atan2(-delta.x,-delta.y)-facing,-PI,PI)
+	var relative := 0. if d<.001 else wrapf(atan2(-delta.x,-delta.y)-facing,-PI,PI)
+	return {"distance":d,"relative":relative}
+
+static func reading(here: Vector2, facing: float, waypoint: Dictionary) -> String:
+	var measured := measurement(here,facing,waypoint)
+	if measured.is_empty():
+		return ""
+	var d: float = measured.distance
+	var relative: float = measured.relative
 	var side := "AHEAD"
 	if absf(relative)>deg_to_rad(150):
 		side="BEHIND"

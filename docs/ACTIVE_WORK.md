@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Exploration navigation and wildlife feedback — 2026-12-06
+[Source and limits](NAVIGATION_UX_20261206.md): native heading/waypoint strip, compact guidance, illustrated wildlife safety states. Native QA pending; Drive unchanged.
+
 ## Construction visual catalog — 2026-12-06
 [Source and limits](CONSTRUCTION_UX_20261206.md): three illustrated building cards, live costs, pose, capacity, validated placement status and cached preview meshes. Native QA pending; Drive unchanged.
 
