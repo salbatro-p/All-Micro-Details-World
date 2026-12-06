@@ -2062,14 +2062,18 @@ func handle_key(key: int) -> void:
 # The keyboard and illustrated Field Kit share the same inventory transaction.
 func consume_supply(item: String) -> String:
 	if item == "water":
+		var before: int = state.water
 		if CampGarden.drink(state):
+			hud.supply_receipt("water",state.water-before,state.count("water"))
 			return "Drank one water."
 		return "Hydration already full." if state.water >= 100 else "No water in the pack."
 	if item == "berries":
 		if state.food >= 100:
 			return "Nourishment already full."
 		if state.spend({"berries": 1}):
+			var before: int = state.food
 			state.food = mini(100,state.food + 20)
+			hud.supply_receipt("berries",state.food-before,state.count("berries"))
 			return "Ate berries · nourishment restored."
 		return "No berries in the pack. Look for low berry shrubs."
 	return "Unknown supply."

@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Survival HUD and truthful recovery feedback — 2026-12-06
+[Scope and limits](SURVIVAL_FEEDBACK_UX_20261206.md): illustrated live vitals, priority warnings, capped recovery preview and receipt, ninth graphical capture. Native QA pending; Drive unchanged.
+
 ## Settings and checkpoint UX closure — 2026-12-06
 [Scope and limits](SETTINGS_CHECKPOINT_UX_20261206.md): native setting cards, all eight preferences, reset, active save summary and explicit feedback. Native QA pending; Drive unchanged.
 

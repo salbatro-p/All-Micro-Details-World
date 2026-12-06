@@ -630,7 +630,8 @@ func select_stock(id: String) -> void:
 	if kit_use.visible:
 		var full: bool = kit_state.food>=100 if id=="berries" else kit_state.water>=100
 		kit_use.disabled = full or kit_state.count(id)<1
-		kit_use.text = ("Eat  ·  +20 food" if id=="berries" else "Drink  ·  +35 water") if not kit_use.disabled else ("Already full" if full else "None in pack")
+		var gain: int = mini(20,100-int(kit_state.food)) if id=="berries" else mini(35,100-int(kit_state.water))
+		kit_use.text = ("%s  ·  +%d %s" % ["Eat" if id=="berries" else "Drink",gain,"food" if id=="berries" else "water"]) if not kit_use.disabled else ("Already full" if full else "None in pack")
 		kit_use.icon = kit_detail_icon.texture
 		kit_use.expand_icon = true
 		kit_use.add_theme_constant_override("icon_max_width",28)

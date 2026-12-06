@@ -47,6 +47,12 @@ var pickup_material := ""
 var pickup_gain := 0
 var pickup_total := 0
 var screen_status: HBoxContainer
+var vital_panel: PanelContainer
+var vital_icons: Array[TextureRect] = []
+var vital_warning: Label
+var vital_warning_key := ""
+var vital_warning_panel: PanelContainer
+var last_vital_values: Array = []
 var controls_group: PanelContainer
 var last_notice := ""
 var notice_remaining:float=0.0
@@ -181,25 +187,48 @@ func _ready() -> void:
 	bearing.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	bearing.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bearing.hide()
-	var bottom := panel(self,Vector4(34,-104,408,-32),Vector4(0,1,0,1))
+	var bottom := panel(self,Vector4(26,-106,400,-26),Vector4(0,1,0,1))
+	vital_panel=bottom
+	bottom.add_theme_stylebox_override("panel",Look.panel(Color(.035,.075,.10,.92),Look.EDGE,8,9))
+	var vital_stack := VBoxContainer.new()
+	bottom.add_child(vital_stack)
 	screen_status = HBoxContainer.new()
-	screen_status.add_theme_constant_override("separation",20)
-	bottom.add_child(screen_status)
-	var names := ["VITALITY","NOURISHMENT","HYDRATION"]
+	screen_status.add_theme_constant_override("separation",12)
+	vital_stack.add_child(screen_status)
+	var names := ["HP","FOOD","WATER"]
+	var pictograms := ["heart","food","water"]
 	var colors := [Color("#c08575"),Color("#cfab70"),Color("#70b4b8")]
 	for index in range(names.size()):
 		var group := VBoxContainer.new()
-		group.custom_minimum_size.x = 95
+		group.custom_minimum_size.x = 88
+		group.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		screen_status.add_child(group)
-		status_labels.append(label(group,names[index],12,PAPER))
+		var top := HBoxContainer.new()
+		group.add_child(top)
+		var art := TextureRect.new()
+		art.texture = load("res://presentation/icons/vital_%s.svg"%pictograms[index])
+		art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.custom_minimum_size=Vector2(22,22)
+		art.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		top.add_child(art)
+		vital_icons.append(art)
+		status_labels.append(label(top,names[index],12,PAPER))
 		var bar := ProgressBar.new()
-		bar.custom_minimum_size = Vector2(88,8)
+		bar.custom_minimum_size = Vector2(76,9)
 		bar.show_percentage = false
 		bar.max_value = 100.0
 		bar.add_theme_stylebox_override("background",box(Color("#253542"),Color("#253542"),0,4))
 		bar.add_theme_stylebox_override("fill",box(colors[index],colors[index],0,4))
 		group.add_child(bar)
 		meters.append(bar)
+	vital_warning_panel=PanelContainer.new()
+	vital_warning_panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	vital_warning_panel.add_theme_stylebox_override("panel",Look.panel(Color("#392a27"),Color("#b17960"),5,5))
+	vital_stack.add_child(vital_warning_panel)
+	vital_warning=label(vital_warning_panel,"",12,Look.WARM)
+	vital_warning.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	vital_warning_panel.hide()
 	var inv := panel(self,Vector4(-315,-105,-34,-62),Vector4(1,1,1,1))
 	kit_panel = inv
 	var pack_row := HBoxContainer.new()
@@ -346,6 +375,14 @@ func gather_receipt(material: String, gained: int, total: int) -> void:
 	show_receipt()
 	receipt_remaining=2.8
 
+# Actual consumption receipt: show the measured recovery, including partial recovery at the cap.
+func supply_receipt(id: String, restored: int, remaining: int) -> void:
+	clear_gather_receipt()
+	pickup_icon.texture=load("res://presentation/icons/%s.svg"%id)
+	pickup_label.text="+%d %s  |  %d left" % [restored,"hydration" if id=="water" else "food",remaining]
+	show_receipt()
+	receipt_remaining=2.8
+
 func craft_receipt(id:String) -> void:
 	clear_gather_receipt()
 	var names:Dictionary={"axe":"Field axe ready","hammer":"Stone hammer ready","bench":"Workbench built","camp":"Camp built","lens":"Lens crafted","beacon":"Beacon built","kiln":"Kiln built"}
@@ -357,9 +394,9 @@ func craft_receipt(id:String) -> void:
 func show_receipt() -> void:
 	var was_visible := pickup_panel.visible
 	pickup_panel.show()
+	if receipt_tween != null and receipt_tween.is_valid():
+		receipt_tween.kill()
 	if not was_visible and not reduced_motion:
-		if receipt_tween != null and receipt_tween.is_valid():
-			receipt_tween.kill()
 		pickup_panel.modulate.a = .15
 		receipt_tween = create_tween()
 		receipt_tween.tween_property(pickup_panel,"modulate:a",1.0,.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -486,14 +523,53 @@ func impact_feedback(value: String) -> void:
 	impact_tween.tween_interval(1.65)
 	impact_tween.tween_callback(impact_text.get_parent().hide)
 
+# No flashing and no change to simulation. Priority is measured from the same survival values.
+static func warning_for(stats: Array) -> String:
+	if stats[0]<24:
+		return "health"
+	if stats[1]<=0 or stats[2]<=0:
+		return "depleted"
+	if stats[2]<24:
+		return "water"
+	if stats[1]<24:
+		return "food"
+	return ""
+
+func update_vitals(stats: Array, pad: bool) -> void:
+	var key := warning_for(stats)
+	var copy := ""
+	match key:
+		"health": copy="LOW HEALTH  ·  Find safety"
+		"depleted": copy="SUPPLIES DEPLETED  ·  Restore food / water"
+		"water": copy="LOW WATER  ·  Drink from pack" if pad else "LOW WATER  ·  H to drink"
+		"food": copy="LOW FOOD  ·  Eat from pack" if pad else "LOW FOOD  ·  R to eat"
+	vital_warning_panel.visible=not key.is_empty()
+	if vital_warning.text!=copy:
+		vital_warning.text=copy
+	vital_warning_key=key
+	for i in range(3):
+		var reading: float=clampf(float(stats[i]),0.,100.)
+		if meters[i].value!=reading:
+			meters[i].value=reading
+		var stat_copy := "%s  %d" % [["HP","FOOD","WATER"][i],roundi(reading)]
+		if status_labels[i].text!=stat_copy:
+			status_labels[i].text=stat_copy
+		status_labels[i].modulate=Color("#ff9e8d") if reading<24 else Color.WHITE
+		vital_icons[i].modulate=Color("#ffb18f") if reading<24 else Color.WHITE
+	last_vital_values=stats.duplicate()
+
 func reflow() -> void:
 	var tight := size.x < 900.0
+	vital_panel.offset_left=14. if tight else 26.
+	vital_panel.offset_right=350. if tight else 400.
 	build_palette.offset_left = -320.0 if tight else -344.0
 	build_palette.offset_right = -15.0 if tight else -28.0
 	build_palette.offset_top = 18.0 if tight else 84.0
 	mission_box.offset_right = 313.0 if tight else 369.0
 	kit_panel.offset_left = -222.0 if tight else -315.0
 	pickup_panel.offset_left=kit_panel.offset_left
+	pickup_panel.offset_top=-176. if tight else -165.
+	pickup_panel.offset_bottom=-119. if tight else -116.
 	# Reserve separate vertical lanes for vitals, tools and underwater air.
 	var narrow := size.x < 1120.0
 	tool_panel.offset_top = -182.0 if narrow else -139.0
@@ -569,7 +645,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	compact_bearing.visible = not interior and size.x<900. and not bearing_reading.is_empty()
 	mission_box.visible = guidance or notice.visible or survey_line.visible or wildlife_line.visible or build_line.visible or compact_bearing.visible
 	mission_brand.visible = guidance
-	screen_status.get_parent().visible = not interior
+	vital_panel.visible = not interior
 	kit_panel.visible = not interior and size.x >= 690.0
 	compass.get_parent().get_parent().visible = not interior and size.x >= 900.0
 	finish_card.visible = not interior
@@ -577,13 +653,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		controls.text = "LS  Move      X  Inspect      Y  Notebook" if pad else "WASD  Move    Mouse  Look    Right click  Use    F1  Help"
 		return
 	var stats := [state.health,state.food,state.water]
-	for i in range(3):
-		if meters[i].value != stats[i]:
-			meters[i].value = stats[i]
-		var stat_copy := "%s  %d" % [["HP","FOOD","WATER"][i],stats[i]]
-		if status_labels[i].text != stat_copy:
-			status_labels[i].text = stat_copy
-		status_labels[i].modulate = Color("#ff9e8d") if stats[i]<24 else Color.WHITE
+	update_vitals(stats,pad)
 	for id: String in quick_supply_counts:
 		var amount: int = state.count(id)
 		var count_label: Label = quick_supply_counts[id]
