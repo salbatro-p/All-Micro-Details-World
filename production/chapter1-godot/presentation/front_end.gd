@@ -22,6 +22,13 @@ var return_page := "title"
 var preferences := {}
 var actions: Dictionary = {}
 var shade: TextureRect
+var title_art: TextureRect
+var scene_veil: ColorRect
+var title_detail: PanelContainer
+var title_detail_status: Label
+var title_detail_copy: Label
+var pause_status: Label
+var pause_detail: PanelContainer
 var chart: ColorRect
 var chart_caption: Label
 var motion_reduced := false
@@ -71,6 +78,21 @@ const ITEM_NOTES := {
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	title_art = TextureRect.new()
+	title_art.name = "TitleCoastalIllustration"
+	title_art.texture = preload("res://presentation/title_coast.svg")
+	title_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	title_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	title_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(title_art)
+	title_art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	title_art.hide()
+	scene_veil = ColorRect.new()
+	scene_veil.color = Color("#071219")
+	scene_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(scene_veil)
+	scene_veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scene_veil.hide()
 	shade = TextureRect.new()
 	var ramp := Gradient.new()
 	ramp.offsets = PackedFloat32Array([0.0,0.42,0.82,1.0])
@@ -98,6 +120,37 @@ func _ready() -> void:
 	chart_caption.offset_bottom = -23
 	chart_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	chart_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_detail = PanelContainer.new()
+	title_detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	title_detail.add_theme_stylebox_override("panel",Look.panel(Color(.035,.075,.09,.87),Color("#70938b"),8,17))
+	add_child(title_detail)
+	title_detail.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	title_detail.offset_left = -370
+	title_detail.offset_top = -195
+	title_detail.offset_right = -36
+	title_detail.offset_bottom = -57
+	var title_stack := VBoxContainer.new()
+	title_detail.add_child(title_stack)
+	Look.label(title_stack,"CHAPTER I   /   FIRST LIGHT",13,Look.MINT)
+	title_detail_status = Look.label(title_stack,"",20,Look.PAPER)
+	title_detail_copy = Look.label(title_stack,"",14,Look.MUTED)
+	title_detail_copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	title_detail.hide()
+	pause_detail = PanelContainer.new()
+	pause_detail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pause_detail.add_theme_stylebox_override("panel",Look.panel(Color(.04,.09,.12,.90),Look.EDGE,8,16))
+	add_child(pause_detail)
+	pause_detail.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	pause_detail.offset_left = -390
+	pause_detail.offset_right = -38
+	pause_detail.offset_top = -110
+	pause_detail.offset_bottom = 110
+	var pause_stack := VBoxContainer.new()
+	pause_detail.add_child(pause_stack)
+	Look.label(pause_stack,"EXPEDITION  /  SNAPSHOT",13,Look.MINT)
+	pause_status = Look.label(pause_stack,"",19,Look.PAPER)
+	pause_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pause_detail.hide()
 	region = VBoxContainer.new()
 	region.name = "MenuContent"
 	add_child(region)
@@ -157,8 +210,13 @@ func reflow() -> void:
 	kicker.visible = current!="kit" or size.y>=750.
 	standfirst.visible = current!="kit" or size.y>=750.
 	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
-	chart_caption.visible = current=="title" and size.x >= 960.0
-	chart.visible = chart_caption.visible or current=="kit"
+	title_art.visible = current=="title"
+	scene_veil.visible = current=="title"
+	scene_veil.color.a = .40 if size.x<960.0 else .05
+	title_detail.visible = current=="title" and size.x>=1080.0 and size.y>=620.0
+	pause_detail.visible = current=="pause" and size.x>=1080.0 and size.y>=600.0
+	chart_caption.visible = title_detail.visible
+	chart.visible = current=="kit"
 	if is_instance_valid(kit_layout):
 		kit_compact = width < 1010.
 		kit_layout.vertical = kit_compact
@@ -651,13 +709,15 @@ func page(id: String, available_save: bool) -> void:
 	clear_rows()
 	reset_feedback()
 	badge.text = ""
-	shade.modulate.a=.72 if id=="shore-view" else 1.0
+	shade.modulate.a=.72 if id=="shore-view" else (.84 if id=="pause" else 1.0)
 	kicker.text = "◆  W I L D H A V E N"
 	hint.text = "↑  ↓  Navigate    ·    Enter / A  Select    ·    Esc / B  Back"
 	match id:
 		"title":
 			headline.text = "First Light"
-			standfirst.text = "CHAPTER I    /    SURVIVAL  •  EXPLORATION  •  REBUILDING"
+			standfirst.text = "SURVIVE  /  DISCOVER  /  REBUILD"
+			title_detail_status.text = "Expedition ready" if game_has_save else "A new expedition"
+			title_detail_copy.text = "Continue your local checkpoint or begin a separate expedition." if game_has_save else "The shore awaits. Start your own path through Chapter I."
 			if game_has_save:
 				button("continue","Continue expedition","▶",true)
 			button("new","New expedition","＋",not game_has_save)
@@ -665,14 +725,14 @@ func page(id: String, available_save: bool) -> void:
 			button("settings","Settings","≡")
 			button("controls","Controls","⌁")
 			button("quit","Quit to desktop","×")
-			badge.text = "CHAPTER I  /  DEVELOPMENT BUILD  /  LOCAL SAVE"
+			badge.text = "DEVELOPMENT BUILD  ·  LOCAL CHECKPOINTS"
 			for id: String in ["new","continue","saves","settings","controls"]:
 				if actions.has(id):
 					var menu_button: Button = actions[id]
 					menu_button.custom_minimum_size.y = 54
 		"pause":
-			headline.text = "Paused"
-			standfirst.text = "World time is frozen. Your expedition stays where you left it."
+			headline.text = "Expedition paused"
+			standfirst.text = "World time is frozen. Return when you are ready."
 			button("resume","Resume expedition","▶",true)
 			button("save","Save checkpoint","◇")
 			button("toggle-guidance","Exploration hints: "+("On" if preferences.get("exploration_hints",true) else "Off"),"?")
@@ -755,6 +815,9 @@ func page(id: String, available_save: bool) -> void:
 	else:
 		modulate.a = 1.0
 	restore_focus.call_deferred()
+
+func update_pause_snapshot(state: RefCounted) -> void:
+	pause_status.text = "HP   %d / 100\nFood   %d / 100\nWater   %d / 100\n\nBlueprints   %d / %d" % [state.health,state.food,state.water,state.world().buildings.size(),state.RECIPES.size()]
 
 func profile_button(id: String, name_of_profile: String) -> void:
 	var item := button("profile-"+id,name_of_profile,"◇")

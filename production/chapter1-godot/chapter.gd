@@ -907,6 +907,8 @@ func show_shell(page: String) -> void:
 	asag_from_kit = false
 	asag.hide()
 	shell.page(page,profile_has_save)
+	if page=="pause":
+		shell.update_pause_snapshot(state)
 	unlock_mouse()
 	_refresh_ui()
 	if page=="shore-view" and is_instance_valid(quartz_lookout):

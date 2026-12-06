@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## First Light title and pause art — 2026-12-06
+[Source and limits](TITLE_ART_UX_20261206.md): original panoramic coastal vector artwork, responsive title composition, actual save status and pause snapshot. Native QA pending; Drive unchanged.
+
 ## Committed-interaction feedback — 2026-12-06
 [Scope and limits](GAME_FEEL_UX_20261206.md): real strike segments, contextual reticle contact cue, illustrated craft/supply result and distinct quiet denial audio. Native QA pending; Drive unchanged.
 
