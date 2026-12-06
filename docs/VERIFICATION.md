@@ -401,3 +401,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — illustrated interface headings
 [Scope and limits](INTERFACE_ILLUSTRATION_20261207.md). Native assertions authored, no Godot or renderer execution. Drive unchanged.
+
+
+## 2026-12-07 — original item art revision
+[Scope and limits](UI_ITEM_ART_20261207.md). Source gradient-reference checks passed for 15 SVGs; native import-size assertions authored, not executed. Drive unchanged.

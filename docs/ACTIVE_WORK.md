@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Original item art revision — 2026-12-07
+[Scope and limits](UI_ITEM_ART_20261207.md): all 15 material/blueprint source icons redrawn at 256 px, stable paths; native visual QA pending. Drive unchanged.
+
 ## Illustrated interface headings — 2026-12-07
 [Scope and limits](INTERFACE_ILLUSTRATION_20261207.md): six context-specific artwork families, responsive headings, exact pause blueprint count. Native QA pending; Drive unchanged.
 

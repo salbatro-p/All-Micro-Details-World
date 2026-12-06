@@ -88,6 +88,11 @@ func run() -> void:
 	await wait_frames(8)
 	check(is_instance_valid(g.shell.kit_layout) and g.shell.kit_layout.get_child_count()==3,"one dashboard contains pack, craft and survivor columns")
 	check(g.shell.stock_grid.get_child_count()==g.state.ITEMS.size(),"every real material has exactly one tile")
+	for id: String in g.state.ITEMS:
+		check(g.shell.kit_items[id].icon.get_size()==Vector2(256,256),"material illustration imports at authored resolution: "+id)
+	for id: String in g.state.RECIPES:
+		var asset: Texture2D=load("res://presentation/icons/%s.svg"%id)
+		check(asset!=null and asset.get_size()==Vector2(256,256),"recipe illustration imports at authored resolution: "+id)
 	var search_state: Dictionary=g.state.snapshot()
 	g.shell.stock_search.text="quartz"
 	g.shell.stock_search.text_changed.emit("quartz")
