@@ -948,7 +948,7 @@ func show_shell(page: String) -> void:
 		shell.button("back-kit","Back to Field Kit","‹")
 		shell.restore_focus.call_deferred()
 	if page == "kit":
-		shell.begin_kit(state)
+		shell.begin_kit(state,not inside_shelter)
 		shell.stock_summary(state)
 		shell.kit_column("survivor")
 		shell.survivor_summary(state,avatar.carried_tool)
@@ -988,6 +988,7 @@ func show_shell(page: String) -> void:
 			part.focus_entered.connect(func() -> void:
 				shell.badge.text = ("Ready to craft."+caution if reason.is_empty() else reason))
 			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
+		shell.finish_recipe_summary(state,not inside_shelter)
 		if state.world().buildings.size() == State.RECIPES.size():
 			var done := Label.new()
 			done.text = "All current blueprints completed."

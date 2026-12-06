@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Illustrated Field Kit — 2026-12-06
+[Source and limits](FIELD_KIT_ART_20261206.md): 15 original shaded SVG material/recipe illustrations, inventory filters, direct selected supply use, and live recipe readiness counts. Native QA pending; Drive unchanged.
+
 ## Field Kit portrait and visual navigation — 2026-12-06
 [Source and limitations](FIELD_KIT_PORTRAIT_20261206.md): isolated on-demand standard Anfa 3D portrait, manual rotation, section navigation, stronger selection styling and icon-led food/water HUD. Authored tests pending native execution; no AAA acceptance. Drive unchanged.
 

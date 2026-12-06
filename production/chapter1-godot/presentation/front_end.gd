@@ -35,6 +35,13 @@ var kit_detail_title: Label
 var kit_detail_copy: Label
 var kit_portrait: Portrait
 var kit_nav: HBoxContainer
+var kit_filter := "all"
+var kit_filter_buttons: Dictionary = {}
+var kit_count: Label
+var kit_use: Button
+var kit_can_consume := true
+var kit_recipe_count: Label
+const SUPPLIES := ["berries","water"]
 const ITEM_NOTES := {
 	"wood": "Timber for tools and construction.",
 	"stone": "Stone for tools, structures and terrain work.",
@@ -134,6 +141,10 @@ func clear_rows() -> void:
 	kit_detail_copy=null
 	kit_portrait=null
 	kit_nav=null
+	kit_filter_buttons.clear()
+	kit_count=null
+	kit_use=null
+	kit_recipe_count=null
 	for child in body.get_children():
 		body.remove_child(child)
 		child.queue_free()
@@ -157,8 +168,9 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 	return item
 
 # One scroll surface, three live columns; narrow windows stack the same controls.
-func begin_kit(state: RefCounted) -> void:
+func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_state = state
+	kit_can_consume = allow_consumption
 	kit_nav = HBoxContainer.new()
 	kit_nav.add_theme_constant_override("separation",8)
 	body.add_child(kit_nav)
@@ -179,6 +191,7 @@ func begin_kit(state: RefCounted) -> void:
 	kit_columns["pack"] = kit_section("PACK  /  MATERIALS",300.)
 	kit_columns["survivor"] = kit_section("ANFA  /  SURVIVAL",250.)
 	kit_columns["craft"] = kit_section("CRAFT  /  BLUEPRINTS",330.)
+	kit_recipe_count = Look.label(kit_columns["craft"],"",13,Look.MUTED)
 	kit_target = kit_columns["pack"]
 	reflow()
 
@@ -211,6 +224,20 @@ func focus_kit_section(id: String) -> void:
 		scroller.ensure_control_visible.call_deferred(section)
 
 func stock_summary(state:RefCounted) -> void:
+	var filters := HBoxContainer.new()
+	filters.add_theme_constant_override("separation",4)
+	kit_target.add_child(filters)
+	for tab: Array in [["all","All"],["materials","Materials"],["supplies","Food / water"]]:
+		var filter := Button.new()
+		filter.text = tab[1]
+		filter.add_theme_font_size_override("font_size",12)
+		filter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		filter.custom_minimum_size.y = 30
+		filters.add_child(filter)
+		var id: String = tab[0]
+		kit_filter_buttons[id] = filter
+		filter.pressed.connect(func() -> void: apply_stock_filter(id))
+	kit_count = Look.label(kit_target,"",12,Look.MUTED)
 	var grid:=GridContainer.new()
 	stock_grid=grid
 	grid.columns=4
@@ -225,9 +252,9 @@ func stock_summary(state:RefCounted) -> void:
 		cell.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		cell.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cell.custom_minimum_size = Vector2(64,90)
+		cell.custom_minimum_size = Vector2(64,98)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.add_theme_constant_override("icon_max_width",54)
+		cell.add_theme_constant_override("icon_max_width",64)
 		cell.add_theme_font_size_override("font_size",13)
 		cell.tooltip_text = "%s · %d in pack" % [id.capitalize(),state.count(id)]
 		grid.add_child(cell)
@@ -246,7 +273,7 @@ func stock_summary(state:RefCounted) -> void:
 	var row := HBoxContainer.new()
 	detail.add_child(row)
 	kit_detail_icon = TextureRect.new()
-	kit_detail_icon.custom_minimum_size = Vector2(72,72)
+	kit_detail_icon.custom_minimum_size = Vector2(88,88)
 	kit_detail_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	kit_detail_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	row.add_child(kit_detail_icon)
@@ -257,17 +284,57 @@ func stock_summary(state:RefCounted) -> void:
 	kit_detail_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	kit_detail_copy = Look.label(text_stack,"",14,Look.MUTED)
 	kit_detail_copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	kit_use = Button.new()
+	kit_use.custom_minimum_size.y = 40
+	Look.button_style(kit_use,true)
+	detail.add_child(kit_use)
+	kit_use.pressed.connect(use_selected_supply)
 	if not kit_items.has(kit_selected):
 		kit_selected = "wood"
 		for id: String in state.ITEMS:
 			if state.count(id)>0:
 				kit_selected = id
 				break
-	select_stock(kit_selected)
+	apply_stock_filter(kit_filter)
 	reflow()
+
+func apply_stock_filter(id: String) -> void:
+	if not kit_filter_buttons.has(id) or kit_state==null:
+		return
+	kit_filter = id
+	var shown := 0
+	var first := ""
+	for key: String in kit_items:
+		var cell: Button = kit_items[key]
+		cell.visible = id=="all" or (key in SUPPLIES if id=="supplies" else key not in SUPPLIES)
+		if cell.visible:
+			shown += 1
+			if first.is_empty():
+				first = key
+	for key: String in kit_filter_buttons:
+		Look.button_style(kit_filter_buttons[key],key==id)
+	var filled := 0
+	for key: String in kit_items:
+		if kit_state.count(key)>0:
+			filled += 1
+	kit_count.text = "%d / %d material types collected  ·  %d shown" % [filled,kit_items.size(),shown]
+	var selected: Button = kit_items.get(kit_selected)
+	if not is_instance_valid(selected) or not selected.visible:
+		kit_selected = first
+	select_stock(kit_selected)
+
+func use_selected_supply() -> void:
+	if not kit_can_consume or not is_instance_valid(kit_use) or kit_use.disabled or not kit_use.visible:
+		return
+	if kit_selected in SUPPLIES:
+		last_action = "stock-"+kit_selected
+		command.emit("kit-eat" if kit_selected=="berries" else "kit-drink")
 
 func select_stock(id: String) -> void:
 	if not kit_items.has(id) or not is_instance_valid(kit_detail_title) or kit_state==null:
+		return
+	var picked: Button = kit_items[id]
+	if not picked.visible:
 		return
 	kit_selected = id
 	for key: String in kit_items:
@@ -281,6 +348,24 @@ func select_stock(id: String) -> void:
 		if kit_state.RECIPES[recipe].has(id):
 			uses.append(recipe.capitalize())
 	kit_detail_copy.text = str(ITEM_NOTES.get(id,"Material.")) + ("\nRecipes: "+", ".join(uses) if not uses.is_empty() else "")
+	kit_use.visible = kit_can_consume and id in SUPPLIES
+	if kit_use.visible:
+		var full: bool = kit_state.food>=100 if id=="berries" else kit_state.water>=100
+		kit_use.disabled = full or kit_state.count(id)<1
+		kit_use.text = ("Eat  ·  +20 food" if id=="berries" else "Drink  ·  +35 water") if not kit_use.disabled else ("Already full" if full else "None in pack")
+		kit_use.icon = kit_detail_icon.texture
+		kit_use.expand_icon = true
+		kit_use.add_theme_constant_override("icon_max_width",28)
+
+func finish_recipe_summary(state: RefCounted, allow_crafting: bool) -> void:
+	var ready := 0
+	var remaining := 0
+	for id: String in state.RECIPES:
+		if not state.world().buildings.has(id):
+			remaining += 1
+			if allow_crafting and state.craft_status(id).is_empty():
+				ready += 1
+	kit_recipe_count.text = "%d ready  ·  %d available blueprints remaining" % [ready,remaining]
 
 func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 	kit_portrait = Portrait.new()
@@ -324,20 +409,21 @@ func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 func style_recipe(item:Button,id:String,ready:bool) -> void:
 	item.icon=load("res://presentation/icons/%s.svg"%id)
 	item.expand_icon=true
-	item.add_theme_constant_override("icon_max_width",46)
+	item.add_theme_constant_override("icon_max_width",58)
 	item.add_theme_constant_override("h_separation",10)
 	Look.button_style(item,ready)
-	item.custom_minimum_size.y=58 if current=="kit" else 66
+	item.custom_minimum_size.y=70 if current=="kit" else 66
+	item.add_theme_font_size_override("font_size",16 if current=="kit" else 19)
 
 func restore_focus() -> void:
 	var retained:BaseButton=actions.get(last_action) if current=="kit" else null
-	if is_instance_valid(retained) and not retained.disabled:
+	if is_instance_valid(retained) and not retained.disabled and retained.is_visible_in_tree():
 		retained.grab_focus()
 		scroller.ensure_control_visible.call_deferred(retained)
 		return
 	if current=="kit":
 		var selected: BaseButton = actions.get("stock-"+kit_selected)
-		if is_instance_valid(selected):
+		if is_instance_valid(selected) and selected.is_visible_in_tree():
 			selected.grab_focus()
 			scroller.ensure_control_visible.call_deferred(selected)
 			return

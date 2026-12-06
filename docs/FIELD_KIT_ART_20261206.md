@@ -1,0 +1,6 @@
+# Illustrated Field Kit — 2026-12-06
+Base 15700c727c9a8252434a1b72d46d8291db9db009. Only official project on main. Original repository-local SVG artwork, not a generated screenshot or imported binary.
+- Replaced fifteen small material/recipe glyphs with 128×128 original shaded vector illustrations, transparent backgrounds, consistent light and readable silhouettes. Existing filenames/IDs preserved for HUD, receipts, recipe icons and notebook.
+- Inventory now filters all/materials/supplies, reports actual distinct material types, retains a valid selection and offers direct Eat/Drink on the selected supply. Existing guarded command consumes exactly the original units; no new items, capacity, weight, XP or economy. Recipes show live ready/remaining counts and larger illustrated buttons.
+- Added source regression assertions for filtered visibility, selection, absence of fake actions, and real supply consumption. Native Godot import/render/controller and regression not executed in this session. SVG source checked for unique IDs and matching known icon names; final visual quality unverified. This does not establish AAA quality.
+- Drive unchanged — no large binary asset changes. Source vector art is retained in Git; prior versions remain in history. No registry, permissions, checkpoint or canon changes. Revert this scoped commit if necessary.
