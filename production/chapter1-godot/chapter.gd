@@ -965,11 +965,11 @@ func show_shell(page: String) -> void:
 		shell.kit_column("survivor")
 		shell.survivor_summary(state,avatar.carried_tool)
 		if not inside_shelter:
-			var eat_button: Button = shell.button("kit-eat","Eat berries  |  Food %d/100  |  +20" % state.food,"")
+			var eat_button: Button = shell.button("kit-eat","Eat berries  |  Food %d/100  |  +%d" % [state.food,mini(20,100-state.food)],"")
 			eat_button.icon = preload("res://presentation/icons/berries.svg")
 			eat_button.disabled = state.food >= 100 or state.count("berries") < 1
 			eat_button.tooltip_text = "Food already full." if state.food >= 100 else ("No berries in pack." if state.count("berries") < 1 else "Consume one berry.")
-			var drink_button: Button = shell.button("kit-drink","Drink water  |  Water %d/100  |  +35" % state.water,"")
+			var drink_button: Button = shell.button("kit-drink","Drink water  |  Water %d/100  |  +%d" % [state.water,mini(35,100-state.water)],"")
 			drink_button.icon = preload("res://presentation/icons/water.svg")
 			drink_button.disabled = state.water >= 100 or state.count("water") < 1
 			drink_button.tooltip_text = "Hydration already full." if state.water >= 100 else ("No water in pack." if state.count("water") < 1 else "Consume one water.")

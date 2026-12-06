@@ -93,6 +93,19 @@ var kit_count: Label
 var kit_use: Button
 var kit_can_consume := true
 var kit_recipe_count: Label
+var stock_search: LineEdit
+var recipe_search: LineEdit
+var stock_sort: OptionButton
+var stock_empty: Label
+var kit_detail_card: PanelContainer
+var kit_equipment: Dictionary = {}
+var completed_strip: HFlowContainer
+var completed_count: Label
+var kit_stock_query := ""
+var kit_recipe_query := ""
+var kit_sort := 0
+var kit_preview_tool := ""
+var kit_selection_signature := ""
 var recipe_cards: Dictionary = {}
 var recipe_ready: Dictionary = {}
 var recipe_filters: Dictionary = {}
@@ -304,6 +317,15 @@ func clear_rows() -> void:
 	kit_count=null
 	kit_use=null
 	kit_recipe_count=null
+	stock_search=null
+	recipe_search=null
+	stock_sort=null
+	stock_empty=null
+	kit_detail_card=null
+	kit_equipment.clear()
+	completed_strip=null
+	completed_count=null
+	kit_selection_signature=""
 	recipe_cards.clear()
 	recipe_ready.clear()
 	recipe_filters.clear()
@@ -384,6 +406,10 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	recipe_progress.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Color("#253640"),3,0))
 	recipe_progress.add_theme_stylebox_override("fill",Look.panel(Look.MINT,Look.MINT,3,0))
 	kit_columns["craft"].add_child(recipe_progress)
+	recipe_search = search_box(kit_columns["craft"],"Find a blueprint…",kit_recipe_query)
+	recipe_search.text_changed.connect(func(query: String) -> void:
+		kit_recipe_query=query
+		apply_recipe_filter(recipe_filter))
 	var filter_row := HBoxContainer.new()
 	kit_columns["craft"].add_child(filter_row)
 	for pair: Array in [["all","All"],["ready","Ready"],["locked","Needs work"]]:
@@ -478,7 +504,23 @@ func focus_kit_section(id: String) -> void:
 		var lane: ScrollContainer = kit_scrolls[id]
 		lane.set_deferred("scroll_vertical",0)
 
+func search_box(parent: Control, hint_text: String, initial: String) -> LineEdit:
+	var search := LineEdit.new()
+	search.placeholder_text=hint_text
+	search.text=initial
+	search.clear_button_enabled=true
+	search.custom_minimum_size.y=36
+	search.add_theme_font_size_override("font_size",14)
+	search.add_theme_stylebox_override("normal",Look.panel(Color("#0d1b24"),Look.EDGE,5,7))
+	search.add_theme_stylebox_override("focus",Look.panel(Color("#10232b"),Look.MINT,5,7))
+	parent.add_child(search)
+	return search
+
 func stock_summary(state:RefCounted) -> void:
+	stock_search=search_box(kit_target,"Find a material…",kit_stock_query)
+	stock_search.text_changed.connect(func(query: String) -> void:
+		kit_stock_query=query
+		apply_stock_filter(kit_filter))
 	var filters := HBoxContainer.new()
 	filters.add_theme_constant_override("separation",4)
 	kit_target.add_child(filters)
@@ -492,7 +534,22 @@ func stock_summary(state:RefCounted) -> void:
 		var id: String = tab[0]
 		kit_filter_buttons[id] = filter
 		filter.pressed.connect(func() -> void: apply_stock_filter(id))
-	kit_count = Look.label(kit_target,"",12,Look.MUTED)
+	var sort_row := HBoxContainer.new()
+	kit_target.add_child(sort_row)
+	kit_count = Look.label(sort_row,"",12,Look.MUTED)
+	kit_count.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	kit_count.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	stock_sort=OptionButton.new()
+	stock_sort.add_item("Default")
+	stock_sort.add_item("Quantity")
+	stock_sort.add_item("Name")
+	stock_sort.selected=kit_sort
+	stock_sort.custom_minimum_size.y=32
+	Look.button_style(stock_sort)
+	sort_row.add_child(stock_sort)
+	stock_sort.item_selected.connect(func(index: int) -> void:
+		kit_sort=index
+		apply_stock_filter(kit_filter))
 	var grid:=GridContainer.new()
 	stock_grid=grid
 	grid.columns=4
@@ -522,7 +579,11 @@ func stock_summary(state:RefCounted) -> void:
 		cell.pressed.connect(func() -> void:
 			last_action = "stock-"+id
 			select_stock(id))
+	stock_empty=Look.label(kit_target,"No materials match your search.",14,Look.MUTED)
+	stock_empty.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	stock_empty.hide()
 	var card := PanelContainer.new()
+	kit_detail_card=card
 	card.add_theme_stylebox_override("panel",Look.panel(Color("#172c35"),Look.EDGE,7,10))
 	kit_target.add_child(card)
 	var detail := VBoxContainer.new()
@@ -566,9 +627,21 @@ func apply_stock_filter(id: String) -> void:
 	kit_filter = id
 	var shown := 0
 	var first := ""
-	for key: String in kit_items:
+	var order: Array = kit_state.ITEMS.duplicate()
+	if kit_sort==1:
+		order.sort_custom(func(a: String,b: String) -> bool:
+			var ca: int=kit_state.count(a)
+			var cb: int=kit_state.count(b)
+			return ca>cb if ca!=cb else a<b)
+	elif kit_sort==2:
+		order.sort()
+	for i in range(order.size()):
+		stock_grid.move_child(kit_items[order[i]],i)
+	var query := kit_stock_query.strip_edges().to_lower()
+	for key: String in order:
 		var cell: Button = kit_items[key]
-		cell.visible = id=="all" or (key in SUPPLIES if id=="supplies" else key not in SUPPLIES)
+		var category := id=="all" or (key in SUPPLIES if id=="supplies" else key not in SUPPLIES)
+		cell.visible = category and (query.is_empty() or key.contains(query))
 		if cell.visible:
 			shown += 1
 			if first.is_empty():
@@ -579,7 +652,9 @@ func apply_stock_filter(id: String) -> void:
 	for key: String in kit_items:
 		if kit_state.count(key)>0:
 			filled += 1
-	kit_count.text = "%d / %d material types collected  ·  %d shown" % [filled,kit_items.size(),shown]
+	kit_count.text = "%d/%d types · %d shown" % [filled,kit_items.size(),shown]
+	stock_empty.visible=shown==0
+	kit_detail_card.visible=shown>0
 	var selected: Button = kit_items.get(kit_selected)
 	if not is_instance_valid(selected) or not selected.visible:
 		kit_selected = first
@@ -599,6 +674,10 @@ func select_stock(id: String) -> void:
 	var picked: Button = kit_items[id]
 	if not picked.visible:
 		return
+	var signature := str([id,kit_state.count(id),kit_state.food,kit_state.water,kit_state.world().buildings,kit_can_consume])
+	if signature==kit_selection_signature:
+		return
+	kit_selection_signature=signature
 	kit_selected = id
 	for key: String in kit_items:
 		var cell: Button = kit_items[key]
@@ -639,6 +718,11 @@ func select_stock(id: String) -> void:
 func inspect_blueprint(id: String) -> void:
 	if not recipe_cards.has(id):
 		return
+	kit_recipe_query=""
+	if is_instance_valid(recipe_search):
+		recipe_search.set_block_signals(true)
+		recipe_search.text=""
+		recipe_search.set_block_signals(false)
 	apply_recipe_filter("all")
 	kit_active_section = "craft"
 	update_kit_sections()
@@ -700,14 +784,16 @@ func apply_recipe_filter(id: String) -> void:
 	var shown := 0
 	for key: String in recipe_cards:
 		var card: PanelContainer = recipe_cards[key]
-		card.visible = id=="all" or (bool(recipe_ready[key]) if id=="ready" else not bool(recipe_ready[key]))
+		var matches := id=="all" or (bool(recipe_ready[key]) if id=="ready" else not bool(recipe_ready[key]))
+		var query := kit_recipe_query.strip_edges().to_lower()
+		card.visible = matches and (query.is_empty() or key.contains(query) or str(RECIPE_NOTES.get(key,"")).to_lower().contains(query))
 		if card.visible:
 			shown += 1
 	for key: String in recipe_filters:
 		Look.button_style(recipe_filters[key],key==id)
 	if is_instance_valid(recipe_empty):
 		recipe_empty.visible = shown==0
-		recipe_empty.text = "No remaining blueprints match this filter." if not recipe_cards.is_empty() else "All current blueprints completed."
+		recipe_empty.text = "No remaining blueprints match this search or filter." if not recipe_cards.is_empty() else "All current blueprints completed."
 
 func finish_recipe_summary(state: RefCounted, allow_crafting: bool) -> void:
 	var ready := 0
@@ -726,11 +812,28 @@ func finish_recipe_summary(state: RefCounted, allow_crafting: bool) -> void:
 	recipe_empty = Look.label(kit_columns["craft"],"",14,Look.MUTED)
 	recipe_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	apply_recipe_filter(recipe_filter)
+	kit_columns["craft"].add_child(HSeparator.new())
+	completed_count=Look.label(kit_columns["craft"],"COMPLETED  ·  %d" % (total-remaining),13,Look.MINT)
+	completed_strip=HFlowContainer.new()
+	kit_columns["craft"].add_child(completed_strip)
+	for id: String in state.RECIPES:
+		if not state.world().buildings.has(id):
+			continue
+		var token := Button.new()
+		token.text=id.capitalize()+" ✓"
+		token.icon=load("res://presentation/icons/%s.svg"%id)
+		token.expand_icon=true
+		token.add_theme_constant_override("icon_max_width",28)
+		token.add_theme_font_size_override("font_size",13)
+		Look.button_style(token)
+		completed_strip.add_child(token)
+		token.pressed.connect(func() -> void: select_blueprint(id))
 
 func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 	kit_portrait = Portrait.new()
 	kit_target.add_child(kit_portrait)
 	kit_portrait.setup(state.world().buildings,active_tool)
+	kit_preview_tool=kit_portrait.tool
 	for entry: Array in [["VITALITY",state.health,Color("#e09b8b")],["FOOD",state.food,Look.WARM],["WATER",state.water,Color("#76c8db")],["BREATH",state.breath,Look.MINT]]:
 		var line := HBoxContainer.new()
 		kit_target.add_child(line)
@@ -752,19 +855,35 @@ func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 	kit_target.add_child(tools)
 	for id: String in ["axe","hammer"]:
 		var owned: bool = state.world().buildings.has(id)
-		var cell := VBoxContainer.new()
-		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		tools.add_child(cell)
-		var pic := TextureRect.new()
-		pic.texture = load("res://presentation/icons/%s.svg"%id)
-		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		pic.custom_minimum_size = Vector2(44,44)
-		pic.modulate.a = 1. if owned else .32
-		cell.add_child(pic)
-		var tag := Look.label(cell,id.capitalize()+("\nOwned" if owned else "\nNot crafted"),13,Look.PAPER if owned else Look.MUTED)
-		tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var slot := Button.new()
+		slot.text=id.capitalize()+("\nIn hand" if id==active_tool and owned else ("\nPreview" if owned else "\nNot crafted"))
+		slot.icon=load("res://presentation/icons/%s.svg"%id)
+		slot.expand_icon=true
+		slot.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		slot.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
+		slot.alignment=HORIZONTAL_ALIGNMENT_CENTER
+		slot.custom_minimum_size=Vector2(88,91)
+		slot.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		slot.add_theme_constant_override("icon_max_width",46)
+		slot.add_theme_font_size_override("font_size",13)
+		Look.button_style(slot,id==kit_preview_tool)
+		slot.tooltip_text="Preview this owned tool without changing gameplay equipment." if owned else "Inspect the blueprint to learn its requirements."
+		tools.add_child(slot)
+		kit_equipment[id]=slot
+		slot.pressed.connect(func() -> void:
+			if owned:
+				preview_equipment(id)
+			else:
+				inspect_blueprint(id))
 	kit_target.add_child(HSeparator.new())
+
+func preview_equipment(id: String) -> void:
+	if kit_state==null or not kit_state.world().buildings.has(id) or not is_instance_valid(kit_portrait):
+		return
+	kit_preview_tool=id
+	kit_portrait.preview_tool(id)
+	for key: String in kit_equipment:
+		Look.button_style(kit_equipment[key],key==id)
 
 func style_recipe(item:Button,id:String,ready:bool) -> void:
 	item.icon=load("res://presentation/icons/%s.svg"%id)

@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Field Kit catalog and equipment inspection — 2026-12-07
+[Scope and limits](PALWORLD_INSPIRED_KIT_20261207.md): visual material sorting/search, blueprint search and completed gallery, interactive tool inspection. Native QA pending; Drive unchanged.
+
 ## Survival HUD and truthful recovery feedback — 2026-12-06
 [Scope and limits](SURVIVAL_FEEDBACK_UX_20261206.md): illustrated live vitals, priority warnings, capped recovery preview and receipt, ninth graphical capture. Native QA pending; Drive unchanged.
 

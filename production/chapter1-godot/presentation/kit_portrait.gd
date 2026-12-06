@@ -8,9 +8,11 @@ var viewport: SubViewport
 var model: Node3D
 var angle := -0.27
 var tool := ""
+var owned_tools: Dictionary = {}
 
 func setup(owned: Dictionary, active: String) -> void:
 	name = "KitPortrait"
+	owned_tools=owned.duplicate()
 	tool = active if active in ["axe","hammer"] and owned.has(active) else ""
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel",Look.panel(Color("#0b1921"),Look.EDGE,7,3))
@@ -105,6 +107,14 @@ func setup(owned: Dictionary, active: String) -> void:
 	var note := Look.label(self,"ANFA  /  STANDARD FIELD MODEL",11,Look.MUTED)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	visibility_changed.connect(request_frame)
+	request_frame()
+
+func preview_tool(id: String) -> void:
+	if not is_instance_valid(model) or id not in ["axe","hammer"] or not owned_tools.has(id):
+		return
+	tool=id
+	model.carry(tool)
+	model.animate(.016,0.,true)
 	request_frame()
 
 func rotate_portrait(amount: float) -> void:

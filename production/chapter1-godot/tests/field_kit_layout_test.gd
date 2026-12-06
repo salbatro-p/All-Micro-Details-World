@@ -87,6 +87,24 @@ func run() -> void:
 	await wait_frames(8)
 	check(is_instance_valid(g.shell.kit_layout) and g.shell.kit_layout.get_child_count()==3,"one dashboard contains pack, craft and survivor columns")
 	check(g.shell.stock_grid.get_child_count()==g.state.ITEMS.size(),"every real material has exactly one tile")
+	var search_state: Dictionary=g.state.snapshot()
+	g.shell.stock_search.text="quartz"
+	g.shell.stock_search.text_changed.emit("quartz")
+	check(g.shell.kit_items["quartz"].visible and not g.shell.kit_items["wood"].visible,"stock search filters actual material IDs")
+	g.shell.stock_search.text="invalid"
+	g.shell.stock_search.text_changed.emit("invalid")
+	check(g.shell.stock_empty.visible and not g.shell.kit_detail_card.visible,"empty search shows no stale detail")
+	g.shell.stock_search.text=""
+	g.shell.stock_search.text_changed.emit("")
+	g.shell.stock_sort.item_selected.emit(1)
+	check(g.shell.stock_grid.get_child(0)==g.shell.kit_items["wood"],"quantity sort shows highest existing stock first")
+	g.shell.stock_sort.item_selected.emit(0)
+	g.shell.recipe_search.text="hammer"
+	g.shell.recipe_search.text_changed.emit("hammer")
+	check(g.shell.recipe_cards["hammer"].visible and not g.shell.recipe_cards["camp"].visible,"blueprint search filters existing recipes")
+	g.shell.recipe_search.text=""
+	g.shell.recipe_search.text_changed.emit("")
+	check(g.state.snapshot()==search_state,"search and sort do not change expedition state")
 	var old_bag: Dictionary = g.state.bag.duplicate(true)
 	var wood_tile: Button = g.shell.actions["stock-wood"]
 	wood_tile.pressed.emit()
@@ -159,6 +177,11 @@ func run() -> void:
 	layout("720p after craft")
 	check(g.shell.kit_selected=="stone" and g.shell.kit_detail_title.text.contains("×0"),"selected stone count refreshes after successful crafting")
 	check(g.shell.kit_active_section=="craft","craft transaction keeps the craft station active")
+	check(g.shell.completed_strip.get_child_count()==2,"completed blueprints remain inspectable")
+	var equipped_before: Dictionary=g.state.snapshot()
+	var actual_tool: String=g.avatar.carried_tool
+	g.shell.preview_equipment("hammer")
+	check(g.shell.kit_portrait.tool=="hammer" and g.avatar.carried_tool==actual_tool and g.state.snapshot()==equipped_before,"equipment inspection changes isolated portrait only")
 	g.shell.actions["opening-routes"].pressed.emit()
 	g.back_or_pause()
 	await wait_frames(4)
