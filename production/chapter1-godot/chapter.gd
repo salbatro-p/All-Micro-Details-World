@@ -1499,11 +1499,14 @@ func _refresh_ui() -> void:
 		elif is_instance_valid(stone_relay):
 			local_action=stone_relay.prompt(player.position)
 	var build_hint := ""
-	if is_instance_valid(builder) and builder.active:
+	var building: bool = is_instance_valid(builder) and builder.active
+	if building:
 		var part: String=BuildData.NAME[BuildData.PIECES[builder.selected]]
-		local_action = "Place "+part if builder.hint()=="" else ""
-		var keys := "X Place · LB Turn · D-pad tools · B Exit" if using_pad else "Right click / E Place · R Turn · Q Height · 1–3 Type · X Reclaim"
-		build_hint="BUILD | %s · %.1fm lift\n%s" % [part,builder.offset*0.5,keys if builder.hint()=="" else builder.hint()]
+		local_action = "Place "+part if builder.preview_checked and builder.hint()=="" else ""
+		build_hint="BUILD | "+part
+		hud.show_build_catalog(not shell.visible and not asag.visible,state,builder.selected,builder.orientation,builder.offset,builder.preview_checked,builder.hint(),using_pad)
+	else:
+		hud.show_build_catalog(false,state)
 	var bearing_text := ""
 	var calibration_title := ""
 	if is_instance_valid(field_survey) and build_hint.is_empty():

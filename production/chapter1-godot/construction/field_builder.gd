@@ -16,6 +16,8 @@ var preview_toe: MeshInstance3D
 var tint: StandardMaterial3D
 var message := ""
 var timer := 0.0
+var preview_checked := false
+var cached_meshes: Dictionary = {}
 var bodies: Dictionary = {}
 var window := Vector2i(999999,999999)
 
@@ -47,6 +49,7 @@ func toggle() -> String:
 	if not game.state.world().buildings.has("bench"):
 		return "Build a workbench to unlock modular building."
 	active=not active
+	preview_checked=false
 	if not active:
 		preview.hide()
 		preview_toe.hide()
@@ -195,6 +198,7 @@ func check(r: Dictionary) -> String:
 
 func select(kind_index: int) -> void:
 	selected=posmod(kind_index,Data.PIECES.size())
+	preview_checked=false
 	timer=0.0
 
 func hint() -> String:
@@ -205,6 +209,7 @@ func tick(delta: float) -> void:
 	preview.visible=active and not game.shell.visible and not game.asag.visible
 	preview_toe.visible=preview.visible and todo.get("kind","")=="ramp"
 	if not preview.visible:
+		preview_checked=false
 		return
 	timer-=delta
 	if timer>0.0:
@@ -212,9 +217,12 @@ func tick(delta: float) -> void:
 	timer=0.075
 	todo=target()
 	message=check(todo)
-	var mesh:=BoxMesh.new()
-	mesh.size=dims(todo.kind)
-	preview.mesh=mesh
+	preview_checked=true
+	if not cached_meshes.has(todo.kind):
+		var mesh:=BoxMesh.new()
+		mesh.size=dims(todo.kind)
+		cached_meshes[todo.kind]=mesh
+	preview.mesh=cached_meshes[todo.kind]
 	preview.transform=pose(todo)
 	preview_toe.visible=todo.kind=="ramp"
 	if preview_toe.visible:
@@ -222,6 +230,8 @@ func tick(delta: float) -> void:
 	tint.albedo_color=Color(0.24,0.88,0.71,0.47) if message=="" else Color(0.94,0.29,0.19,0.58)
 
 func commit(r: Dictionary) -> String:
+	preview_checked=false
+	timer=0.0
 	var reason:=check(r)
 	if reason!="":
 		return reason
@@ -239,6 +249,8 @@ func aim_piece() -> String:
 	return str(hit.collider.get_meta("construction_id","")) if hit.has("collider") else ""
 
 func reclaim(id: String) -> String:
+	preview_checked=false
+	timer=0.0
 	var rec:=Data.existing(game.state)
 	if not rec.has(id):
 		return "Aim at the piece you want to reclaim."
@@ -266,10 +278,12 @@ func input(key: int,pad: bool) -> String:
 		KEY_E: return commit(target())
 		KEY_R,KEY_G:
 			orientation=(orientation+1)%4
+			preview_checked=false
 			timer=0.0
 			return "Turned 90 degrees."
 		KEY_Q,KEY_F5:
 			offset=(offset+1)%5
+			preview_checked=false
 			timer=0.0
 			return "Height offset %.1fm." % (offset*0.5)
 		KEY_1,KEY_2,KEY_3:

@@ -365,3 +365,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — Field Kit independent stations
 [Scope and limits](FIELD_KIT_STATIONS_20261206.md). Native regression assertions authored; no actual Godot execution or renderer screenshots. Drive unchanged.
+
+
+## 2026-12-06 — construction visual catalog
+[Source and limits](CONSTRUCTION_UX_20261206.md). Authored native assertions; no import, renderer or performance result. Drive unchanged.

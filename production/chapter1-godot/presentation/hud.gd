@@ -12,6 +12,7 @@ var notice: Label
 var survey_line: Label
 var wildlife_line: Label
 var build_line: Label
+var build_palette: PanelContainer
 var mission_box: PanelContainer
 var kit_panel: PanelContainer
 var inventory: Label
@@ -134,6 +135,13 @@ func _ready() -> void:
 	build_line=label(stack,"",13,Look.MINT)
 	build_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	build_line.hide()
+	build_palette = preload("res://presentation/build_palette.gd").new()
+	add_child(build_palette)
+	build_palette.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	build_palette.offset_left = -344
+	build_palette.offset_right = -28
+	build_palette.offset_top = 84
+	build_palette.hide()
 	var nav := panel(self,Vector4(-124,29,124,63),Vector4(0.5,0,0.5,0))
 	nav.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.74),Color("#4e5b57"),7))
 	var navigation := VBoxContainer.new()
@@ -346,10 +354,16 @@ func set_survey_line(value: String) -> void:
 	if survey_line.text!=value: survey_line.text=value
 	survey_line.visible = not value.is_empty()
 
+func show_build_catalog(active: bool, state: RefCounted, index: int = 0, orientation: int = 0, offset: int = 0, checked: bool = false, reason: String = "", pad: bool = false) -> void:
+	build_palette.update_catalog(active,state,index,orientation,offset,checked,reason,pad)
+
 func set_build_line(value: String) -> void:
 	if build_line.text!=value:
 		build_line.text=value
 	build_line.visible=not value.is_empty()
+	# Preserve the semantic build line for the current HUD contract; the illustrated catalog owns details.
+	if build_palette.visible:
+		build_line.add_theme_font_size_override("font_size",12)
 
 func set_wildlife_line(value: String) -> void:
 	if wildlife_line.text!=value:
@@ -414,6 +428,9 @@ func impact_feedback(value: String) -> void:
 
 func reflow() -> void:
 	var tight := size.x < 900.0
+	build_palette.offset_left = -320.0 if tight else -344.0
+	build_palette.offset_right = -15.0 if tight else -28.0
+	build_palette.offset_top = 18.0 if tight else 84.0
 	mission_box.offset_right = 313.0 if tight else 369.0
 	kit_panel.offset_left = -222.0 if tight else -315.0
 	pickup_panel.offset_left=kit_panel.offset_left

@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Construction visual catalog — 2026-12-06
+[Source and limits](CONSTRUCTION_UX_20261206.md): three illustrated building cards, live costs, pose, capacity, validated placement status and cached preview meshes. Native QA pending; Drive unchanged.
+
 ## Field Kit independent stations — 2026-12-06
 [Scope and limits](FIELD_KIT_STATIONS_20261206.md): independent scrolling stations, fixed headers, real material-to-blueprint links, purpose inspection and shorter recipe cards. Native QA pending; Drive unchanged.
 
