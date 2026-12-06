@@ -984,10 +984,7 @@ func show_shell(page: String) -> void:
 		for recipe in State.RECIPES:
 			if state.world().buildings.has(recipe):
 				continue
-			var bill: PackedStringArray = []
-			for item in State.RECIPES[recipe]:
-				bill.append("%s %d/%d" % [item,state.count(item),State.RECIPES[recipe][item]])
-			var part: Button = shell.button("craft-"+recipe,"%s    %s" % [recipe.capitalize(),", ".join(bill)],"")
+			var part: Button = shell.button("craft-"+recipe,recipe.capitalize(),"")
 			var reason: String = "Leave the shelter before crafting." if inside_shelter else state.craft_status(recipe)
 			shell.style_recipe(part,recipe,reason.is_empty())
 			part.text += "\n"+("Ready to craft" if reason.is_empty() else reason)

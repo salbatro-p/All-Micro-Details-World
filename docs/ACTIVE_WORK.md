@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Field Kit independent stations — 2026-12-06
+[Scope and limits](FIELD_KIT_STATIONS_20261206.md): independent scrolling stations, fixed headers, real material-to-blueprint links, purpose inspection and shorter recipe cards. Native QA pending; Drive unchanged.
+
 ## Expedition visual identity — 2026-12-06
 [Source and limits](ART_IDENTITY_UX_20261206.md): original crest, eleven native UI icons, cohesive palette and stage lighting, expanded six-frame graphical capture requirement. Native verification pending; Drive unchanged.
 

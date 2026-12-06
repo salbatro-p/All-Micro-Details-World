@@ -361,3 +361,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — expedition visual identity
 [Scope and limitations](ART_IDENTITY_UX_20261206.md). Authored tests and six-image native capture gate; no engine execution or screenshot evidence. Drive unchanged.
+
+
+## 2026-12-06 — Field Kit independent stations
+[Scope and limits](FIELD_KIT_STATIONS_20261206.md). Native regression assertions authored; no actual Godot execution or renderer screenshots. Drive unchanged.

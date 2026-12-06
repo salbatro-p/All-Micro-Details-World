@@ -56,6 +56,21 @@ var kit_portrait: Portrait
 var kit_nav: HBoxContainer
 var kit_nav_buttons: Dictionary = {}
 var kit_frames: Dictionary = {}
+var kit_scrolls: Dictionary = {}
+var kit_scroll_offsets: Dictionary = {}
+var kit_links: HFlowContainer
+var kit_link_buttons: Dictionary = {}
+var kit_recipe_detail: Label
+var kit_recipe_selected := ""
+const RECIPE_NOTES := {
+	"axe":"Chop standing timber instead of relying on loose branches.",
+	"hammer":"Extract stone and quartz from hard deposits.",
+	"camp":"Establish a camp and develop renewable food supplies.",
+	"bench":"Unlock workbench-dependent tools and technology.",
+	"lens":"Focus light for the field optics experiment.",
+	"beacon":"Power the gateway after completing its requirements.",
+	"kiln":"Process materials using the existing kiln operations."
+}
 var kit_active_section := "pack"
 var kit_compact := false
 var kit_fixed_nav: VBoxContainer
@@ -230,6 +245,9 @@ func reflow() -> void:
 	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
 	standfirst.visible = current!="kit" or size.y>=750.
 	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
+	scroller.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
+	scroller.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL if current=="kit" else Control.SIZE_SHRINK_BEGIN
 	title_art.visible = current=="title"
 	scene_veil.visible = current=="title"
 	scene_veil.color.a = .40 if size.x<960.0 else .05
@@ -258,6 +276,10 @@ func clear_rows() -> void:
 	kit_portrait=null
 	kit_nav=null
 	kit_frames.clear()
+	kit_scrolls.clear()
+	kit_link_buttons.clear()
+	kit_links=null
+	kit_recipe_detail=null
 	kit_nav_buttons.clear()
 	for child in kit_fixed_nav.get_children():
 		kit_fixed_nav.remove_child(child)
@@ -301,7 +323,7 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 		command.emit(id))
 	return item
 
-# One scroll surface, three live columns; narrow windows stack the same controls.
+# Three independent scrolling stations; compact screens expose the same station through tabs.
 func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_state = state
 	kit_can_consume = allow_consumption
@@ -333,11 +355,14 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_layout.name = "FieldKitDashboard"
 	kit_layout.add_theme_constant_override("separation",12)
 	kit_layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	kit_layout.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(kit_layout)
 	kit_columns["pack"] = kit_section("pack","PACK  /  MATERIALS",300.)
 	kit_columns["survivor"] = kit_section("survivor","ANFA  /  SURVIVAL",250.)
 	kit_columns["craft"] = kit_section("craft","CRAFT  /  BLUEPRINTS",330.)
 	kit_recipe_count = Look.label(kit_columns["craft"],"",13,Look.MUTED)
+	kit_recipe_detail = Look.label(kit_columns["craft"],"Select a blueprint to inspect its purpose.",13,Look.MUTED)
+	kit_recipe_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	recipe_progress = ProgressBar.new()
 	recipe_progress.show_percentage = false
 	recipe_progress.custom_minimum_size.y = 7
@@ -363,14 +388,14 @@ func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 	kit_frames[id] = frame
 	frame.custom_minimum_size.x = minimum
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	frame.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	frame.add_theme_stylebox_override("panel",Look.panel(Color("#101f29"),Look.EDGE,8,12))
+	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	frame.add_theme_stylebox_override("panel",Look.panel(Color("#101f29"),Look.EDGE,8,10))
 	kit_layout.add_child(frame)
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation",8)
-	frame.add_child(stack)
+	var station := VBoxContainer.new()
+	station.add_theme_constant_override("separation",7)
+	frame.add_child(station)
 	var heading := HBoxContainer.new()
-	stack.add_child(heading)
+	station.add_child(heading)
 	var section_icon := TextureRect.new()
 	section_icon.texture = load("res://presentation/icons/ui_%s.svg" % {"pack":"pack","survivor":"person","craft":"craft"}[id])
 	section_icon.custom_minimum_size = Vector2(24,24)
@@ -378,7 +403,20 @@ func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 	section_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	heading.add_child(section_icon)
 	Look.label(heading,title,14,Look.MINT)
-	stack.add_child(HSeparator.new())
+	station.add_child(HSeparator.new())
+	var lane := ScrollContainer.new()
+	lane.name = "StationScroll_"+id
+	lane.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	lane.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lane.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	lane.follow_focus = true
+	station.add_child(lane)
+	kit_scrolls[id] = lane
+	var stack := VBoxContainer.new()
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.add_theme_constant_override("separation",8)
+	lane.add_child(stack)
+	lane.set_deferred("scroll_vertical",int(kit_scroll_offsets.get(id,0)))
 	return stack
 
 func kit_column(id: String) -> void:
@@ -390,6 +428,22 @@ func update_kit_sections() -> void:
 		frame.visible = not kit_compact or id==kit_active_section
 	for id: String in kit_nav_buttons:
 		Look.button_style(kit_nav_buttons[id],id==kit_active_section)
+
+func remember_kit_scroll() -> void:
+	for id: String in kit_scrolls:
+		var lane: ScrollContainer = kit_scrolls[id]
+		if is_instance_valid(lane) and lane.is_visible_in_tree():
+			kit_scroll_offsets[id] = lane.scroll_vertical
+
+func reveal_control(target: Control) -> void:
+	if not is_instance_valid(target) or not target.is_visible_in_tree():
+		return
+	if current=="kit":
+		for lane: ScrollContainer in kit_scrolls.values():
+			if lane.is_ancestor_of(target):
+				lane.ensure_control_visible(target)
+				return
+	scroller.ensure_control_visible(target)
 
 func focus_kit_section(id: String) -> void:
 	if not kit_columns.has(id):
@@ -404,9 +458,10 @@ func focus_kit_section(id: String) -> void:
 		target = first_enabled_button(section)
 	if is_instance_valid(target):
 		target.grab_focus()
-		scroller.ensure_control_visible.call_deferred(target)
+		reveal_control.call_deferred(target)
 	else:
-		scroller.ensure_control_visible.call_deferred(section)
+		var lane: ScrollContainer = kit_scrolls[id]
+		lane.set_deferred("scroll_vertical",0)
 
 func stock_summary(state:RefCounted) -> void:
 	var filters := HBoxContainer.new()
@@ -437,7 +492,7 @@ func stock_summary(state:RefCounted) -> void:
 		cell.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 		cell.alignment = HORIZONTAL_ALIGNMENT_CENTER
-		cell.custom_minimum_size = Vector2(64,98)
+		cell.custom_minimum_size = Vector2(64,90)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.add_theme_constant_override("icon_max_width",64)
 		cell.add_theme_font_size_override("font_size",13)
@@ -471,6 +526,11 @@ func stock_summary(state:RefCounted) -> void:
 	kit_detail_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	kit_detail_copy = Look.label(text_stack,"",14,Look.MUTED)
 	kit_detail_copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Look.label(detail,"USED IN BLUEPRINTS",11,Look.MINT)
+	kit_links = HFlowContainer.new()
+	kit_links.add_theme_constant_override("h_separation",4)
+	kit_links.add_theme_constant_override("v_separation",4)
+	detail.add_child(kit_links)
 	kit_use = Button.new()
 	kit_use.custom_minimum_size.y = 40
 	Look.button_style(kit_use,true)
@@ -531,11 +591,26 @@ func select_stock(id: String) -> void:
 		cell.add_theme_color_override("font_color",Look.PAPER if kit_state.count(key)>0 or key==id else Look.MUTED)
 	kit_detail_icon.texture = load("res://presentation/icons/%s.svg"%id)
 	kit_detail_title.text = "%s  ×%d" % [id.capitalize(),kit_state.count(id)]
-	var uses := PackedStringArray()
+	kit_detail_copy.text = str(ITEM_NOTES.get(id,"Material."))
+	for child in kit_links.get_children():
+		kit_links.remove_child(child)
+		child.queue_free()
+	kit_link_buttons.clear()
 	for recipe: String in kit_state.RECIPES:
-		if kit_state.RECIPES[recipe].has(id):
-			uses.append(recipe.capitalize())
-	kit_detail_copy.text = str(ITEM_NOTES.get(id,"Material.")) + ("\nRecipes: "+", ".join(uses) if not uses.is_empty() else "")
+		if not kit_state.RECIPES[recipe].has(id):
+			continue
+		var built: bool = kit_state.world().buildings.has(recipe)
+		var link := Button.new()
+		link.text = recipe.capitalize()+(" ✓" if built else "")
+		link.icon = load("res://presentation/icons/%s.svg"%recipe)
+		link.expand_icon = true
+		link.add_theme_constant_override("icon_max_width",20)
+		link.add_theme_font_size_override("font_size",12)
+		link.disabled = built
+		Look.button_style(link)
+		kit_links.add_child(link)
+		kit_link_buttons[recipe] = link
+		link.pressed.connect(func() -> void: inspect_blueprint(recipe))
 	kit_use.visible = kit_can_consume and id in SUPPLIES
 	if kit_use.visible:
 		var full: bool = kit_state.food>=100 if id=="berries" else kit_state.water>=100
@@ -544,6 +619,23 @@ func select_stock(id: String) -> void:
 		kit_use.icon = kit_detail_icon.texture
 		kit_use.expand_icon = true
 		kit_use.add_theme_constant_override("icon_max_width",28)
+
+func inspect_blueprint(id: String) -> void:
+	if not recipe_cards.has(id):
+		return
+	apply_recipe_filter("all")
+	kit_active_section = "craft"
+	update_kit_sections()
+	var target: Button = actions.get("craft-"+id)
+	if is_instance_valid(target):
+		select_blueprint(id)
+		target.grab_focus()
+		reveal_control.call_deferred(target)
+
+func select_blueprint(id: String) -> void:
+	kit_recipe_selected = id
+	if is_instance_valid(kit_recipe_detail):
+		kit_recipe_detail.text = str(RECIPE_NOTES.get(id,"Field blueprint."))
 
 # Ingredient chips reflect authoritative costs, never grant resources.
 func decorate_recipe(item: Button, id: String, reason: String, state: RefCounted) -> void:
@@ -559,6 +651,8 @@ func decorate_recipe(item: Button, id: String, reason: String, state: RefCounted
 	stack.add_theme_constant_override("separation",4)
 	frame.add_child(stack)
 	stack.add_child(item)
+	item.focus_entered.connect(func() -> void: select_blueprint(id))
+	item.mouse_entered.connect(func() -> void: select_blueprint(id))
 	var requirements := HFlowContainer.new()
 	requirements.add_theme_constant_override("h_separation",5)
 	requirements.add_theme_constant_override("v_separation",4)
@@ -609,6 +703,8 @@ func finish_recipe_summary(state: RefCounted, allow_crafting: bool) -> void:
 				ready += 1
 	var total: int = state.RECIPES.size()
 	kit_recipe_count.text = "%d built / %d  ·  %d ready" % [total-remaining,total,ready]
+	if recipe_cards.has(kit_recipe_selected):
+		select_blueprint(kit_recipe_selected)
 	recipe_progress.max_value = maxf(1.,float(total))
 	recipe_progress.value = total-remaining
 	recipe_empty = Look.label(kit_columns["craft"],"",14,Look.MUTED)
@@ -660,23 +756,23 @@ func style_recipe(item:Button,id:String,ready:bool) -> void:
 	item.add_theme_constant_override("icon_max_width",58)
 	item.add_theme_constant_override("h_separation",10)
 	Look.button_style(item,ready)
-	item.custom_minimum_size.y=70 if current=="kit" else 66
+	item.custom_minimum_size.y=64 if current=="kit" else 66
 	item.add_theme_font_size_override("font_size",16 if current=="kit" else 19)
 
 func restore_focus() -> void:
 	var retained:BaseButton=actions.get(last_action) if current=="kit" else null
 	if is_instance_valid(retained) and not retained.disabled and retained.is_visible_in_tree():
 		retained.grab_focus()
-		scroller.ensure_control_visible.call_deferred(retained)
+		reveal_control.call_deferred(retained)
 		return
 	if current=="kit":
-		if kit_compact and kit_active_section!="pack":
+		if kit_active_section!="pack":
 			focus_kit_section(kit_active_section)
 			return
 		var selected: BaseButton = actions.get("stock-"+kit_selected)
 		if is_instance_valid(selected) and selected.is_visible_in_tree():
 			selected.grab_focus()
-			scroller.ensure_control_visible.call_deferred(selected)
+			reveal_control.call_deferred(selected)
 			return
 	var first := first_enabled_button(body)
 	if is_instance_valid(first):
@@ -739,9 +835,14 @@ func reset_feedback() -> void:
 
 func page(id: String, available_save: bool) -> void:
 	var previous:=current
+	if previous=="kit":
+		remember_kit_scroll()
 	current = id
 	if current!=previous:
 		scroller.set_deferred("scroll_vertical",0)
+		if current=="kit" and previous!="kit":
+			kit_active_section = "pack"
+			last_action = ""
 	game_has_save = available_save
 	clear_rows()
 	reset_feedback()
