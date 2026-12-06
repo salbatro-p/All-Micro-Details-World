@@ -480,6 +480,10 @@ func page(id: String, available_save: bool) -> void:
 			button("controls","Controls","⌁")
 			button("quit","Quit to desktop","×")
 			badge.text = "CHAPTER I  /  DEVELOPMENT BUILD  /  LOCAL SAVE"
+			for id: String in ["new","continue","saves","settings","controls"]:
+				if actions.has(id):
+					var menu_button: Button = actions[id]
+					menu_button.custom_minimum_size.y = 54
 		"pause":
 			headline.text = "Paused"
 			standfirst.text = "World time is frozen. Your expedition stays where you left it."
@@ -491,12 +495,15 @@ func page(id: String, available_save: bool) -> void:
 			button("title","Save & return to title","↩")
 		"settings":
 			headline.text = "Settings"
-			standfirst.text = "CAMERA · AUDIO · ACCESSIBILITY"
+			standfirst.text = "Make the expedition comfortable for you."
+			Look.label(body,"01  /  CAMERA",13,Look.MINT)
 			slider("field_of_view","Field of view",55,90,1)
 			slider("look_speed","Look sensitivity",0.4,2,0.05)
+			tick("invert_y","Invert vertical look")
+			Look.label(body,"02  /  AUDIO & DISPLAY",13,Look.MINT)
 			slider("volume","Game volume",0,1,0.05)
 			slider("hud_scale","HUD scale",0.8,1.25,0.05)
-			tick("invert_y","Invert vertical look")
+			Look.label(body,"03  /  ACCESSIBILITY",13,Look.MINT)
 			tick("reduced_motion","Reduce menu motion")
 			tick("toggle_gather","Tap again to stop gathering")
 			button("back","Back","↩")
@@ -558,7 +565,7 @@ func page(id: String, available_save: bool) -> void:
 	if not motion_reduced:
 		modulate.a = 0.0
 		fade = create_tween()
-		fade.tween_property(self,"modulate:a",1.0,0.13)
+		fade.tween_property(self,"modulate:a",1.0,0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	else:
 		modulate.a = 1.0
 	restore_focus.call_deferred()

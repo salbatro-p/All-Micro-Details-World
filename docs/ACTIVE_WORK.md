@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Unified atlas and HUD presentation — 2026-12-06
+[Source and limitations](ASAG_HUD_UX_20261206.md): full-screen illustrated ASAG, evidence/lock states, collapsible lab, Field Kit access, close navigation repair, quieter HUD and reduced-motion-aware feedback, grouped settings. Native QA pending; Drive unchanged.
+
 ## Illustrated Field Kit — 2026-12-06
 [Source and limits](FIELD_KIT_ART_20261206.md): 15 original shaded SVG material/recipe illustrations, inventory filters, direct selected supply use, and live recipe readiness counts. Native QA pending; Drive unchanged.
 

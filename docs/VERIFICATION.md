@@ -333,3 +333,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — illustrated Field Kit
 [Source changes and verification limits](FIELD_KIT_ART_20261206.md). Fifteen SVG sources and filter/use regressions authored; no Godot runtime or visual acceptance in this session. Drive unchanged.
+
+
+## 2026-12-06 — atlas/HUD presentation
+[Source and acceptance scope](ASAG_HUD_UX_20261206.md). Regression fixtures authored, not executed in Godot. No visual or AAA certification. Drive unchanged.

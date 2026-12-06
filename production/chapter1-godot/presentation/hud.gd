@@ -53,6 +53,9 @@ var impact_tween: Tween
 var base_scale := 1.0
 var exploration_hints := true
 var applied_scale := 0.0
+var reduced_motion := false
+var receipt_tween: Tween
+var mission_brand: HBoxContainer
 
 func box(bg: Color, edge: Color, margin: int = 13, radius: int = 5) -> StyleBoxFlat:
 	var out := StyleBoxFlat.new()
@@ -99,6 +102,7 @@ func _ready() -> void:
 	mission.add_child(stack)
 	stack.add_theme_constant_override("separation",5)
 	var brand := HBoxContainer.new()
+	mission_brand = brand
 	brand.add_theme_constant_override("separation",12)
 	stack.add_child(brand)
 	label(brand,"◆   W I L D H A V E N",16,GOLD)
@@ -143,7 +147,7 @@ func _ready() -> void:
 		screen_status.add_child(group)
 		status_labels.append(label(group,names[index],12,PAPER))
 		var bar := ProgressBar.new()
-		bar.custom_minimum_size = Vector2(88,6)
+		bar.custom_minimum_size = Vector2(88,8)
 		bar.show_percentage = false
 		bar.max_value = 100.0
 		bar.add_theme_stylebox_override("background",box(Color("#253542"),Color("#253542"),0,4))
@@ -266,7 +270,7 @@ func gather_receipt(material: String, gained: int, total: int) -> void:
 	pickup_icon.texture=load("res://presentation/icons/%s.svg"%material)
 	receipt_event="+%d %s  •  Added to pack" % [gained,material]
 	update_receipt_total(total)
-	pickup_panel.show()
+	show_receipt()
 	receipt_remaining=2.8
 
 func craft_receipt(id:String) -> void:
@@ -274,10 +278,25 @@ func craft_receipt(id:String) -> void:
 	var names:Dictionary={"axe":"Field axe ready","hammer":"Stone hammer ready","bench":"Workbench built","camp":"Camp built","lens":"Lens crafted","beacon":"Beacon built","kiln":"Kiln built"}
 	pickup_icon.texture=load("res://presentation/icons/%s.svg"%id)
 	pickup_label.text=str(names.get(id,id.capitalize()+" ready"))
-	pickup_panel.show()
+	show_receipt()
 	receipt_remaining=3.5
 
+func show_receipt() -> void:
+	var was_visible := pickup_panel.visible
+	pickup_panel.show()
+	if not was_visible and not reduced_motion:
+		if receipt_tween != null and receipt_tween.is_valid():
+			receipt_tween.kill()
+		pickup_panel.modulate.a = .15
+		receipt_tween = create_tween()
+		receipt_tween.tween_property(pickup_panel,"modulate:a",1.0,.16)
+	else:
+		pickup_panel.modulate.a = 1.0
+
 func clear_gather_receipt() -> void:
+	if receipt_tween != null and receipt_tween.is_valid():
+		receipt_tween.kill()
+	pickup_panel.modulate.a = 1.0
 	receipt_remaining=0.0
 	receipt_event=""
 	pickup_material=""
@@ -358,7 +377,10 @@ func _process(delta:float) -> void:
 		if receipt_remaining<=0.0: pickup_panel.hide()
 	if visible and notice_remaining>0.0:
 		notice_remaining=maxf(0.0,notice_remaining-delta)
-		if notice_remaining<=0.0 and is_instance_valid(notice): notice.hide()
+		if notice_remaining<=0.0 and is_instance_valid(notice):
+			notice.hide()
+			if not objective.visible and not survey_line.visible and not wildlife_line.visible and not build_line.visible:
+				mission_box.hide()
 
 func show_state(state: RefCounted, interior: bool, studied: bool, event_text: String, nearby: String, facing: float, reading: bool, local_action: String = "", pad: bool = false, focused_task: String = "", course:Array=[]) -> void:
 	if reading:
@@ -399,6 +421,8 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	if event_text!=last_notice: announce(event_text)
 	if notice.text!=event_text: notice.text=event_text
 	notice.visible = not interior and notice_remaining>0.0 and not event_text.is_empty() and event_text!=receipt_event
+	mission_box.visible = guidance or notice.visible or survey_line.visible or wildlife_line.visible or build_line.visible
+	mission_brand.visible = guidance
 	screen_status.get_parent().visible = not interior
 	kit_panel.visible = not interior and size.x >= 690.0
 	compass.get_parent().get_parent().visible = not interior and size.x >= 900.0
@@ -408,8 +432,11 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		return
 	var stats := [state.health,state.food,state.water]
 	for i in range(3):
-		meters[i].value = stats[i]
-		status_labels[i].text = "%s%s" % [["HP","FOOD","WATER"][i],"  %d" % stats[i]]
+		if meters[i].value != stats[i]:
+			meters[i].value = stats[i]
+		var stat_copy := "%s  %d" % [["HP","FOOD","WATER"][i],stats[i]]
+		if status_labels[i].text != stat_copy:
+			status_labels[i].text = stat_copy
 		status_labels[i].modulate = Color("#ff9e8d") if stats[i]<24 else Color.WHITE
 	for id: String in quick_supply_counts:
 		var amount: int = state.count(id)

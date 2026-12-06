@@ -840,10 +840,15 @@ func create_ui() -> void:
 	hud = FieldHud.new()
 	screen.add_child(hud)
 	asag = Notebook.new()
-	asag.position = Vector2(43,48)
 	asag.visible = false
 	screen.add_child(asag)
 	asag.configure(state)
+	asag.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	asag.offset_left = 24
+	asag.offset_top = 20
+	asag.offset_right = -24
+	asag.offset_bottom = -20
+	asag.close_requested.connect(back_or_pause)
 	asag.observe_optics.connect(func() -> void: handle_key(KEY_T))
 	asag.visibility_changed.connect(_refresh_ui)
 	shell = Front.new()
@@ -875,6 +880,7 @@ func apply_settings() -> void:
 	if is_instance_valid(hud):
 		hud.base_scale = prefs.values.hud_scale
 		hud.exploration_hints = prefs.values.exploration_hints
+		hud.reduced_motion = prefs.values.reduced_motion
 	if is_instance_valid(shell):
 		shell.preferences = prefs.values
 		shell.motion_reduced = prefs.values.reduced_motion
@@ -968,6 +974,7 @@ func show_shell(page: String) -> void:
 		if is_instance_valid(builder) and state.world().buildings.has("bench"):
 			shell.button("build-mode","Field construction","▧")
 		shell.button("wildlife","Wildlife notes","•")
+		shell.button("kit-asag","Science atlas / ASAG","◇")
 		shell.button("resume","Back to expedition","↩")
 		shell.kit_column("craft")
 		for recipe in State.RECIPES:
@@ -1217,6 +1224,10 @@ func route_menu(action: String) -> void:
 				set_message("Custom bearing cleared. Automatic hints follow your settings." if opening_course.is_empty() else "Bearing selected. Change or clear it in your kit.")
 			resume_game()
 		"back-kit": show_shell("kit")
+		"kit-asag":
+			if shell.current=="kit":
+				shell.hide()
+				handle_key(KEY_J)
 		"works-ops": show_shell("works-ops")
 		"works-page": show_shell("works")
 		"build-mode":
@@ -1946,6 +1957,7 @@ func handle_key(key: int) -> void:
 			cancel_deferred_controls()
 			asag.refresh_index()
 			unlock_mouse()
+			asag.entries.grab_focus.call_deferred()
 		elif expedition_started and not shell.visible and DisplayServer.get_name()!="headless" and not using_pad and not is_test:
 			Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 		_refresh_ui()

@@ -57,6 +57,21 @@ func run() -> void:
 		if game.chunks.has(id):
 			edited_clean = edited_clean and game.chunks[id].get_node_or_null("GroveGroundCover")==null
 	check(edited_clean,"ground cover does not float above fresh excavation")
+	game.hud.exploration_hints=false
+	game.hud.set_survey_line("")
+	game.hud.set_wildlife_line("")
+	game.hud.set_build_line("")
+	game.hud.show_state(game.state,false,false,"","",0.0,false)
+	check(not game.hud.mission_box.visible,"free exploration hides empty mission chrome")
+	game.hud.set_wildlife_line("WARNING")
+	game.hud.show_state(game.state,false,false,"","",0.0,false)
+	check(game.hud.mission_box.visible and game.hud.wildlife_line.visible,"danger remains visible with optional guidance disabled")
+	game.hud.reduced_motion=true
+	game.hud.clear_gather_receipt()
+	game.hud.gather_receipt("wood",1,1)
+	check(game.hud.pickup_panel.modulate.a==1.0,"reduced motion makes receipt immediately opaque")
+	game.hud.clear_gather_receipt()
+	game.hud.exploration_hints=true
 	game.hud.size = Vector2(650.0,450.0)
 	game.hud.reflow()
 	game._refresh_ui()
