@@ -923,6 +923,9 @@ func show_shell(page: String) -> void:
 		shell.restore_focus.call_deferred()
 	if page in ["works","works-ops"]:
 		fill_works_menu(page)
+	if page=="technology":
+		shell.technology_summary(state,inside_shelter)
+		shell.restore_focus.call_deferred()
 	if page == "saves":
 		for id in ([] if is_test else prefs.profiles()):
 			var candidate := Checkpoint.new()
@@ -980,6 +983,7 @@ func show_shell(page: String) -> void:
 		if is_instance_valid(builder) and state.world().buildings.has("bench"):
 			shell.button("build-mode","Field construction","▧")
 		shell.button("wildlife","Wildlife notes","•")
+		shell.button("technology","Technology Atlas","")
 		shell.button("kit-asag","Science atlas / ASAG","◇")
 		shell.button("resume","Back to expedition","↩")
 		shell.kit_column("craft")
@@ -1227,6 +1231,9 @@ func route_menu(action: String) -> void:
 				set_message("Custom bearing cleared. Automatic hints follow your settings." if opening_course.is_empty() else "Bearing selected. Change or clear it in your kit.")
 			resume_game()
 		"back-kit": show_shell("kit")
+		"technology":
+			if shell.visible and shell.current=="kit":
+				show_shell("technology")
 		"kit-asag":
 			if shell.current=="kit" and shell.visible:
 				asag_from_kit = true
@@ -1280,6 +1287,16 @@ func route_menu(action: String) -> void:
 		"quit":
 			get_tree().quit()
 		_:
+			if action.begins_with("tech-inspect-") and shell.visible and shell.current=="technology":
+				var target: String=action.trim_prefix("tech-inspect-")
+				if target in ["sample_quartz","optics"]:
+					show_shell("kit")
+					route_menu("kit-asag")
+				elif State.RECIPES.has(target) and not state.world().buildings.has(target):
+					show_shell("kit")
+					shell.inspect_blueprint(target)
+					shell.last_action="craft-"+target
+				return
 			if action.begins_with("works-") and is_instance_valid(works_view) and works_view.near(player.position):
 				var page: String=shell.current
 				var e:=Works.read(state)
@@ -1322,7 +1339,7 @@ func back_or_pause() -> void:
 	if shell.visible:
 		match shell.current:
 			"pause","kit","shore-view": resume_game()
-			"wildlife","opening-routes","relay-chart": show_shell("kit")
+			"wildlife","opening-routes","relay-chart","technology": show_shell("kit")
 			"camp-garden": resume_game()
 			"works","foundation-finale": resume_game()
 			"works-ops": show_shell("works")
@@ -1908,7 +1925,8 @@ func _input(event: InputEvent) -> void:
 	if shell.visible and shell.current=="kit":
 		var pack_key: bool = event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_I or event.keycode==KEY_I)
 		var pack_pad: bool = event is InputEventJoypadButton and event.pressed and event.button_index==JOY_BUTTON_BACK
-		if pack_key or pack_pad:
+		var focused_control := get_viewport().gui_get_focus_owner()
+		if (pack_key and not focused_control is LineEdit) or pack_pad:
 			using_pad = pack_pad
 			resume_game()
 			get_viewport().set_input_as_handled()

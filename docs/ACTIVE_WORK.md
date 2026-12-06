@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Technology Atlas — 2026-12-07
+[Scope and limits](TECHNOLOGY_ATLAS_UX_20261207.md): native nine-node atlas, real prerequisites and costs, safe navigation to existing recipe/ASAG, search typing guard. Native QA pending; Drive unchanged.
+
 ## Field Kit catalog and equipment inspection — 2026-12-07
 [Scope and limits](PALWORLD_INSPIRED_KIT_20261207.md): visual material sorting/search, blueprint search and completed gallery, interactive tool inspection. Native QA pending; Drive unchanged.
 

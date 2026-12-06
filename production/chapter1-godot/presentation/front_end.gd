@@ -12,7 +12,7 @@ const MENU_ICONS := {
 	"continue":"play","resume":"play","new":"new","saves":"save","save":"save",
 	"settings":"settings","controls":"controls","quit":"exit","title":"exit",
 	"toggle-guidance":"compass","opening-routes":"compass","relay-chart":"compass",
-	"kit-asag":"book","wildlife":"book","build-mode":"craft"
+	"kit-asag":"book","wildlife":"book","build-mode":"craft","technology":"book"
 }
 var headline: Label
 var standfirst: Label
@@ -106,6 +106,7 @@ var kit_recipe_query := ""
 var kit_sort := 0
 var kit_preview_tool := ""
 var kit_selection_signature := ""
+var tech_atlas: VBoxContainer
 var recipe_cards: Dictionary = {}
 var recipe_ready: Dictionary = {}
 var recipe_filters: Dictionary = {}
@@ -261,7 +262,7 @@ func _ready() -> void:
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
 	var top:=18. if size.y<750. else 36.
-	var width:=maxf(220.,size.x-left*2.) if current=="kit" else minf(size.x-left-20.,660. if current=="controls" else 550.)
+	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
@@ -280,7 +281,7 @@ func reflow() -> void:
 	title_detail.visible = current=="title" and size.x>=1080.0 and size.y>=620.0
 	pause_detail.visible = current=="pause" and size.x>=1080.0 and size.y>=600.0
 	chart_caption.visible = title_detail.visible
-	chart.visible = current=="kit"
+	chart.visible = current in ["kit","technology"]
 	if is_instance_valid(kit_layout):
 		kit_compact = width < 1010.
 		kit_layout.vertical = kit_compact
@@ -326,6 +327,7 @@ func clear_rows() -> void:
 	completed_strip=null
 	completed_count=null
 	kit_selection_signature=""
+	tech_atlas=null
 	recipe_cards.clear()
 	recipe_ready.clear()
 	recipe_filters.clear()
@@ -503,6 +505,13 @@ func focus_kit_section(id: String) -> void:
 	else:
 		var lane: ScrollContainer = kit_scrolls[id]
 		lane.set_deferred("scroll_vertical",0)
+
+func technology_summary(state: RefCounted, shelter: bool) -> void:
+	tech_atlas=preload("res://presentation/technology_atlas.gd").new()
+	body.add_child(tech_atlas)
+	tech_atlas.setup(state,shelter)
+	tech_atlas.inspect.connect(func(id: String) -> void: command.emit("tech-inspect-"+id))
+	button("back-kit","Back to Field Kit","↩",true)
 
 func search_box(parent: Control, hint_text: String, initial: String) -> LineEdit:
 	var search := LineEdit.new()
@@ -909,6 +918,11 @@ func restore_focus() -> void:
 			selected.grab_focus()
 			reveal_control.call_deferred(selected)
 			return
+	if current=="technology" and is_instance_valid(tech_atlas):
+		var card: Button=tech_atlas.cards.get(tech_atlas.selected)
+		if is_instance_valid(card):
+			card.grab_focus()
+			return
 	if current=="settings" and settings_controls.has("field_of_view"):
 		var first_setting: Control = settings_controls["field_of_view"]
 		first_setting.grab_focus()
@@ -1076,6 +1090,10 @@ func page(id: String, available_save: bool) -> void:
 		"wildlife":
 			headline.text = "Wildlife notes"
 			standfirst.text = "Observations from this island, kept with your expedition."
+		"technology":
+			kicker.text = "W I L D H A V E N    /    EXPEDITION"
+			headline.text = "Technology Atlas"
+			standfirst.text = "Discover real prerequisites. No artificial research points or mandatory path."
 		"kit":
 			kicker.text = "W I L D H A V E N    /    EXPEDITION"
 			headline.text = "Field Kit"
