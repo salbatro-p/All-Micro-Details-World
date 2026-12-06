@@ -75,6 +75,10 @@ func run() -> void:
 	game.hud.show_state(game.state,false,false,"","",0.,false)
 	check(not game.hud.compass_strip.target_active,"absent guidance removes target marker")
 	game.hud.reduced_motion=true
+	game.hud.impact_feedback("Hard landing")
+	check(game.hud.impact_fx.color.a==0.,"reduced motion disables damage vignette")
+	var Film = preload("res://campaign/first_light_cinematic.gd")
+	check(Film.cut_opacity(6.5,false)>.9 and Film.cut_opacity(8.,false)==0. and Film.cut_opacity(6.5,true)==0.,"cut fade is bounded and respects reduced motion")
 	game.hud.clear_gather_receipt()
 	game.hud.gather_receipt("wood",1,1)
 	check(game.hud.pickup_panel.modulate.a==1.0,"reduced motion makes receipt immediately opaque")

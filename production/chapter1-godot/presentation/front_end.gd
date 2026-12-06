@@ -42,6 +42,7 @@ var chart_caption: Label
 var motion_reduced := false
 var last_action := ""
 var fade: Tween
+var entrance: Tween
 var stock_grid:GridContainer
 var kit_layout: BoxContainer
 var kit_columns: Dictionary = {}
@@ -946,10 +947,16 @@ func page(id: String, available_save: bool) -> void:
 	show()
 	if fade != null and fade.is_valid():
 		fade.kill()
-	if not motion_reduced:
-		modulate.a = 0.0
+	if entrance != null and entrance.is_valid():
+		entrance.kill()
+	region.modulate.a = 1.
+	if not motion_reduced and previous!=id:
+		modulate.a = .38
 		fade = create_tween()
-		fade.tween_property(self,"modulate:a",1.0,0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		fade.tween_property(self,"modulate:a",1.0,.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		region.modulate.a=.65
+		entrance = create_tween()
+		entrance.tween_property(region,"modulate:a",1.,.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	else:
 		modulate.a = 1.0
 	restore_focus.call_deferred()

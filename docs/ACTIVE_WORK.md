@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Motion, cinematic and interaction effects — 2026-12-06
+[Scope and limits](MOTION_CINEMATIC_20261206.md): opening letterbox/cut fades, real shot progress, bounded menu motion and impact feedback. Native QA pending; Drive unchanged.
+
 ## Exploration navigation and wildlife feedback — 2026-12-06
 [Source and limits](NAVIGATION_UX_20261206.md): native heading/waypoint strip, compact guidance, illustrated wildlife safety states. Native QA pending; Drive unchanged.
 

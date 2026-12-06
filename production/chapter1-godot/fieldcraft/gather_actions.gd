@@ -267,15 +267,20 @@ func burst(foot: Vector3,type: String,outward: Vector3 = Vector3.ZERO) -> void:
 	var group:=fx
 	var tint: String={"wood":"#b98664","stone":"#aaa18b","quartz":"#bcf3e8"}[type]
 	var tween:=create_tween().set_parallel(true)
-	for i in range(7):
+	var calm: bool = game.prefs.values.reduced_motion
+	for i in range(3 if calm else 9):
 		var chip:=Art.box(group,Vector3.ZERO,Vector3(.05,.032,.063),tint)
 		var phi:=i*2.399
 		var end:=Vector3(cos(phi)*(.28+.03*i),.17+.029*(i%3),sin(phi)*(.28+.03*i))
 		if outward!=Vector3.ZERO:
 			end=end.slide(outward)+outward*(.20+.034*i)
 			chip.rotation=Vector3(phi,.5*phi,.8*phi)
-		tween.tween_property(chip,"position",end,.17).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-		tween.tween_property(chip,"scale",Vector3.ONE*.008,.28).set_delay(.065)
+		if calm:
+			chip.position=end*.25
+		else:
+			tween.tween_property(chip,"position",end,.19).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			tween.tween_property(chip,"rotation",chip.rotation+Vector3(.6+phi,.35,-.6),.24)
+		tween.tween_property(chip,"scale",Vector3.ONE*.008,.22 if calm else .30).set_delay(.05)
 	if type!="wood" and not game.prefs.values.reduced_motion:
 		var light:=Label3D.new()
 		light.text="+"

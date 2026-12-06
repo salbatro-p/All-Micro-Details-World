@@ -73,6 +73,8 @@ var exploration_hints := true
 var applied_scale := 0.0
 var reduced_motion := false
 var receipt_tween: Tween
+var impact_fx: ColorRect
+var impact_fx_tween: Tween
 var mission_brand: HBoxContainer
 
 func box(bg: Color, edge: Color, margin: int = 13, radius: int = 5) -> StyleBoxFlat:
@@ -287,6 +289,14 @@ func _ready() -> void:
 	harvest_segments.add_theme_constant_override("separation",4)
 	harvest_stack.add_child(harvest_segments)
 	harvest_panel.hide()
+	impact_fx = ColorRect.new()
+	impact_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	impact_fx.color = Color(0.48,0.12,0.08,0.)
+	add_child(impact_fx)
+	move_child(impact_fx,0)
+	impact_fx.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	impact_fx.material = ShaderMaterial.new()
+	impact_fx.material.shader = preload("res://presentation/impact_edge.gdshader")
 	var damage := panel(self,Vector4(-160,-100,160,-62),Vector4(0.5,0.5,0.5,0.5))
 	damage.add_theme_stylebox_override("panel",Look.panel(Color(0.10,0.065,0.065,0.91),Color("#bc756a"),5,7))
 	impact_text = label(damage,"",16,Look.WARM)
@@ -351,7 +361,7 @@ func show_receipt() -> void:
 			receipt_tween.kill()
 		pickup_panel.modulate.a = .15
 		receipt_tween = create_tween()
-		receipt_tween.tween_property(pickup_panel,"modulate:a",1.0,.16)
+		receipt_tween.tween_property(pickup_panel,"modulate:a",1.0,.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	else:
 		pickup_panel.modulate.a = 1.0
 
@@ -464,6 +474,13 @@ func impact_feedback(value: String) -> void:
 		impact_tween.kill()
 	impact_text.text = value
 	impact_text.get_parent().show()
+	if impact_fx_tween != null and impact_fx_tween.is_valid():
+		impact_fx_tween.kill()
+	impact_fx.color.a=0.
+	if not reduced_motion:
+		impact_fx.color.a=.26
+		impact_fx_tween=create_tween()
+		impact_fx_tween.tween_property(impact_fx,"color:a",0.,.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	impact_tween = create_tween()
 	impact_tween.tween_interval(1.65)
 	impact_tween.tween_callback(impact_text.get_parent().hide)
