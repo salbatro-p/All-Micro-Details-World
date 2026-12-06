@@ -15,6 +15,8 @@ var build_line: Label
 var mission_box: PanelContainer
 var kit_panel: PanelContainer
 var inventory: Label
+var quick_supply_counts: Dictionary = {}
+var quick_supply_icons: Dictionary = {}
 const ICON_AXE=preload("res://presentation/field_axe.svg")
 const ICON_HAMMER=preload("res://presentation/field_hammer.svg")
 var tool_panel: PanelContainer
@@ -150,10 +152,23 @@ func _ready() -> void:
 		meters.append(bar)
 	var inv := panel(self,Vector4(-315,-105,-34,-62),Vector4(1,1,1,1))
 	kit_panel = inv
-	inventory = label(inv,"",14,PAPER)
-	inventory.max_lines_visible = 2
-	inventory.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	inventory.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var pack_row := HBoxContainer.new()
+	pack_row.add_theme_constant_override("separation",7)
+	inv.add_child(pack_row)
+	inventory = label(pack_row,"PACK",12,MUTED)
+	inventory.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for id: String in ["berries","water"]:
+		var supply := HBoxContainer.new()
+		supply.add_theme_constant_override("separation",3)
+		pack_row.add_child(supply)
+		var pic := TextureRect.new()
+		pic.texture = load("res://presentation/icons/%s.svg" % id)
+		pic.custom_minimum_size = Vector2(24,24)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		supply.add_child(pic)
+		quick_supply_icons[id] = pic
+		quick_supply_counts[id] = label(supply,"0",14,PAPER)
 	pickup_panel=panel(self,Vector4(-315,-165,-34,-116),Vector4(1,1,1,1))
 	pickup_panel.add_theme_stylebox_override("panel",Look.panel(Color("#18332e"),Look.MINT,6,9))
 	var receipt_row:=HBoxContainer.new()
@@ -396,13 +411,19 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		meters[i].value = stats[i]
 		status_labels[i].text = "%s%s" % [["HP","FOOD","WATER"][i],"  %d" % stats[i]]
 		status_labels[i].modulate = Color("#ff9e8d") if stats[i]<24 else Color.WHITE
-	var packed: PackedStringArray = []
-	for name_of_item in state.ITEMS:
-		if state.count(name_of_item) > 0:
-			packed.append("%s %d" % [name_of_item.capitalize(),state.count(name_of_item)])
+	for id: String in quick_supply_counts:
+		var amount: int = state.count(id)
+		var count_label: Label = quick_supply_counts[id]
+		var pic: TextureRect = quick_supply_icons[id]
+		var copy := str(amount)
+		if count_label.text != copy:
+			count_label.text = copy
+		var low: bool = (state.food<24 if id=="berries" else state.water<24)
+		count_label.modulate = Color("#ffb18f") if low else Color.WHITE
+		pic.modulate.a = 1.0 if amount>0 else 0.45
 	if pickup_panel.visible and not pickup_material.is_empty():
 		update_receipt_total(state.count(pickup_material))
-	inventory.text = "PACK    " + ("Empty" if packed.is_empty() else "  ·  ".join(packed))
+	inventory.text = "PACK" if pad else "PACK · I"
 	controls.text = "RT  Gather    X  Interact    View  Kit    Y  ASAG" if pad else "WASD Move   Space Jump   I Pack   F1 Controls"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]
 	var mid := posmod(roundi(facing / TAU * 8.0),8)

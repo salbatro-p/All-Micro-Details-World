@@ -27,11 +27,15 @@ static func label(parent: Control, value: String, point: int, tone: Color) -> La
 	return control
 
 static func button_style(control: BaseButton, primary: bool = false) -> void:
-	var base := Color("#195744") if primary else Color("#172832")
-	control.add_theme_stylebox_override("normal",panel(base,EDGE,5,10))
-	control.add_theme_stylebox_override("hover",panel(base.lightened(0.12),MINT,5,10))
-	control.add_theme_stylebox_override("pressed",panel(base.darkened(0.20),MINT,5,10))
-	control.add_theme_stylebox_override("hover_pressed",panel(base.darkened(0.12),MINT,5,10))
+	var base := Color("#214c45") if primary else Color("#172832")
+	var normal := panel(base,MINT.darkened(.36) if primary else EDGE,6,10)
+	normal.border_width_left = 3 if primary else 1
+	control.add_theme_stylebox_override("normal",normal)
+	var hover := panel(base.lightened(0.13),MINT,6,10)
+	hover.border_width_left = 3
+	control.add_theme_stylebox_override("hover",hover)
+	control.add_theme_stylebox_override("pressed",panel(base.darkened(0.20),WARM,6,10))
+	control.add_theme_stylebox_override("hover_pressed",panel(base.darkened(0.12),WARM,6,10))
 	control.add_theme_stylebox_override("disabled",panel(Color("#12212a"),Color("#263a44"),5,10))
 	var outline := panel(Color.TRANSPARENT,MINT,5,1)
 	outline.set_border_width_all(2)

@@ -951,7 +951,7 @@ func show_shell(page: String) -> void:
 		shell.begin_kit(state)
 		shell.stock_summary(state)
 		shell.kit_column("survivor")
-		shell.survivor_summary(state)
+		shell.survivor_summary(state,avatar.carried_tool)
 		if not inside_shelter:
 			var eat_button: Button = shell.button("kit-eat","Eat berries  |  Food %d/100  |  +20" % state.food,"")
 			eat_button.icon = preload("res://presentation/icons/berries.svg")

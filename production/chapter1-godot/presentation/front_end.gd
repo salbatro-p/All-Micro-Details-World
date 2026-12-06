@@ -3,6 +3,7 @@ signal command(id: String)
 signal preference(key: String,value: Variant)
 signal profile_selected(id: String)
 const Look = preload("res://presentation/palette.gd")
+const Portrait = preload("res://presentation/kit_portrait.gd")
 var region: VBoxContainer
 var kicker: Label
 var headline: Label
@@ -32,6 +33,8 @@ var kit_selected := ""
 var kit_detail_icon: TextureRect
 var kit_detail_title: Label
 var kit_detail_copy: Label
+var kit_portrait: Portrait
+var kit_nav: HBoxContainer
 const ITEM_NOTES := {
 	"wood": "Timber for tools and construction.",
 	"stone": "Stone for tools, structures and terrain work.",
@@ -129,6 +132,8 @@ func clear_rows() -> void:
 	kit_detail_icon=null
 	kit_detail_title=null
 	kit_detail_copy=null
+	kit_portrait=null
+	kit_nav=null
 	for child in body.get_children():
 		body.remove_child(child)
 		child.queue_free()
@@ -154,14 +159,26 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 # One scroll surface, three live columns; narrow windows stack the same controls.
 func begin_kit(state: RefCounted) -> void:
 	kit_state = state
+	kit_nav = HBoxContainer.new()
+	kit_nav.add_theme_constant_override("separation",8)
+	body.add_child(kit_nav)
+	for tab: Array in [["pack","01   PACK"],["survivor","02   ANFA"],["craft","03   CRAFT"]]:
+		var jump := Button.new()
+		jump.text = tab[1]
+		jump.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		jump.custom_minimum_size.y = 34
+		Look.button_style(jump)
+		kit_nav.add_child(jump)
+		var section: String = tab[0]
+		jump.pressed.connect(func() -> void: focus_kit_section(section))
 	kit_layout = BoxContainer.new()
 	kit_layout.name = "FieldKitDashboard"
 	kit_layout.add_theme_constant_override("separation",12)
 	kit_layout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(kit_layout)
 	kit_columns["pack"] = kit_section("PACK  /  MATERIALS",300.)
-	kit_columns["craft"] = kit_section("CRAFT  /  BLUEPRINTS",330.)
 	kit_columns["survivor"] = kit_section("ANFA  /  SURVIVAL",250.)
+	kit_columns["craft"] = kit_section("CRAFT  /  BLUEPRINTS",330.)
 	kit_target = kit_columns["pack"]
 	reflow()
 
@@ -182,6 +199,17 @@ func kit_section(title: String, minimum: float) -> VBoxContainer:
 func kit_column(id: String) -> void:
 	kit_target = kit_columns.get(id)
 
+func focus_kit_section(id: String) -> void:
+	if not kit_columns.has(id):
+		return
+	var section: VBoxContainer = kit_columns[id]
+	var target := first_enabled_button(section)
+	if is_instance_valid(target):
+		target.grab_focus()
+		scroller.ensure_control_visible.call_deferred(target)
+	else:
+		scroller.ensure_control_visible.call_deferred(section)
+
 func stock_summary(state:RefCounted) -> void:
 	var grid:=GridContainer.new()
 	stock_grid=grid
@@ -199,13 +227,14 @@ func stock_summary(state:RefCounted) -> void:
 		cell.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.custom_minimum_size = Vector2(64,90)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.add_theme_constant_override("icon_max_width",44)
+		cell.add_theme_constant_override("icon_max_width",54)
 		cell.add_theme_font_size_override("font_size",13)
 		cell.tooltip_text = "%s · %d in pack" % [id.capitalize(),state.count(id)]
 		grid.add_child(cell)
 		kit_items[id] = cell
 		actions["stock-"+id] = cell
 		cell.focus_entered.connect(func() -> void: select_stock(id))
+		cell.mouse_entered.connect(func() -> void: select_stock(id))
 		cell.pressed.connect(func() -> void:
 			last_action = "stock-"+id
 			select_stock(id))
@@ -253,7 +282,10 @@ func select_stock(id: String) -> void:
 			uses.append(recipe.capitalize())
 	kit_detail_copy.text = str(ITEM_NOTES.get(id,"Material.")) + ("\nRecipes: "+", ".join(uses) if not uses.is_empty() else "")
 
-func survivor_summary(state: RefCounted) -> void:
+func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
+	kit_portrait = Portrait.new()
+	kit_target.add_child(kit_portrait)
+	kit_portrait.setup(state.world().buildings,active_tool)
 	for entry: Array in [["VITALITY",state.health,Color("#e09b8b")],["FOOD",state.food,Look.WARM],["WATER",state.water,Color("#76c8db")],["BREATH",state.breath,Look.MINT]]:
 		var line := HBoxContainer.new()
 		kit_target.add_child(line)
@@ -303,6 +335,12 @@ func restore_focus() -> void:
 		retained.grab_focus()
 		scroller.ensure_control_visible.call_deferred(retained)
 		return
+	if current=="kit":
+		var selected: BaseButton = actions.get("stock-"+kit_selected)
+		if is_instance_valid(selected):
+			selected.grab_focus()
+			scroller.ensure_control_visible.call_deferred(selected)
+			return
 	var first := first_enabled_button(body)
 	if is_instance_valid(first):
 		first.grab_focus()

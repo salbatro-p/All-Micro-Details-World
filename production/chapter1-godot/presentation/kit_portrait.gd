@@ -1,0 +1,100 @@
+extends VBoxContainer
+## A small isolated, on-demand 3D portrait of the shipped fallback Anfa.
+## No gameplay body, shared world, physics, private asset loading or new save state.
+const Avatar = preload("res://presentation/anfa.gd")
+const Look = preload("res://presentation/palette.gd")
+const SIZE := Vector2i(320,240)
+var viewport: SubViewport
+var model: Node3D
+var angle := -0.27
+var tool := ""
+
+func setup(owned: Dictionary, active: String) -> void:
+	name = "KitPortrait"
+	tool = active if active in ["axe","hammer"] and owned.has(active) else ""
+	var frame := PanelContainer.new()
+	frame.add_theme_stylebox_override("panel",Look.panel(Color("#0b1921"),Look.EDGE,7,3))
+	add_child(frame)
+	var image := TextureRect.new()
+	image.custom_minimum_size = Vector2(0,192)
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	frame.add_child(image)
+	viewport = SubViewport.new()
+	viewport.name = "PortraitViewport"
+	viewport.size = SIZE
+	viewport.own_world_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child(viewport)
+	var env := WorldEnvironment.new()
+	env.environment = Environment.new()
+	env.environment.background_mode = Environment.BG_COLOR
+	env.environment.background_color = Color("#10232d")
+	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.environment.ambient_light_color = Color("#b8d4dc")
+	env.environment.ambient_light_energy = 0.65
+	viewport.add_child(env)
+	var key := DirectionalLight3D.new()
+	key.rotation_degrees = Vector3(-38,-35,0)
+	key.light_color = Color("#fce2bf")
+	key.light_energy = 1.15
+	viewport.add_child(key)
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-25,155,0)
+	rim.light_color = Color("#78c9d5")
+	rim.light_energy = 0.9
+	viewport.add_child(rim)
+	var pedestal := MeshInstance3D.new()
+	var disc := CylinderMesh.new()
+	disc.top_radius = 0.58
+	disc.bottom_radius = 0.63
+	disc.height = 0.06
+	pedestal.mesh = disc
+	var finish := StandardMaterial3D.new()
+	finish.albedo_color = Color("#34515a")
+	finish.roughness = 0.85
+	pedestal.material_override = finish
+	pedestal.position.y = -0.045
+	viewport.add_child(pedestal)
+	var avatar := Avatar.new()
+	avatar.preview_only = true
+	viewport.add_child(avatar)
+	model = avatar
+	model.rotation.y = angle
+	avatar.carry(tool)
+	avatar.animate(0.016,0.0,true)
+	var camera := Camera3D.new()
+	viewport.add_child(camera)
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 2.22
+	camera.position = Vector3(0,1.16,-4.0)
+	camera.look_at(Vector3(0,0.88,0),Vector3.UP)
+	camera.current = true
+	image.texture = viewport.get_texture()
+	var controls := HBoxContainer.new()
+	add_child(controls)
+	for pair: Array in [["‹",-.45],["›",.45]]:
+		var turn := Button.new()
+		turn.text = pair[0]
+		turn.tooltip_text = "Rotate character left" if pair[1]<0.0 else "Rotate character right"
+		turn.custom_minimum_size = Vector2(42,30)
+		turn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		Look.button_style(turn)
+		controls.add_child(turn)
+		var step: float = pair[1]
+		turn.pressed.connect(func() -> void: rotate_portrait(step))
+	var note := Look.label(self,"ANFA  /  STANDARD FIELD MODEL",11,Look.MUTED)
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	request_frame()
+
+func rotate_portrait(amount: float) -> void:
+	if not is_instance_valid(model):
+		return
+	angle = wrapf(angle+amount,-PI,PI)
+	model.rotation.y = angle
+	request_frame()
+
+func request_frame() -> void:
+	if is_instance_valid(viewport) and DisplayServer.get_name()!="headless":
+		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE

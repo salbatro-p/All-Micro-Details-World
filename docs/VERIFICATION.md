@@ -325,3 +325,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — Field Kit dashboard
 [Source and acceptance scope](FIELD_KIT_DASHBOARD_20261206.md). Authored layout/selection/count/navigation checks; not executed in Godot here. No render or AAA acceptance. Drive unchanged.
+
+
+## 2026-12-06 — Field Kit portrait and visual navigation
+[Scope and native acceptance](FIELD_KIT_PORTRAIT_20261206.md). Source inspection and authored regression only; native import/render/controller/performance pending. Drive unchanged.

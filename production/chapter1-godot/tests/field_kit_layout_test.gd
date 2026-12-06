@@ -58,6 +58,15 @@ func run() -> void:
 	g.shell.actions["stock-stone"].grab_focus()
 	await wait_frames(3)
 	check(g.shell.kit_selected=="stone" and g.shell.kit_detail_title.text.contains("×4") and g.state.bag==old_bag,"focus changes details without spending stock")
+	var portrait = g.shell.kit_portrait
+	check(is_instance_valid(portrait) and portrait.viewport.own_world_3d and portrait.model.preview_only,"portrait uses isolated standard Anfa without private review assets")
+	var angle: float = portrait.angle
+	var saved_state: Dictionary = g.state.snapshot()
+	portrait.rotate_portrait(.45)
+	check(not is_equal_approx(portrait.angle,angle) and g.state.snapshot()==saved_state,"portrait rotation changes only presentation")
+	g.shell.focus_kit_section("craft")
+	await wait_frames(3)
+	check(g.shell.kit_columns["craft"].is_ancestor_of(root.gui_get_focus_owner()),"craft navigation focuses a real recipe")
 	var hammer:Button=g.shell.actions["craft-hammer"]
 	check(hammer.text.contains("First complete: workbench."),"craft dependency visible in the recipe before click")
 	hammer.grab_focus()
@@ -87,7 +96,7 @@ func run() -> void:
 	await wait_frames(8)
 	check(g.state.world().buildings.has("hammer") and g.state.count("wood")==2 and g.state.count("stone")==0,"real hammer craft still works and spends once")
 	layout("720p after craft")
-	check(g.shell.kit_detail_title.text.contains("×0"),"selected stone count refreshes after successful crafting")
+	check(g.shell.kit_selected=="stone" and g.shell.kit_detail_title.text.contains("×0"),"selected stone count refreshes after successful crafting")
 	g.shell.actions["opening-routes"].pressed.emit()
 	g.back_or_pause()
 	await wait_frames(4)

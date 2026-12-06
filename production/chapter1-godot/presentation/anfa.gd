@@ -4,6 +4,8 @@ const Art = preload("res://presentation/art.gd")
 const Forms = preload("res://presentation/anfa_forms.gd")
 const SkinPreview=preload("res://presentation/anfa_skin_preview.gd")
 var skin_preview:SkinPreview
+# UI portraits use only the standard shipped geometry, never opt-in private review assets.
+var preview_only := false
 const FacePreview=preload("res://presentation/anfa_face_preview.gd")
 var face_preview:FacePreview
 const ProductionReview=preload("res://presentation/anfa_production_review.gd")
@@ -96,6 +98,8 @@ func _ready() -> void:
 	for side in [-1.0,1.0]:
 		Art.box(torso,Vector3(side*0.141,0.367,0.471),Vector3(0.047,0.054,0.014),"#bd9a62",0.36)
 
+	if preview_only:
+		return
 	if "--anfa-skin-preview" in OS.get_cmdline_user_args():
 		enable_skin_preview()
 	if "--anfa-face-preview" in OS.get_cmdline_user_args():

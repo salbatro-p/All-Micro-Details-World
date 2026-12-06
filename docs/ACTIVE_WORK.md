@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Field Kit portrait and visual navigation — 2026-12-06
+[Source and limitations](FIELD_KIT_PORTRAIT_20261206.md): isolated on-demand standard Anfa 3D portrait, manual rotation, section navigation, stronger selection styling and icon-led food/water HUD. Authored tests pending native execution; no AAA acceptance. Drive unchanged.
+
 ## Field Kit dashboard — 2026-12-06
 [Implementation and verification limits](FIELD_KIT_DASHBOARD_20261206.md): full-width responsive illustrated inventory, selected-item detail, live vitals/tools, real recipes and supply actions. Existing controls and save schema retained. Native rendering and regression pending; Drive unchanged.
 
