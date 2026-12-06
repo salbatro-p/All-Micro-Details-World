@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## UI interaction and native acceptance — 2026-12-06
+[Scope and command](UI_NATIVE_ACCEPTANCE_20261206.md): native reticle, pack toggle, compact supply focus/portrait refresh fixes, opt-in isolated graphical capture with required screenshots. Native run pending; Drive unchanged.
+
 ## Responsive interaction pass — 2026-12-06
 [Source and limits](RESPONSIVE_UX_20261206.md): persistent Field Kit navigation, compact tabs, less header space, atlas specimen scroll, separate HUD lanes and contextual tool visibility. Native QA pending; Drive unchanged.
 

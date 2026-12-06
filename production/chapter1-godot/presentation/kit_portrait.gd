@@ -86,6 +86,7 @@ func setup(owned: Dictionary, active: String) -> void:
 		turn.pressed.connect(func() -> void: rotate_portrait(step))
 	var note := Look.label(self,"ANFA  /  STANDARD FIELD MODEL",11,Look.MUTED)
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	visibility_changed.connect(request_frame)
 	request_frame()
 
 func rotate_portrait(amount: float) -> void:
@@ -96,5 +97,5 @@ func rotate_portrait(amount: float) -> void:
 	request_frame()
 
 func request_frame() -> void:
-	if is_instance_valid(viewport) and DisplayServer.get_name()!="headless":
+	if is_instance_valid(viewport) and is_visible_in_tree() and DisplayServer.get_name()!="headless":
 		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE

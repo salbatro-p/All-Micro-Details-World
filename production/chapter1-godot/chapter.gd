@@ -1200,13 +1200,13 @@ func route_menu(action: String) -> void:
 				shell.badge.text="Quartz lens fitted | Same position, narrower field of view." if zoom else "Unaided view | Survey the headland."
 		"garden-plant","garden-harvest","garden-drink": camp_garden_action(action)
 		"kit-eat","kit-drink":
-			if shell.current == "kit" and not inside_shelter:
+			if shell.current == "kit" and shell.visible and not inside_shelter:
 				var detail := consume_supply("berries" if action == "kit-eat" else "water")
 				set_message(detail)
 				show_shell("kit")
 				shell.badge.text = detail
 				var supply_button: Button = shell.actions.get(action)
-				if is_instance_valid(supply_button) and not supply_button.disabled:
+				if is_instance_valid(supply_button) and not supply_button.disabled and supply_button.is_visible_in_tree() and not shell.last_action.begins_with("stock-"):
 					supply_button.grab_focus.call_deferred()
 		"relay-unpin":
 			relay_course=""
@@ -1872,6 +1872,15 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			screen_story.finish()
 		return
+	# Pack shortcut closes an open kit before a focused control can swallow it.
+	if shell.visible and shell.current=="kit":
+		var pack_key: bool = event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_I or event.keycode==KEY_I)
+		var pack_pad: bool = event is InputEventJoypadButton and event.pressed and event.button_index==JOY_BUTTON_BACK
+		if pack_key or pack_pad:
+			using_pad = pack_pad
+			resume_game()
+			get_viewport().set_input_as_handled()
+			return
 	# Pause/back must take precedence over a focused button.
 	if event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode == KEY_ESCAPE or event.keycode == KEY_ESCAPE):
 		back_or_pause()

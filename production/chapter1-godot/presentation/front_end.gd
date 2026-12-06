@@ -334,7 +334,9 @@ func stock_summary(state:RefCounted) -> void:
 		grid.add_child(cell)
 		kit_items[id] = cell
 		actions["stock-"+id] = cell
-		cell.focus_entered.connect(func() -> void: select_stock(id))
+		cell.focus_entered.connect(func() -> void:
+			kit_active_section = "pack"
+			select_stock(id))
 		cell.mouse_entered.connect(func() -> void: select_stock(id))
 		cell.pressed.connect(func() -> void:
 			last_action = "stock-"+id
@@ -402,6 +404,7 @@ func use_selected_supply() -> void:
 		return
 	if kit_selected in SUPPLIES:
 		last_action = "stock-"+kit_selected
+		kit_active_section = "pack"
 		command.emit("kit-eat" if kit_selected=="berries" else "kit-drink")
 
 func select_stock(id: String) -> void:

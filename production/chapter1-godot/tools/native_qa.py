@@ -78,6 +78,7 @@ def main():
     parser.add_argument('--timeout', type=int, default=240)
     parser.add_argument('--suite', choices={**SUITES, **EXTENDED_SUITES}, action='append')
     parser.add_argument('--self-test', action='store_true')
+    parser.add_argument('--ui-capture', action='store_true', help='Additionally run graphical Field Kit fixture on the isolated copy and preserve real screenshots; requires a display')
     parser.add_argument('--campaign', action='store_true', help='Also run fresh save and independent Continue processes in the same isolated QA slot')
     parser.add_argument('--extended', action='store_true', help='Include 16 additional current-main collision, terrain, coastal and progression suites')
     args = parser.parse_args()
@@ -122,6 +123,11 @@ def main():
         jobs = [(name, command(exe, project, name, available.get(name, False))) for name in ['import'] + selected]
         if args.campaign:
             jobs += campaign_commands(exe, project, report['campaign_slot'])
+        if args.ui_capture:
+            graphical = command(exe, project, 'field_kit_layout_test', True)
+            graphical.remove('--headless')
+            jobs.append(('ui_capture', graphical))
+        report['mode'] = 'headless plus graphical Field Kit capture; no human or AAA certification' if args.ui_capture else report['mode']
         for name, cmd in jobs:
             # A failed writer must never be treated as a valid Continue checkpoint.
             if name == 'campaign_read' and not report['results'][-1]['passed']:
@@ -130,6 +136,17 @@ def main():
             start = time.monotonic()
             status, output = invoke(cmd, args.timeout)
             passed, reason, checks = verdict(status, output, name != 'import')
+            if name == 'ui_capture':
+                expected = ('kit-locked.jpg', 'kit-scrolled.jpg', 'kit-ready.jpg')
+                captured = []
+                for filename in expected:
+                    source = project / 'build' / filename
+                    if source.is_file() and source.stat().st_size > 0:
+                        shutil.copy2(source, report_dir / filename)
+                        captured.append(filename)
+                report['ui_screenshots'] = captured
+                if len(captured) != len(expected):
+                    passed, reason = False, 'missing graphical screenshots'
             (report_dir / (name + '.log')).write_text(output, encoding='utf-8')
             report['results'].append({'name': name, 'passed': passed, 'reason': reason, 'exit': status,
                                       'checks': checks, 'seconds': round(time.monotonic()-start, 2)})

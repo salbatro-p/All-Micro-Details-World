@@ -42,6 +42,7 @@ var controls_group: PanelContainer
 var last_notice := ""
 var notice_remaining:float=0.0
 var finish_card: PanelContainer
+var reticle: Control
 var action_label: Label
 var action_panel: PanelContainer
 var last_action_text:String=""
@@ -214,10 +215,10 @@ func _ready() -> void:
 	controls_group.add_theme_stylebox_override("panel",box(Color(0.055,0.09,0.12,0.8),Color("#4e5b57"),6))
 	controls = label(controls_group,"",13,PAPER)
 	controls.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	finish_card = panel(self,Vector4(-12,-12,12,12),Vector4(0.5,0.5,0.5,0.5))
-	finish_card.add_theme_stylebox_override("panel",box(Color(0.01,0.015,0.02,0.6),Color("#8dac9e"),0,50))
-	var aim := label(finish_card,"·",16,GOLD)
-	aim.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	finish_card = panel(self,Vector4(-16,-16,16,16),Vector4(0.5,0.5,0.5,0.5))
+	finish_card.add_theme_stylebox_override("panel",StyleBoxEmpty.new())
+	reticle = preload("res://presentation/field_reticle.gd").new()
+	finish_card.add_child(reticle)
 	action_panel = panel(self,Vector4(-164,141,164,178),Vector4(0.5,0.5,0.5,0.5))
 	action_panel.add_theme_stylebox_override("panel",Look.panel(Color(0.06,0.11,0.14,0.9),Look.MINT,5,8))
 	action_label = label(action_panel,"",16,Look.PAPER)
@@ -405,6 +406,7 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		for stat_label in status_labels:
 			stat_label.add_theme_font_size_override("font_size",roundi(12*base_scale))
 	action_panel.visible = not local_action.is_empty()
+	reticle.set_target(action_panel.visible)
 	var action_text:String=("X  ·  " if pad else "Right click / E  ·  ") + local_action if not local_action.begins_with("Gateway") and not local_action.contains("Hold ") and not local_action.contains("Tap ") and not local_action.contains(" | ") and not local_action.contains("  ·  ") else local_action
 	if last_action_text!=action_text:
 		last_action_text=action_text
