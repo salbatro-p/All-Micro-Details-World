@@ -94,6 +94,7 @@ var coastal := CoastalFlow.new()
 var under_camera := false
 var loose_props: Node3D
 var avatar: Node3D
+var asag_from_kit := false
 var yaw: Node3D
 var pitch: Node3D
 var boom: SpringArm3D
@@ -903,6 +904,7 @@ func cancel_deferred_controls() -> void:
 
 func show_shell(page: String) -> void:
 	cancel_deferred_controls()
+	asag_from_kit = false
 	asag.hide()
 	shell.page(page,profile_has_save)
 	unlock_mouse()
@@ -995,12 +997,8 @@ func show_shell(page: String) -> void:
 			part.focus_entered.connect(func() -> void:
 				shell.badge.text = ("Ready to craft."+caution if reason.is_empty() else reason))
 			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
+			shell.decorate_recipe(part,recipe,reason,state)
 		shell.finish_recipe_summary(state,not inside_shelter)
-		if state.world().buildings.size() == State.RECIPES.size():
-			var done := Label.new()
-			done.text = "All current blueprints completed."
-			done.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			shell.kit_target.add_child(done)
 		shell.restore_focus.call_deferred()
 
 func fill_relay_chart() -> void:
@@ -1225,7 +1223,8 @@ func route_menu(action: String) -> void:
 			resume_game()
 		"back-kit": show_shell("kit")
 		"kit-asag":
-			if shell.current=="kit":
+			if shell.current=="kit" and shell.visible:
+				asag_from_kit = true
 				shell.hide()
 				handle_key(KEY_J)
 		"works-ops": show_shell("works-ops")
@@ -1284,8 +1283,8 @@ func route_menu(action: String) -> void:
 				var id := action.substr(6)
 				if not inside_shelter and state.craft(id):
 					build_markers()
-					show_shell("kit")
 					var earned:String = craft_feedback(id)
+					show_shell("kit")
 					shell.badge.text=earned
 				else:
 					shell.badge.text = "Leave the shelter before crafting." if inside_shelter else state.craft_status(id)
@@ -1301,7 +1300,9 @@ func craft_feedback(id:String) -> String:
 func back_or_pause() -> void:
 	if asag.visible:
 		asag.hide()
-		if expedition_started:
+		if asag_from_kit:
+			show_shell("kit")
+		elif expedition_started:
 			resume_game()
 		return
 	if shell.visible:
@@ -1952,14 +1953,14 @@ func handle_key(key: int) -> void:
 		back_or_pause()
 		return
 	if key == KEY_J:
-		asag.visible = not asag.visible
 		if asag.visible:
-			cancel_deferred_controls()
-			asag.refresh_index()
-			unlock_mouse()
-			asag.entries.grab_focus.call_deferred()
-		elif expedition_started and not shell.visible and DisplayServer.get_name()!="headless" and not using_pad and not is_test:
-			Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
+			back_or_pause()
+			return
+		asag.show()
+		cancel_deferred_controls()
+		asag.refresh_index()
+		unlock_mouse()
+		asag.entries.grab_focus.call_deferred()
 		_refresh_ui()
 		return
 	if asag.visible and key != KEY_T:

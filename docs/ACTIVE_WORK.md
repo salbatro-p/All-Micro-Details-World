@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Craft flow and menu continuity — 2026-12-06
+[Source and limits](CRAFT_FLOW_UX_20261206.md): illustrated live ingredient cards, blueprint progress/readiness filters, responsive inventory, atlas return, real survival shortcuts and corrected craft/portrait ordering. Native QA pending; Drive unchanged.
+
 ## Unified atlas and HUD presentation — 2026-12-06
 [Source and limitations](ASAG_HUD_UX_20261206.md): full-screen illustrated ASAG, evidence/lock states, collapsible lab, Field Kit access, close navigation repair, quieter HUD and reduced-motion-aware feedback, grouped settings. Native QA pending; Drive unchanged.
 

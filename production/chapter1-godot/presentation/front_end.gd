@@ -41,6 +41,12 @@ var kit_count: Label
 var kit_use: Button
 var kit_can_consume := true
 var kit_recipe_count: Label
+var recipe_cards: Dictionary = {}
+var recipe_ready: Dictionary = {}
+var recipe_filters: Dictionary = {}
+var recipe_filter := "all"
+var recipe_empty: Label
+var recipe_progress: ProgressBar
 const SUPPLIES := ["berries","water"]
 const ITEM_NOTES := {
 	"wood": "Timber for tools and construction.",
@@ -127,7 +133,9 @@ func reflow() -> void:
 	chart_caption.visible = current=="title" and size.x >= 960.0
 	chart.visible = chart_caption.visible or current=="kit"
 	if is_instance_valid(kit_layout): kit_layout.vertical = width < 1010.
-	if is_instance_valid(stock_grid): stock_grid.columns=4 if width>=400. else 2
+	if is_instance_valid(stock_grid):
+		var pack_width := width if kit_layout.vertical else maxf(300.,(width-24.)/3.)
+		stock_grid.columns=4 if pack_width>=350. else (3 if pack_width>=270. else 2)
 
 func clear_rows() -> void:
 	stock_grid=null
@@ -145,6 +153,11 @@ func clear_rows() -> void:
 	kit_count=null
 	kit_use=null
 	kit_recipe_count=null
+	recipe_cards.clear()
+	recipe_ready.clear()
+	recipe_filters.clear()
+	recipe_empty=null
+	recipe_progress=null
 	for child in body.get_children():
 		body.remove_child(child)
 		child.queue_free()
@@ -183,6 +196,12 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 		kit_nav.add_child(jump)
 		var section: String = tab[0]
 		jump.pressed.connect(func() -> void: focus_kit_section(section))
+	var return_button := Button.new()
+	return_button.text = "↩ Return"
+	return_button.custom_minimum_size = Vector2(90,34)
+	Look.button_style(return_button)
+	kit_nav.add_child(return_button)
+	return_button.pressed.connect(func() -> void: command.emit("resume"))
 	kit_layout = BoxContainer.new()
 	kit_layout.name = "FieldKitDashboard"
 	kit_layout.add_theme_constant_override("separation",12)
@@ -192,6 +211,23 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_columns["survivor"] = kit_section("ANFA  /  SURVIVAL",250.)
 	kit_columns["craft"] = kit_section("CRAFT  /  BLUEPRINTS",330.)
 	kit_recipe_count = Look.label(kit_columns["craft"],"",13,Look.MUTED)
+	recipe_progress = ProgressBar.new()
+	recipe_progress.show_percentage = false
+	recipe_progress.custom_minimum_size.y = 7
+	recipe_progress.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Color("#253640"),3,0))
+	recipe_progress.add_theme_stylebox_override("fill",Look.panel(Look.MINT,Look.MINT,3,0))
+	kit_columns["craft"].add_child(recipe_progress)
+	var filter_row := HBoxContainer.new()
+	kit_columns["craft"].add_child(filter_row)
+	for pair: Array in [["all","All"],["ready","Ready"],["locked","Needs work"]]:
+		var choice := Button.new()
+		choice.text = pair[1]
+		choice.add_theme_font_size_override("font_size",12)
+		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		filter_row.add_child(choice)
+		var key: String = pair[0]
+		recipe_filters[key] = choice
+		choice.pressed.connect(func() -> void: apply_recipe_filter(key))
 	kit_target = kit_columns["pack"]
 	reflow()
 
@@ -357,6 +393,60 @@ func select_stock(id: String) -> void:
 		kit_use.expand_icon = true
 		kit_use.add_theme_constant_override("icon_max_width",28)
 
+# Ingredient chips reflect authoritative costs, never grant resources.
+func decorate_recipe(item: Button, id: String, reason: String, state: RefCounted) -> void:
+	var destination: VBoxContainer = kit_columns["craft"]
+	var index := item.get_index()
+	destination.remove_child(item)
+	var frame := PanelContainer.new()
+	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	frame.add_theme_stylebox_override("panel",Look.panel(Color("#142a31") if reason.is_empty() else Color("#13232d"),Look.MINT.darkened(.45) if reason.is_empty() else Look.EDGE,7,6))
+	destination.add_child(frame)
+	destination.move_child(frame,index)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",4)
+	frame.add_child(stack)
+	stack.add_child(item)
+	var requirements := HFlowContainer.new()
+	requirements.add_theme_constant_override("h_separation",5)
+	requirements.add_theme_constant_override("v_separation",4)
+	stack.add_child(requirements)
+	for material: String in state.RECIPES[id]:
+		var need: int = int(state.RECIPES[id][material])
+		var have: int = state.count(material)
+		var enough := have>=need
+		var chip := PanelContainer.new()
+		chip.add_theme_stylebox_override("panel",Look.panel(Color("#213b36") if enough else Color("#382d29"),Color("#4b7467") if enough else Color("#765446"),4,4))
+		requirements.add_child(chip)
+		var row := HBoxContainer.new()
+		chip.add_child(row)
+		var pic := TextureRect.new()
+		pic.texture = load("res://presentation/icons/%s.svg"%material)
+		pic.custom_minimum_size = Vector2(24,24)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		row.add_child(pic)
+		Look.label(row,"%d/%d" % [have,need],13,Look.PAPER if enough else Look.WARM)
+		chip.tooltip_text = "%s: %d available, %d required" % [material.capitalize(),have,need]
+	recipe_cards[id] = frame
+	recipe_ready[id] = reason.is_empty()
+
+func apply_recipe_filter(id: String) -> void:
+	if not recipe_filters.has(id):
+		return
+	recipe_filter = id
+	var shown := 0
+	for key: String in recipe_cards:
+		var card: PanelContainer = recipe_cards[key]
+		card.visible = id=="all" or (bool(recipe_ready[key]) if id=="ready" else not bool(recipe_ready[key]))
+		if card.visible:
+			shown += 1
+	for key: String in recipe_filters:
+		Look.button_style(recipe_filters[key],key==id)
+	if is_instance_valid(recipe_empty):
+		recipe_empty.visible = shown==0
+		recipe_empty.text = "No remaining blueprints match this filter." if not recipe_cards.is_empty() else "All current blueprints completed."
+
 func finish_recipe_summary(state: RefCounted, allow_crafting: bool) -> void:
 	var ready := 0
 	var remaining := 0
@@ -365,7 +455,13 @@ func finish_recipe_summary(state: RefCounted, allow_crafting: bool) -> void:
 			remaining += 1
 			if allow_crafting and state.craft_status(id).is_empty():
 				ready += 1
-	kit_recipe_count.text = "%d ready  ·  %d available blueprints remaining" % [ready,remaining]
+	var total: int = state.RECIPES.size()
+	kit_recipe_count.text = "%d built / %d  ·  %d ready" % [total-remaining,total,ready]
+	recipe_progress.max_value = maxf(1.,float(total))
+	recipe_progress.value = total-remaining
+	recipe_empty = Look.label(kit_columns["craft"],"",14,Look.MUTED)
+	recipe_empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	apply_recipe_filter(recipe_filter)
 
 func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 	kit_portrait = Portrait.new()
@@ -433,6 +529,8 @@ func restore_focus() -> void:
 
 func first_enabled_button(parent: Node) -> BaseButton:
 	for child in parent.get_children():
+		if child is Control and not child.is_visible_in_tree():
+			continue
 		if child is BaseButton and not child.disabled:
 			return child
 		var nested := first_enabled_button(child)

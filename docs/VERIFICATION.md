@@ -337,3 +337,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — atlas/HUD presentation
 [Source and acceptance scope](ASAG_HUD_UX_20261206.md). Regression fixtures authored, not executed in Godot. No visual or AAA certification. Drive unchanged.
+
+
+## 2026-12-06 — craft flow and navigation
+[Scope and limits](CRAFT_FLOW_UX_20261206.md). Regression fixtures authored, native runtime not executed. Drive unchanged.

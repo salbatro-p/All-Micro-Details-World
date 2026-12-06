@@ -450,8 +450,8 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 		pic.modulate.a = 1.0 if amount>0 else 0.45
 	if pickup_panel.visible and not pickup_material.is_empty():
 		update_receipt_total(state.count(pickup_material))
-	inventory.text = "PACK" if pad else "PACK · I"
-	controls.text = "RT  Gather    X  Interact    View  Kit    Y  ASAG" if pad else "WASD Move   Space Jump   I Pack   F1 Controls"
+	inventory.text = "PACK · View" if pad else "PACK · I"
+	controls.text = "RT Gather   X Use   View Pack   Y ASAG" if pad else "LMB Gather   R Eat   H Drink   I Pack   F1 Help"
 	var directions := ["N","NW","W","SW","S","SE","E","NE"]
 	var mid := posmod(roundi(facing / TAU * 8.0),8)
 	compass.text = "%s      ·      %s      ·      %s" % [directions[posmod(mid-1,8)],directions[mid],directions[posmod(mid+1,8)]]
