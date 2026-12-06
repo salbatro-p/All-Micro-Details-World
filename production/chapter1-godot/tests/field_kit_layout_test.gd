@@ -44,6 +44,9 @@ func run() -> void:
 	root.add_child(g)
 	await wait_frames(4)
 	check(g.shell.title_art.visible and g.shell.title_art.texture!=null,"title has native original coastal art")
+	check(g.shell.brand_crest.texture!=null and g.shell.actions["new"].icon!=null and g.shell.actions["settings"].icon!=null,"title uses source artwork and functional icon-led actions")
+	await wait_frames(10)
+	await photo("title-art")
 	check(g.shell.title_detail_status.text.contains("expedition") or g.shell.title_detail_status.text.contains("Expedition"),"title status describes actual save availability")
 	g.shell.actions["new"].pressed.emit()
 	g.screen_story.finish()
@@ -52,6 +55,8 @@ func run() -> void:
 	g.state.add("stone",4)
 	g.show_shell("pause")
 	check(not g.shell.title_art.visible and g.shell.pause_status.text.contains("HP") and g.shell.pause_status.text.contains("Blueprints"),"pause uses live expedition summary instead of title art")
+	await wait_frames(12)
+	await photo("pause-art")
 	g.resume_game()
 	g.handle_key(KEY_I)
 	await wait_frames(8)
@@ -74,6 +79,8 @@ func run() -> void:
 	check(g.shell.kit_detail_title.text.contains("×4") and not g.shell.kit_use.visible,"material has no fictitious use command")
 	var portrait = g.shell.kit_portrait
 	check(is_instance_valid(portrait) and portrait.viewport.own_world_3d and portrait.model.preview_only,"portrait uses isolated standard Anfa without private review assets")
+	check(portrait.viewport.size==Vector2i(480,360) and g.shell.kit_nav_buttons["pack"].icon!=null,"higher-resolution preview and native section icons")
+	await photo("kit-art")
 	var angle: float = portrait.angle
 	var saved_state: Dictionary = g.state.snapshot()
 	portrait.rotate_portrait(.45)

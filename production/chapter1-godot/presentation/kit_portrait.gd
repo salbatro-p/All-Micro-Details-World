@@ -3,7 +3,7 @@ extends VBoxContainer
 ## No gameplay body, shared world, physics, private asset loading or new save state.
 const Avatar = preload("res://presentation/anfa.gd")
 const Look = preload("res://presentation/palette.gd")
-const SIZE := Vector2i(320,240)
+const SIZE := Vector2i(480,360)
 var viewport: SubViewport
 var model: Node3D
 var angle := -0.27
@@ -16,7 +16,7 @@ func setup(owned: Dictionary, active: String) -> void:
 	frame.add_theme_stylebox_override("panel",Look.panel(Color("#0b1921"),Look.EDGE,7,3))
 	add_child(frame)
 	var image := TextureRect.new()
-	image.custom_minimum_size = Vector2(0,192)
+	image.custom_minimum_size = Vector2(0,220)
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	image.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -30,7 +30,7 @@ func setup(owned: Dictionary, active: String) -> void:
 	var env := WorldEnvironment.new()
 	env.environment = Environment.new()
 	env.environment.background_mode = Environment.BG_COLOR
-	env.environment.background_color = Color("#10232d")
+	env.environment.background_color = Color("#122a32")
 	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.environment.ambient_light_color = Color("#b8d4dc")
 	env.environment.ambient_light_energy = 0.65
@@ -38,13 +38,18 @@ func setup(owned: Dictionary, active: String) -> void:
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-38,-35,0)
 	key.light_color = Color("#fce2bf")
-	key.light_energy = 1.15
+	key.light_energy = 1.40
 	viewport.add_child(key)
 	var rim := DirectionalLight3D.new()
 	rim.rotation_degrees = Vector3(-25,155,0)
 	rim.light_color = Color("#78c9d5")
-	rim.light_energy = 0.9
+	rim.light_energy = 1.12
 	viewport.add_child(rim)
+	var fill := DirectionalLight3D.new()
+	fill.rotation_degrees = Vector3(-14,58,0)
+	fill.light_color = Color("#b8d5cc")
+	fill.light_energy = .36
+	viewport.add_child(fill)
 	var pedestal := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
 	disc.top_radius = 0.58
@@ -57,6 +62,19 @@ func setup(owned: Dictionary, active: String) -> void:
 	pedestal.material_override = finish
 	pedestal.position.y = -0.045
 	viewport.add_child(pedestal)
+	# Small fixed stage in the isolated preview, never a gameplay collision object.
+	var ring := MeshInstance3D.new()
+	var trim := TorusMesh.new()
+	trim.inner_radius = .55
+	trim.outer_radius = .61
+	ring.mesh = trim
+	var brass := StandardMaterial3D.new()
+	brass.albedo_color = Color("#b7b48d")
+	brass.metallic = .45
+	brass.roughness = .48
+	ring.material_override = brass
+	ring.position.y = -.035
+	viewport.add_child(ring)
 	var avatar := Avatar.new()
 	avatar.preview_only = true
 	viewport.add_child(avatar)

@@ -357,3 +357,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — title and pause art
 [Scope and limitations](TITLE_ART_UX_20261206.md). Source art and native assertions authored; no Godot rendering or tests run here. Drive unchanged.
+
+
+## 2026-12-06 — expedition visual identity
+[Scope and limitations](ART_IDENTITY_UX_20261206.md). Authored tests and six-image native capture gate; no engine execution or screenshot evidence. Drive unchanged.

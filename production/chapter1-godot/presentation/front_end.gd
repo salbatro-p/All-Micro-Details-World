@@ -6,6 +6,14 @@ const Look = preload("res://presentation/palette.gd")
 const Portrait = preload("res://presentation/kit_portrait.gd")
 var region: VBoxContainer
 var kicker: Label
+var brand_row: HBoxContainer
+var brand_crest: TextureRect
+const MENU_ICONS := {
+	"continue":"play","resume":"play","new":"new","saves":"save","save":"save",
+	"settings":"settings","controls":"controls","quit":"exit","title":"exit",
+	"toggle-guidance":"compass","opening-routes":"compass","relay-chart":"compass",
+	"kit-asag":"book","wildlife":"book","build-mode":"craft"
+}
 var headline: Label
 var standfirst: Label
 var badge: Label
@@ -156,7 +164,18 @@ func _ready() -> void:
 	add_child(region)
 	region.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	region.add_theme_constant_override("separation",7)
-	kicker = Look.label(region,"◆  W I L D H A V E N",22,Look.MINT)
+	brand_row = HBoxContainer.new()
+	brand_row.add_theme_constant_override("separation",10)
+	region.add_child(brand_row)
+	brand_crest = TextureRect.new()
+	brand_crest.texture = preload("res://presentation/expedition_crest.svg")
+	brand_crest.custom_minimum_size = Vector2(44,44)
+	brand_crest.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	brand_crest.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	brand_crest.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	brand_row.add_child(brand_crest)
+	kicker = Look.label(brand_row,"W I L D H A V E N",22,Look.MINT)
+	kicker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	headline = Look.label(region,"",68,Look.PAPER)
 	standfirst = Look.label(region,"",18,Look.MUTED)
 	standfirst.custom_minimum_size.y = 28
@@ -207,7 +226,8 @@ func reflow() -> void:
 	region.offset_top=top
 	region.offset_bottom=-22.
 	headline.add_theme_font_size_override("font_size",(28 if size.y<750. else 36) if current=="kit" else (48 if size.y<750. else 62))
-	kicker.visible = current!="kit" or size.y>=750.
+	brand_row.visible = current!="kit" or size.y>=750.
+	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
 	standfirst.visible = current!="kit" or size.y>=750.
 	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
 	title_art.visible = current=="title"
@@ -259,7 +279,12 @@ func clear_rows() -> void:
 
 func button(id: String, name_of_action: String, icon: String, primary: bool = false) -> Button:
 	var item := Button.new()
-	item.text = name_of_action if icon.is_empty() else "%s   %s" % [icon,name_of_action]
+	item.text = name_of_action if icon.is_empty() or MENU_ICONS.has(id) else "%s   %s" % [icon,name_of_action]
+	if MENU_ICONS.has(id):
+		item.icon = load("res://presentation/icons/ui_%s.svg" % MENU_ICONS[id])
+		item.expand_icon = true
+		item.add_theme_constant_override("icon_max_width",26)
+		item.add_theme_constant_override("h_separation",12)
 	item.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	item.custom_minimum_size = Vector2(220,45)
 	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -287,6 +312,10 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	for tab: Array in [["pack","Pack"],["survivor","Anfa"],["craft","Craft"]]:
 		var jump := Button.new()
 		jump.text = tab[1]
+		var nav_icon: String = {"pack":"pack","survivor":"person","craft":"craft"}[tab[0]]
+		jump.icon = load("res://presentation/icons/ui_%s.svg" % nav_icon)
+		jump.expand_icon = true
+		jump.add_theme_constant_override("icon_max_width",22)
 		jump.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		jump.custom_minimum_size.y = 34
 		Look.button_style(jump)
@@ -340,7 +369,15 @@ func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",8)
 	frame.add_child(stack)
-	Look.label(stack,title,14,Look.MINT)
+	var heading := HBoxContainer.new()
+	stack.add_child(heading)
+	var section_icon := TextureRect.new()
+	section_icon.texture = load("res://presentation/icons/ui_%s.svg" % {"pack":"pack","survivor":"person","craft":"craft"}[id])
+	section_icon.custom_minimum_size = Vector2(24,24)
+	section_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	section_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	heading.add_child(section_icon)
+	Look.label(heading,title,14,Look.MINT)
 	stack.add_child(HSeparator.new())
 	return stack
 
@@ -710,7 +747,7 @@ func page(id: String, available_save: bool) -> void:
 	reset_feedback()
 	badge.text = ""
 	shade.modulate.a=.72 if id=="shore-view" else (.84 if id=="pause" else 1.0)
-	kicker.text = "◆  W I L D H A V E N"
+	kicker.text = "W I L D H A V E N"
 	hint.text = "↑  ↓  Navigate    ·    Enter / A  Select    ·    Esc / B  Back"
 	match id:
 		"title":
@@ -797,7 +834,7 @@ func page(id: String, available_save: bool) -> void:
 			headline.text = "Wildlife notes"
 			standfirst.text = "Observations from this island, kept with your expedition."
 		"kit":
-			kicker.text = "◆  W I L D H A V E N    /    EXPEDITION"
+			kicker.text = "W I L D H A V E N    /    EXPEDITION"
 			headline.text = "Field Kit"
 			standfirst.text = "PACK     ·     CRAFT     ·     SURVIVAL"
 			hint.text = "↑ ↓ ← →  Navigate    ·    Enter / A  Select    ·    Esc / B  Return"

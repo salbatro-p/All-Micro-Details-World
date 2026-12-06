@@ -27,12 +27,17 @@ static func label(parent: Control, value: String, point: int, tone: Color) -> La
 	return control
 
 static func button_style(control: BaseButton, primary: bool = false) -> void:
-	var base := Color("#214c45") if primary else Color("#172832")
-	var normal := panel(base,MINT.darkened(.36) if primary else EDGE,6,10)
+	var base := Color("#23544b") if primary else Color("#182b35")
+	var normal := panel(base,MINT.darkened(.25) if primary else EDGE,7,10)
 	normal.border_width_left = 3 if primary else 1
+	normal.shadow_color = Color(0.01,0.03,0.045,.34)
+	normal.shadow_size = 3
+	normal.shadow_offset = Vector2(0,2)
 	control.add_theme_stylebox_override("normal",normal)
-	var hover := panel(base.lightened(0.13),MINT,6,10)
+	var hover := panel(base.lightened(0.16),MINT,7,10)
 	hover.border_width_left = 3
+	hover.shadow_color = Color(0.04,0.11,0.12,.4)
+	hover.shadow_size = 4
 	control.add_theme_stylebox_override("hover",hover)
 	control.add_theme_stylebox_override("pressed",panel(base.darkened(0.20),WARM,6,10))
 	control.add_theme_stylebox_override("hover_pressed",panel(base.darkened(0.12),WARM,6,10))

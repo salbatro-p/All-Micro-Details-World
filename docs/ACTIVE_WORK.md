@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Expedition visual identity — 2026-12-06
+[Source and limits](ART_IDENTITY_UX_20261206.md): original crest, eleven native UI icons, cohesive palette and stage lighting, expanded six-frame graphical capture requirement. Native verification pending; Drive unchanged.
+
 ## First Light title and pause art — 2026-12-06
 [Source and limits](TITLE_ART_UX_20261206.md): original panoramic coastal vector artwork, responsive title composition, actual save status and pause snapshot. Native QA pending; Drive unchanged.
 
