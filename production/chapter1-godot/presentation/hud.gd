@@ -44,6 +44,14 @@ var notice_remaining:float=0.0
 var finish_card: PanelContainer
 var reticle: Control
 var action_label: Label
+var harvest_panel: PanelContainer
+var harvest_icon: TextureRect
+var harvest_title: Label
+var harvest_segments: HBoxContainer
+var harvest_signature := ""
+var harvest_count := 0
+var harvest_required := 0
+var harvest_resource := ""
 var action_panel: PanelContainer
 var last_action_text:String=""
 var breath_panel: PanelContainer
@@ -226,6 +234,24 @@ func _ready() -> void:
 	action_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	action_label.custom_minimum_size.x=250
 	action_panel.hide()
+	harvest_panel = panel(self,Vector4(-130,48,130,90),Vector4(.5,.5,.5,.5))
+	harvest_panel.add_theme_stylebox_override("panel",Look.panel(Color(0.05,0.105,0.13,.92),Look.EDGE,6,6))
+	var harvest_row := HBoxContainer.new()
+	harvest_row.add_theme_constant_override("separation",8)
+	harvest_panel.add_child(harvest_row)
+	harvest_icon = TextureRect.new()
+	harvest_icon.custom_minimum_size = Vector2(32,32)
+	harvest_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	harvest_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	harvest_row.add_child(harvest_icon)
+	var harvest_stack := VBoxContainer.new()
+	harvest_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	harvest_row.add_child(harvest_stack)
+	harvest_title = label(harvest_stack,"",12,Look.PAPER)
+	harvest_segments = HBoxContainer.new()
+	harvest_segments.add_theme_constant_override("separation",4)
+	harvest_stack.add_child(harvest_segments)
+	harvest_panel.hide()
 	var damage := panel(self,Vector4(-160,-100,160,-62),Vector4(0.5,0.5,0.5,0.5))
 	damage.add_theme_stylebox_override("panel",Look.panel(Color(0.10,0.065,0.065,0.91),Color("#bc756a"),5,7))
 	impact_text = label(damage,"",16,Look.WARM)
@@ -347,6 +373,36 @@ static func air_copy(swimming:bool,air:float,under:bool,pad:bool) -> String:
 	var binding:String="A surface · RB dive" if pad else "Space surface · Ctrl dive"
 	return "AIR %d%% · %s"%[roundi(air),binding if swimming else "recovering"]
 
+# Only committed material strikes are displayed; wind-up never increases this count.
+func show_harvest_progress(material: String, count: int, required: int, hit: bool) -> void:
+	var active := not material.is_empty() and required>0
+	harvest_panel.visible = active
+	var signature := "%s:%d:%d:%s" % [material,count,required,hit]
+	if signature==harvest_signature:
+		return
+	harvest_signature = signature
+	harvest_resource = material if active else ""
+	harvest_count = clampi(count,0,maxi(0,required)) if active else 0
+	harvest_required = required if active else 0
+	reticle.set_harvest_hit(active and hit)
+	if not active:
+		return
+	harvest_icon.texture = load("res://presentation/icons/%s.svg" % material)
+	harvest_title.text = "%s   %d / %d" % [material.capitalize(),harvest_count,required]
+	while harvest_segments.get_child_count()>required:
+		var old := harvest_segments.get_child(harvest_segments.get_child_count()-1)
+		harvest_segments.remove_child(old)
+		old.queue_free()
+	while harvest_segments.get_child_count()<required:
+		var segment := ColorRect.new()
+		segment.custom_minimum_size = Vector2(20,7)
+		segment.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		segment.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		harvest_segments.add_child(segment)
+	for i in range(required):
+		var segment: ColorRect = harvest_segments.get_child(i)
+		segment.color = (Look.WARM if hit and i==harvest_count-1 else Look.MINT) if i<harvest_count else Color("#344853")
+
 func impact_feedback(value: String) -> void:
 	if impact_tween != null and impact_tween.is_valid():
 		impact_tween.kill()
@@ -368,8 +424,10 @@ func reflow() -> void:
 	breath_panel.offset_bottom = -191.0 if narrow else -47.0
 	breath_panel.offset_top = -245.0 if narrow else -109.0
 	var short_screen := size.y < 620.0
-	action_panel.offset_top = 55.0 if short_screen else 96.0
-	action_panel.offset_bottom = 92.0 if short_screen else 133.0
+	action_panel.offset_top = 70.0 if short_screen else 96.0
+	action_panel.offset_bottom = 107.0 if short_screen else 133.0
+	harvest_panel.offset_top = 20.0 if short_screen else 43.0
+	harvest_panel.offset_bottom = 62.0 if short_screen else 85.0
 	controls_group.visible = not tight
 	if tight:
 		compass.get_parent().get_parent().hide()

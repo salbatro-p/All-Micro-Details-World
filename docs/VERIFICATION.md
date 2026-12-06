@@ -349,3 +349,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-06 — UI native acceptance support
 [Scope and command](UI_NATIVE_ACCEPTANCE_20261206.md). Graphical capture flag and input fixture authored; no Godot executable available here, no native or visual results. Drive unchanged.
+
+
+## 2026-12-06 — committed-interaction feedback
+[Source and acceptance scope](GAME_FEEL_UX_20261206.md). Native assertions authored; no import/render/audio verification. Drive unchanged.

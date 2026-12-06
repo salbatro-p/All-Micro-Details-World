@@ -9,6 +9,10 @@ var kicker: Label
 var headline: Label
 var standfirst: Label
 var badge: Label
+var feedback_frame: PanelContainer
+var feedback_icon: TextureRect
+var feedback_kind := ""
+var feedback_tween: Tween
 var body: VBoxContainer
 var scroller: ScrollContainer
 var hint: Label
@@ -120,7 +124,19 @@ func _ready() -> void:
 	scroller.add_child(body)
 	# Feedback and navigation are fixed siblings, never on top of recipe rows.
 	region.add_child(HSeparator.new())
-	badge = Look.label(region,"",15,Look.WARM)
+	feedback_frame = PanelContainer.new()
+	feedback_frame.add_theme_stylebox_override("panel",Look.panel(Color("#13252e"),Look.EDGE,5,6))
+	region.add_child(feedback_frame)
+	var feedback_row := HBoxContainer.new()
+	feedback_frame.add_child(feedback_row)
+	feedback_icon = TextureRect.new()
+	feedback_icon.custom_minimum_size = Vector2(30,30)
+	feedback_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	feedback_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	feedback_icon.hide()
+	feedback_row.add_child(feedback_icon)
+	badge = Look.label(feedback_row,"",15,Look.WARM)
+	badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	badge.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	badge.custom_minimum_size.y = 22
 	hint = Look.label(region,"",14,Look.MUTED)
@@ -599,6 +615,33 @@ func control_column(grid: Control, title: String, rows: Array) -> void:
 		action.custom_minimum_size.x = 97
 		Look.label(line,row[1],14,Look.WARM)
 
+# Focus hints never claim success; only a committed craft or supply transaction calls this.
+func action_feedback(kind: String, detail: String, material: String = "") -> void:
+	feedback_kind = kind
+	badge.text = detail
+	var tone := Look.MINT if kind=="success" else Look.WARM
+	badge.add_theme_color_override("font_color",tone)
+	feedback_frame.add_theme_stylebox_override("panel",Look.panel(Color("#193831") if kind=="success" else Color("#352b26"),tone.darkened(.38),5,6))
+	feedback_icon.visible = not material.is_empty()
+	if feedback_icon.visible:
+		feedback_icon.texture = load("res://presentation/icons/%s.svg" % material)
+	if feedback_tween != null and feedback_tween.is_valid():
+		feedback_tween.kill()
+	feedback_frame.modulate.a = 1.0
+	if not motion_reduced:
+		feedback_frame.modulate.a = .55
+		feedback_tween = create_tween()
+		feedback_tween.tween_property(feedback_frame,"modulate:a",1.0,.14)
+
+func reset_feedback() -> void:
+	if feedback_tween != null and feedback_tween.is_valid():
+		feedback_tween.kill()
+	feedback_kind = ""
+	feedback_icon.hide()
+	feedback_frame.modulate.a = 1.0
+	feedback_frame.add_theme_stylebox_override("panel",Look.panel(Color("#13252e"),Look.EDGE,5,6))
+	badge.add_theme_color_override("font_color",Look.WARM)
+
 func page(id: String, available_save: bool) -> void:
 	var previous:=current
 	current = id
@@ -606,6 +649,7 @@ func page(id: String, available_save: bool) -> void:
 		scroller.set_deferred("scroll_vertical",0)
 	game_has_save = available_save
 	clear_rows()
+	reset_feedback()
 	badge.text = ""
 	shade.modulate.a=.72 if id=="shore-view" else 1.0
 	kicker.text = "◆  W I L D H A V E N"

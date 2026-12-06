@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Committed-interaction feedback — 2026-12-06
+[Scope and limits](GAME_FEEL_UX_20261206.md): real strike segments, contextual reticle contact cue, illustrated craft/supply result and distinct quiet denial audio. Native QA pending; Drive unchanged.
+
 ## UI interaction and native acceptance — 2026-12-06
 [Scope and command](UI_NATIVE_ACCEPTANCE_20261206.md): native reticle, pack toggle, compact supply focus/portrait refresh fixes, opt-in isolated graphical capture with required screenshots. Native run pending; Drive unchanged.
 

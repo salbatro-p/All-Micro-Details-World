@@ -89,6 +89,7 @@ func run() -> void:
 	hammer.pressed.emit()
 	await wait_frames(5)
 	check(g.shell.badge.text=="First complete: workbench." and g.state.count("wood")==8 and not g.state.world().buildings.has("hammer"),"failed recipe stays explainable and does not spend materials")
+	check(g.shell.feedback_kind=="blocked" and g.shell.feedback_icon.visible,"blocked craft has its own illustrated feedback")
 	layout("720p")
 	var kiln:Button=g.shell.actions["craft-kiln"]
 	kiln.grab_focus()
@@ -104,6 +105,7 @@ func run() -> void:
 	check(g.shell.actions["craft-hammer"].text.contains("Ready to craft"),"bench unlocks the hammer cue without reopening the kit")
 	check(g.state.count("wood")==4 and g.state.count("stone")==2,"bench spends only the original costs")
 	check(g.shell.recipe_progress.value==1 and g.shell.recipe_ready["hammer"],"progress and readiness reflect real crafting")
+	check(g.shell.feedback_kind=="success" and g.shell.feedback_icon.visible,"committed craft shows illustrated success feedback")
 	g.shell.actions["craft-hammer"].grab_focus()
 	await wait_frames(8)
 	await photo("kit-ready")

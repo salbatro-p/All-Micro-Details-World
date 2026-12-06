@@ -71,6 +71,10 @@ func run() -> void:
 	game.hud.gather_receipt("wood",1,1)
 	check(game.hud.pickup_panel.modulate.a==1.0,"reduced motion makes receipt immediately opaque")
 	game.hud.clear_gather_receipt()
+	game.hud.show_harvest_progress("quartz",1,2,true)
+	check(game.hud.harvest_segments.get_child_count()==2 and game.hud.harvest_count==1 and game.hud.reticle.harvest_hit,"segmented HUD matches committed count and contact flash")
+	game.hud.show_harvest_progress("",0,0,false)
+	check(not game.hud.harvest_panel.visible and not game.hud.reticle.harvest_hit,"target loss clears harvest feedback")
 	game.hud.exploration_hints=true
 	game.hud.size = Vector2(650.0,450.0)
 	game.hud.reflow()

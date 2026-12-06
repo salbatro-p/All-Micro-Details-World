@@ -2,6 +2,7 @@ extends Control
 ## Native, resolution-independent reticle. State only follows the real contextual prompt.
 const Look = preload("res://presentation/palette.gd")
 var targeted := false
+var harvest_hit := false
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(32,32)
@@ -12,9 +13,14 @@ func set_target(value: bool) -> void:
 		targeted = value
 		queue_redraw()
 
+func set_harvest_hit(value: bool) -> void:
+	if harvest_hit != value:
+		harvest_hit = value
+		queue_redraw()
+
 func _draw() -> void:
 	var center := size * .5
-	var tone := Look.MINT if targeted else Color("#e5eee4")
+	var tone := Look.WARM if harvest_hit else (Look.MINT if targeted else Color("#e5eee4"))
 	var shadow := Color(0.02,0.04,0.05,.85)
 	var gap := 6.0 if targeted else 4.0
 	var reach := 12.0 if targeted else 8.0

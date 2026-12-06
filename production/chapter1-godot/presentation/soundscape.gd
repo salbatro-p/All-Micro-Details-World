@@ -11,6 +11,8 @@ var impact: AudioStreamPlayer
 var reward_player:AudioStreamPlayer
 var pickup_sound:AudioStreamWAV
 var craft_sound:AudioStreamWAV
+var denied_sound:AudioStreamWAV
+var menu_player:AudioStreamPlayer
 var splash_sound:AudioStreamWAV
 var swim_sound:AudioStreamWAV
 var breath_sound:AudioStreamWAV
@@ -40,6 +42,9 @@ func _ready() -> void:
 	add_child(reward_player)
 	pickup_sound=reward_wave(false)
 	craft_sound=reward_wave(true)
+	denied_sound=denied_wave()
+	menu_player=AudioStreamPlayer.new()
+	add_child(menu_player)
 	splash_sound=water_wave(false)
 	swim_sound=water_wave(true)
 	breath_sound=air_wave()
@@ -203,6 +208,23 @@ func reward(crafted:bool,material:String="") -> void:
 	reward_player.volume_db=bed.volume_db-3.0
 	reward_player.play()
 
+# Original short low two-tone cue, separate from collection and craft rewards.
+static func denied_wave() -> AudioStreamWAV:
+	var data := PackedFloat32Array()
+	data.resize(roundi(SAMPLE_RATE*.14))
+	for i in range(data.size()):
+		var t := float(i)/SAMPLE_RATE
+		var envelope := minf(t*120.,1.)*exp(-t*28.)
+		data[i] = (sin(TAU*230.*t)*.13+sin(TAU*172.*t)*.07)*envelope
+	return pcm(data,false)
+
+func menu_denied() -> void:
+	if muted or not is_instance_valid(menu_player) or not is_instance_valid(bed) or bed.volume_db<-60.0:
+		return
+	menu_player.stream = denied_sound
+	menu_player.volume_db = bed.volume_db-5.0
+	menu_player.play()
+
 func toggle() -> void:
 	muted = not muted
 	if is_instance_valid(bed):
@@ -212,6 +234,7 @@ func toggle() -> void:
 			impact.stop()
 			if is_instance_valid(reward_player): reward_player.stop()
 			if is_instance_valid(breath_player): breath_player.stop()
+			if is_instance_valid(menu_player): menu_player.stop()
 		else:
 			bed.play()
 

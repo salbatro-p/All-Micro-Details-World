@@ -132,6 +132,7 @@ func run() -> void:
 	check(game.state.count("wood")==2 and game.fieldcraft.marks.get(0,0)==1,"a partial chop marks the tree without granting wood")
 	check(game.local_markers.has_node("HarvestTree_0/FreshCuts"),"a cut is drawn on the living tree")
 	check(game.contact_marker.text=="1 / 3" and game.fieldcraft.impact_target==0,"confirmed contact advances the world cue on the right target")
+	check(game.hud.harvest_count==1 and game.hud.harvest_required==3 and game.hud.harvest_resource=="wood","HUD uses committed strikes, not animation progress")
 	await snap("harvest-first-cut")
 	await tick(54)
 	held_mouse(false)

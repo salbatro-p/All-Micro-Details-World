@@ -995,7 +995,8 @@ func show_shell(page: String) -> void:
 			if not state.world().buildings.has("axe") and recipe in ["camp","bench","kiln"] and reason.is_empty():
 				caution=" · Uses first-tool supplies; recover more on foot if needed."
 			part.focus_entered.connect(func() -> void:
-				shell.badge.text = ("Ready to craft."+caution if reason.is_empty() else reason))
+				if shell.feedback_kind.is_empty():
+					shell.badge.text = ("Ready to craft."+caution if reason.is_empty() else reason))
 			part.tooltip_text = "Ready to craft" if reason.is_empty() else reason
 			shell.decorate_recipe(part,recipe,reason,state)
 		shell.finish_recipe_summary(state,not inside_shelter)
@@ -1201,10 +1202,13 @@ func route_menu(action: String) -> void:
 		"garden-plant","garden-harvest","garden-drink": camp_garden_action(action)
 		"kit-eat","kit-drink":
 			if shell.current == "kit" and shell.visible and not inside_shelter:
-				var detail := consume_supply("berries" if action == "kit-eat" else "water")
+				var material := "berries" if action == "kit-eat" else "water"
+				var before: int = state.count(material)
+				var detail := consume_supply(material)
+				var consumed: bool = state.count(material)<before
 				set_message(detail)
 				show_shell("kit")
-				shell.badge.text = detail
+				shell.action_feedback("success" if consumed else "blocked",detail,material)
 				var supply_button: Button = shell.actions.get(action)
 				if is_instance_valid(supply_button) and not supply_button.disabled and supply_button.is_visible_in_tree() and not shell.last_action.begins_with("stock-"):
 					supply_button.grab_focus.call_deferred()
@@ -1285,9 +1289,10 @@ func route_menu(action: String) -> void:
 					build_markers()
 					var earned:String = craft_feedback(id)
 					show_shell("kit")
-					shell.badge.text=earned
+					shell.action_feedback("success",earned,id)
 				else:
-					shell.badge.text = "Leave the shelter before crafting." if inside_shelter else state.craft_status(id)
+					shell.action_feedback("blocked","Leave the shelter before crafting." if inside_shelter else state.craft_status(id),id if State.RECIPES.has(id) else "")
+					soundscape.menu_denied()
 
 func craft_feedback(id:String) -> String:
 	var earned:String="Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
@@ -1465,6 +1470,19 @@ func _refresh_ui() -> void:
 			contact_marker.text=("%d / %d" % [int(fieldcraft.marks.get(aimed,0)),rule[1]]) if ready else "◇"
 			if ready:
 				gear=rule[0]
+	# Keep the HUD in lockstep with the same authoritative strike counter as the world cue.
+	var progress_material := ""
+	var progress_count := 0
+	var progress_required := 0
+	var progress_hit := false
+	if contact_marker.visible:
+		var material: String = fieldcraft.kind(aimed)
+		if not material.is_empty() and owned.has(Gathering.HARD[material][0]) and (material!="wood" or fieldcraft.axe_in_reach(aimed)):
+			progress_material = material
+			progress_count = int(fieldcraft.marks.get(aimed,0))
+			progress_required = int(Gathering.HARD[material][1])
+			progress_hit = fieldcraft.impact_target==aimed and fieldcraft.impact_flash>0.
+	hud.show_harvest_progress(progress_material,progress_count,progress_required,progress_hit)
 	var show_gear:bool=not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active)
 	avatar.carry(gear if show_gear else "",shoulder_sign if integrated else 1.0)
 	hud.show_tools(owned,gear if show_gear else "",show_gear and not shell.visible and not asag.visible)
