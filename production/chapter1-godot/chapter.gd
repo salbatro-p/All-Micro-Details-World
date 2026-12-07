@@ -956,11 +956,7 @@ func show_shell(page: String) -> void:
 	if page=="camp-garden":
 		fill_camp_garden()
 	if page=="opening-routes":
-		shell.button("opening-tools","Make a first tool | loose supplies","",true).icon=preload("res://presentation/icons/axe.svg")
-		shell.button("opening-food","Find food and water | forage or grow","").icon=preload("res://presentation/icons/berries.svg")
-		shell.button("opening-coast","Explore the shore | discover a crossing","").icon=preload("res://presentation/icons/wood.svg")
-		shell.button("opening-free","Free exploration | clear the bearing","↩")
-		shell.button("back-kit","Back to Field Kit","‹")
+		shell.opening_route_cards()
 		shell.restore_focus.call_deferred()
 	if page == "kit":
 		shell.begin_kit(state,not inside_shelter)
@@ -1214,9 +1210,7 @@ func route_menu(action: String) -> void:
 				set_message(detail)
 				show_shell("kit")
 				shell.action_feedback("success" if consumed else "blocked",detail,material)
-				var supply_button: Button = shell.actions.get(action)
-				if is_instance_valid(supply_button) and not supply_button.disabled and supply_button.is_visible_in_tree() and not shell.last_action.begins_with("stock-"):
-					supply_button.grab_focus.call_deferred()
+				shell.supply_focus.call_deferred(material,action)
 		"relay-unpin":
 			relay_course=""
 			resume_game()
@@ -1256,8 +1250,7 @@ func route_menu(action: String) -> void:
 		"toggle-guidance":
 			update_preference("exploration_hints",not prefs.values.exploration_hints)
 			show_shell("pause")
-			var toggle: Button=shell.actions["toggle-guidance"]
-			toggle.grab_focus.call_deferred()
+			shell.focus_action.call_deferred("toggle-guidance")
 		"back": show_shell(shell.return_page)
 		"reset-settings":
 			if shell.current=="settings":
@@ -2019,7 +2012,7 @@ func handle_key(key: int) -> void:
 		cancel_deferred_controls()
 		asag.refresh_index()
 		unlock_mouse()
-		asag.entries.grab_focus.call_deferred()
+		focus_asag_index.call_deferred()
 		_refresh_ui()
 		return
 	if asag.visible and key != KEY_T:
@@ -2078,6 +2071,10 @@ func handle_key(key: int) -> void:
 
 
 # The keyboard and illustrated Field Kit share the same inventory transaction.
+func focus_asag_index() -> void:
+	if is_instance_valid(asag) and asag.is_visible_in_tree() and is_instance_valid(asag.entries) and asag.entries.is_inside_tree() and asag.entries.is_visible_in_tree():
+		asag.entries.grab_focus()
+
 func consume_supply(item: String) -> String:
 	if item == "water":
 		var before: int = state.water

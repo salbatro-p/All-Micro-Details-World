@@ -19,6 +19,7 @@ var standfirst: Label
 var page_heading: HBoxContainer
 var page_intro: VBoxContainer
 var page_illustration: TextureRect
+var route_grid: GridContainer
 const PAGE_ART := {
 	"kit":"workshop","technology":"science","settings":"system","controls":"system",
 	"saves":"expedition","pause":"expedition","wildlife":"wildlife","opening-routes":"navigation",
@@ -300,7 +301,7 @@ func _ready() -> void:
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
 	var top:=18. if size.y<750. else 36.
-	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
+	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","opening-routes"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
@@ -323,6 +324,8 @@ func reflow() -> void:
 	chart_caption.visible = title_detail.visible
 	atlas_surface.visible=current in ["kit","technology","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","works","works-ops","foundation-finale"]
 	chart.visible = current in ["kit","technology"]
+	if is_instance_valid(route_grid):
+		route_grid.columns=2 if width>=700. else 1
 	if is_instance_valid(kit_layout):
 		kit_compact = width < 1010.
 		kit_layout.vertical = kit_compact
@@ -333,6 +336,7 @@ func reflow() -> void:
 
 func clear_rows() -> void:
 	stock_grid=null
+	route_grid=null
 	kit_layout=null
 	kit_target=null
 	kit_columns.clear()
@@ -557,6 +561,29 @@ func focus_kit_section(id: String) -> void:
 	else:
 		var lane: ScrollContainer = kit_scrolls[id]
 		lane.set_deferred("scroll_vertical",0)
+
+func opening_route_cards() -> void:
+	route_grid=GridContainer.new()
+	route_grid.columns=2
+	route_grid.add_theme_constant_override("h_separation",10)
+	route_grid.add_theme_constant_override("v_separation",10)
+	body.add_child(route_grid)
+	for data: Array in [
+		["opening-tools","Make a first tool\nCollect loose supplies","axe"],
+		["opening-food","Find food and water\nForage or grow","berries"],
+		["opening-coast","Explore the shore\nDiscover a crossing","wood"],
+		["opening-free","Free exploration\nClear the bearing","ui_compass"]]:
+		var choice:=button(data[0],data[1],"",data[0]=="opening-tools")
+		body.remove_child(choice)
+		route_grid.add_child(choice)
+		choice.icon=load("res://presentation/icons/%s.svg"%data[2])
+		choice.expand_icon=true
+		choice.add_theme_constant_override("icon_max_width",48)
+		choice.add_theme_constant_override("h_separation",12)
+		choice.custom_minimum_size=Vector2(220,86)
+		choice.add_theme_font_size_override("font_size",17)
+	button("back-kit","Back to Field Kit","‹")
+	reflow()
 
 func technology_summary(state: RefCounted, shelter: bool) -> void:
 	tech_atlas=preload("res://presentation/technology_atlas.gd").new()
@@ -992,13 +1019,47 @@ func style_recipe(item:Button,id:String,ready:bool) -> void:
 	item.custom_minimum_size.y=64 if current=="kit" else 66
 	item.add_theme_font_size_override("font_size",16 if current=="kit" else 19)
 
+# Resolve a current action at execution time, never retain a detached old row.
+func focus_action(id: String) -> void:
+	if not is_inside_tree() or not is_visible_in_tree():
+		return
+	var target: BaseButton=actions.get(id)
+	if is_instance_valid(target) and target.is_inside_tree() and target.is_visible_in_tree() and not target.disabled:
+		target.grab_focus()
+		reveal_control.call_deferred(target)
+
+func supply_focus(material: String, action: String) -> void:
+	if current!="kit" or not is_visible_in_tree():
+		return
+	var target: BaseButton=actions.get(action)
+	if not last_action.begins_with("stock-") and is_instance_valid(target) and not target.disabled and target.is_visible_in_tree():
+		last_action=action
+		focus_action(action)
+		return
+	# Preserve the supply context at its cap instead of jumping to portrait rotation.
+	kit_active_section="pack"
+	kit_stock_query=""
+	if is_instance_valid(stock_search):
+		stock_search.set_block_signals(true)
+		stock_search.text=""
+		stock_search.set_block_signals(false)
+	apply_stock_filter("supplies")
+	select_stock(material)
+	last_action="stock-"+material
+	update_kit_sections()
+	focus_action(last_action)
+
 func restore_focus() -> void:
+	if not is_inside_tree() or not is_visible_in_tree():
+		return
 	var retained:BaseButton=actions.get(last_action) if current=="kit" else null
 	if is_instance_valid(retained) and not retained.disabled and retained.is_visible_in_tree():
-		retained.grab_focus()
-		reveal_control.call_deferred(retained)
+		focus_action(last_action)
 		return
 	if current=="kit":
+		if last_action in ["kit-eat","kit-drink"]:
+			supply_focus("berries" if last_action=="kit-eat" else "water",last_action)
+			return
 		if kit_active_section!="pack":
 			focus_kit_section(kit_active_section)
 			return
@@ -1107,9 +1168,9 @@ func page(id: String, available_save: bool) -> void:
 			button("controls","Controls","⌁")
 			button("quit","Quit to desktop","×")
 			badge.text = "DEVELOPMENT BUILD  ·  LOCAL CHECKPOINTS"
-			for id: String in ["new","continue","saves","settings","controls"]:
-				if actions.has(id):
-					var menu_button: Button = actions[id]
+			for action_id: String in ["new","continue","saves","settings","controls"]:
+				if actions.has(action_id):
+					var menu_button: Button = actions[action_id]
 					menu_button.custom_minimum_size.y = 54
 		"pause":
 			headline.text = "Expedition paused"

@@ -18,6 +18,7 @@ var title_line: Label
 var requirement_box: VBoxContainer
 var action: Button
 var progress: ProgressBar
+var content: BoxContainer
 
 func setup(state: RefCounted, inside_shelter: bool) -> void:
 	source=state
@@ -42,13 +43,20 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 	progress.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Look.EDGE,3,0))
 	progress.add_theme_stylebox_override("fill",Look.panel(Look.MINT,Look.MINT,3,0))
 	add_child(progress)
+	content=BoxContainer.new()
+	content.add_theme_constant_override("separation",12)
+	add_child(content)
+	var catalog:=VBoxContainer.new()
+	catalog.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	catalog.size_flags_stretch_ratio=1.65
+	content.add_child(catalog)
 	for stage: Array in Stages:
-		Look.label(self,stage[0],13,Look.MINT)
-		Look.rule(self)
+		Look.label(catalog,stage[0],13,Look.MINT)
+		Look.rule(catalog)
 		var grid := HFlowContainer.new()
 		grid.add_theme_constant_override("h_separation",8)
 		grid.add_theme_constant_override("v_separation",8)
-		add_child(grid)
+		catalog.add_child(grid)
 		for id: String in stage[1]:
 			var card := Button.new()
 			card.text=Names[id]+"\n"+str(status_by_id[id])
@@ -57,8 +65,8 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 			card.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
 			card.vertical_icon_alignment=VERTICAL_ALIGNMENT_TOP
 			card.alignment=HORIZONTAL_ALIGNMENT_CENTER
-			card.custom_minimum_size=Vector2(132,114)
-			card.add_theme_constant_override("icon_max_width",48)
+			card.custom_minimum_size=Vector2(132,87)
+			card.add_theme_constant_override("icon_max_width",36)
 			card.add_theme_font_size_override("font_size",14)
 			Look.button_style(card,status_by_id[id]=="READY" or status_by_id[id]=="COMPLETE")
 			if status_by_id[id]=="LOCKED" or status_by_id[id]=="NEEDS MATERIALS":
@@ -68,7 +76,9 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 			card.pressed.connect(func() -> void: select(id))
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel",Look.surface("panel",12))
-	add_child(frame)
+	frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	frame.size_flags_stretch_ratio=1.0
+	content.add_child(frame)
 	var stack := VBoxContainer.new()
 	frame.add_child(stack)
 	var detail_header := HBoxContainer.new()
@@ -91,7 +101,13 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 	Look.button_style(action,true)
 	stack.add_child(action)
 	action.pressed.connect(func() -> void: inspect.emit(selected))
+	resized.connect(reflow)
+	reflow()
 	select("axe")
+
+func reflow() -> void:
+	if is_instance_valid(content):
+		content.vertical=size.x<850.
 
 func status_for(id: String) -> String:
 	if done.get(id,false):

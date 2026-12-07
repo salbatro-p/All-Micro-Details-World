@@ -88,5 +88,10 @@ func run() -> void:
 	check(game.state.water==100 and game.state.count("water")==water_before-2,"second drink caps at full")
 	game.route_menu("kit-drink")
 	check(game.state.count("water")==water_before-2,"full hydration spends nothing")
+	for i in range(5): await process_frame
+	check(game.shell.kit_selected=="water" and root.gui_get_focus_owner()==game.shell.actions.get("stock-water"),"capped hydration preserves supply focus in current pack")
+	game.show_shell("opening-routes")
+	for i in range(5): await process_frame
+	check(game.shell.route_grid.get_child_count()==4,"all four optional routes share a comparison grid")
 	print("WILDHAVEN PLAYER PASS v24: ",checks," checks, ",failures," failures")
 	quit(1 if failures else 0)

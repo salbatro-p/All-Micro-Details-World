@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Dot native QA correction — 2026-12-07
+[Evidence and correction](DOT_NATIVE_CORRECTION_20261207.md): restore official import, current-node focus, ASAG test signal, opening route grid and technology detail. Native re-run required before any further expansion. Drive unchanged.
+
 ## UI studio and typography — 2026-12-07
 [Scope and limits](UI_STUDIO_TYPOGRAPHY_20261207.md): six original procedural inspection models, optics plate and shared display/reading typography. Native QA pending; Drive unchanged.
 

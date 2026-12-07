@@ -213,8 +213,10 @@ func run() -> void:
 	game.asag.set_lab_open(false)
 	check(not game.asag.lab_panel.visible,"lab can be collapsed for reading")
 	game.asag.search.text="no-matching-topic-xyz"
+	game.asag.search.text_changed.emit(game.asag.search.text)
 	check(game.asag.entries.item_count==0 and game.asag.topic_title.text=="No matching topics","empty search clears stale topic display")
 	game.asag.search.text="Quartz"
+	game.asag.search.text_changed.emit(game.asag.search.text)
 	check(game.asag.topic_title.text.contains("Quartz"),"search restores real topic heading")
 	game.handle_key(KEY_J)
 	game.player.position = Vector3(18,game.ground(18,10),10)

@@ -409,3 +409,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — UI studio and typography
 [Scope and limits](UI_STUDIO_TYPOGRAPHY_20261207.md). Native assertions authored, not executed; no rendered evidence. Drive unchanged.
+
+
+## 2026-12-07 — owner-provided Dot native QA
+[Evidence and correction](DOT_NATIVE_CORRECTION_20261207.md). Base main NO-GO; temporary isolated rename tested 37/39. Fix committed to official source; native re-run pending. Drive unchanged.
