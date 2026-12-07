@@ -445,3 +445,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — guided playthrough closure
 [Evidence and scope](TRIAL_PLAYTHROUGH_CLOSURE_20261207.md). Base e50a402 38/38 and 1469 assertions, same-save natural completion; mouse, obstruction, art and performance remain open. New native regression fixtures authored, not executed. Drive unchanged.
+
+
+## 2026-12-07 — verified bfee152 and production pass
+[Evidence and scope](CHAPTER_I_PRODUCTION_PASS_20261207.md). Prior exact 39/39 1605 checks, native dispatched mouse, operations/finale, identified collision bodies. New scoped changes not executed. Drive unchanged.

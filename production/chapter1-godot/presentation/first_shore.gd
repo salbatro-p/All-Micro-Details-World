@@ -1,10 +1,12 @@
 extends RefCounted
-## Authored wind-worn coast. No gameplay IDs, paths, prop collision or gateway clearances move.
+## Authored wind-worn coast. One measured stump pinch-point rock is relocated with its solid.
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
 const CoastReview=preload("res://presentation/coastal_art_review.gd")
 const GUIDE := [Vector2(-1,0),Vector2(2,2),Vector2(6,2.6),Vector2(9,5.7),Vector2(13,7.4),Vector2(18,10)]
 const ARC_POS := Vector2(18,10)
+# Move only the proven shape-index-1 obstacle away from the stump passage.
+const RIDGE_ROCKS := [Vector2(4.5,7.2),Vector2(10.2,3.7),Vector2(13,9.9),Vector2(16.0,10.7),Vector2(19.0,8.0)]
 const SPLIT_RIDGE := [Vector2(-11.0,-17.8),Vector2(-8.63,-18.23)]
 static var ashlar_mesh: ArrayMesh
 static var natural_meshes: Dictionary={}
@@ -207,7 +209,7 @@ static func art_for(game: Node3D,scene: Node3D) -> Node3D:
 		Art.box(sign_root,Vector3(0,.23,0),Vector3(.26,.031,.26),"#506c67",.44)
 		Art.ruin_motif(sign_root,Vector3(0,.253,0),Vector3(-PI*.5,0,0),.86)
 	var ridge_rocks := Solid.body(stage,"RidgeBoulders")
-	for p in [Vector2(4.5,7.2),Vector2(11,2.8),Vector2(13,9.9),Vector2(16.0,10.7),Vector2(19.0,8.0)]:
+	for p: Vector2 in RIDGE_ROCKS:
 		var y: float = game.ground(p.x,p.y)
 		geological_rock(stage,Vector3(p.x,y+.49,p.y),Vector3(1.28,1.16,1.19),"#596970",Vector3(.12,p.x,.19))
 		geological_rock(stage,Vector3(p.x-.34,y+.16,p.y+.27),Vector3(.75,.44,.66),"#718170",Vector3(-.18,p.x*.31,.06),roundi(p.x))

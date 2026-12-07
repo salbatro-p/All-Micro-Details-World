@@ -716,7 +716,9 @@ func works_dashboard(e: Dictionary,rules: Script,_operations: bool) -> void:
 	for row: Array in [["Source water","source",16],["Irrigation","irrigation",5],["Pump cycles","flow",8],["Seed growth","crop",6],["Produce ready","produce",12],["Harvests collected","harvests",1]]:
 		var value: int=int(e.get(row[1],0))
 		works_values[row[1]]=value
-		var copy:=Look.label(stack,"%s  ·  %d / %d" % [row[0],value,row[2]],13,Look.PAPER)
+		var is_goal: bool=row[1] in ["flow","harvests"]
+		var amount: String=rules.goal_label(value,int(row[2])) if is_goal else "%d / %d" % [value,row[2]]
+		var copy:=Look.label(stack,"%s  ·  %s" % [row[0],amount],13,Look.MINT if is_goal and value>=int(row[2]) else Look.PAPER)
 		copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		var bar:=ProgressBar.new()
 		bar.max_value=row[2]
@@ -726,18 +728,8 @@ func works_dashboard(e: Dictionary,rules: Script,_operations: bool) -> void:
 		bar.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Look.EDGE,2,0))
 		bar.add_theme_stylebox_override("fill",Look.panel(Look.MINT,Look.MINT,2,0))
 		stack.add_child(bar)
-	var next: String="Return to the shore, then check the circuit again."
-	if not rules.network_valid(built,rules.links(e.get("buffered",false))):
-		next="Install rotor, pump and bed to connect the circuit."
-	elif not e.get("enabled",false):
-		next="Start the works."
-	elif int(e.get("produce",0))>0:
-		next="Collect the ready produce."
-	elif int(e.get("source",0))==0 and int(e.get("irrigation",0))==0:
-		next="Load packed water or connect the surveyed cistern."
-	elif int(e.get("seeds",0))==0:
-		next="Plant a berry seed."
-	var next_label:=Look.label(stack,next,15,Look.MINT)
+	var next: Array=rules.objective(e)
+	var next_label:=Look.label(stack,str(next[0])+" · "+str(next[1]),15,Look.MINT)
 	next_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	reflow()
 

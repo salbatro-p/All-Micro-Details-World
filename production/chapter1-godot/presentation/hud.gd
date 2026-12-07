@@ -716,6 +716,8 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	compass_strip.update_reading(facing,bearing_angle,bearing_distance)
 
 
+const WorksGuide=preload("res://settlement/works_ledger.gd")
+
 static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) -> Array:
 	if interior:
 		return ["Open the bulkhead","Follow the teal light to the hatch."] if studied else ["The last night below","Inspect your father's library."]
@@ -739,9 +741,5 @@ static func next_step(state: RefCounted,interior: bool,studied: bool,pad: bool) 
 	if not built.has("beacon"):
 		return ["Power the gateway","Build the beacon using the glass from your optics test."]
 	var e: Dictionary=state.world().get("island_works",{})
-	if e.get("filed",false):
-		return ["Foundation trial complete","Keep exploring. The final ASAG page is still sealed."]
-	if int(e.get("flow",0))>=8 and int(e.get("harvests",0))>=1:
-		return ["File the foundation trial","Bring your working results to the stone arch."]
-	return ["Commission the Foundation Works","At the teal console northwest of camp: sustain pump cycles and collect a crop."]
+	return WorksGuide.objective(e)
 

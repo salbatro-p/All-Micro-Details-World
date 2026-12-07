@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Chapter I production pass — 2026-12-07
+[Evidence and new scope](CHAPTER_I_PRODUCTION_PASS_20261207.md): verified prior 39/39 1605 checks; targeted pinch-point rock, movable crate interaction, production goals/guidance and crop art. Native movement and graphics gate pending. Drive unchanged.
+
 ## Guided playthrough closure — 2026-12-07
 [Evidence and scope](TRIAL_PLAYTHROUGH_CLOSURE_20261207.md): exact prior 38/38, 1469 assertions, guided natural completion. Stable recipe interaction, pinned Operations return, actual metrics and finale record. New native gate pending; Drive unchanged.
 

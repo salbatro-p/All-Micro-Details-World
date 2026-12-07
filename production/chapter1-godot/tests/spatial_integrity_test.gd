@@ -2,6 +2,8 @@ extends SceneTree
 const Motion = preload("res://physics/player_motion.gd")
 const Solid = preload("res://physics/world_solids.gd")
 const Bindings = preload("res://presentation/input_bindings.gd")
+const Shore=preload("res://presentation/first_shore.gd")
+const Props=preload("res://physics/loose_props.gd")
 var total := 0
 var fail := 0
 
@@ -15,6 +17,14 @@ func check(ok: bool,why: String) -> void:
 		printerr("FAIL: ",why)
 
 func run() -> void:
+	# Test exact authored footprint relative to the reported forward route.
+	# A conservative 0.7m exclusion around its center accounts for rock box and capsule.
+	var route_a:=Vector2(12,3.03)
+	var route_b:=Vector2(7,-3.96)
+	var old_rock:=Vector2(11,2.8)
+	var new_rock: Vector2=Shore.RIDGE_ROCKS[1]
+	check(old_rock.distance_to(Geometry2D.get_closest_point_to_segment(old_rock,route_a,route_b))<.85 and new_rock.distance_to(Geometry2D.get_closest_point_to_segment(new_rock,route_a,route_b))>1.2,"identified rock moves clear of original pinch corridor")
+	check(Props.SPECS[0][1].distance_to(Vector2(3,1))>2.0,"default crate home leaves bench approach clear")
 	var game: Node3D=preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input=true

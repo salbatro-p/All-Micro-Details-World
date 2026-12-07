@@ -8,6 +8,8 @@ var kit: Node3D
 var blades: Node3D
 var indicators: Node3D
 var sprout: Node3D
+var station_label: Label3D
+var crop_signature:=-1
 var rotor_speed := 0.0
 
 func setup(host: Node3D) -> void:
@@ -19,7 +21,7 @@ func setup(host: Node3D) -> void:
 	Art.emissive(self,station+Vector3.UP*0.625,Vector3(0.67,0.04,0.23),Color("#a8baa0"))
 	var stand:=Solid.body(self,"WorksStation")
 	Solid.box(stand,station+Vector3.UP*0.29,Vector3(1.02,0.59,0.54))
-	label_at(station+Vector3.UP*1.24,"FOUNDATION WORKS",Color("#9bdcae"))
+	station_label=label_at(station+Vector3.UP*.99,"WORKS",Color("#9bdcae"))
 	for i in range(4):
 		var p:=point(Rules.SITES[i+1])
 		Art.box(self,p+Vector3.UP*0.035,Vector3(1.27,0.11,1.18),"#586c69",0.54)
@@ -30,17 +32,18 @@ func setup(host: Node3D) -> void:
 func point(p: Vector2) -> Vector3:
 	return Vector3(p.x,game.ground(p.x,p.y),p.y)
 
-func label_at(p: Vector3,caption: String,tone: Color) -> void:
+func label_at(p: Vector3,caption: String,tone: Color) -> Label3D:
 	var l:=Label3D.new()
 	l.position=p
 	l.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-	l.font_size=32
-	l.outline_size=8
-	l.pixel_size=0.0063
-	l.visibility_range_end=16.0
+	l.font_size=26
+	l.outline_size=5
+	l.pixel_size=0.0045
+	l.visibility_range_end=8.0
 	l.modulate=tone
 	l.text=caption
 	add_child(l)
+	return l
 
 func p_for(key: String) -> Vector3:
 	return point(Rules.SITES[Rules.MODULES.find(key)+1])
@@ -54,6 +57,7 @@ func refresh() -> void:
 	blades=null
 	indicators=null
 	sprout=null
+	crop_signature=-1
 	var e:=Rules.read(game.state)
 	for key: String in e.get("built",{}):
 		var at:=p_for(key)
@@ -110,7 +114,21 @@ func update_world(dt: float) -> void:
 	if is_instance_valid(indicators):
 		indicators.visible=active and e.get("source",0)>0
 	if is_instance_valid(sprout):
-		sprout.visible=e.get("produce",0)>0 or e.get("crop",0)>=2
+		var stage: int=6 if int(e.get("produce",0))>0 else int(e.get("crop",0))
+		if crop_signature!=stage:
+			crop_signature=stage
+			sprout.visible=stage>0
+			var growth:=.22+.78*float(stage)/6.
+			var base:=p_for("bed")
+			# Scale leaves locally, keeping their bases near the soil rather than
+			# scaling the grow bed, collider or the world origin.
+			for leaf: Node3D in sprout.get_children():
+				leaf.scale=Vector3(growth,growth,growth)
+				leaf.position.y=base.y+.38+.16*growth
+	if is_instance_valid(station_label):
+		var caption: String="WORKS · HARVEST" if int(e.get("produce",0))>0 else ("WORKS · ACTIVE" if active else "WORKS")
+		if station_label.text!=caption:
+			station_label.text=caption
 
 func near(feet: Vector3) -> bool:
 	return Vector2(feet.x,feet.z).distance_to(Rules.STATION)<=1.66 and absf(feet.y-point(Rules.STATION).y)<1.30

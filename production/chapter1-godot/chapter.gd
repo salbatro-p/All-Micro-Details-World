@@ -1087,7 +1087,7 @@ func camp_garden_action(action: String) -> void:
 func fill_works_menu(page: String) -> void:
 	var e := Works.read(state)
 	var banner: String=Works.status(e)
-	shell.standfirst.text=("%s | Source %d/16 | Pump cycles %d/8 | Harvests %d" % ["Buffer" if e.get("buffered",false) else "Direct",e.get("source",0),e.get("flow",0),e.get("harvests",0)]) if page=="works-ops" else "Fit real modules, then route the circuit from Operations."
+	shell.standfirst.text=("%s | Source %d/16 | Pump cycles %s | Harvests %d" % ["Buffer" if e.get("buffered",false) else "Direct",e.get("source",0),Works.goal_label(int(e.get("flow",0)),8),e.get("harvests",0)]) if page=="works-ops" else "Fit real modules, then route the circuit from Operations."
 	if page=="works":
 		for id: String in Works.MODULES:
 			var bill := PackedStringArray()
@@ -1399,6 +1399,8 @@ func interaction_choice(aimed:int) -> Dictionary:
 	var nearby:=near_resource()
 	if nearby>=0:
 		return {"kind":"resource","index":nearby,"text":fieldcraft.prompt(nearby,using_pad,false)}
+	if is_instance_valid(loose_props) and not shell.visible and not asag.visible and tide.zone==Tide.Zone.DRY and loose_props.push_candidate(player,-yaw.global_basis.z)!=null:
+		return {"kind":"push-crate","text":"Push the crate clear"}
 	if state.world().farm.harvest>0 and Vector2(player.position.x-2,player.position.z-1).length()<3.0:
 		return {"kind":"harvest","text":"Collect harvest"}
 	if near_gateway() and not is_gateway_open():
@@ -1424,6 +1426,9 @@ func execute_interaction(choice:Dictionary) -> void:
 		"relay":
 			var recovered:String=stone_relay.interact(player.position)
 			if not recovered.is_empty(): set_message(recovered)
+		"push-crate":
+			if is_instance_valid(loose_props) and loose_props.push_crate(player,-yaw.global_basis.z):
+				set_message("Crate pushed. Keep the approach clear.")
 		"works": show_shell("works")
 		"garden": show_shell("camp-garden")
 		"trial": file_trial()

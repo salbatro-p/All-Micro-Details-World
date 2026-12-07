@@ -206,6 +206,29 @@ static func advance(e: Dictionary,target: int,cistern: Dictionary) -> void:
 				e.seeds-=1
 				e.produce+=3
 
+# Separate cumulative goals from bounded tank/bed capacities.
+static func goal_label(value: int,target: int) -> String:
+	return "%d · goal met (%d)" % [value,target] if value>=target else "%d · goal %d" % [value,target]
+
+# Read-only shared guidance for the live world and station dashboard.
+static func objective(e: Dictionary) -> Array:
+	if e.get("filed",false):
+		return ["Foundation trial complete","Keep exploring the shore."]
+	if qualified(e):
+		return ["File the foundation trial","Return to the stone arch with your recorded results."]
+	var built: Dictionary=e.get("built",{})
+	if not network_valid(built,links(e.get("buffered",false))):
+		return ["Connect the field circuit","Install rotor, pump and grow bed at the console."]
+	if not e.get("enabled",false):
+		return ["Commission the field circuit","Start the works from Operations."]
+	if int(e.get("produce",0))>0:
+		return ["Harvest ready","Collect produce at Foundation Works."]
+	if int(e.get("source",0))==0 and int(e.get("irrigation",0))==0:
+		return ["Refill the intake","Load water or connect the surveyed cistern."]
+	if int(e.get("seeds",0))==0:
+		return ["Plant the grow bed","Bring a berry and plant a seed at Operations."]
+	return ["Let the settlement work","Explore or forage nearby while the world clock advances."]
+
 static func status(e: Dictionary) -> String:
 	if e.is_empty() or not e.enabled:
 		return "Stopped. Connect equipment and start the circuit."

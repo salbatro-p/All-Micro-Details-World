@@ -3,7 +3,7 @@ extends Node3D
 const Tide = preload("res://physics/ocean_motion.gd")
 const Art = preload("res://presentation/art.gd")
 const SPECS := [
-	["trail_crate",Vector2(3.2,1.8),6.0,Vector3(0.67,0.56,0.49)],
+	["trail_crate",Vector2(5.6,0.8),6.0,Vector3(0.67,0.56,0.49)],
 	["drift_stone",Vector2(6.8,4.2),19.0,Vector3(0.59,0.42,0.58)],
 ]
 var items: Dictionary = {}
@@ -110,6 +110,38 @@ func recover_outside() -> void:
 			object.rotation = Vector3.ZERO
 			object.linear_velocity = Vector3.ZERO
 			object.angular_velocity = Vector3.ZERO
+
+# An intentional push is a physical impulse, not a transform write.
+# Saved crate poses are preserved; players can move a displaced crate too.
+func push_candidate(player: CharacterBody3D,forward: Vector3) -> RigidBody3D:
+	var crate: RigidBody3D=items.get("trail_crate")
+	if not is_instance_valid(crate) or crate.freeze or paused:
+		return null
+	var delta:=crate.global_position-player.global_position
+	var planar:=Vector3(delta.x,0,delta.z)
+	var facing:=Vector3(forward.x,0,forward.z).normalized()
+	if planar.length()<.25 or planar.length()>1.55 or absf(delta.y)>.85 or planar.normalized().dot(facing)<.55:
+		return null
+	var ray:=PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*.38,crate.global_position,37,[player.get_rid()])
+	var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or hit.collider!=crate:
+		return null
+	return crate
+
+func push_crate(player: CharacterBody3D,forward: Vector3) -> bool:
+	var crate:=push_candidate(player,forward)
+	if crate==null:
+		return false
+	var direction:=crate.global_position-player.global_position
+	direction.y=0.
+	direction=direction.normalized()
+	# Limit repeat pushes along the direction; never teleport or erase collisions.
+	var speed:=crate.linear_velocity.dot(direction)
+	if speed>=1.35:
+		return false
+	crate.sleeping=false
+	crate.apply_central_impulse(direction*crate.mass*minf(.95,1.35-speed))
+	return true
 
 static func flat(v: Vector3) -> Array:
 	return [v.x,v.y,v.z]
