@@ -489,7 +489,9 @@ static func air_copy(swimming:bool,air:float,under:bool,pad:bool) -> String:
 # Only committed material strikes are displayed; wind-up never increases this count.
 func show_harvest_progress(material: String, count: int, required: int, hit: bool) -> void:
 	var active := not material.is_empty() and required>0
-	harvest_panel.visible = active
+	if harvest_panel.visible!=active:
+		harvest_panel.visible=active
+		position_interaction_panels()
 	var signature := "%s:%d:%d:%s" % [material,count,required,hit]
 	if signature==harvest_signature:
 		return
@@ -585,14 +587,45 @@ func reflow() -> void:
 	tool_panel.offset_bottom = -126.0 if narrow else -83.0
 	breath_panel.offset_bottom = -191.0 if narrow else -47.0
 	breath_panel.offset_top = -245.0 if narrow else -109.0
-	var short_screen := size.y < 620.0
-	action_panel.offset_top = 70.0 if short_screen else 96.0
-	action_panel.offset_bottom = 107.0 if short_screen else 133.0
-	harvest_panel.offset_top = 20.0 if short_screen else 43.0
-	harvest_panel.offset_bottom = 62.0 if short_screen else 85.0
+	position_interaction_panels()
 	controls_group.visible = not tight
 	compass.get_parent().get_parent().visible = size.x>=1120.
 	compact_bearing.visible = size.x<1120. and not bearing_reading.is_empty()
+
+# A side interaction lane preserves the complete central weapon/contact silhouette.
+# Normal interactions retain their old anchor; active harvest uses a separate lane.
+func position_interaction_panels() -> void:
+	var short_screen:=size.y<620.
+	var active:=harvest_panel.visible
+	if active:
+		var lane_width:=minf(316.,maxf(220.,size.x*.30))
+		for item: PanelContainer in [harvest_panel,action_panel]:
+			item.anchor_left=1.
+			item.anchor_right=1.
+			item.anchor_top=0.
+			item.anchor_bottom=0.
+			item.offset_left=-lane_width-18.
+			item.offset_right=-18.
+		harvest_panel.offset_top=92.
+		harvest_panel.offset_bottom=137.
+		action_panel.offset_top=145.
+		action_panel.offset_bottom=194.
+		action_label.custom_minimum_size.x=maxf(0.,lane_width-22.)
+	else:
+		for item: PanelContainer in [harvest_panel,action_panel]:
+			item.anchor_left=.5
+			item.anchor_right=.5
+			item.anchor_top=.5
+			item.anchor_bottom=.5
+		harvest_panel.offset_left=-130.
+		harvest_panel.offset_right=130.
+		harvest_panel.offset_top=20. if short_screen else 43.
+		harvest_panel.offset_bottom=62. if short_screen else 85.
+		action_panel.offset_left=-164.
+		action_panel.offset_right=164.
+		action_panel.offset_top=70. if short_screen else 96.
+		action_panel.offset_bottom=107. if short_screen else 133.
+		action_label.custom_minimum_size.x=250.
 
 func announce(value:String) -> void:
 	last_notice=value

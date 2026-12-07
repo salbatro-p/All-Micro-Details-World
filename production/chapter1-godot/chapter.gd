@@ -81,6 +81,8 @@ const STARTER := [
 const TerrainCook=preload("res://physics/terrain_cook.gd")
 var terrain_job: TerrainCook
 var terrain_epoch:=0
+const TerrainResidency=preload("res://physics/terrain_residency.gd")
+var terrain_residency:=TerrainResidency.new()
 var prepared_surfaces: Dictionary={}
 var staged_chunks: Dictionary={}
 var last_stage_frame: int=-1
@@ -337,6 +339,7 @@ func start_intro() -> void:
 	garden=null
 	stone_relay=null
 	terrain_epoch+=1
+	terrain_residency.invalidate()
 	reset_contact()
 	camera_return.reset()
 	shoulder_return.reset()
@@ -403,6 +406,7 @@ func load_world() -> void:
 	hud.clear_gather_receipt()
 	stone_relay=null
 	terrain_epoch+=1
+	terrain_residency.invalidate()
 	reset_contact()
 	camera_return.reset()
 	shoulder_return.reset()
@@ -549,7 +553,13 @@ func refresh_sea_mask() -> void:
 	material.set_shader_parameter("use_coastal_mask",not coastal.columns.is_empty())
 	var start := center_chunk*CHUNK+Vector2i.ONE*(CHUNK/2-CoastalFlow.MASK_SIDE/2)
 	# Refreshed with the existing chunk/edit window, never per frame.
-	material.set_shader_parameter("visual_depth",ImageTexture.create_from_image(Art.water_depth(state,coastal.columns,start,SEA)))
+	var depth:=terrain_residency.find_depth(center_chunk)
+	if depth==null:
+		var began:=Time.get_ticks_usec()
+		depth=ImageTexture.create_from_image(Art.water_depth(state,coastal.columns,start,SEA))
+		terrain_residency.depth_build_us+=Time.get_ticks_usec()-began
+		terrain_residency.remember_depth(center_chunk,depth)
+	material.set_shader_parameter("visual_depth",depth)
 	material.set_shader_parameter("depth_origin",Vector2(start))
 	material.set_shader_parameter("has_visual_depth",true)
 	if coastal.columns.is_empty():
@@ -564,16 +574,26 @@ func terrain_point(x: int, z: int) -> Vector3:
 	return Vector3(x, state.height(x,z,state.occupied), z)
 
 func create_chunk(id: Vector2i) -> void:
+	# Edited volumetric surfaces stay on the authoritative existing rebuild path.
 	if volume_window.has(id):
 		install_surface(id,Volume.mesh_for(state,id*CHUNK,CHUNK))
 		return
-	install_surface(id,HeightMesh.build(state,id*CHUNK,CHUNK))
+	var mesh:=terrain_residency.find_mesh(id)
+	if mesh==null:
+		var began:=Time.get_ticks_usec()
+		mesh=HeightMesh.build(state,id*CHUNK,CHUNK)
+		terrain_residency.mesh_build_us+=Time.get_ticks_usec()-began
+		terrain_residency.remember_mesh(id,mesh)
+	install_surface(id,mesh)
 
 func install_surface(id: Vector2i,mesh: ArrayMesh) -> void:
+	var began:=Time.get_ticks_usec()
 	var surface:=chunk_node(id,mesh)
 	scene_world.add_child(surface)
 	decorate_chunk(id,surface)
 	chunks[id]=surface
+	terrain_residency.attach_us+=Time.get_ticks_usec()-began
+	terrain_residency.attach_count+=1
 
 func chunk_node(id: Vector2i,mesh: ArrayMesh) -> MeshInstance3D:
 	var surface := MeshInstance3D.new()
@@ -592,6 +612,9 @@ func decorate_chunk(id: Vector2i,surface: MeshInstance3D,draft: RefCounted=null,
 	Grove.visual_for(self,surface,id,CHUNK,draft,edited)
 
 func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
+	# The depth texture samples neighbouring cells; conservatively discard all cached
+	# meshes and depths, including border normals, before any canonical edit rebuild.
+	terrain_residency.invalidate()
 	coastal.rebuild(state,true)
 	refresh_sea_mask()
 	var dirty: Dictionary=changed_chunks if changed_chunks is Dictionary else {}

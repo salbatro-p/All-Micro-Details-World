@@ -425,3 +425,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — third Windows evidence and character/game feel
 [Baseline and new scope](CHARACTER_GAME_FEEL_20261207.md). Exact 117e3aa: 39/39 and 1513 accepted checks, zero warning/error matches, 16 captures. New character/audio tests authored, not executed. Drive unchanged.
+
+
+## 2026-12-07 — fourth Windows evidence and production stability
+[Measured baseline and scope](PRODUCTION_STABILITY_20261207.md). Base 4d46af8 39/39 and 1520 assertions, focused 35/35; brief matched frame metrics and actual WASAPI audio. New cache and HUD tests authored, not executed. Drive unchanged.

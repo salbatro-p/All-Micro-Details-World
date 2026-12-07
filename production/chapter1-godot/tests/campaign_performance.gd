@@ -15,6 +15,7 @@ var ram: Array[float]=[]
 var vram: Array[float]=[]
 var errors:=0
 var stats_tag:="baseline"
+var cache_before: Dictionary={}
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -39,6 +40,7 @@ func clear() -> void:
 	game.span_chunk.clear()
 	game.span_attach.clear()
 	game.span_edit.clear()
+	cache_before=game.terrain_residency.counters()
 	old_frame=Time.get_ticks_usec()
 
 func wait_frames(n: int) -> void:
@@ -73,6 +75,13 @@ func slice(name: String) -> void:
 	report[name]={"frame_ms":stats(frame_times),"render_setup_cpu_ms":stats(setup_times),"gpu_ms":stats(gpu_times),
 		"draw_calls":stats(draw),"godot_static_mib":stats(ram),"renderer_memory_mib":stats(vram),
 		"chunk_ms":stats(game.span_chunk),"install_collision_grove_ms":stats(game.span_attach),"edit_remesh_ms":stats(game.span_edit)}
+	var after: Dictionary=game.terrain_residency.counters()
+	var delta: Dictionary={}
+	for key: String in after:
+		delta[key]=after[key]-cache_before.get(key,0)
+	report[name]["terrain_residency"]=delta
+	report[name]["resident_meshes"]=game.terrain_residency.meshes.size()
+	report[name]["resident_depth_textures"]=game.terrain_residency.depth_textures.size()
 	print("WILDHAVEN PERFORMANCE "+name+" "+JSON.stringify(report[name]))
 
 func check(v: bool,message: String) -> void:

@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Production stability pass — 2026-12-07
+[Measured baseline and scoped changes](PRODUCTION_STABILITY_20261207.md): prior 39/39, 1520 checks; right-side harvest lane, bounded terrain resource cache and per-phase telemetry. New native gate pending. Private character candidate remains unapproved; Drive unchanged.
+
 ## Character and game-feel pass — 2026-12-07
 [Native baseline and new scope](CHARACTER_GAME_FEEL_20261207.md): prior main 39/39 and 1513 checks, UI regression gate passed. New original Anfa equipment details, head idle attention and surface-varied audio banks. Native re-run pending; no Drive changes.
 

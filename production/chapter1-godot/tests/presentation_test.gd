@@ -51,7 +51,23 @@ func run() -> void:
 				groups[group] += child.get_child_count()
 	check(groups.GroveGroundCover > 100 and groups.GroveGroundCover <= 108*25,"deterministic ground cover stays within the per-chunk budget")
 	check(groups.GroveCedar>0 and groups.GroveBroadleaf>0 and groups.GroveTrunks>0,"both native canopy profiles render with retained collision bodies")
+	var cached_id: Vector2i=game.chunks.keys()[0]
+	var original_mesh: ArrayMesh=game.chunks[cached_id].mesh
+	var before_hits: int=game.terrain_residency.mesh_hits
+	var old_chunk: MeshInstance3D=game.chunks[cached_id]
+	game.scene_world.remove_child(old_chunk)
+	old_chunk.queue_free()
+	game.chunks.erase(cached_id)
+	game.create_chunk(cached_id)
+	check(game.chunks[cached_id].mesh==original_mesh and game.terrain_residency.mesh_hits==before_hits+1,"returning to a resident height chunk reuses exact mesh")
+	var has_collider:=false
+	for child in game.chunks[cached_id].get_children():
+		if child is StaticBody3D and (child.collision_layer&32)!=0:
+			has_collider=true
+	check(has_collider,"cached terrain still rebuilds native collision")
+	var old_generation: int=game.terrain_residency.generation
 	Site.dig_basin(game)
+	check(game.terrain_residency.generation>old_generation,"canonical excavation invalidates previous terrain cache")
 	var edited_clean := true
 	for id in game.volume_window:
 		if game.chunks.has(id):
@@ -97,8 +113,10 @@ func run() -> void:
 	game.hud.clear_gather_receipt()
 	game.hud.show_harvest_progress("quartz",1,2,true)
 	check(game.hud.harvest_segments.get_child_count()==2 and game.hud.harvest_count==1 and game.hud.reticle.harvest_hit,"segmented HUD matches committed count and contact flash")
+	check(game.hud.harvest_panel.anchor_left==1. and game.hud.action_panel.anchor_left==1. and game.hud.harvest_panel.offset_bottom<game.hud.action_panel.offset_top,"harvest and prompt occupy independent right-side lanes")
 	game.hud.show_harvest_progress("",0,0,false)
 	check(not game.hud.harvest_panel.visible and not game.hud.reticle.harvest_hit,"target loss clears harvest feedback")
+	check(game.hud.action_panel.anchor_left==.5,"ordinary interaction returns to normal central anchor")
 	game.hud.exploration_hints=true
 	game.hud.size = Vector2(650.0,450.0)
 	game.hud.reflow()

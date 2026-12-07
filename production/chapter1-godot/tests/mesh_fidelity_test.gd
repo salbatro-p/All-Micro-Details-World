@@ -62,6 +62,23 @@ func volume_case(state: RefCounted,start: Vector2i) -> void:
 	ok(original.get_surface_count()==current.get_surface_count() and original.surface_get_arrays(0)==current.surface_get_arrays(0),"same edited mesh positions, indices, normals and colors")
 
 func run() -> void:
+	var Cache=preload("res://physics/terrain_residency.gd")
+	var cache=Cache.new()
+	var fixture:=State.new()
+	fixture.start(54321)
+	var sample:=NewTerrain.build(fixture,Vector2i.ZERO,16)
+	ok(cache.find_mesh(Vector2i.ZERO)==null,"fresh geometry cache misses")
+	cache.remember_mesh(Vector2i.ZERO,sample)
+	ok(cache.find_mesh(Vector2i.ZERO)==sample and cache.mesh_hits==1,"resident mesh is reused without new triangulation")
+	for i in range(1,Cache.MESH_LIMIT+1):
+		cache.remember_mesh(Vector2i(i,0),sample)
+	ok(cache.meshes.size()==Cache.MESH_LIMIT and cache.find_mesh(Vector2i.ZERO)==null,"mesh LRU is bounded")
+	cache.find_mesh(Vector2i(1,0))
+	cache.remember_mesh(Vector2i(100,0),sample)
+	ok(cache.meshes.has(Vector2i(1,0)) and not cache.meshes.has(Vector2i(2,0)),"recently touched mesh survives eviction")
+	var generation: int=cache.generation
+	cache.invalidate()
+	ok(cache.meshes.is_empty() and cache.depth_textures.is_empty() and cache.generation==generation+1,"world/edit invalidation discards both caches")
 	for s in [54321,77,193872]:
 		var state:=State.new()
 		state.start(s)
