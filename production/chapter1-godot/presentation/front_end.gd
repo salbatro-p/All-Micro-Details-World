@@ -20,6 +20,12 @@ var page_heading: HBoxContainer
 var page_intro: VBoxContainer
 var page_illustration: TextureRect
 var route_grid: GridContainer
+var works_layout: BoxContainer
+var works_action_grid: GridContainer
+var works_summary_panel: PanelContainer
+var works_return: Button
+var works_values: Dictionary={}
+var finale_values: Dictionary={}
 var fixed_atlas_back: Button
 var supply_actions: VBoxContainer
 var survivor_vitals: GridContainer
@@ -307,19 +313,23 @@ func _ready() -> void:
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
 	var top:=18. if size.y<750. else 36.
-	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","opening-routes","wildlife"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
+	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","opening-routes","wildlife","works","works-ops","foundation-finale"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
 	region.offset_bottom=-22.
-	var compact_header := current in ["kit","technology","wildlife"] and size.y<800.
+	var compact_header := current in ["kit","technology","wildlife","works","works-ops","foundation-finale"] and size.y<800.
 	headline.add_theme_font_size_override("font_size",(28 if current=="kit" else 36) if compact_header else (36 if current=="kit" else (48 if size.y<750. else 62)))
 	brand_row.visible = not compact_header
 	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
 	standfirst.visible = current!="kit" or size.y>=750.
 	page_illustration.visible=PAGE_ART.has(current) and size.x>=980. and size.y>=690. and (current!="kit" or size.y>=820.)
 	page_illustration.custom_minimum_size=Vector2(116,58) if compact_header else (Vector2(174,87) if current in ["kit","technology"] else Vector2(116,58))
-	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
+	kit_fixed_nav.visible = (current=="kit" and is_instance_valid(kit_nav)) or (current in ["works","works-ops","foundation-finale"] and is_instance_valid(works_return))
+	if is_instance_valid(works_layout):
+		works_layout.vertical=width<870.
+	if is_instance_valid(works_action_grid):
+		works_action_grid.columns=2 if width>=870. else 1
 	if is_instance_valid(wildlife_grid):
 		wildlife_grid.columns=2 if width>=900. else 1
 	if is_instance_valid(tech_atlas):
@@ -350,6 +360,12 @@ func reflow() -> void:
 func clear_rows() -> void:
 	stock_grid=null
 	route_grid=null
+	works_layout=null
+	works_action_grid=null
+	works_summary_panel=null
+	works_return=null
+	works_values.clear()
+	finale_values.clear()
 	if is_instance_valid(fixed_atlas_back):
 		fixed_atlas_back.get_parent().remove_child(fixed_atlas_back)
 		fixed_atlas_back.queue_free()
@@ -475,13 +491,17 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 	kit_columns["craft"] = kit_section("craft","CRAFT  /  BLUEPRINTS",330.)
 	kit_recipe_count = Look.label(kit_columns["craft"],"",13,Look.MUTED)
 	kit_recipe_detail = Look.label(kit_columns["craft"],"Select a blueprint to inspect its purpose.",13,Look.MUTED)
-	kit_recipe_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	# A stable one-line detail region prevents hover/focus from moving the
+	# recipe under the pointer. Full copy remains available in a tooltip.
+	kit_recipe_detail.autowrap_mode = TextServer.AUTOWRAP_OFF
+	kit_recipe_detail.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+	kit_recipe_detail.custom_minimum_size.y=22
 	recipe_inspect=Button.new()
 	recipe_inspect.text="Inspect 3D model"
 	recipe_inspect.custom_minimum_size.y=36
 	Look.button_style(recipe_inspect)
 	kit_columns["craft"].add_child(recipe_inspect)
-	recipe_inspect.hide()
+	recipe_inspect.disabled=true
 	recipe_inspect.pressed.connect(func() -> void: toggle_studio(true))
 	recipe_progress = ProgressBar.new()
 	recipe_progress.show_percentage = false
@@ -650,6 +670,102 @@ func technology_summary(state: RefCounted, shelter: bool) -> void:
 	fixed_atlas_back.size_flags_vertical=Control.SIZE_SHRINK_CENTER
 	fixed_atlas_back.text="‹ Back to kit"
 	fixed_atlas_back.add_theme_font_size_override("font_size",15)
+	reflow()
+
+# Fixed return and an explicit read-only production dashboard. All operations
+# still use the original action IDs and authoritative Works.act transaction.
+func pin_works_return(item: Button) -> void:
+	item.get_parent().remove_child(item)
+	kit_fixed_nav.add_child(item)
+	works_return=item
+	item.custom_minimum_size=Vector2(0,42)
+	item.add_theme_font_size_override("font_size",17)
+	kit_fixed_nav.show()
+
+func works_dashboard(e: Dictionary,rules: Script,_operations: bool) -> void:
+	var buttons: Array[Node]=body.get_children()
+	works_layout=BoxContainer.new()
+	works_layout.add_theme_constant_override("separation",14)
+	body.add_child(works_layout)
+	works_action_grid=GridContainer.new()
+	works_action_grid.columns=2
+	works_action_grid.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	works_action_grid.size_flags_stretch_ratio=1.35
+	works_action_grid.add_theme_constant_override("h_separation",8)
+	works_action_grid.add_theme_constant_override("v_separation",8)
+	works_layout.add_child(works_action_grid)
+	for node: Node in buttons:
+		if node is Button:
+			body.remove_child(node)
+			works_action_grid.add_child(node)
+			node.custom_minimum_size=Vector2(180,54)
+			node.add_theme_font_size_override("font_size",15)
+	works_summary_panel=PanelContainer.new()
+	works_summary_panel.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	works_summary_panel.add_theme_stylebox_override("panel",Look.surface("panel",10))
+	works_layout.add_child(works_summary_panel)
+	var stack:=VBoxContainer.new()
+	works_summary_panel.add_child(stack)
+	Look.label(stack,"FIELD CIRCUIT  /  "+("RUNNING" if e.get("enabled",false) else "STOPPED"),18,Look.MINT)
+	var note:=Look.label(stack,"World time is paused in this menu. Return to the shore to let production advance.",15,Look.WARM)
+	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	Look.rule(stack)
+	var built: Dictionary=e.get("built",{})
+	for id: String in (["rotor","accumulator","pump","bed"] if e.get("buffered",false) else ["rotor","pump","bed"]):
+		Look.label(stack,("✓  " if built.has(id) else "○  ")+str(rules.NAMES[id]),15,Look.PAPER if built.has(id) else Look.MUTED)
+	for row: Array in [["Source water","source",16],["Irrigation","irrigation",5],["Pump cycles","flow",8],["Seed growth","crop",6],["Produce ready","produce",12],["Harvests collected","harvests",1]]:
+		var value: int=int(e.get(row[1],0))
+		works_values[row[1]]=value
+		var copy:=Look.label(stack,"%s  ·  %d / %d" % [row[0],value,row[2]],13,Look.PAPER)
+		copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		var bar:=ProgressBar.new()
+		bar.max_value=row[2]
+		bar.value=mini(value,row[2])
+		bar.show_percentage=false
+		bar.custom_minimum_size.y=6
+		bar.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Look.EDGE,2,0))
+		bar.add_theme_stylebox_override("fill",Look.panel(Look.MINT,Look.MINT,2,0))
+		stack.add_child(bar)
+	var next: String="Return to the shore, then check the circuit again."
+	if not rules.network_valid(built,rules.links(e.get("buffered",false))):
+		next="Install rotor, pump and bed to connect the circuit."
+	elif not e.get("enabled",false):
+		next="Start the works."
+	elif int(e.get("produce",0))>0:
+		next="Collect the ready produce."
+	elif int(e.get("source",0))==0 and int(e.get("irrigation",0))==0:
+		next="Load packed water or connect the surveyed cistern."
+	elif int(e.get("seeds",0))==0:
+		next="Plant a berry seed."
+	var next_label:=Look.label(stack,next,15,Look.MINT)
+	next_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	reflow()
+
+func trial_summary(e: Dictionary,has_beacon: bool,knowledge: Dictionary) -> void:
+	var frame:=PanelContainer.new()
+	frame.add_theme_stylebox_override("panel",Look.surface("panel",12))
+	body.add_child(frame)
+	var stack:=VBoxContainer.new()
+	frame.add_child(stack)
+	var art:=TextureRect.new()
+	art.texture=preload("res://presentation/skin/trial_plate.svg")
+	art.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	art.custom_minimum_size.y=158
+	stack.add_child(art)
+	Look.label(stack,"EXPEDITION RECORD  /  "+("FILED" if e.get("filed",false) else "NOT FILED"),20,Look.MINT)
+	var grid:=GridContainer.new()
+	grid.columns=2
+	stack.add_child(grid)
+	finale_values={"flow":int(e.get("flow",0)),"harvests":int(e.get("harvests",0)),"optics":bool(knowledge.get("optics_tested",false)),"beacon":has_beacon,"filed":bool(e.get("filed",false))}
+	for item: Array in [["PUMP CYCLES",str(finale_values.flow)],["HARVESTS",str(finale_values.harvests)],["OPTICS", "VERIFIED" if finale_values.optics else "PENDING"],["BEACON","BUILT" if has_beacon else "PENDING"]]:
+		var tile:=VBoxContainer.new()
+		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		grid.add_child(tile)
+		Look.label(tile,item[0],12,Look.MUTED)
+		Look.label(tile,item[1],23,Look.PAPER)
+	var note:=Look.label(stack,"You proved the shore can sustain life. The arch remains sealed; its purpose is a question for the next expedition.",16,Look.PAPER)
+	note.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	reflow()
 
 func wildlife_summary(state: RefCounted, ledger: Script) -> void:
@@ -937,8 +1053,9 @@ func select_blueprint(id: String) -> void:
 	kit_recipe_selected = id
 	if is_instance_valid(kit_recipe_detail):
 		kit_recipe_detail.text = str(RECIPE_NOTES.get(id,"Field blueprint."))
+		kit_recipe_detail.tooltip_text=kit_recipe_detail.text
 	if is_instance_valid(recipe_inspect):
-		recipe_inspect.visible=id in Studio.SUPPORTED
+		recipe_inspect.disabled=id not in Studio.SUPPORTED
 		recipe_inspect.text="Hide 3D model" if is_instance_valid(recipe_studio) and recipe_studio.visible else "Inspect 3D model"
 
 func toggle_studio(recipe: bool) -> void:
@@ -954,7 +1071,10 @@ func toggle_studio(recipe: bool) -> void:
 	if not is_instance_valid(existing):
 		existing=Studio.new()
 		trigger.get_parent().add_child(existing)
-		trigger.get_parent().move_child(existing,trigger.get_index()+1)
+		# Recipe studio lives below the recipe list; its visibility never
+		# moves the actual crafting buttons.
+		if not recipe:
+			trigger.get_parent().move_child(existing,trigger.get_index()+1)
 		if recipe:
 			recipe_studio=existing
 		else:
@@ -962,6 +1082,8 @@ func toggle_studio(recipe: bool) -> void:
 	existing.show()
 	existing.show_item(id)
 	trigger.text="Hide 3D model"
+	if recipe:
+		reveal_control.call_deferred(existing)
 
 # Ingredient chips reflect authoritative costs, never grant resources.
 func decorate_recipe(item: Button, id: String, reason: String, state: RefCounted) -> void:

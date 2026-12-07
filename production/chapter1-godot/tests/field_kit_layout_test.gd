@@ -192,7 +192,20 @@ func run() -> void:
 	g.shell.actions["craft-hammer"].grab_focus()
 	await wait_frames(8)
 	await photo("kit-ready")
-	g.shell.actions["craft-hammer"].pressed.emit()
+	var ready_hammer: Button=g.shell.actions["craft-hammer"]
+	var click_at: Vector2=ready_hammer.get_global_rect().get_center()
+	var motion:=InputEventMouseMotion.new()
+	motion.position=click_at
+	root.push_input(motion,true)
+	await wait_frames(4)
+	check(ready_hammer.get_global_rect().has_point(click_at),"hover does not move the craft button out from under the pointer")
+	for down: bool in [true,false]:
+		var click:=InputEventMouseButton.new()
+		click.button_index=MOUSE_BUTTON_LEFT
+		click.position=click_at
+		click.pressed=down
+		root.push_input(click,true)
+		await wait_frames(2)
 	await wait_frames(8)
 	check(g.state.world().buildings.has("hammer") and g.state.count("wood")==2 and g.state.count("stone")==0,"real hammer craft still works and spends once")
 	layout("720p after craft")

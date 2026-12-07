@@ -945,6 +945,10 @@ func show_shell(page: String) -> void:
 		shell.restore_focus.call_deferred()
 	if page in ["works","works-ops"]:
 		fill_works_menu(page)
+	if page=="foundation-finale":
+		shell.pin_works_return(shell.actions["resume"])
+		shell.trial_summary(Works.read(state),state.world().buildings.has("beacon"),state.knowledge)
+		shell.focus_action.call_deferred("resume")
 	if page=="technology":
 		shell.technology_summary(state,inside_shelter)
 		shell.restore_focus.call_deferred()
@@ -999,7 +1003,7 @@ func show_shell(page: String) -> void:
 		for recipe in State.RECIPES:
 			if state.world().buildings.has(recipe):
 				continue
-			var part: Button = shell.button("craft-"+recipe,recipe.capitalize(),"")
+			var part: Button = shell.button("craft-"+recipe,"Craft "+recipe.capitalize(),"")
 			var reason: String = "Leave the shelter before crafting." if inside_shelter else state.craft_status(recipe)
 			shell.style_recipe(part,recipe,reason.is_empty())
 			part.text += "\n"+("Ready to craft" if reason.is_empty() else reason)
@@ -1100,7 +1104,8 @@ func fill_works_menu(page: String) -> void:
 			var row: Button=shell.button("works-"+str(pair[0]),pair[1],"·")
 			row.custom_minimum_size.y=38
 		shell.button("works-page","Back to foundations","‹")
-	shell.button("resume","Return to the shore","↩")
+	shell.pin_works_return(shell.button("resume","Return to the shore · advance world time","",true))
+	shell.works_dashboard(e,Works,page=="works-ops")
 	shell.badge.text=banner
 	shell.restore_focus.call_deferred()
 

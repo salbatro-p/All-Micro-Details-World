@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Guided playthrough closure — 2026-12-07
+[Evidence and scope](TRIAL_PLAYTHROUGH_CLOSURE_20261207.md): exact prior 38/38, 1469 assertions, guided natural completion. Stable recipe interaction, pinned Operations return, actual metrics and finale record. New native gate pending; Drive unchanged.
+
 ## Chapter I finish gate — 2026-12-07
 [Native baseline, contact presentation and release gates](CHAPTER_I_FINISH_GATE_20261207.md). Prior exact main 39/39, 1588 checks. Bounded reusable contact FX, prepared impact sound bank, cross-swell/rain shading. New native run pending. Prioritize actual complete playthrough and release blockers, not endless cosmetic changes. Drive unchanged.
 
