@@ -68,6 +68,10 @@ func run() -> void:
 	var old_generation: int=game.terrain_residency.generation
 	Site.dig_basin(game)
 	check(game.terrain_residency.generation>old_generation,"canonical excavation invalidates previous terrain cache")
+	var Art=preload("res://presentation/art.gd")
+	var origin: Vector2i=game.terrain_residency.last_depth_origin
+	var full:=Art.water_depth(game.state,game.coastal.columns,origin,game.SEA)
+	check(game.terrain_residency.last_depth_image!=null and game.terrain_residency.last_depth_image.get_data()==full.get_data(),"post-excavation coastal depth matches authoritative fresh image")
 	var edited_clean := true
 	for id in game.volume_window:
 		if game.chunks.has(id):

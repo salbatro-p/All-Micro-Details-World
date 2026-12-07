@@ -61,6 +61,40 @@ func volume_case(state: RefCounted,start: Vector2i) -> void:
 	ok(original.get_faces()==current.get_faces(),"same edited faces, order and winding")
 	ok(original.get_surface_count()==current.get_surface_count() and original.surface_get_arrays(0)==current.surface_get_arrays(0),"same edited mesh positions, indices, normals and colors")
 
+func legacy_ground(state: RefCounted,x: float,z: float) -> float:
+	var ix:=floori(x)
+	var iz:=floori(z)
+	var fx:=x-ix
+	var fz:=z-iz
+	var a: float=state.height(ix,iz,state.occupied)
+	var b: float=state.height(ix+1,iz,state.occupied)
+	var c: float=state.height(ix,iz+1,state.occupied)
+	var d: float=state.height(ix+1,iz+1,state.occupied)
+	return a+fx*(b-a)+fz*(c-a) if fx+fz<=1.0 else d+(1.0-fx)*(c-d)+(1.0-fz)*(b-d)
+
+func verify_depth_and_ground(state: RefCounted) -> void:
+	var Art=preload("res://presentation/art.gd")
+	var start:=Vector2i(-80,-64)
+	var columns: Dictionary={Vector2i(-5,-6):true,Vector2i(2,4):true}
+	var prior:=Art.water_depth(state,columns,start,0.)
+	for offset: Vector2i in [Vector2i(16,0),Vector2i(-16,16),Vector2i(32,-48),Vector2i(1,0),Vector2i(240,0),Vector2i.ZERO]:
+		var next:=start+offset
+		# Change mask columns deliberately: the old mask must never leak into the new image.
+		var current_columns: Dictionary={Vector2i(4,10):true}
+		var fresh:=Art.water_depth(state,current_columns,next,0.)
+		var partial:=Art.water_depth(state,current_columns,next,0.,prior,start)
+		ok(fresh.get_data()==partial.get_data(),"overlap preserves every depth and mask byte: "+str(offset))
+	ok(Art.depth_overlap(start+Vector2i(16,0),start,prior)==73*81,"adjacent chunk reuses exactly 5913 of 6561 depth samples")
+	ok(Art.depth_overlap(start+Vector2i(1,0),start,prior)==0,"unaligned depth lattice cannot be reused")
+	var same:=true
+	for z in range(-12,13):
+		for x in range(-12,13):
+			for f: Vector2 in [Vector2(0.,0.),Vector2(.125,.25),Vector2(.5,.5),Vector2(.75,.625),Vector2(.999,.999)]:
+				var px:=float(x)+f.x
+				var pz:=float(z)+f.y
+				same=same and NewTerrain.sample_ground(state,px,pz)==legacy_ground(state,px,pz)
+	ok(same,"3125 fractional ground probes preserve exact legacy interpolation")
+
 func run() -> void:
 	var Cache=preload("res://physics/terrain_residency.gd")
 	var cache=Cache.new()
@@ -77,13 +111,16 @@ func run() -> void:
 	cache.remember_mesh(Vector2i(100,0),sample)
 	ok(cache.meshes.has(Vector2i(1,0)) and not cache.meshes.has(Vector2i(2,0)),"recently touched mesh survives eviction")
 	var generation: int=cache.generation
+	cache.last_depth_image=Image.create(81,81,false,Image.FORMAT_RG8)
 	cache.invalidate()
-	ok(cache.meshes.is_empty() and cache.depth_textures.is_empty() and cache.generation==generation+1,"world/edit invalidation discards both caches")
+	ok(cache.meshes.is_empty() and cache.depth_textures.is_empty() and cache.last_depth_image==null and cache.generation==generation+1,"world/edit invalidation discards both caches and CPU overlap image")
 	for s in [54321,77,193872]:
 		var state:=State.new()
 		state.start(s)
 		state.world().buildings.axe=true
+		verify_depth_and_ground(state)
 		check_seed(state)
+		verify_depth_and_ground(state)
 	# Dense global edits trigger local canonical lookups; out-of-chunk records are not scanned here.
 	var dense:=State.new()
 	dense.start(54321)

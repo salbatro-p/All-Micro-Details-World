@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Cold streaming — 2026-12-07
+[Measured baseline and scoped changes](COLD_STREAMING_20261207.md): prior 39/39 and 1530 checks; 98 to 25 large stalls; cold load still slower. Incremental exact depth overlap and three-corner ground sampling. Native re-run pending; Drive unchanged.
+
 ## Production stability pass — 2026-12-07
 [Measured baseline and scoped changes](PRODUCTION_STABILITY_20261207.md): prior 39/39, 1520 checks; right-side harvest lane, bounded terrain resource cache and per-phase telemetry. New native gate pending. Private character candidate remains unapproved; Drive unchanged.
 

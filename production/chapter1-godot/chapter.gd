@@ -517,15 +517,7 @@ func load_world() -> void:
 			creature.setup(self,species)
 			fauna.append(creature)
 func ground(x: float, z: float) -> float:
-	var ix := floori(x)
-	var iz := floori(z)
-	var fx := x - ix
-	var fz := z - iz
-	var a := state.height(ix, iz, state.occupied)
-	var b := state.height(ix + 1, iz, state.occupied)
-	var c := state.height(ix, iz + 1, state.occupied)
-	var d := state.height(ix + 1, iz + 1, state.occupied)
-	return a + fx * (b - a) + fz * (c - a) if fx + fz <= 1.0 else d + (1.0 - fx) * (c - d) + (1.0 - fz) * (b - d)
+	return HeightMesh.sample_ground(state,x,z)
 
 func refresh_window() -> void:
 	var c := Vector2i(floori(player.position.x / CHUNK), floori(player.position.z / CHUNK))
@@ -556,7 +548,13 @@ func refresh_sea_mask() -> void:
 	var depth:=terrain_residency.find_depth(center_chunk)
 	if depth==null:
 		var began:=Time.get_ticks_usec()
-		depth=ImageTexture.create_from_image(Art.water_depth(state,coastal.columns,start,SEA))
+		var reused:=Art.depth_overlap(start,terrain_residency.last_depth_origin,terrain_residency.last_depth_image)
+		var image:=Art.water_depth(state,coastal.columns,start,SEA,terrain_residency.last_depth_image,terrain_residency.last_depth_origin)
+		terrain_residency.last_depth_image=image
+		terrain_residency.last_depth_origin=start
+		terrain_residency.depth_reused_samples+=reused
+		terrain_residency.depth_evaluated_samples+=Art.WATER_DEPTH_SIDE*Art.WATER_DEPTH_SIDE-reused
+		depth=ImageTexture.create_from_image(image)
 		terrain_residency.depth_build_us+=Time.get_ticks_usec()-began
 		terrain_residency.remember_depth(center_chunk,depth)
 	material.set_shader_parameter("visual_depth",depth)

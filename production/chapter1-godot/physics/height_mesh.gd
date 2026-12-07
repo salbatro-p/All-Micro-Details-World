@@ -1,5 +1,21 @@
 extends RefCounted
 ## Reuse the exact height function; one evaluation per lattice point plus normal stencil.
+# Exact same triangles and arithmetic as the original four-corner sample.
+# Only evaluate the corner actually used by the selected triangle.
+static func sample_ground(state: RefCounted,x: float,z: float) -> float:
+	var ix:=floori(x)
+	var iz:=floori(z)
+	var fx:=x-ix
+	var fz:=z-iz
+	var world: String=state.occupied
+	var b: float=state.height(ix+1,iz,world)
+	var c: float=state.height(ix,iz+1,world)
+	if fx+fz<=1.0:
+		var a: float=state.height(ix,iz,world)
+		return a+fx*(b-a)+fz*(c-a)
+	var d: float=state.height(ix+1,iz+1,world)
+	return d+(1.0-fx)*(c-d)+(1.0-fz)*(b-d)
+
 static func build(state: RefCounted,start: Vector2i,width: int) -> ArrayMesh:
 	var mesh:=ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,build_arrays(state,start,width))

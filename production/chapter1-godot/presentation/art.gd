@@ -107,15 +107,33 @@ const WATER_DEPTH_SIDE:=81
 static func depth_byte(height:float,sea:float) -> int:
 	return roundi(clampf((sea-height+1.0)/4.0,0.0,1.0)*255.0)
 
-static func water_depth(state:RefCounted,columns:Dictionary,start:Vector2i,sea:float) -> Image:
+# Reuse only the depth channel of an image from the same terrain generation.
+# Recompute the edit mask on every call. Odd offsets or incompatible images fall back.
+static func depth_overlap(start: Vector2i,previous_start: Vector2i,previous: Image) -> int:
+	if previous==null or previous.get_format()!=Image.FORMAT_RG8 or previous.get_size()!=Vector2i(WATER_DEPTH_SIDE,WATER_DEPTH_SIDE):
+		return 0
+	var shift:=start-previous_start
+	if shift.x%2!=0 or shift.y%2!=0:
+		return 0
+	return maxi(0,WATER_DEPTH_SIDE-(absi(shift.x)>>1))*maxi(0,WATER_DEPTH_SIDE-(absi(shift.y)>>1))
+
+static func water_depth(state:RefCounted,columns:Dictionary,start:Vector2i,sea:float,previous: Image=null,previous_start: Vector2i=Vector2i.ZERO) -> Image:
 	var pixels:=PackedByteArray()
 	pixels.resize(WATER_DEPTH_SIDE*WATER_DEPTH_SIDE*2)
 	var world:String=state.occupied
+	var shift:=Vector2i((start.x-previous_start.x)>>1,(start.y-previous_start.y)>>1)
+	var reuse:=depth_overlap(start,previous_start,previous)>0
+	var old:=previous.get_data() if reuse else PackedByteArray()
 	for z in range(WATER_DEPTH_SIDE):
+		var old_z:=z+shift.y
 		for x in range(WATER_DEPTH_SIDE):
-			var cell:=start+Vector2i(x*2,z*2)
 			var index:int=(z*WATER_DEPTH_SIDE+x)*2
-			pixels[index]=depth_byte(state.height(cell.x,cell.y,world),sea)
+			var old_x:=x+shift.x
+			if reuse and old_x>=0 and old_x<WATER_DEPTH_SIDE and old_z>=0 and old_z<WATER_DEPTH_SIDE:
+				pixels[index]=old[(old_z*WATER_DEPTH_SIDE+old_x)*2]
+			else:
+				var cell:=start+Vector2i(x*2,z*2)
+				pixels[index]=depth_byte(state.height(cell.x,cell.y,world),sea)
 			pixels[index+1]=255
 	# Mark only affected grid samples instead of probing 25 neighbours at every pixel.
 	for col:Vector2i in columns:

@@ -68,7 +68,11 @@ func baseline(x: int, z: int, which: String) -> float:
 
 func height(x: int, z: int, which: String) -> float:
 	var w: Dictionary = worlds.get(which, {})
-	return baseline(x, z, which) + float(w.get("terrain", {}).get(coord_id(x, z), 0))
+	var edits: Dictionary=w.get("terrain",{})
+	var unedited:=baseline(x,z,which)
+	if edits.is_empty():
+		return unedited+0.0
+	return unedited+float(edits.get(coord_id(x,z),0))
 
 func count(item: String) -> int:
 	return int(bag.get(item, 0))

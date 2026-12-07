@@ -5,6 +5,11 @@ const MESH_LIMIT:=49
 const DEPTH_LIMIT:=4
 var meshes: Dictionary={}
 var depth_textures: Dictionary={}
+# One extra CPU depth image (81x81 RG8, 13,122 bytes), never read back from GPU.
+var last_depth_image: Image
+var last_depth_origin:=Vector2i.ZERO
+var depth_reused_samples:=0
+var depth_evaluated_samples:=0
 var mesh_hits:=0
 var mesh_misses:=0
 var depth_hits:=0
@@ -18,10 +23,12 @@ var attach_count:=0
 func invalidate() -> void:
 	meshes.clear()
 	depth_textures.clear()
+	last_depth_image=null
+	last_depth_origin=Vector2i.ZERO
 	generation+=1
 
 func counters() -> Dictionary:
-	return {"mesh_hits":mesh_hits,"mesh_misses":mesh_misses,"depth_hits":depth_hits,"depth_misses":depth_misses,"mesh_build_us":mesh_build_us,"depth_build_us":depth_build_us,"attach_us":attach_us,"attach_count":attach_count}
+	return {"mesh_hits":mesh_hits,"mesh_misses":mesh_misses,"depth_hits":depth_hits,"depth_misses":depth_misses,"mesh_build_us":mesh_build_us,"depth_build_us":depth_build_us,"attach_us":attach_us,"attach_count":attach_count,"depth_reused_samples":depth_reused_samples,"depth_evaluated_samples":depth_evaluated_samples}
 
 static func touch(cache: Dictionary,id: Vector2i) -> Variant:
 	var value: Variant=cache[id]

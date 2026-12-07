@@ -429,3 +429,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — fourth Windows evidence and production stability
 [Measured baseline and scope](PRODUCTION_STABILITY_20261207.md). Base 4d46af8 39/39 and 1520 assertions, focused 35/35; brief matched frame metrics and actual WASAPI audio. New cache and HUD tests authored, not executed. Drive unchanged.
+
+
+## 2026-12-07 — Windows streaming evidence and cold path
+[Baseline and scope](COLD_STREAMING_20261207.md). c4d2b50 39/39, 1530 accepted assertions; matched long performance run, both shoulder visual samples. New depth/ground equivalence assertions authored, not executed. Drive unchanged.
