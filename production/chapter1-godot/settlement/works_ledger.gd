@@ -211,10 +211,12 @@ static func goal_label(value: int,target: int) -> String:
 	return "%d · goal met (%d)" % [value,target] if value>=target else "%d · goal %d" % [value,target]
 
 # Read-only shared guidance for the live world and station dashboard.
-static func objective(e: Dictionary) -> Array:
+static func objective(e: Dictionary,has_beacon: bool=true) -> Array:
 	if e.get("filed",false):
 		return ["Foundation trial complete","Keep exploring the shore."]
 	if qualified(e):
+		if not has_beacon:
+			return ["Raise the beacon","Complete the beacon blueprint in Field Kit before filing."]
 		return ["File the foundation trial","Return to the stone arch with your recorded results."]
 	var built: Dictionary=e.get("built",{})
 	if not network_valid(built,links(e.get("buffered",false))):

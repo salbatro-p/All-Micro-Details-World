@@ -1105,7 +1105,7 @@ func fill_works_menu(page: String) -> void:
 			row.custom_minimum_size.y=38
 		shell.button("works-page","Back to foundations","‹")
 	shell.pin_works_return(shell.button("resume","Return to the shore · advance world time","",true))
-	shell.works_dashboard(e,Works,page=="works-ops")
+	shell.works_dashboard(e,Works,page=="works-ops",state.world().buildings.has("beacon"))
 	shell.badge.text=banner
 	shell.restore_focus.call_deferred()
 

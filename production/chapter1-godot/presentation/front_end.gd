@@ -682,7 +682,7 @@ func pin_works_return(item: Button) -> void:
 	item.add_theme_font_size_override("font_size",17)
 	kit_fixed_nav.show()
 
-func works_dashboard(e: Dictionary,rules: Script,_operations: bool) -> void:
+func works_dashboard(e: Dictionary,rules: Script,_operations: bool,has_beacon: bool) -> void:
 	var buttons: Array[Node]=body.get_children()
 	works_layout=BoxContainer.new()
 	works_layout.add_theme_constant_override("separation",14)
@@ -728,7 +728,7 @@ func works_dashboard(e: Dictionary,rules: Script,_operations: bool) -> void:
 		bar.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Look.EDGE,2,0))
 		bar.add_theme_stylebox_override("fill",Look.panel(Look.MINT,Look.MINT,2,0))
 		stack.add_child(bar)
-	var next: Array=rules.objective(e)
+	var next: Array=rules.objective(e,has_beacon)
 	var next_label:=Look.label(stack,str(next[0])+" · "+str(next[1]),15,Look.MINT)
 	next_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	reflow()

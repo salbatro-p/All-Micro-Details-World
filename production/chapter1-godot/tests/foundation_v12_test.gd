@@ -149,6 +149,7 @@ func run() -> void:
 	ui_button("works-harvest")
 	check(e.harvests==1 and game.state.count("berries")==inventory and Rules.qualified(e),"harvest pays once and qualifies actual commissioning")
 	check(Rules.objective(e)[0]=="File the foundation trial","earned flow and harvest unlock filing guidance")
+	check(Rules.objective(e,false)[0]=="Raise the beacon","qualified works without beacon still guide to required blueprint")
 
 	check(ui_button("works-page") and ui_button("works-install-accumulator") and ui_button("works-ops") and ui_button("works-route"),"optional buffered route can be built and switched in the UI")
 	check(e.buffered and Rules.network_valid(e.built,Rules.BUFFERED) and not Rules.network_valid(e.built,[["rotor","accumulator"],["accumulator","rotor"]]),"buffer chain is valid; cycle/backfeed is rejected")
