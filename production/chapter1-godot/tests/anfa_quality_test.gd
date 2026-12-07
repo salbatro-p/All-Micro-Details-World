@@ -147,6 +147,16 @@ func run() -> void:
 	check(candidate.skin_preview.get_bone_count()==15,"15-bone rig available")
 	check(candidate.face_preview.face.mesh.get_blend_shape_count()==3,"3 facial morph targets available")
 	check(parity() and skeleton_matches(),"rest parity")
+	check(is_instance_valid(baseline.expedition_gear) and baseline.expedition_gear.get_parent()==baseline.torso and baseline.expedition_gear.get_child_count()==10,"decorative expedition gear follows torso only")
+	check(baseline.expedition_gear.get_child(0) is MeshInstance3D,"gear is art without collision")
+	for i in range(120):
+		baseline.animate(DT,0.,true)
+		candidate.animate(DT,0.,true)
+	check(baseline.idle_weight>.9 and parity() and skeleton_matches(),"idle attention preserves joint and rig parity")
+	for i in range(10):
+		baseline.animate(DT,.45,true)
+		candidate.animate(DT,.45,true)
+	check(baseline.idle_weight<.1 and parity() and skeleton_matches(),"idle attention fades during movement")
 	if capture:
 		await shot("neutral_front",Vector3(0,1.15,-3.8),Vector3(0,.95,0))
 		await shot("neutral_side",Vector3(3.8,1.15,0),Vector3(0,.95,0))

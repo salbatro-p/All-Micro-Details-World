@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Character and game-feel pass — 2026-12-07
+[Native baseline and new scope](CHARACTER_GAME_FEEL_20261207.md): prior main 39/39 and 1513 checks, UI regression gate passed. New original Anfa equipment details, head idle attention and surface-varied audio banks. Native re-run pending; no Drive changes.
+
 ## Native UI follow-up — 2026-12-07
 [Dot evidence and closure scope](DOT_UI_FINAL_GATE_20261207.md): 38/39 base jobs, 104/104 focused; repair Wildlife fixture, reclaim Atlas height and pin survival vitals. New gate pending. Drive unchanged.
 

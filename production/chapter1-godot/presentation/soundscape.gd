@@ -7,6 +7,10 @@ var wind: AudioStreamWAV
 var room: AudioStreamWAV
 var earth: AudioStreamWAV
 var concrete: AudioStreamWAV
+var sand: AudioStreamWAV
+var land_step_bank: Dictionary = {}
+var step_index:=0
+var last_surface: String=""
 var impact: AudioStreamPlayer
 var reward_player:AudioStreamPlayer
 var pickup_sound:AudioStreamWAV
@@ -30,6 +34,8 @@ func _ready() -> void:
 	room = ambiance(true)
 	earth = foot(false)
 	concrete = foot(true)
+	sand = terrain_foot("sand",0)
+	land_step_bank={"earth":[earth,terrain_foot("earth",1),terrain_foot("earth",2)],"sand":[sand,terrain_foot("sand",1),terrain_foot("sand",2)],"concrete":[concrete,terrain_foot("concrete",1),terrain_foot("concrete",2)]}
 	bed = AudioStreamPlayer.new()
 	bed.volume_db = -11.0
 	add_child(bed)
@@ -94,8 +100,36 @@ static func foot(inside: bool) -> AudioStreamWAV:
 		data[i] = envelope*(sin(TAU*(90.0 if inside else 55.0)*t)*0.29 + previous*(0.29 if inside else 0.39))
 	return pcm(data,false)
 
+# A small bank of original deterministic PCM clips: no files or per-step synthesis.
+static func terrain_foot(surface: String, variant: int) -> AudioStreamWAV:
+	var duration:=.18 if surface=="sand" else .15
+	var samples:=PackedFloat32Array()
+	samples.resize(roundi(SAMPLE_RATE*duration))
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=73211+variant*719+int({"sand":9,"earth":19,"concrete":29}.get(surface,0))
+	var filtered:=0.
+	for i in range(samples.size()):
+		var t:=float(i)/SAMPLE_RATE
+		var grit:=rng.randf_range(-1.,1.)
+		filtered=lerpf(filtered,grit,.22 if surface=="sand" else .46)
+		var envelope:=minf(t*180.,1.)*exp(-t*(19. if surface=="sand" else 28.))
+		var thump:=sin(TAU*(64.+float(variant)*5.)*t)*.19
+		if surface=="concrete":
+			thump=sin(TAU*(115.+float(variant)*7.)*t)*.23
+		var scrape:=filtered*.40+grit*.09 if surface=="sand" else filtered*.24
+		samples[i]=envelope*(thump+scrape)
+	return pcm(samples,false)
+
+# Acoustic approximation only: the low coastal band is not an authoritative material query.
+static func dry_surface(inside: bool, ground_height: float, sea: float) -> String:
+	if inside:
+		return "concrete"
+	return "sand" if ground_height-sea<.85 else "earth"
+
 func set_room(inside: bool) -> void:
 	sheltered = inside
+	step_index=0
+	last_surface=""
 	step_accum = 0.0
 	movement_kind=""
 	air_warned=false
@@ -154,16 +188,20 @@ func update_breath(air:float,submerged:bool) -> void:
 	breath_player.volume_db=bed.volume_db-2.0
 	breath_player.play()
 
-func movement(delta:float,zone:int,quiet:bool,grounded:bool,driven:bool,speed:float) -> void:
+func movement(delta:float,zone:int,quiet:bool,grounded:bool,driven:bool,speed:float,dry_kind: String="earth") -> void:
 	var profile:=movement_profile(zone,quiet,grounded,driven,speed)
 	if profile.is_empty():
 		step_accum=0.0
 		movement_kind=""
 		return
 	var kind:String=profile.kind
+	var surface: String="concrete" if sheltered else dry_kind
+	if not land_step_bank.has(surface):
+		surface="earth"
 	if movement_kind!=kind:
 		movement_kind=kind
 		step_accum=0.0
+	last_surface=surface
 	if not is_instance_valid(step) or muted or not is_instance_valid(bed) or bed.volume_db<-60.0: return
 	step_accum+=delta
 	var period:float=profile.period
@@ -172,7 +210,13 @@ func movement(delta:float,zone:int,quiet:bool,grounded:bool,driven:bool,speed:fl
 		match kind:
 			"swim": step.stream=swim_sound
 			"wade": step.stream=splash_sound
-			_: step.stream=concrete if sheltered else earth
+			_:
+				var bank: Array=land_step_bank.get(surface,[])
+				if bank.is_empty():
+					step.stream=concrete if sheltered else earth
+				else:
+					step.stream=bank[step_index%bank.size()]
+					step_index+=1
 		step.volume_db=bed.volume_db-.5+float(profile.offset)
 		step.pitch_scale=.98+randf_range(-.07,.075)
 		step.play()

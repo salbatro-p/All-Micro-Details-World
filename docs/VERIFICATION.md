@@ -421,3 +421,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — second Windows UI evidence
 [Dot evidence and closure scope](DOT_UI_FINAL_GATE_20261207.md). Baseline 38/39, 1446 assertions, 104 focused checks, 23 native captures. Wildlife diagnostic 29/29 separate. New revision not executed. Drive unchanged.
+
+
+## 2026-12-07 — third Windows evidence and character/game feel
+[Baseline and new scope](CHARACTER_GAME_FEEL_20261207.md). Exact 117e3aa: 39/39 and 1513 accepted checks, zero warning/error matches, 16 captures. New character/audio tests authored, not executed. Drive unchanged.

@@ -2,6 +2,10 @@ extends Node3D
 ## Custom reference-inspired silhouette, no likeness textures. Art-only articulated joints.
 const Art = preload("res://presentation/art.gd")
 const Forms = preload("res://presentation/anfa_forms.gd")
+const Gear = preload("res://presentation/expedition_gear.gd")
+var expedition_gear: Node3D
+var idle_clock:=0.0
+var idle_weight:=0.0
 const SkinPreview=preload("res://presentation/anfa_skin_preview.gd")
 var skin_preview:SkinPreview
 # UI portraits use only the standard shipped geometry, never opt-in private review assets.
@@ -98,6 +102,7 @@ func _ready() -> void:
 	for side in [-1.0,1.0]:
 		Art.box(torso,Vector3(side*0.141,0.367,0.471),Vector3(0.047,0.054,0.014),"#bd9a62",0.36)
 
+	expedition_gear=Gear.fit(torso)
 	if preview_only:
 		return
 	if "--anfa-skin-preview" in OS.get_cmdline_user_args():
@@ -320,14 +325,21 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 		feet.solve(self,legs[i],knees[i],boots[i],i,stride,pace,grounded)
 	if chopping:
 		pose_axe(axe_contact,swing_time)
-	# Head-only counter-motion: does not move shoulder, tools, or gameplay contacts.
-	head_art.rotation.x=lerpf(head_art.rotation.x,-torso.rotation.x*.28,minf(delta*6.0,1.0))
-	head_art.rotation.y=lerpf(head_art.rotation.y,-torso.rotation.y*.18,minf(delta*6.0,1.0))
+	# Head-only idle attention. No torso, foot, shoulder or axe-contact change.
+	# Fade out immediately when movement or a tool action needs the authored pose.
+	var idle:=grounded and pace<.06 and not careful and harvest_motion<=0. and placement<=0. and landing<=0.
+	idle_weight=move_toward(idle_weight,1. if idle else 0.,delta*(1.8 if idle else 10.))
+	idle_clock=fposmod(idle_clock+delta,24.)
+	var glance:=sin(idle_clock*TAU/12.)*.075*idle_weight
+	var nod:=sin(idle_clock*TAU/4.)*.016*idle_weight
+	head_art.rotation.x=lerpf(head_art.rotation.x,-torso.rotation.x*.28+nod,minf(delta*6.0,1.0))
+	head_art.rotation.y=lerpf(head_art.rotation.y,-torso.rotation.y*.18+glance,minf(delta*6.0,1.0))
 	if is_instance_valid(face_preview):
 		face_preview.update_pose(self,delta,pace,careful,false)
 	sync_skin_preview()
 
 func animate_swim(delta: float, speed: float, diving: bool) -> void:
+	idle_weight=0.
 	harvest_motion=0.0
 	axe_contact=Vector3.INF
 	torso.position.x=0.0

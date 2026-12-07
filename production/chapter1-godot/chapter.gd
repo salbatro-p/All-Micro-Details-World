@@ -1685,7 +1685,10 @@ func _physics_process(delta: float) -> void:
 			avatar.arms[0].rotation.x=1.64
 			avatar.arms[1].rotation.x=1.49
 		avatar.sync_production_review(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet,false,integrated and (contact.ducked or not contact.path.is_empty()))
-	soundscape.movement(delta,tide.zone,quiet,player.is_on_floor(),move_aim.length_squared()>.04,feet_speed)
+	var acoustic_ground:=player.global_position.y
+	# Use actual player elevation, not a new terrain probe each physics frame.
+	var acoustic_surface:=Soundscape.dry_surface(inside_shelter,acoustic_ground,SEA)
+	soundscape.movement(delta,tide.zone,quiet,player.is_on_floor(),move_aim.length_squared()>.04,feet_speed,acoustic_surface)
 	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
 		soundscape.land(motion.last_landing_speed)
