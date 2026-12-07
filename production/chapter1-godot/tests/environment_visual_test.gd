@@ -12,6 +12,17 @@ func check(ok:bool,label:String) -> void:
 		failures+=1
 		printerr("FAIL ",label)
 func run() -> void:
+	var Boundary=preload("res://tests/frame_boundary_probe.gd")
+	var boundary=Boundary.new()
+	boundary.on_process(100000)
+	boundary.on_process(116667)
+	boundary.on_process(166667)
+	check(boundary.events.size()==1 and boundary.events[0].kind=="process_to_process" and boundary.events[0].elapsed_us==50000,"QA boundary probe retains only slow intervals")
+	for i in range(300):
+		boundary.record("fixture",200000+i*40000,40000)
+	check(boundary.events.size()==Boundary.LIMIT and boundary.overflow>0,"QA boundary trace has bounded memory")
+	boundary.reset()
+	check(boundary.events.is_empty() and boundary.overflow==0,"QA boundaries reset between slices")
 	var Distance=preload("res://presentation/distant_coast.gd")
 	var State=preload("res://state.gd")
 	var source:=State.new()

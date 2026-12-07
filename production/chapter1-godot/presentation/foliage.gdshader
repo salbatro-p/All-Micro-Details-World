@@ -27,7 +27,7 @@ void fragment() {
 		vec2 mask=texture(needle_mask,UV).rg;
 		float distant=smoothstep(12.0,32.0,distance(world,CAMERA_POSITION_WORLD));
 		// Stable distant coverage instead of disappearing subpixel needles.
-		float coverage=mix(mask.r,mask.g*.70,distant);
+		float coverage=mix(mask.r,mask.g*.76,distant);
 		if(coverage<.42) { discard; }
 	}
 	// Opaque screen-door fade keeps depth writes and works in Compatibility.
@@ -42,13 +42,17 @@ void fragment() {
 		float dither = fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(0.06711056,0.00583715))));
 		if(coverage<dither) { discard; }
 	}
+	// Fade subpixel stipple, keep broad brush tone on distant foliage.
+	float footprint=max(length(dFdx(world)),length(dFdy(world)));
+	float detail=1.0-smoothstep(.025,.12,footprint);
 	vec3 p=floor(world*vec3(35.0,58.0,35.0));
-	float strokes=0.89+mark(p)*0.09;
-	float wash=0.92+0.15*sin(world.x*4.2+world.y*5.7+world.z*1.9)*sin(world.z*2.7-world.y*1.5);
-	strokes *= wash;
-	float lit=clamp(blade*0.67,0.0,1.0);
-	ALBEDO=COLOR.rgb*strokes*mix(vec3(0.63,0.84,0.82),vec3(1.21,1.13,0.80),lit);
-	EMISSION=COLOR.rgb*(0.014+0.035*lit);
-	BACKLIGHT=COLOR.rgb*.18;
+	float strokes=mix(.935,.89+mark(p)*.09,detail);
+	float wash=.94+.10*sin(world.x*4.2+world.y*5.7+world.z*1.9)*sin(world.z*2.7-world.y*1.5);
+	strokes*=mix(.94,wash,detail);
+	float lit=clamp(blade*.67,0.0,1.0);
+	// Cooler shaded roots, warm upper leaves; keep the authored per-leaf colors.
+	ALBEDO=COLOR.rgb*strokes*mix(vec3(.75,.91,.91),vec3(1.13,1.08,.86),lit);
+	EMISSION=COLOR.rgb*(.012+.026*lit);
+	BACKLIGHT=COLOR.rgb*.13;
 	ROUGHNESS=0.91;
 }

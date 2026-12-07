@@ -16,6 +16,7 @@ var vram: Array[float]=[]
 var errors:=0
 var stats_tag:="baseline"
 var cache_before: Dictionary={}
+var frame_boundary=preload("res://tests/frame_boundary_probe.gd").new()
 
 func _initialize() -> void:
 	call_deferred("run")
@@ -41,6 +42,7 @@ func clear() -> void:
 	game.span_attach.clear()
 	game.span_edit.clear()
 	cache_before=game.terrain_residency.counters()
+	frame_boundary.reset()
 	old_frame=Time.get_ticks_usec()
 
 func wait_frames(n: int) -> void:
@@ -58,6 +60,7 @@ func at(x: float,z: float,angle: float) -> void:
 
 func sample(i: int) -> void:
 	var now:=Time.get_ticks_usec()
+	frame_boundary.on_process(now)
 	frame_times.append(float(now-old_frame)*.001)
 	old_frame=now
 	if i%12==0:
@@ -82,6 +85,7 @@ func slice(name: String) -> void:
 	report[name]["terrain_residency"]=delta
 	report[name]["resident_meshes"]=game.terrain_residency.meshes.size()
 	report[name]["resident_depth_textures"]=game.terrain_residency.depth_textures.size()
+	report[name]["frame_boundary"]=frame_boundary.snapshot()
 	print("WILDHAVEN PERFORMANCE "+name+" "+JSON.stringify(report[name]))
 
 func check(v: bool,message: String) -> void:
@@ -103,6 +107,7 @@ func run() -> void:
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	root.size=Vector2i(1280,720)
 	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(),true)
+	frame_boundary.start()
 	game=Probe.new()
 	game.name="WildhavenChapterOne"
 	root.add_child(game)
@@ -179,6 +184,7 @@ func run() -> void:
 	check(game.builder.bodies.size()==1 and game.player.position.distance_to(target)<.03,"continue scene has its deck and position")
 	report.continue_world_ms=stats(game.span_load)
 	slice("continue")
+	frame_boundary.stop()
 	report.errors=errors
 	var out:=FileAccess.open("res://build/campaign-perf-"+stats_tag+".json",FileAccess.WRITE)
 	out.store_string(JSON.stringify(report,"  "))

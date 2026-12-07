@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Coastal material and frame-boundary pass — 2026-12-07
+[Native baseline and source scope](COAST_ART_AND_FRAME_TRACE_20261207.md): 39/39, 1585 checks, improved continuous walking, rare stalls remain unattributed. Coastal/terrain/foliage art and bounded QA signal trace; new native gate pending. Drive unchanged.
+
 ## Cold streaming — 2026-12-07
 [Measured baseline and scoped changes](COLD_STREAMING_20261207.md): prior 39/39 and 1530 checks; 98 to 25 large stalls; cold load still slower. Incremental exact depth overlap and three-corner ground sampling. Native re-run pending; Drive unchanged.
 

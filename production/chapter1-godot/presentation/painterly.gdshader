@@ -52,17 +52,22 @@ void fragment(){
 	// Derive terrain colors continuously in world space so a remeshed chunk does not introduce a square palette edge.
 	if (vertex_palette) {
 		float high=clamp((position_ws.y-1.0)/7.0,0.0,1.0);
-		vec3 vegetation=mix(vec3(.14,.30,.105),vec3(.36,.49,.16),high);
+		// Field palette: cool moss, dry meadow, exposed earth and warm shoreline.
+		// Derive all layers from already-computed noise and world coordinates.
+		vec3 vegetation=mix(vec3(.15,.26,.15),vec3(.32,.40,.20),high);
 		float meadow=smoothstep(.30,.73,broad);
-		vegetation=mix(vegetation,vec3(.47,.57,.18),meadow*.32);
-		vec3 sand=vec3(.74,.64,.44);
+		vegetation=mix(vegetation,vec3(.42,.47,.25),meadow*.45);
+		float soil=smoothstep(.64,.82,marks)*smoothstep(.35,.8,normal_ws.y);
+		vegetation=mix(vegetation,vec3(.35,.30,.20),soil*.44);
+		vec3 sand=vec3(.65,.55,.39);
 		float coast=smoothstep(0.12,1.09,position_ws.y+(broad-0.5)*0.24);
 		base=mix(sand,vegetation,coast);
 		float crag=smoothstep(0.63,0.96,1.0-normal_ws.y);
-		vec3 strata=mix(vec3(.36,.41,.44),vec3(.73,.70,.61),smoothstep(.25,.72,marks));
+		float bedding=.5+.5*sin(position_ws.y*4.2+position_ws.x*.75-position_ws.z*.40+(broad-.5)*1.2);
+		vec3 strata=mix(vec3(.28,.36,.39),vec3(.60,.58,.51),smoothstep(.25,.72,marks*.68+bedding*.32));
 		float split=n(position_ws*vec3(1.8,1.45,1.8)+vec3(11.3,8.2,4.0));
 		float slabs=smoothstep(0.55,0.74,split)*smoothstep(0.1,0.64,1.0-normal_ws.y);
-		base=mix(base,strata,max(crag*.90,slabs*.85));
+		base=mix(base,strata,max(crag*.95,slabs*.85));
 		float pebble=smoothstep(0.66,0.82,n(position_ws*vec3(11.0,8.0,11.0)));
 		float grit=0.55+0.45*n(position_ws*46.0);
 		base=mix(base,vec3(0.28,0.31,0.28)*grit,pebble*(1.0-coast)*0.60);
@@ -72,11 +77,11 @@ void fragment(){
 		// Reuse existing noise samples; no additional texture or noise evaluation.
 		if (first_shore) {
 			float wet=1.0-smoothstep(0.24,0.72,position_ws.y+(broad-.5)*.12);
-			base=mix(base,vec3(.37,.43,.37)*(0.83+grain*.24),wet*.35);
+			base=mix(base,vec3(.30,.36,.33)*(.83+grain*.24),wet*.52);
 			float sediment=smoothstep(.40,.65,marks)*smoothstep(.25,.76,1.0-normal_ws.y);
 			base=mix(base,vec3(.54,.56,.49),sediment*.25);
 			float canopy_floor=smoothstep(.52,.76,broad)*coast*smoothstep(.45,.82,normal_ws.y);
-			base=mix(base,vec3(.15,.27,.20),canopy_floor*.28);
+			base=mix(base,vec3(.12,.23,.19),canopy_floor*.38);
 		}
 		// Uneven, cool shale at the rock ridge; a lighter apron makes the split silhouette readable.
 		if (first_shore) {

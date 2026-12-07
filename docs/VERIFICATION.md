@@ -433,3 +433,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — Windows streaming evidence and cold path
 [Baseline and scope](COLD_STREAMING_20261207.md). c4d2b50 39/39, 1530 accepted assertions; matched long performance run, both shoulder visual samples. New depth/ground equivalence assertions authored, not executed. Drive unchanged.
+
+
+## 2026-12-07 — d55b216 native evidence and coastal art pass
+[Measured baseline and new scope](COAST_ART_AND_FRAME_TRACE_20261207.md). Exact d55b216 39/39, 1585 accepted assertions; coast 43/43, matched walk, rare stalls unresolved. New shaders and trace fixture authored, not executed. Drive unchanged.
