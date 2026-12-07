@@ -87,6 +87,10 @@ func run() -> void:
 	g.handle_key(KEY_I)
 	await wait_frames(8)
 	check(is_instance_valid(g.shell.kit_layout) and g.shell.kit_layout.get_child_count()==3,"one dashboard contains pack, craft and survivor columns")
+	check(g.shell.survivor_meters.size()==4,"all four live vitals are present")
+	for meter: ProgressBar in g.shell.survivor_meters.values():
+		check(meter.is_visible_in_tree() and not g.shell.kit_scrolls["survivor"].is_ancestor_of(meter),"vitals remain visible outside the portrait scroll")
+		check(g.shell.kit_frames["survivor"].get_global_rect().encloses(meter.get_global_rect()),"vital fits the survivor station at 720p")
 	check(g.shell.stock_grid.get_child_count()==g.state.ITEMS.size(),"every real material has exactly one tile")
 	var studio_before: Dictionary=g.state.snapshot()
 	g.shell.select_stock("quartz")
@@ -201,6 +205,10 @@ func run() -> void:
 	check(g.shell.current=="technology" and g.shell.tech_atlas.cards.size()==9,"technology atlas shows every real dependency node")
 	check(g.shell.fixed_atlas_back.is_visible_in_tree() and not g.shell.scroller.is_ancestor_of(g.shell.fixed_atlas_back),"atlas back stays outside scrolling catalog")
 	check(g.shell.fixed_atlas_back.get_global_rect().end.y<=root.get_visible_rect().end.y,"atlas back is on screen")
+	check(g.shell.page_heading.is_ancestor_of(g.shell.fixed_atlas_back),"atlas return shares title row")
+	var atlas_view: Rect2=g.shell.scroller.get_global_rect()
+	for card: Button in g.shell.tech_atlas.cards.values():
+		check(atlas_view.grow(1.).encloses(card.get_global_rect()),"all atlas cards fully visible at initial 720p: "+card.text)
 	check(g.shell.tech_atlas.status_by_id["bench"]=="COMPLETE" and g.shell.tech_atlas.status_by_id["hammer"]=="COMPLETE","atlas reflects committed progression")
 	check(g.shell.tech_atlas.status_by_id["beacon"]=="LOCKED","beacon remains gated by optics")
 	g.shell.tech_atlas.select("lens")

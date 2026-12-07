@@ -126,7 +126,7 @@ func run() -> void:
 	game.show_shell("kit")
 	check(game.shell.actions.has("wildlife"),"wildlife notebook is reachable from Field Kit")
 	game.shell.actions.wildlife.pressed.emit()
-	check(game.shell.current=="wildlife" and game.shell.body.get_child(1).text.contains("lowers its head") and game.shell.body.get_child(3).text.contains("sprint"),"if both notes are earned they can be revisited")
+	check(game.shell.current=="wildlife" and contains_text(game.shell.wildlife_cards.get("shore_boar"),"lowers its head") and contains_text(game.shell.wildlife_cards.get("ridge_deer"),"sprint"),"if both notes are earned they can be revisited")
 	game.resume_game()
 	var pause_origin: Vector3=deer.position
 	game.lock_input=false
@@ -135,3 +135,14 @@ func run() -> void:
 	check(deer.position.distance_to(pause_origin)<0.005,"pause freezes detailed wildlife")
 	print("WILDHAVEN WILDLIFE: %d checks, %d failures; warning_ticks=%d" % [total,fail,warning_ticks])
 	quit(1 if fail else 0)
+
+# Inspect the current named card descendants, not obsolete direct-child positions.
+func contains_text(node: Node, fragment: String) -> bool:
+	if not is_instance_valid(node):
+		return false
+	if node is Label and node.text.contains(fragment):
+		return true
+	for child in node.get_children():
+		if contains_text(child,fragment):
+			return true
+	return false

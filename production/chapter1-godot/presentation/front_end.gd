@@ -22,6 +22,9 @@ var page_illustration: TextureRect
 var route_grid: GridContainer
 var fixed_atlas_back: Button
 var supply_actions: VBoxContainer
+var survivor_vitals: GridContainer
+var survivor_meters: Dictionary = {}
+var wildlife_grid: GridContainer
 var wildlife_cards: Dictionary = {}
 const PAGE_ART := {
 	"kit":"workshop","technology":"science","settings":"system","controls":"system",
@@ -304,18 +307,23 @@ func _ready() -> void:
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
 	var top:=18. if size.y<750. else 36.
-	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","opening-routes"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
+	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","opening-routes","wildlife"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
 	region.offset_bottom=-22.
-	headline.add_theme_font_size_override("font_size",(28 if size.y<750. else 36) if current=="kit" else (48 if size.y<750. else 62))
-	brand_row.visible = current!="kit" or size.y>=750.
+	var compact_header := current in ["kit","technology","wildlife"] and size.y<800.
+	headline.add_theme_font_size_override("font_size",(28 if current=="kit" else 36) if compact_header else (36 if current=="kit" else (48 if size.y<750. else 62)))
+	brand_row.visible = not compact_header
 	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
 	standfirst.visible = current!="kit" or size.y>=750.
 	page_illustration.visible=PAGE_ART.has(current) and size.x>=980. and size.y>=690. and (current!="kit" or size.y>=820.)
-	page_illustration.custom_minimum_size=Vector2(174,87) if current in ["kit","technology"] else Vector2(116,58)
-	kit_fixed_nav.visible = (current=="kit" and is_instance_valid(kit_nav)) or (current=="technology" and is_instance_valid(fixed_atlas_back))
+	page_illustration.custom_minimum_size=Vector2(116,58) if compact_header else (Vector2(174,87) if current in ["kit","technology"] else Vector2(116,58))
+	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
+	if is_instance_valid(wildlife_grid):
+		wildlife_grid.columns=2 if width>=900. else 1
+	if is_instance_valid(tech_atlas):
+		tech_atlas.set_compact(size.y<800.)
 	if is_instance_valid(kit_portrait):
 		kit_portrait.set_compact(size.y<800.)
 	scroller.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
@@ -342,8 +350,14 @@ func reflow() -> void:
 func clear_rows() -> void:
 	stock_grid=null
 	route_grid=null
+	if is_instance_valid(fixed_atlas_back):
+		fixed_atlas_back.get_parent().remove_child(fixed_atlas_back)
+		fixed_atlas_back.queue_free()
 	fixed_atlas_back=null
 	supply_actions=null
+	survivor_vitals=null
+	survivor_meters.clear()
+	wildlife_grid=null
 	wildlife_cards.clear()
 	kit_layout=null
 	kit_target=null
@@ -518,6 +532,11 @@ func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 		supply_actions=VBoxContainer.new()
 		supply_actions.add_theme_constant_override("separation",5)
 		station.add_child(supply_actions)
+		survivor_vitals=GridContainer.new()
+		survivor_vitals.columns=2
+		survivor_vitals.add_theme_constant_override("h_separation",9)
+		survivor_vitals.add_theme_constant_override("v_separation",3)
+		station.add_child(survivor_vitals)
 	var lane := ScrollContainer.new()
 	lane.name = "StationScroll_"+id
 	lane.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -625,8 +644,11 @@ func technology_summary(state: RefCounted, shelter: bool) -> void:
 	tech_atlas.inspect.connect(func(id: String) -> void: command.emit("tech-inspect-"+id))
 	fixed_atlas_back=button("back-kit","Back to Field Kit","↩",true)
 	body.remove_child(fixed_atlas_back)
-	kit_fixed_nav.add_child(fixed_atlas_back)
-	fixed_atlas_back.custom_minimum_size.y=38
+	page_heading.add_child(fixed_atlas_back)
+	fixed_atlas_back.custom_minimum_size=Vector2(116,38)
+	fixed_atlas_back.size_flags_horizontal=Control.SIZE_SHRINK_END
+	fixed_atlas_back.size_flags_vertical=Control.SIZE_SHRINK_CENTER
+	fixed_atlas_back.text="‹ Back to kit"
 	fixed_atlas_back.add_theme_font_size_override("font_size",15)
 	reflow()
 
@@ -636,12 +658,18 @@ func wildlife_summary(state: RefCounted, ledger: Script) -> void:
 		if ledger.seen(state,species):
 			observed+=1
 	Look.label(body,"%d / %d field observations" % [observed,ledger.SPECIES.size()],16,Look.MINT)
+	wildlife_grid=GridContainer.new()
+	wildlife_grid.columns=2
+	wildlife_grid.add_theme_constant_override("h_separation",12)
+	wildlife_grid.add_theme_constant_override("v_separation",10)
+	body.add_child(wildlife_grid)
 	for species: String in ledger.SPECIES:
 		var entry: Array=ledger.NOTES[species]
 		var known: bool=ledger.seen(state,species)
 		var frame:=PanelContainer.new()
 		frame.add_theme_stylebox_override("panel",Look.surface("panel",10))
-		body.add_child(frame)
+		frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		wildlife_grid.add_child(frame)
 		wildlife_cards[species]=frame
 		var row:=HBoxContainer.new()
 		row.add_theme_constant_override("separation",12)
@@ -650,7 +678,7 @@ func wildlife_summary(state: RefCounted, ledger: Script) -> void:
 		picture.texture=load("res://presentation/icons/%s.svg"%species)
 		picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 		picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		picture.custom_minimum_size=Vector2(110,84)
+		picture.custom_minimum_size=Vector2(144,104)
 		picture.modulate.a=1. if known else .38
 		picture.tooltip_text="Illustrated species silhouette"
 		row.add_child(picture)
@@ -663,6 +691,7 @@ func wildlife_summary(state: RefCounted, ledger: Script) -> void:
 		copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 		copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	button("back-kit","Back to Field Kit","↩")
+	reflow()
 
 func search_box(parent: Control, hint_text: String, initial: String) -> LineEdit:
 	var search := LineEdit.new()
@@ -1033,11 +1062,15 @@ func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 	kit_portrait.set_compact(size.y<800.)
 	kit_preview_tool=kit_portrait.tool
 	for entry: Array in [["VITALITY",state.health,Color("#e09b8b")],["FOOD",state.food,Look.WARM],["WATER",state.water,Color("#76c8db")],["BREATH",state.breath,Look.MINT]]:
+		var tile:=VBoxContainer.new()
+		tile.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		tile.add_theme_constant_override("separation",2)
+		survivor_vitals.add_child(tile)
 		var line := HBoxContainer.new()
-		kit_target.add_child(line)
-		var name_label := Look.label(line,entry[0],13,Look.MUTED)
+		tile.add_child(line)
+		var name_label := Look.label(line,entry[0],12,Look.MUTED)
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		Look.label(line,"%d / 100" % roundi(float(entry[1])),14,Look.PAPER)
+		Look.label(line,"%d" % roundi(float(entry[1])),13,Look.PAPER)
 		var meter := ProgressBar.new()
 		meter.max_value = 100.
 		meter.value = float(entry[1])
@@ -1045,7 +1078,8 @@ func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 		meter.custom_minimum_size.y = 8
 		meter.add_theme_stylebox_override("background",Look.panel(Color("#253640"),Color("#253640"),4,0))
 		meter.add_theme_stylebox_override("fill",Look.panel(entry[2],entry[2],4,0))
-		kit_target.add_child(meter)
+		tile.add_child(meter)
+		survivor_meters[entry[0]]=meter
 	kit_target.add_child(HSeparator.new())
 	Look.label(kit_target,"FIELD TOOLS",13,Look.MINT)
 	var tools := HBoxContainer.new()

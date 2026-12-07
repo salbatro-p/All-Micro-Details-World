@@ -417,3 +417,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — native baseline verified by owner Dot
 [Evidence and new scope](DOT_UI_CLOSURE_20261207.md). Prior main eef0022 unpatched: initial 5/5, extended 39/39, 1469 checks, targeted 17/17; 15 captures. New UI changes authored, not yet run. No new performance or physical gamepad evidence. Drive unchanged.
+
+
+## 2026-12-07 — second Windows UI evidence
+[Dot evidence and closure scope](DOT_UI_FINAL_GATE_20261207.md). Baseline 38/39, 1446 assertions, 104 focused checks, 23 native captures. Wildlife diagnostic 29/29 separate. New revision not executed. Drive unchanged.

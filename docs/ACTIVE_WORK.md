@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Native UI follow-up — 2026-12-07
+[Dot evidence and closure scope](DOT_UI_FINAL_GATE_20261207.md): 38/39 base jobs, 104/104 focused; repair Wildlife fixture, reclaim Atlas height and pin survival vitals. New gate pending. Drive unchanged.
+
 ## Native QA driven UI closure — 2026-12-07
 [Verified baseline and new scope](DOT_UI_CLOSURE_20261207.md). Owner Dot evidence: unpatched prior main 39/39 extended, 1469 checks, 17 focused checks and 15 real captures. Pinned supply actions, fixed atlas back, compact portrait/HUD and illustrated wildlife. New commit requires native re-run; Drive unchanged.
 

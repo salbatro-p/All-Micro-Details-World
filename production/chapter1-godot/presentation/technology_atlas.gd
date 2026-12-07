@@ -19,6 +19,9 @@ var requirement_box: VBoxContainer
 var action: Button
 var progress: ProgressBar
 var content: BoxContainer
+var stage_rules: Array[TextureRect] = []
+var stage_labels: Array[Label] = []
+var compact_mode := false
 
 func setup(state: RefCounted, inside_shelter: bool) -> void:
 	source=state
@@ -51,8 +54,8 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 	catalog.size_flags_stretch_ratio=1.65
 	content.add_child(catalog)
 	for stage: Array in Stages:
-		Look.label(catalog,stage[0],13,Look.MINT)
-		Look.rule(catalog)
+		stage_labels.append(Look.label(catalog,stage[0],13,Look.MINT))
+		stage_rules.append(Look.rule(catalog))
 		var grid := HFlowContainer.new()
 		grid.add_theme_constant_override("h_separation",8)
 		grid.add_theme_constant_override("v_separation",8)
@@ -109,6 +112,18 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 func reflow() -> void:
 	if is_instance_valid(content):
 		content.vertical=size.x<850.
+
+func set_compact(value: bool) -> void:
+	compact_mode=value
+	add_theme_constant_override("separation",8 if value else 12)
+	for rule: TextureRect in stage_rules:
+		rule.visible=not value
+	for label: Label in stage_labels:
+		label.add_theme_font_size_override("font_size",12 if value else 13)
+	for card: Button in cards.values():
+		card.custom_minimum_size.y=72 if value else 87
+		card.add_theme_constant_override("icon_max_width",28 if value else 36)
+		card.add_theme_font_size_override("font_size",13 if value else 14)
 
 func status_for(id: String) -> String:
 	if done.get(id,false):
