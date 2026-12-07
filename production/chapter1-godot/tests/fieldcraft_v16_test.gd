@@ -4,6 +4,8 @@ const Bindings=preload("res://presentation/input_bindings.gd")
 const State=preload("res://state.gd")
 const Solid=preload("res://physics/world_solids.gd")
 const DT := 1.0/60.0
+const Effects=preload("res://presentation/contact_effect_pool.gd")
+const Gather=preload("res://fieldcraft/gather_actions.gd")
 var game: Node3D
 var tests:=0
 var errors:=0
@@ -76,6 +78,31 @@ func snap(file: String) -> void:
 	frame.resize(1160,653,Image.INTERPOLATE_LANCZOS)
 	check(frame.save_jpg("res://build/"+file+".jpg",.88)==OK,"visible frame "+file)
 
+func verify_contact_presentation() -> void:
+	var pool:=Effects.new()
+	root.add_child(pool)
+	check(pool.get_child_count()==6 and pool.slots.size()==6,"six bounded contact groups are prepared")
+	var snapshot: Dictionary=game.state.snapshot()
+	for i in range(25):
+		pool.emit_hit(Vector3(i,2,0),"wood",Vector3.RIGHT,false)
+	check(pool.active_count==2 and pool.get_child_count()==6 and pool.emitted==25,"repeated contact reuses groups without new nodes")
+	var latest: MultiMeshInstance3D=pool.slots[0].visual
+	check(latest.multimesh.visible_instance_count==12,"full impact uses bounded fragment count")
+	pool.emit_hit(Vector3.ZERO,"quartz",Vector3.ZERO,true)
+	var calm: MultiMeshInstance3D=pool.slots[4].visual
+	check(calm.multimesh.visible_instance_count==3,"reduced motion keeps a restrained contact effect")
+	pool.advance(.5)
+	check(pool.active_count==0 and not pool.is_processing(),"completed effects stop all updates")
+	pool.emit_hit(Vector3.ZERO,"stone",Vector3.ZERO,false)
+	pool.clear()
+	check(pool.active_count==0 and pool.get_child_count()==6,"world reset clears visuals without reallocating")
+	check(game.state.snapshot()==snapshot,"visual contact inspection cannot mutate the world")
+	for material: String in Effects.TYPES:
+		var first:=Gather.make_impact(material,0)
+		var second:=Gather.make_impact(material,1)
+		check(first.data.size()==2320 and first.data!=second.data and first.data==Gather.make_impact(material,0).data,"deterministic distinct contact audio: "+material)
+	pool.free()
+
 func run() -> void:
 	capture="--capture-v16" in OS.get_cmdline_user_args() and DisplayServer.get_name()!="headless"
 	if capture:
@@ -84,6 +111,7 @@ func run() -> void:
 	game=preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input=true
+	verify_contact_presentation()
 	await tick(33)
 	game._refresh_ui()
 	check(game.hud.bearing.text.contains("Reed Fiber"),"first-tool compass selects the nearest available missing hand resource at spawn")

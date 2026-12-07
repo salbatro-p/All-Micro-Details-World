@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Chapter I finish gate — 2026-12-07
+[Native baseline, contact presentation and release gates](CHAPTER_I_FINISH_GATE_20261207.md). Prior exact main 39/39, 1588 checks. Bounded reusable contact FX, prepared impact sound bank, cross-swell/rain shading. New native run pending. Prioritize actual complete playthrough and release blockers, not endless cosmetic changes. Drive unchanged.
+
 ## Coastal material and frame-boundary pass — 2026-12-07
 [Native baseline and source scope](COAST_ART_AND_FRAME_TRACE_20261207.md): 39/39, 1585 checks, improved continuous walking, rare stalls remain unattributed. Coastal/terrain/foliage art and bounded QA signal trace; new native gate pending. Drive unchanged.
 

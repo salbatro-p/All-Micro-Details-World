@@ -18,9 +18,11 @@ var aim_only := false
 var impact_target := -1
 var impact_flash := 0.0
 var repeat_target := -1
-var fx: Node3D
+const Effects=preload("res://presentation/contact_effect_pool.gd")
+var effects: Node3D
 var impact_audio: AudioStreamPlayer3D
 var streams: Dictionary = {}
+var impact_variant:=0
 
 func setup(host: Node3D) -> void:
 	game=host
@@ -29,6 +31,14 @@ func setup(host: Node3D) -> void:
 		impact_audio.max_distance=17.0
 		impact_audio.unit_size=4.5
 		add_child(impact_audio)
+		effects=Effects.new()
+		add_child(effects)
+		# Prepare all nine original contact clips before interactive strikes.
+		for kind_id: String in Effects.TYPES:
+			var bank: Array[AudioStreamWAV]=[]
+			for variant in range(3):
+				bank.append(make_impact(kind_id,variant))
+			streams[kind_id]=bank
 
 func clear_input() -> void:
 	if pending>=0 and is_instance_valid(game) and is_instance_valid(game.avatar):
@@ -37,7 +47,15 @@ func clear_input() -> void:
 	queued=-1
 	repeat_target=-1
 
+func clear_effects() -> void:
+	if is_instance_valid(effects):
+		effects.clear()
+	if is_instance_valid(impact_audio):
+		impact_audio.stop()
+	impact_variant=0
+
 func reset() -> void:
+	clear_effects()
 	marks.clear()
 	bark_scars.clear()
 	impact_target=-1
@@ -258,58 +276,31 @@ func fall_tree(i: int) -> void:
 	tween.tween_callback(fall.queue_free)
 
 func burst(foot: Vector3,type: String,outward: Vector3 = Vector3.ZERO) -> void:
-	if DisplayServer.get_name()=="headless":
+	if DisplayServer.get_name()=="headless" or not is_instance_valid(effects):
 		return
-	var hit:=foot
-	fx=Node3D.new()
-	add_child(fx)
-	fx.global_position=hit
-	var group:=fx
-	var tint: String={"wood":"#b98664","stone":"#aaa18b","quartz":"#bcf3e8"}[type]
-	var tween:=create_tween().set_parallel(true)
-	var calm: bool = game.prefs.values.reduced_motion
-	for i in range(3 if calm else 9):
-		var chip:=Art.box(group,Vector3.ZERO,Vector3(.05,.032,.063),tint)
-		var phi:=i*2.399
-		var end:=Vector3(cos(phi)*(.28+.03*i),.17+.029*(i%3),sin(phi)*(.28+.03*i))
-		if outward!=Vector3.ZERO:
-			end=end.slide(outward)+outward*(.20+.034*i)
-			chip.rotation=Vector3(phi,.5*phi,.8*phi)
-		if calm:
-			chip.position=end*.25
-		else:
-			tween.tween_property(chip,"position",end,.19).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			tween.tween_property(chip,"rotation",chip.rotation+Vector3(.6+phi,.35,-.6),.24)
-		tween.tween_property(chip,"scale",Vector3.ONE*.008,.22 if calm else .30).set_delay(.05)
-	if type!="wood" and not game.prefs.values.reduced_motion:
-		var light:=Label3D.new()
-		light.text="+"
-		light.font_size=67
-		light.pixel_size=.0038
-		light.outline_size=8
-		light.no_depth_test=true
-		light.render_priority=11
-		light.modulate=Color("#ffe4a4") if type=="wood" else Color("#c3f6ff")
-		light.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-		group.add_child(light)
-		tween.tween_property(light,"modulate:a",0.,.22)
-	tween.chain().tween_callback(group.queue_free)
-	if not game.soundscape.muted and game.prefs.values.volume>.01:
-		if not streams.has(type):
-			streams[type]=make_impact(type)
-		impact_audio.global_position=hit
-		impact_audio.stream=streams[type]
+	effects.emit_hit(foot,type,outward,game.prefs.values.reduced_motion)
+	if not game.soundscape.muted and game.prefs.values.volume>.01 and streams.has(type):
+		var bank: Array=streams[type]
+		impact_audio.global_position=foot
+		impact_audio.stream=bank[impact_variant%bank.size()]
+		impact_variant+=1
 		impact_audio.volume_db=-9.0+linear_to_db(maxf(.01,game.prefs.values.volume))
 		impact_audio.play()
 
-static func make_impact(type: String) -> AudioStreamWAV:
+static func make_impact(type: String,variant: int=0) -> AudioStreamWAV:
 	var line:=PackedFloat32Array()
 	line.resize(1160)
 	var hard:=type!="wood"
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=91273+variant*347+int({"wood":3,"stone":17,"quartz":31}.get(type,0))
+	var low:=0.
 	for i in range(line.size()):
 		var t:=float(i)/8000.0
-		var grain:=sin(i*17.221)*sin(i*6.113)
-		var body:=sin(TAU*(287.0 if hard else 98.0)*t)*exp(-33.0*t)
-		var upper:=sin(TAU*(1288.0 if type=="quartz" else 940.0)*t)*exp(-41.0*t) if hard else 0.0
-		line[i]=(.41*grain*exp(-52.0*t)+.31*body+.23*upper)*minf(1.0,i/8.0)
+		var noise:=rng.randf_range(-1.,1.)
+		low=lerpf(low,noise,.35)
+		var grain:=low*.65+noise*.35
+		var body:=sin(TAU*((287.0 if hard else 98.0)+variant*8.0)*t)*exp(-33.0*t)
+		var upper:=sin(TAU*((1288.0 if type=="quartz" else 940.0)+variant*27.0)*t)*exp(-41.0*t) if hard else 0.0
+		var tail:=sin(TAU*(.51+variant*.03)*160.0*t)*exp(-24.0*t)
+		line[i]=(.40*grain*exp(-52.0*t)+.31*body+.19*upper+.06*tail)*minf(1.0,i/8.0)
 	return Sound.pcm(line,false)

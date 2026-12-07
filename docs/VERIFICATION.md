@@ -437,3 +437,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-07 — d55b216 native evidence and coastal art pass
 [Measured baseline and new scope](COAST_ART_AND_FRAME_TRACE_20261207.md). Exact d55b216 39/39, 1585 accepted assertions; coast 43/43, matched walk, rare stalls unresolved. New shaders and trace fixture authored, not executed. Drive unchanged.
+
+
+## 2026-12-07 — Chapter I finish gate
+[Baseline and scope](CHAPTER_I_FINISH_GATE_20261207.md). 880a9ab 39/39, 1588 checks, six matched visual pairs, rare draw-boundary stalls unresolved. New contact effects and water shader changes authored; native assertions not executed. Drive unchanged.

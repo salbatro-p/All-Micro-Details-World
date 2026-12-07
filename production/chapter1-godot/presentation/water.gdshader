@@ -35,9 +35,13 @@ void fragment(){
 		depth=reading.r*4.0-1.0;
 		confidence=smoothstep(.90,.999,reading.g);
 	}
-	float a=sin(dot(p,vec2(0.64,1.03))+t*0.31);
-	float b=sin(dot(p,vec2(-1.27,0.39))-t*0.42);
-	float c=sin(2.82*p.x+0.33*p.y+t*0.37+a);
+	// Slow cross-swell modulation breaks the repeated parallel wave stripes.
+	float swell=sin(dot(p,vec2(.11,-.17))+t*.09);
+	float wave_a=dot(p,vec2(.64,1.03))+t*.31+swell*.72;
+	float wave_b=dot(p,vec2(-1.27,.39))-t*.42+swell*.48;
+	float a=sin(wave_a);
+	float b=sin(wave_b);
+	float c=sin(2.82*p.x+.33*p.y+t*.37+a+swell*.31);
 	float ripple=(a*0.47+b*0.35+c*0.18)*0.5+0.5;
 	vec2 offset=p-disturbance.xy;
 	float wake_d=length(offset);
@@ -49,9 +53,9 @@ void fragment(){
 	float wake=disturbance.z*motion_scale*max(
 		(1.0-smoothstep(.3,1.65,wake_d))*pow(.5+.5*sin(wake_d*8.0-t*5.2),3.0),
 		trail*wedge*pow(.5+.5*sin(back*8.0-t*4.7),2.0));
-	vec2 gradient=cos(dot(p,vec2(.64,1.03))+t*.31)*vec2(.64,1.03)*.047;
-	gradient+=cos(dot(p,vec2(-1.27,.39))-t*.42)*vec2(-1.27,.39)*.034;
-	gradient+=cos(2.82*p.x+.33*p.y+t*.37+a)*vec2(2.82,.33)*.012;
+	vec2 gradient=cos(wave_a)*vec2(.64,1.03)*.047;
+	gradient+=cos(wave_b)*vec2(-1.27,.39)*.034;
+	gradient+=cos(2.82*p.x+.33*p.y+t*.37+a+swell*.31)*vec2(2.82,.33)*.012;
 	// Local rain rings use periodic cells, no screen/depth-buffer reads or extra pass.
 	vec2 cell=floor(p*1.5);
 	float phase=fract(sin(dot(cell,vec2(127.1,311.7)))*43758.5453);
@@ -71,7 +75,8 @@ void fragment(){
 	vec3 shelf=mix(vec3(.035,.26,.25),vec3(.18,.48,.43),ripple*.60);
 	vec3 shoal=mix(vec3(.23,.39,.32),vec3(.42,.60,.48),ripple*.48);
 	vec3 color=mix(mix(deep,shelf,shallows),shoal,sand_water*.82);
-	color=mix(color,vec3(.14,.22,.27),rain_amount*.23);
+	// Preserve the shallows/deep distinction under rain.
+	color=mix(color,mix(vec3(.11,.20,.26),vec3(.22,.33,.29),shallows),rain_amount*.18);
 	// Directional sky-colour wash rather than a uniformly luminous cyan stripe.
 	color=mix(color,vec3(.36,.49,.53),glancing*.36);
 	// Intermittent painted surf confined to the approximate terrain depth, never a collision effect.

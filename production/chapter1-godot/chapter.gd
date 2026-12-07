@@ -335,6 +335,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	fieldcraft.clear_effects()
 	hud.clear_gather_receipt()
 	garden=null
 	stone_relay=null
