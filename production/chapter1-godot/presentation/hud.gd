@@ -438,7 +438,7 @@ func set_bearing(reading: String, relative: float = 0., distance: float = -1.) -
 		bearing.visible=not reading.is_empty()
 	if compact_bearing.text!=reading:
 		compact_bearing.text=reading
-	compact_bearing.visible = size.x<900. and not reading.is_empty()
+	compact_bearing.visible = size.x<1120. and not reading.is_empty()
 
 func set_survey_line(value: String) -> void:
 	if survey_line.text!=value: survey_line.text=value
@@ -591,11 +591,8 @@ func reflow() -> void:
 	harvest_panel.offset_top = 20.0 if short_screen else 43.0
 	harvest_panel.offset_bottom = 62.0 if short_screen else 85.0
 	controls_group.visible = not tight
-	if tight:
-		compass.get_parent().get_parent().hide()
-	else:
-		compass.get_parent().get_parent().show()
-	compact_bearing.visible = tight and not bearing_reading.is_empty()
+	compass.get_parent().get_parent().visible = size.x>=1120.
+	compact_bearing.visible = size.x<1120. and not bearing_reading.is_empty()
 
 func announce(value:String) -> void:
 	last_notice=value
@@ -651,12 +648,12 @@ func show_state(state: RefCounted, interior: bool, studied: bool, event_text: St
 	if event_text!=last_notice: announce(event_text)
 	if notice.text!=event_text: notice.text=event_text
 	notice.visible = not interior and notice_remaining>0.0 and not event_text.is_empty() and event_text!=receipt_event
-	compact_bearing.visible = not interior and size.x<900. and not bearing_reading.is_empty()
+	compact_bearing.visible = not interior and size.x<1120. and not bearing_reading.is_empty()
 	mission_box.visible = guidance or notice.visible or survey_line.visible or wildlife_line.visible or build_line.visible or compact_bearing.visible
 	mission_brand.visible = guidance
 	vital_panel.visible = not interior
 	kit_panel.visible = not interior and size.x >= 690.0
-	compass.get_parent().get_parent().visible = not interior and size.x >= 900.0
+	compass.get_parent().get_parent().visible = not interior and size.x >= 1120.0
 	finish_card.visible = not interior
 	if interior:
 		controls.text = "LS  Move      X  Inspect      Y  Notebook" if pad else "WASD  Move    Mouse  Look    Right click  Use    F1  Help"

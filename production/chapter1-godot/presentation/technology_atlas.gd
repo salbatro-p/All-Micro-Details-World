@@ -74,6 +74,7 @@ func setup(state: RefCounted, inside_shelter: bool) -> void:
 			grid.add_child(card)
 			cards[id]=card
 			card.pressed.connect(func() -> void: select(id))
+			card.focus_entered.connect(func() -> void: select(id))
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel",Look.surface("panel",12))
 	frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL

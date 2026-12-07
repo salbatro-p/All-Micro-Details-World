@@ -6,6 +6,7 @@ const Look = preload("res://presentation/palette.gd")
 const SIZE := Vector2i(480,360)
 var viewport: SubViewport
 var model: Node3D
+var portrait_image: TextureRect
 var angle := -0.27
 var tool := ""
 var owned_tools: Dictionary = {}
@@ -18,6 +19,7 @@ func setup(owned: Dictionary, active: String) -> void:
 	frame.add_theme_stylebox_override("panel",Look.surface("panel",7))
 	add_child(frame)
 	var image := TextureRect.new()
+	portrait_image=image
 	image.custom_minimum_size = Vector2(0,220)
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -108,6 +110,10 @@ func setup(owned: Dictionary, active: String) -> void:
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	visibility_changed.connect(request_frame)
 	request_frame()
+
+func set_compact(compact: bool) -> void:
+	if is_instance_valid(portrait_image):
+		portrait_image.custom_minimum_size.y=146. if compact else 220.
 
 func preview_tool(id: String) -> void:
 	if not is_instance_valid(model) or id not in ["axe","hammer"] or not owned_tools.has(id):

@@ -938,18 +938,7 @@ func show_shell(page: String) -> void:
 		shell.button("back","Back","↩")
 		shell.restore_focus.call_deferred()
 	if page=="wildlife":
-		for species: String in TrackLog.SPECIES:
-			var entry: Array = TrackLog.NOTES[species]
-			var headings := Label.new()
-			headings.text=entry[0]
-			headings.add_theme_font_size_override("font_size",20)
-			shell.body.add_child(headings)
-			var copy := Label.new()
-			copy.text=entry[1] if TrackLog.seen(state,species) else "Not yet observed. Hold Ctrl / RB and watch from a quiet distance."
-			copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-			copy.custom_minimum_size=Vector2(440,51)
-			shell.body.add_child(copy)
-		shell.button("back-kit","Back to Field Kit","↩")
+		shell.wildlife_summary(state,TrackLog)
 		shell.restore_focus.call_deferred()
 	if page=="relay-chart":
 		fill_relay_chart()
@@ -964,14 +953,16 @@ func show_shell(page: String) -> void:
 		shell.kit_column("survivor")
 		shell.survivor_summary(state,avatar.carried_tool)
 		if not inside_shelter:
-			var eat_button: Button = shell.button("kit-eat","Eat berries  |  Food %d/100  |  +%d" % [state.food,mini(20,100-state.food)],"")
+			var eat_button: Button = shell.button("kit-eat","Eat berries  ·  %d/100  +%d" % [state.food,mini(20,100-state.food)],"")
 			eat_button.icon = preload("res://presentation/icons/berries.svg")
 			eat_button.disabled = state.food >= 100 or state.count("berries") < 1
 			eat_button.tooltip_text = "Food already full." if state.food >= 100 else ("No berries in pack." if state.count("berries") < 1 else "Consume one berry.")
-			var drink_button: Button = shell.button("kit-drink","Drink water  |  Water %d/100  |  +%d" % [state.water,mini(35,100-state.water)],"")
+			var drink_button: Button = shell.button("kit-drink","Drink water  ·  %d/100  +%d" % [state.water,mini(35,100-state.water)],"")
 			drink_button.icon = preload("res://presentation/icons/water.svg")
 			drink_button.disabled = state.water >= 100 or state.count("water") < 1
 			drink_button.tooltip_text = "Hydration already full." if state.water >= 100 else ("No water in pack." if state.count("water") < 1 else "Consume one water.")
+			shell.pin_supply_action(eat_button)
+			shell.pin_supply_action(drink_button)
 		if not inside_shelter and state.occupied=="overworld":
 			shell.button("opening-routes","Choose a direction (optional)","⌖")
 		if integrated and FieldChart.known(state):

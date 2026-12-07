@@ -199,6 +199,8 @@ func run() -> void:
 	g.route_menu("technology")
 	await wait_frames(8)
 	check(g.shell.current=="technology" and g.shell.tech_atlas.cards.size()==9,"technology atlas shows every real dependency node")
+	check(g.shell.fixed_atlas_back.is_visible_in_tree() and not g.shell.scroller.is_ancestor_of(g.shell.fixed_atlas_back),"atlas back stays outside scrolling catalog")
+	check(g.shell.fixed_atlas_back.get_global_rect().end.y<=root.get_visible_rect().end.y,"atlas back is on screen")
 	check(g.shell.tech_atlas.status_by_id["bench"]=="COMPLETE" and g.shell.tech_atlas.status_by_id["hammer"]=="COMPLETE","atlas reflects committed progression")
 	check(g.shell.tech_atlas.status_by_id["beacon"]=="LOCKED","beacon remains gated by optics")
 	g.shell.tech_atlas.select("lens")

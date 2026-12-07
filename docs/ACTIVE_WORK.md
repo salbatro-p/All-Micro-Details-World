@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## Native QA driven UI closure — 2026-12-07
+[Verified baseline and new scope](DOT_UI_CLOSURE_20261207.md). Owner Dot evidence: unpatched prior main 39/39 extended, 1469 checks, 17 focused checks and 15 real captures. Pinned supply actions, fixed atlas back, compact portrait/HUD and illustrated wildlife. New commit requires native re-run; Drive unchanged.
+
 ## Dot native QA correction — 2026-12-07
 [Evidence and correction](DOT_NATIVE_CORRECTION_20261207.md): restore official import, current-node focus, ASAG test signal, opening route grid and technology detail. Native re-run required before any further expansion. Drive unchanged.
 

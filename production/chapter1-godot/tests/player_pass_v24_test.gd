@@ -71,6 +71,8 @@ func run() -> void:
 	var drink: Button=game.shell.actions.get("kit-drink")
 	check(is_instance_valid(eat) and not eat.disabled and eat.icon != null,"illustrated eat action available in field kit")
 	check(is_instance_valid(drink) and not drink.disabled and drink.icon != null,"illustrated drink action available in field kit")
+	check(game.shell.supply_actions.is_ancestor_of(drink) and not game.shell.kit_scrolls["survivor"].is_ancestor_of(drink),"drink stays pinned above survivor scroll")
+	check(drink.get_theme_constant("icon_max_width")==28 and drink.expand_icon and drink.autowrap_mode==TextServer.AUTOWRAP_OFF,"drink uses bounded icon and one-line label")
 	var berries_before: int=game.state.count("berries")
 	var water_before: int=game.state.count("water")
 	if is_instance_valid(eat):

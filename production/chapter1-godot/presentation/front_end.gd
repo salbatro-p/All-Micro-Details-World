@@ -20,6 +20,9 @@ var page_heading: HBoxContainer
 var page_intro: VBoxContainer
 var page_illustration: TextureRect
 var route_grid: GridContainer
+var fixed_atlas_back: Button
+var supply_actions: VBoxContainer
+var wildlife_cards: Dictionary = {}
 const PAGE_ART := {
 	"kit":"workshop","technology":"science","settings":"system","controls":"system",
 	"saves":"expedition","pause":"expedition","wildlife":"wildlife","opening-routes":"navigation",
@@ -312,7 +315,9 @@ func reflow() -> void:
 	standfirst.visible = current!="kit" or size.y>=750.
 	page_illustration.visible=PAGE_ART.has(current) and size.x>=980. and size.y>=690. and (current!="kit" or size.y>=820.)
 	page_illustration.custom_minimum_size=Vector2(174,87) if current in ["kit","technology"] else Vector2(116,58)
-	kit_fixed_nav.visible = current=="kit" and is_instance_valid(kit_nav)
+	kit_fixed_nav.visible = (current=="kit" and is_instance_valid(kit_nav)) or (current=="technology" and is_instance_valid(fixed_atlas_back))
+	if is_instance_valid(kit_portrait):
+		kit_portrait.set_compact(size.y<800.)
 	scroller.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
 	scroller.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL if current=="kit" else Control.SIZE_SHRINK_BEGIN
@@ -323,7 +328,7 @@ func reflow() -> void:
 	pause_detail.visible = current=="pause" and size.x>=1080.0 and size.y>=600.0
 	chart_caption.visible = title_detail.visible
 	atlas_surface.visible=current in ["kit","technology","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","works","works-ops","foundation-finale"]
-	chart.visible = current in ["kit","technology"]
+	chart.visible = current in ["kit","technology"] and size.y>=800.
 	if is_instance_valid(route_grid):
 		route_grid.columns=2 if width>=700. else 1
 	if is_instance_valid(kit_layout):
@@ -337,6 +342,9 @@ func reflow() -> void:
 func clear_rows() -> void:
 	stock_grid=null
 	route_grid=null
+	fixed_atlas_back=null
+	supply_actions=null
+	wildlife_cards.clear()
 	kit_layout=null
 	kit_target=null
 	kit_columns.clear()
@@ -395,6 +403,9 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 		item.expand_icon = true
 		item.add_theme_constant_override("icon_max_width",26)
 		item.add_theme_constant_override("h_separation",12)
+	# Safe icon cap even for textures assigned after the button is created.
+	item.expand_icon=true
+	item.add_theme_constant_override("icon_max_width",28)
 	item.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	item.custom_minimum_size = Vector2(220,45)
 	item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -503,6 +514,10 @@ func kit_section(id: String, title: String, minimum: float) -> VBoxContainer:
 	heading.add_child(section_icon)
 	Look.label(heading,title,14,Look.MINT)
 	Look.rule(station)
+	if id=="survivor":
+		supply_actions=VBoxContainer.new()
+		supply_actions.add_theme_constant_override("separation",5)
+		station.add_child(supply_actions)
 	var lane := ScrollContainer.new()
 	lane.name = "StationScroll_"+id
 	lane.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -538,11 +553,14 @@ func reveal_control(target: Control) -> void:
 	if not is_instance_valid(target) or not target.is_visible_in_tree():
 		return
 	if current=="kit":
+		if is_instance_valid(supply_actions) and supply_actions.is_ancestor_of(target):
+			return
 		for lane: ScrollContainer in kit_scrolls.values():
 			if lane.is_ancestor_of(target):
 				lane.ensure_control_visible(target)
 				return
-	scroller.ensure_control_visible(target)
+	if scroller.is_ancestor_of(target):
+		scroller.ensure_control_visible(target)
 
 func focus_kit_section(id: String) -> void:
 	if not kit_columns.has(id):
@@ -553,6 +571,8 @@ func focus_kit_section(id: String) -> void:
 	var target: BaseButton
 	if id=="pack":
 		target = actions.get("stock-"+kit_selected)
+	elif id=="survivor" and is_instance_valid(supply_actions):
+		target=first_enabled_button(supply_actions)
 	if not is_instance_valid(target) or not target.is_visible_in_tree():
 		target = first_enabled_button(section)
 	if is_instance_valid(target):
@@ -585,12 +605,64 @@ func opening_route_cards() -> void:
 	button("back-kit","Back to Field Kit","‹")
 	reflow()
 
+func pin_supply_action(item: Button) -> void:
+	if not is_instance_valid(supply_actions):
+		return
+	item.get_parent().remove_child(item)
+	supply_actions.add_child(item)
+	item.custom_minimum_size=Vector2(0,42)
+	item.add_theme_font_size_override("font_size",14)
+	item.expand_icon=true
+	item.add_theme_constant_override("icon_max_width",28)
+	item.add_theme_constant_override("h_separation",7)
+	item.autowrap_mode=TextServer.AUTOWRAP_OFF
+	item.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+
 func technology_summary(state: RefCounted, shelter: bool) -> void:
 	tech_atlas=preload("res://presentation/technology_atlas.gd").new()
 	body.add_child(tech_atlas)
 	tech_atlas.setup(state,shelter)
 	tech_atlas.inspect.connect(func(id: String) -> void: command.emit("tech-inspect-"+id))
-	button("back-kit","Back to Field Kit","↩",true)
+	fixed_atlas_back=button("back-kit","Back to Field Kit","↩",true)
+	body.remove_child(fixed_atlas_back)
+	kit_fixed_nav.add_child(fixed_atlas_back)
+	fixed_atlas_back.custom_minimum_size.y=38
+	fixed_atlas_back.add_theme_font_size_override("font_size",15)
+	reflow()
+
+func wildlife_summary(state: RefCounted, ledger: Script) -> void:
+	var observed:=0
+	for species: String in ledger.SPECIES:
+		if ledger.seen(state,species):
+			observed+=1
+	Look.label(body,"%d / %d field observations" % [observed,ledger.SPECIES.size()],16,Look.MINT)
+	for species: String in ledger.SPECIES:
+		var entry: Array=ledger.NOTES[species]
+		var known: bool=ledger.seen(state,species)
+		var frame:=PanelContainer.new()
+		frame.add_theme_stylebox_override("panel",Look.surface("panel",10))
+		body.add_child(frame)
+		wildlife_cards[species]=frame
+		var row:=HBoxContainer.new()
+		row.add_theme_constant_override("separation",12)
+		frame.add_child(row)
+		var picture:=TextureRect.new()
+		picture.texture=load("res://presentation/icons/%s.svg"%species)
+		picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size=Vector2(110,84)
+		picture.modulate.a=1. if known else .38
+		picture.tooltip_text="Illustrated species silhouette"
+		row.add_child(picture)
+		var stack:=VBoxContainer.new()
+		stack.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		row.add_child(stack)
+		Look.label(stack,entry[0],20,Look.PAPER)
+		Look.label(stack,"OBSERVED" if known else "NOT OBSERVED",12,Look.MINT if known else Look.WARM)
+		var copy:=Look.label(stack,entry[1] if known else "Watch quietly from a safe distance. Ctrl / RB to sneak.",15,Look.MUTED)
+		copy.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		copy.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	button("back-kit","Back to Field Kit","↩")
 
 func search_box(parent: Control, hint_text: String, initial: String) -> LineEdit:
 	var search := LineEdit.new()
@@ -958,6 +1030,7 @@ func survivor_summary(state: RefCounted, active_tool: String = "") -> void:
 	kit_portrait = Portrait.new()
 	kit_target.add_child(kit_portrait)
 	kit_portrait.setup(state.world().buildings,active_tool)
+	kit_portrait.set_compact(size.y<800.)
 	kit_preview_tool=kit_portrait.tool
 	for entry: Array in [["VITALITY",state.health,Color("#e09b8b")],["FOOD",state.food,Look.WARM],["WATER",state.water,Color("#76c8db")],["BREATH",state.breath,Look.MINT]]:
 		var line := HBoxContainer.new()
