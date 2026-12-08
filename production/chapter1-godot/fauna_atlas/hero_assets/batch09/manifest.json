@@ -1,0 +1,129 @@
+{
+  "batch": 9,
+  "base": "bebd5e88e01fdd9745c94f681506972d8137b4cb",
+  "assets": [
+    {
+      "id": "procyon_lotor",
+      "path": "res://fauna_atlas/hero_assets/batch09/procyon_lotor.glb",
+      "vertices": 9610,
+      "triangles": 19207,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 589160,
+      "blob_sha": "7d7ad14357d17c6d6cda8efe306c9ddbf0b62175",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "erinaceus_europaeus",
+      "path": "res://fauna_atlas/hero_assets/batch09/erinaceus_europaeus.glb",
+      "vertices": 13428,
+      "triangles": 26620,
+      "joints": 18,
+      "clips": 5,
+      "bytes": 792456,
+      "blob_sha": "8826a0ee2214d4142081067f9ac8ff63a5025669",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "hyaena_hyaena",
+      "path": "res://fauna_atlas/hero_assets/batch09/hyaena_hyaena.glb",
+      "vertices": 7704,
+      "triangles": 15404,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 482468,
+      "blob_sha": "65cc23656b6e0bb450b1813816d5c37878ff76ae",
+      "status": "NOT_VERIFIED",
+      "family": "hyena"
+    },
+    {
+      "id": "crocuta_crocuta",
+      "path": "res://fauna_atlas/hero_assets/batch09/crocuta_crocuta.glb",
+      "vertices": 8312,
+      "triangles": 16619,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 516532,
+      "blob_sha": "59592486ac6029a56ce210d6d0aac3bd3cea3151",
+      "status": "NOT_VERIFIED",
+      "family": "hyena"
+    },
+    {
+      "id": "myrmecophaga_tridactyla",
+      "path": "res://fauna_atlas/hero_assets/batch09/myrmecophaga_tridactyla.glb",
+      "vertices": 7262,
+      "triangles": 14520,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 457792,
+      "blob_sha": "5d13c4798928d64ef168387cfc6ee9f1baeaff3d",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "manis_pentadactyla",
+      "path": "res://fauna_atlas/hero_assets/batch09/manis_pentadactyla.glb",
+      "vertices": 8552,
+      "triangles": 17086,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 529872,
+      "blob_sha": "f6987f87c426b15bbaaee06937f9f9ef5443587c",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "desmodus_rotundus",
+      "path": "res://fauna_atlas/hero_assets/batch09/desmodus_rotundus.glb",
+      "vertices": 11184,
+      "triangles": 22362,
+      "joints": 20,
+      "clips": 7,
+      "bytes": 689568,
+      "blob_sha": "7a303b9496445b6d83860eb5363f22d22c2ea19e",
+      "status": "NOT_VERIFIED",
+      "family": "bat"
+    },
+    {
+      "id": "osphranter_rufus",
+      "path": "res://fauna_atlas/hero_assets/batch09/osphranter_rufus.glb",
+      "vertices": 13754,
+      "triangles": 27504,
+      "joints": 22,
+      "clips": 6,
+      "bytes": 830456,
+      "blob_sha": "e02b8344a6bcd9681e5815d818febbb2a1522bea",
+      "status": "NOT_VERIFIED",
+      "family": "marsupial"
+    },
+    {
+      "id": "phascolarctos_cinereus",
+      "path": "res://fauna_atlas/hero_assets/batch09/phascolarctos_cinereus.glb",
+      "vertices": 12784,
+      "triangles": 25563,
+      "joints": 17,
+      "clips": 5,
+      "bytes": 755476,
+      "blob_sha": "2fb944fed5a7f9767b5f29523e00687737b95ad1",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "vombatus_ursinus",
+      "path": "res://fauna_atlas/hero_assets/batch09/vombatus_ursinus.glb",
+      "vertices": 9338,
+      "triangles": 18668,
+      "joints": 18,
+      "clips": 5,
+      "bytes": 564668,
+      "blob_sha": "27c918971dda7b44947aef8a707fc82f5ba45e4b",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Implicit surfaces, hedgehog spines, pangolin overlapping scale approximations, wing joints and membrane volumes, specialized marsupial proportions and flight/hop clips. Static GLB header and metadata checks.",
+  "limitations": "Thin wing membrane, spines and scale detail may be lost at sampling resolution. Wing form and kangaroo gait are provisional. No Godot import, verified anatomy, authored textures, groom, IK or LOD."
+}

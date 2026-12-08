@@ -3143,9 +3143,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "procyon_lotor"
+        "profile": "procyon_lotor",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/procyon_lotor.glb"
       }
     },
     {
@@ -3181,9 +3182,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "erinaceus_europaeus"
+        "profile": "erinaceus_europaeus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/erinaceus_europaeus.glb"
       }
     },
     {
@@ -3219,9 +3221,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "hyaena_hyaena"
+        "profile": "hyaena_hyaena",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/hyaena_hyaena.glb"
       }
     },
     {
@@ -3257,9 +3260,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "crocuta_crocuta"
+        "profile": "crocuta_crocuta",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/crocuta_crocuta.glb"
       }
     },
     {
@@ -3295,9 +3299,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "myrmecophaga_tridactyla"
+        "profile": "myrmecophaga_tridactyla",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/myrmecophaga_tridactyla.glb"
       }
     },
     {
@@ -3333,9 +3338,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "manis_pentadactyla"
+        "profile": "manis_pentadactyla",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/manis_pentadactyla.glb"
       }
     },
     {
@@ -3371,9 +3377,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "desmodus_rotundus"
+        "profile": "desmodus_rotundus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/desmodus_rotundus.glb"
       }
     },
     {
@@ -3406,9 +3413,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "osphranter_rufus"
+        "profile": "osphranter_rufus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/osphranter_rufus.glb"
       }
     },
     {
@@ -3441,9 +3449,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "phascolarctos_cinereus"
+        "profile": "phascolarctos_cinereus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/phascolarctos_cinereus.glb"
       }
     },
     {
@@ -3476,9 +3485,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "vombatus_ursinus"
+        "profile": "vombatus_ursinus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch09/vombatus_ursinus.glb"
       }
     },
     {
