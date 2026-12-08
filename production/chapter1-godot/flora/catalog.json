@@ -1,0 +1,3217 @@
+{
+  "schema_version": 1,
+  "notes": "Reference ranges are regional, cultivar and establishment-method dependent; 365 days/year conversion for orchard values. Null means unknown, not zero. Real data is not an edible plant identification guide. Profiles, tick times, game yields and regrowth are design values, not agronomic claims. No wild plant is enabled as food. Forest seed age is not timber maturity.",
+  "sources": {
+    "osu": "https://extension.oregonstate.edu/catalog/pub/em9032",
+    "tamu": "https://agrilifeextension.tamu.edu/library/gardening/texas-home-vegetable-gardening-guide/",
+    "msu": "https://extension.msstate.edu/lawn-and-garden/vegetable-gardens/tips",
+    "illinois": "https://extension.illinois.edu/fruit-trees/management",
+    "missouri": "https://extension.missouri.edu/publications/mg6",
+    "herbs": "https://www.stmalib.org/library-services/seeds-library/growing-guide/",
+    "umnherb": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs",
+    "strawberry": "https://extension.umn.edu/agriculture/specialty-crops/commercial-fruit-production/strawberry-farming/choosing-a-strawberry-production-system",
+    "oak": "https://research.fs.usda.gov/feis/species-reviews/quealb",
+    "pine": "https://research.fs.usda.gov/silvics/eastern-white-pine",
+    "birch": "https://research.fs.usda.gov/feis/species-reviews/betpap",
+    "spruce": "https://research.fs.usda.gov/silvics/white-spruce",
+    "redoak": "https://research.fs.usda.gov/silvics/southern-red-oak",
+    "happyfarm": "https://www.educationaboutasia.org/article/id/1196/",
+    "minecraft": "https://minecraft.wiki/w/Farm"
+  },
+  "game_profiles": {
+    "cool": {
+      "temperature_c": [
+        4,
+        24
+      ],
+      "optimum_c": 16,
+      "moisture": [
+        0.35,
+        0.85
+      ],
+      "light_min": 0.45,
+      "biomes": [
+        "meadow",
+        "temperate_forest"
+      ]
+    },
+    "warm": {
+      "temperature_c": [
+        12,
+        35
+      ],
+      "optimum_c": 24,
+      "moisture": [
+        0.35,
+        0.8
+      ],
+      "light_min": 0.65,
+      "biomes": [
+        "meadow",
+        "mediterranean"
+      ]
+    },
+    "hot": {
+      "temperature_c": [
+        18,
+        40
+      ],
+      "optimum_c": 29,
+      "moisture": [
+        0.4,
+        0.85
+      ],
+      "light_min": 0.7,
+      "biomes": [
+        "tropical",
+        "warm_coast"
+      ]
+    },
+    "temperate": {
+      "temperature_c": [
+        5,
+        32
+      ],
+      "optimum_c": 19,
+      "moisture": [
+        0.35,
+        0.8
+      ],
+      "light_min": 0.5,
+      "biomes": [
+        "temperate_forest",
+        "meadow"
+      ]
+    },
+    "wetland": {
+      "temperature_c": [
+        5,
+        33
+      ],
+      "optimum_c": 21,
+      "moisture": [
+        0.65,
+        1
+      ],
+      "light_min": 0.5,
+      "biomes": [
+        "wetland",
+        "riverbank"
+      ]
+    }
+  },
+  "species": [
+    {
+      "id": "radish",
+      "name": {
+        "en": "Radish",
+        "ar": "فجل"
+      },
+      "taxon": "Raphanus sativus",
+      "category": "vegetable",
+      "form": "root",
+      "accent": "#b74b65",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          3,
+          6
+        ],
+        "first_harvest_days": [
+          28,
+          40
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 28,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "radish_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "lettuce",
+      "name": {
+        "en": "Leaf lettuce",
+        "ar": "خس"
+      },
+      "taxon": "Lactuca sativa",
+      "category": "vegetable",
+      "form": "rosette",
+      "accent": "#a0b95d",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          6,
+          8
+        ],
+        "first_harvest_days": [
+          35,
+          40
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 34,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "lettuce_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "chard",
+      "name": {
+        "en": "Swiss chard",
+        "ar": "سلق"
+      },
+      "taxon": "Beta vulgaris Cicla Group",
+      "category": "vegetable",
+      "form": "rosette",
+      "accent": "#9da65a",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          50,
+          50
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": 40,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": null,
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 40,
+        "regrowth_ticks": 14,
+        "yield_units": 2,
+        "harvest_item": "chard_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "mustard",
+      "name": {
+        "en": "Mustard greens",
+        "ar": "خردل ورقي"
+      },
+      "taxon": "Brassica juncea",
+      "category": "vegetable",
+      "form": "rosette",
+      "accent": "#a8b957",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          40,
+          45
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": 30,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": null,
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 38,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "mustard_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "kale",
+      "name": {
+        "en": "Kale",
+        "ar": "كرنب أجعد"
+      },
+      "taxon": "Brassica oleracea Acephala Group",
+      "category": "vegetable",
+      "form": "rosette",
+      "accent": "#628d70",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          48,
+          48
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 43,
+        "regrowth_ticks": 14,
+        "yield_units": 2,
+        "harvest_item": "kale_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "beet",
+      "name": {
+        "en": "Beetroot",
+        "ar": "شمندر"
+      },
+      "taxon": "Beta vulgaris Conditiva Group",
+      "category": "vegetable",
+      "form": "root",
+      "accent": "#8a3152",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          7,
+          10
+        ],
+        "first_harvest_days": [
+          55,
+          60
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": 30,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 46,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "beet_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "carrot",
+      "name": {
+        "en": "Carrot",
+        "ar": "جزر"
+      },
+      "taxon": "Daucus carota subsp. sativus",
+      "category": "vegetable",
+      "form": "root",
+      "accent": "#d88942",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          12,
+          18
+        ],
+        "first_harvest_days": [
+          60,
+          88
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": 21,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 54,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "carrot_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "bean",
+      "name": {
+        "en": "Bush snap bean",
+        "ar": "فاصوليا خضراء"
+      },
+      "taxon": "Phaseolus vulgaris",
+      "category": "vegetable",
+      "form": "pod",
+      "accent": "#93a96a",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          5,
+          10
+        ],
+        "first_harvest_days": [
+          54,
+          65
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": 14,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 49,
+        "regrowth_ticks": 15,
+        "yield_units": 2,
+        "harvest_item": "bean_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "pea",
+      "name": {
+        "en": "Garden pea",
+        "ar": "بازلاء"
+      },
+      "taxon": "Pisum sativum",
+      "category": "vegetable",
+      "form": "pod",
+      "accent": "#8db56b",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          6,
+          10
+        ],
+        "first_harvest_days": [
+          60,
+          60
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": 7,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 48,
+        "regrowth_ticks": 15,
+        "yield_units": 2,
+        "harvest_item": "pea_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "head_lettuce",
+      "name": {
+        "en": "Head lettuce",
+        "ar": "خس رأسي"
+      },
+      "taxon": "Lactuca sativa Capitata Group",
+      "category": "vegetable",
+      "form": "rosette",
+      "accent": "#bacd78",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          6,
+          8
+        ],
+        "first_harvest_days": [
+          53,
+          73
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": 21,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 50,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "head_lettuce_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "cucumber",
+      "name": {
+        "en": "Slicing cucumber",
+        "ar": "خيار"
+      },
+      "taxon": "Cucumis sativus",
+      "category": "vegetable",
+      "form": "vine",
+      "accent": "#477f4a",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          6,
+          10
+        ],
+        "first_harvest_days": [
+          32,
+          46
+        ],
+        "timing_basis": "transplant",
+        "harvest_window_days": 30,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 49,
+        "regrowth_ticks": 16,
+        "yield_units": 2,
+        "harvest_item": "cucumber_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "zucchini",
+      "name": {
+        "en": "Zucchini",
+        "ar": "كوسة"
+      },
+      "taxon": "Cucurbita pepo",
+      "category": "vegetable",
+      "form": "vine",
+      "accent": "#527b42",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          4,
+          6
+        ],
+        "first_harvest_days": [
+          40,
+          50
+        ],
+        "timing_basis": "transplant",
+        "harvest_window_days": 40,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 54,
+        "regrowth_ticks": 17,
+        "yield_units": 2,
+        "harvest_item": "zucchini_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "eggplant",
+      "name": {
+        "en": "Eggplant",
+        "ar": "باذنجان"
+      },
+      "taxon": "Solanum melongena",
+      "category": "vegetable",
+      "form": "fruiting",
+      "accent": "#68486f",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          6,
+          10
+        ],
+        "first_harvest_days": [
+          55,
+          80
+        ],
+        "timing_basis": "transplant",
+        "harvest_window_days": 90,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 72,
+        "regrowth_ticks": 20,
+        "yield_units": 2,
+        "harvest_item": "eggplant_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "tomato",
+      "name": {
+        "en": "Tomato",
+        "ar": "طماطم"
+      },
+      "taxon": "Solanum lycopersicum",
+      "category": "vegetable",
+      "form": "fruiting",
+      "accent": "#c95743",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          6,
+          12
+        ],
+        "first_harvest_days": [
+          60,
+          75
+        ],
+        "timing_basis": "transplant",
+        "harvest_window_days": 40,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 65,
+        "regrowth_ticks": 18,
+        "yield_units": 2,
+        "harvest_item": "tomato_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "pepper",
+      "name": {
+        "en": "Sweet pepper",
+        "ar": "فلفل حلو"
+      },
+      "taxon": "Capsicum annuum",
+      "category": "vegetable",
+      "form": "fruiting",
+      "accent": "#d6a244",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          9,
+          14
+        ],
+        "first_harvest_days": [
+          72,
+          90
+        ],
+        "timing_basis": "transplant",
+        "harvest_window_days": 90,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 80,
+        "regrowth_ticks": 20,
+        "yield_units": 2,
+        "harvest_item": "pepper_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "winter_squash",
+      "name": {
+        "en": "Winter squash",
+        "ar": "قرع شتوي"
+      },
+      "taxon": "Cucurbita maxima",
+      "category": "vegetable",
+      "form": "vine",
+      "accent": "#cb904e",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          4,
+          6
+        ],
+        "first_harvest_days": [
+          70,
+          100
+        ],
+        "timing_basis": "transplant",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 86,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "winter_squash_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "onion",
+      "name": {
+        "en": "Bulb onion",
+        "ar": "بصل"
+      },
+      "taxon": "Allium cepa",
+      "category": "vegetable",
+      "form": "allium",
+      "accent": "#c9b19b",
+      "propagation": "set",
+      "real": {
+        "emergence_days": [
+          7,
+          10
+        ],
+        "first_harvest_days": [
+          110,
+          120
+        ],
+        "timing_basis": "set",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": "msu",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 78,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "onion_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "garlic",
+      "name": {
+        "en": "Garlic",
+        "ar": "ثوم"
+      },
+      "taxon": "Allium sativum",
+      "category": "vegetable",
+      "form": "allium",
+      "accent": "#e1d6b2",
+      "propagation": "clove",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          120,
+          185
+        ],
+        "timing_basis": "clove",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "osu",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 95,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "garlic_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "broccoli",
+      "name": {
+        "en": "Broccoli",
+        "ar": "بروكلي"
+      },
+      "taxon": "Brassica oleracea Italica Group",
+      "category": "vegetable",
+      "form": "flowerhead",
+      "accent": "#497e53",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          5,
+          10
+        ],
+        "first_harvest_days": [
+          60,
+          80
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 40,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 58,
+        "regrowth_ticks": 15,
+        "yield_units": 2,
+        "harvest_item": "broccoli_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "cabbage",
+      "name": {
+        "en": "Cabbage",
+        "ar": "ملفوف"
+      },
+      "taxon": "Brassica oleracea Capitata Group",
+      "category": "vegetable",
+      "form": "rosette",
+      "accent": "#93af8b",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          5,
+          10
+        ],
+        "first_harvest_days": [
+          60,
+          90
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 40,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 62,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "cabbage_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "cauliflower",
+      "name": {
+        "en": "Cauliflower",
+        "ar": "قرنبيط"
+      },
+      "taxon": "Brassica oleracea Botrytis Group",
+      "category": "vegetable",
+      "form": "flowerhead",
+      "accent": "#e4dabe",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          5,
+          10
+        ],
+        "first_harvest_days": [
+          70,
+          90
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 14,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 66,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "cauliflower_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "corn",
+      "name": {
+        "en": "Sweet corn",
+        "ar": "ذرة حلوة"
+      },
+      "taxon": "Zea mays",
+      "category": "grain",
+      "form": "grass",
+      "accent": "#d6b65a",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          5,
+          8
+        ],
+        "first_harvest_days": [
+          70,
+          90
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 10,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 70,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "corn_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "okra",
+      "name": {
+        "en": "Okra",
+        "ar": "بامية"
+      },
+      "taxon": "Abelmoschus esculentus",
+      "category": "vegetable",
+      "form": "pod",
+      "accent": "#698c52",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          7,
+          10
+        ],
+        "first_harvest_days": [
+          55,
+          65
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 90,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 58,
+        "regrowth_ticks": 16,
+        "yield_units": 2,
+        "harvest_item": "okra_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "potato",
+      "name": {
+        "en": "Potato",
+        "ar": "بطاطس"
+      },
+      "taxon": "Solanum tuberosum",
+      "category": "vegetable",
+      "form": "root",
+      "accent": "#b59a72",
+      "propagation": "tuber",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          75,
+          100
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 72,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "potato_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "sweet_potato",
+      "name": {
+        "en": "Sweet potato",
+        "ar": "بطاطا حلوة"
+      },
+      "taxon": "Ipomoea batatas",
+      "category": "vegetable",
+      "form": "root",
+      "accent": "#b76f52",
+      "propagation": "slip",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          100,
+          130
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 90,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "sweet_potato_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "pumpkin",
+      "name": {
+        "en": "Pumpkin",
+        "ar": "يقطين"
+      },
+      "taxon": "Cucurbita pepo",
+      "category": "vegetable",
+      "form": "vine",
+      "accent": "#db8840",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          4,
+          6
+        ],
+        "first_harvest_days": [
+          75,
+          100
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 79,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "pumpkin_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "spinach",
+      "name": {
+        "en": "Spinach",
+        "ar": "سبانخ"
+      },
+      "taxon": "Spinacia oleracea",
+      "category": "vegetable",
+      "form": "rosette",
+      "accent": "#56865b",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          7,
+          12
+        ],
+        "first_harvest_days": [
+          40,
+          60
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 40,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 40,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "spinach_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "turnip",
+      "name": {
+        "en": "Turnip",
+        "ar": "لفت"
+      },
+      "taxon": "Brassica rapa Rapifera Group",
+      "category": "vegetable",
+      "form": "root",
+      "accent": "#b9a6c5",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          4,
+          8
+        ],
+        "first_harvest_days": [
+          30,
+          60
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 30,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 41,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "turnip_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "asparagus",
+      "name": {
+        "en": "Asparagus",
+        "ar": "هليون"
+      },
+      "taxon": "Asparagus officinalis",
+      "category": "vegetable",
+      "form": "grass",
+      "accent": "#759b66",
+      "propagation": "crown",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          730,
+          730
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 60,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": null,
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 180,
+        "regrowth_ticks": 35,
+        "yield_units": 2,
+        "harvest_item": "asparagus_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "watermelon",
+      "name": {
+        "en": "Watermelon",
+        "ar": "بطيخ أحمر"
+      },
+      "taxon": "Citrullus lanatus",
+      "category": "fruit",
+      "form": "vine",
+      "accent": "#608849",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          6,
+          8
+        ],
+        "first_harvest_days": [
+          80,
+          100
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 30,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": "msu",
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 83,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "watermelon_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "cantaloupe",
+      "name": {
+        "en": "Cantaloupe",
+        "ar": "شمام"
+      },
+      "taxon": "Cucumis melo",
+      "category": "fruit",
+      "form": "vine",
+      "accent": "#c7ad72",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          85,
+          100
+        ],
+        "timing_basis": "local_guide_unspecified",
+        "harvest_window_days": 30,
+        "forest_reproduction": null,
+        "source": "tamu",
+        "emergence_source": null,
+        "window_source": "tamu",
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 85,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "cantaloupe_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "apple_dwarf",
+      "name": {
+        "en": "Dwarf apple",
+        "ar": "تفاح قزمي"
+      },
+      "taxon": "Malus domestica",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#b84c49",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          730,
+          1460
+        ],
+        "timing_basis": "planted_grafted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 200,
+        "regrowth_ticks": 60,
+        "yield_units": 2,
+        "harvest_item": "apple_dwarf_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "apple_standard",
+      "name": {
+        "en": "Standard apple",
+        "ar": "تفاح"
+      },
+      "taxon": "Malus domestica",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#b84c49",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          1460,
+          2190
+        ],
+        "timing_basis": "planted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 260,
+        "regrowth_ticks": 70,
+        "yield_units": 2,
+        "harvest_item": "apple_standard_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "apricot",
+      "name": {
+        "en": "Apricot",
+        "ar": "مشمش"
+      },
+      "taxon": "Prunus armeniaca",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#e4a459",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          1095,
+          1825
+        ],
+        "timing_basis": "planted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 220,
+        "regrowth_ticks": 65,
+        "yield_units": 2,
+        "harvest_item": "apricot_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "nectarine",
+      "name": {
+        "en": "Nectarine",
+        "ar": "نكتارين"
+      },
+      "taxon": "Prunus persica Nectarine Group",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#d88062",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          730,
+          1095
+        ],
+        "timing_basis": "planted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 190,
+        "regrowth_ticks": 60,
+        "yield_units": 2,
+        "harvest_item": "nectarine_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "peach",
+      "name": {
+        "en": "Peach",
+        "ar": "خوخ"
+      },
+      "taxon": "Prunus persica",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#e6a078",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          730,
+          1095
+        ],
+        "timing_basis": "planted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 190,
+        "regrowth_ticks": 60,
+        "yield_units": 2,
+        "harvest_item": "peach_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "pear_dwarf",
+      "name": {
+        "en": "Dwarf pear",
+        "ar": "إجاص قزمي"
+      },
+      "taxon": "Pyrus communis",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#b9b868",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          1095,
+          1460
+        ],
+        "timing_basis": "planted_grafted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 215,
+        "regrowth_ticks": 65,
+        "yield_units": 2,
+        "harvest_item": "pear_dwarf_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "plum",
+      "name": {
+        "en": "Plum",
+        "ar": "برقوق"
+      },
+      "taxon": "Prunus domestica",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#785977",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          1095,
+          1825
+        ],
+        "timing_basis": "planted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 230,
+        "regrowth_ticks": 65,
+        "yield_units": 2,
+        "harvest_item": "plum_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "sour_cherry",
+      "name": {
+        "en": "Sour cherry",
+        "ar": "كرز حامض"
+      },
+      "taxon": "Prunus cerasus",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#ad4853",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          1095,
+          1825
+        ],
+        "timing_basis": "planted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 225,
+        "regrowth_ticks": 65,
+        "yield_units": 2,
+        "harvest_item": "sour_cherry_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "sweet_cherry",
+      "name": {
+        "en": "Sweet cherry",
+        "ar": "كرز حلو"
+      },
+      "taxon": "Prunus avium",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#8e3449",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          1460,
+          2555
+        ],
+        "timing_basis": "planted_tree",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "illinois",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 270,
+        "regrowth_ticks": 70,
+        "yield_units": 2,
+        "harvest_item": "sweet_cherry_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "blueberry",
+      "name": {
+        "en": "Highbush blueberry",
+        "ar": "توت أزرق"
+      },
+      "taxon": "Vaccinium corymbosum",
+      "category": "fruit",
+      "form": "shrub",
+      "accent": "#666caa",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          730,
+          1095
+        ],
+        "timing_basis": "planted_bush",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "missouri",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 150,
+        "regrowth_ticks": 45,
+        "yield_units": 2,
+        "harvest_item": "blueberry_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "strawberry",
+      "name": {
+        "en": "June-bearing strawberry",
+        "ar": "فراولة"
+      },
+      "taxon": "Fragaria × ananassa",
+      "category": "fruit",
+      "form": "shrub",
+      "accent": "#c95350",
+      "propagation": "runner",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": [
+          365,
+          365
+        ],
+        "timing_basis": "planted_runner",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "strawberry",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 100,
+        "regrowth_ticks": 35,
+        "yield_units": 2,
+        "harvest_item": "strawberry_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "basil",
+      "name": {
+        "en": "Basil",
+        "ar": "ريحان"
+      },
+      "taxon": "Ocimum basilicum",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#70985b",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          5,
+          10
+        ],
+        "first_harvest_days": [
+          85,
+          85
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "herbs",
+        "emergence_source": "herbs",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 48,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "basil_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "cilantro",
+      "name": {
+        "en": "Cilantro",
+        "ar": "كزبرة"
+      },
+      "taxon": "Coriandrum sativum",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#7ca35e",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          7,
+          10
+        ],
+        "first_harvest_days": [
+          70,
+          70
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "herbs",
+        "emergence_source": "herbs",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 45,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "cilantro_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "dill",
+      "name": {
+        "en": "Dill",
+        "ar": "شبت"
+      },
+      "taxon": "Anethum graveolens",
+      "category": "herb",
+      "form": "grass",
+      "accent": "#b0b968",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          7,
+          14
+        ],
+        "first_harvest_days": [
+          65,
+          65
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "herbs",
+        "emergence_source": "herbs",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 44,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "dill_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "peppermint",
+      "name": {
+        "en": "Peppermint",
+        "ar": "نعناع فلفلي"
+      },
+      "taxon": "Mentha × piperita",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#699d7c",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "cutting",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "umnherb",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 45,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "peppermint_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "parsley",
+      "name": {
+        "en": "Parsley",
+        "ar": "بقدونس"
+      },
+      "taxon": "Petroselinum crispum",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#6b9957",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          21,
+          28
+        ],
+        "first_harvest_days": [
+          75,
+          75
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "herbs",
+        "emergence_source": "herbs",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 48,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "parsley_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "rosemary",
+      "name": {
+        "en": "Rosemary",
+        "ar": "إكليل الجبل"
+      },
+      "taxon": "Salvia rosmarinus",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#8b9b83",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          15,
+          25
+        ],
+        "first_harvest_days": [
+          85,
+          90
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "herbs",
+        "emergence_source": "herbs",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 60,
+        "regrowth_ticks": 15,
+        "yield_units": 2,
+        "harvest_item": "rosemary_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "thyme",
+      "name": {
+        "en": "Thyme",
+        "ar": "زعتر"
+      },
+      "taxon": "Thymus vulgaris",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#a4a481",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": [
+          10,
+          15
+        ],
+        "first_harvest_days": [
+          60,
+          70
+        ],
+        "timing_basis": "seed",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": "herbs",
+        "emergence_source": "herbs",
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 47,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "thyme_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "white_oak",
+      "name": {
+        "en": "White oak",
+        "ar": "بلوط أبيض"
+      },
+      "taxon": "Quercus alba",
+      "category": "forest",
+      "form": "broadleaf",
+      "accent": "#a18a5b",
+      "propagation": "acorn",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "seed_bearing_age_not_harvest",
+        "harvest_window_days": null,
+        "forest_reproduction": {
+          "first_possible_years": 20,
+          "typical_years": [
+            50,
+            200
+          ]
+        },
+        "source": "oak",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 320,
+        "regrowth_ticks": 90,
+        "yield_units": 3,
+        "harvest_item": "white_oak_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "white_pine",
+      "name": {
+        "en": "Eastern white pine",
+        "ar": "صنوبر أبيض شرقي"
+      },
+      "taxon": "Pinus strobus",
+      "category": "forest",
+      "form": "conifer",
+      "accent": "#82684b",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "seed_bearing_age_not_harvest",
+        "harvest_window_days": null,
+        "forest_reproduction": {
+          "first_cones_years": [
+            5,
+            10
+          ],
+          "good_seed_years": [
+            20,
+            30
+          ]
+        },
+        "source": "pine",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 300,
+        "regrowth_ticks": 85,
+        "yield_units": 3,
+        "harvest_item": "white_pine_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "paper_birch",
+      "name": {
+        "en": "Paper birch",
+        "ar": "بتولا ورقية"
+      },
+      "taxon": "Betula papyrifera",
+      "category": "forest",
+      "form": "birch",
+      "accent": "#d6c6a8",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "seed_bearing_age_not_harvest",
+        "harvest_window_days": null,
+        "forest_reproduction": {
+          "first_seed_years": 15,
+          "optimum_years": [
+            40,
+            70
+          ]
+        },
+        "source": "birch",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 270,
+        "regrowth_ticks": 80,
+        "yield_units": 3,
+        "harvest_item": "paper_birch_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "white_spruce",
+      "name": {
+        "en": "White spruce",
+        "ar": "تنوب أبيض"
+      },
+      "taxon": "Picea glauca",
+      "category": "forest",
+      "form": "conifer",
+      "accent": "#846c4f",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "seed_bearing_age_not_harvest",
+        "harvest_window_days": null,
+        "forest_reproduction": {
+          "quantity_seed_years_min": 30
+        },
+        "source": "spruce",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 330,
+        "regrowth_ticks": 90,
+        "yield_units": 3,
+        "harvest_item": "white_spruce_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "southern_red_oak",
+      "name": {
+        "en": "Southern red oak",
+        "ar": "بلوط أحمر جنوبي"
+      },
+      "taxon": "Quercus falcata",
+      "category": "forest",
+      "form": "broadleaf",
+      "accent": "#a58a5e",
+      "propagation": "acorn",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "seed_bearing_age_not_harvest",
+        "harvest_window_days": null,
+        "forest_reproduction": {
+          "first_seed_years": 25,
+          "maximum_production_years": [
+            50,
+            75
+          ]
+        },
+        "source": "redoak",
+        "emergence_source": null,
+        "window_source": null,
+        "status": "reference_specific_partial"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 330,
+        "regrowth_ticks": 90,
+        "yield_units": 3,
+        "harvest_item": "southern_red_oak_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "wheat",
+      "name": {
+        "en": "Wheat",
+        "ar": "قمح"
+      },
+      "taxon": "Triticum aestivum",
+      "category": "grain",
+      "form": "grass",
+      "accent": "#d0b571",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 70,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "wheat_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "rice",
+      "name": {
+        "en": "Rice",
+        "ar": "أرز"
+      },
+      "taxon": "Oryza sativa",
+      "category": "grain",
+      "form": "grass",
+      "accent": "#b8bd72",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 85,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "rice_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "barley",
+      "name": {
+        "en": "Barley",
+        "ar": "شعير"
+      },
+      "taxon": "Hordeum vulgare",
+      "category": "grain",
+      "form": "grass",
+      "accent": "#d8c28e",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 65,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "barley_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "oats",
+      "name": {
+        "en": "Oats",
+        "ar": "شوفان"
+      },
+      "taxon": "Avena sativa",
+      "category": "grain",
+      "form": "grass",
+      "accent": "#b8ab79",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 68,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "oats_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "lentil",
+      "name": {
+        "en": "Lentil",
+        "ar": "عدس"
+      },
+      "taxon": "Lens culinaris",
+      "category": "legume",
+      "form": "pod",
+      "accent": "#a6aa73",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 66,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "lentil_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "chickpea",
+      "name": {
+        "en": "Chickpea",
+        "ar": "حمص"
+      },
+      "taxon": "Cicer arietinum",
+      "category": "legume",
+      "form": "pod",
+      "accent": "#c0aa76",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 75,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "chickpea_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "sunflower",
+      "name": {
+        "en": "Sunflower",
+        "ar": "دوار الشمس"
+      },
+      "taxon": "Helianthus annuus",
+      "category": "oil",
+      "form": "flowerhead",
+      "accent": "#edbe4f",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 72,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "sunflower_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "flax",
+      "name": {
+        "en": "Flax",
+        "ar": "كتان"
+      },
+      "taxon": "Linum usitatissimum",
+      "category": "fiber",
+      "form": "herb",
+      "accent": "#9099cb",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 70,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "flax_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "cotton",
+      "name": {
+        "en": "Cotton",
+        "ar": "قطن"
+      },
+      "taxon": "Gossypium hirsutum",
+      "category": "fiber",
+      "form": "fruiting",
+      "accent": "#e5dec8",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 100,
+        "regrowth_ticks": 0,
+        "yield_units": 2,
+        "harvest_item": "cotton_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "grape",
+      "name": {
+        "en": "Grape",
+        "ar": "عنب"
+      },
+      "taxon": "Vitis vinifera",
+      "category": "fruit",
+      "form": "vine",
+      "accent": "#78568b",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 155,
+        "regrowth_ticks": 43,
+        "yield_units": 2,
+        "harvest_item": "grape_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "fig",
+      "name": {
+        "en": "Fig",
+        "ar": "تين"
+      },
+      "taxon": "Ficus carica",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#85627a",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 180,
+        "regrowth_ticks": 50,
+        "yield_units": 2,
+        "harvest_item": "fig_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "olive",
+      "name": {
+        "en": "Olive",
+        "ar": "زيتون"
+      },
+      "taxon": "Olea europaea",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#92945a",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 235,
+        "regrowth_ticks": 66,
+        "yield_units": 2,
+        "harvest_item": "olive_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "pomegranate",
+      "name": {
+        "en": "Pomegranate",
+        "ar": "رمان"
+      },
+      "taxon": "Punica granatum",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#b75c4c",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 195,
+        "regrowth_ticks": 55,
+        "yield_units": 2,
+        "harvest_item": "pomegranate_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "orange",
+      "name": {
+        "en": "Sweet orange",
+        "ar": "برتقال"
+      },
+      "taxon": "Citrus × sinensis",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#e89e4b",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 220,
+        "regrowth_ticks": 62,
+        "yield_units": 2,
+        "harvest_item": "orange_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "lemon",
+      "name": {
+        "en": "Lemon",
+        "ar": "ليمون"
+      },
+      "taxon": "Citrus × limon",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#e0cc63",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 210,
+        "regrowth_ticks": 59,
+        "yield_units": 2,
+        "harvest_item": "lemon_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "date_palm",
+      "name": {
+        "en": "Date palm",
+        "ar": "نخيل التمر"
+      },
+      "taxon": "Phoenix dactylifera",
+      "category": "orchard",
+      "form": "palm",
+      "accent": "#b38a59",
+      "propagation": "offshoot",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 260,
+        "regrowth_ticks": 73,
+        "yield_units": 2,
+        "harvest_item": "date_palm_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "banana",
+      "name": {
+        "en": "Banana",
+        "ar": "موز"
+      },
+      "taxon": "Musa acuminata",
+      "category": "fruit",
+      "form": "palm",
+      "accent": "#d9c55e",
+      "propagation": "sucker",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 155,
+        "regrowth_ticks": 43,
+        "yield_units": 2,
+        "harvest_item": "banana_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "mango",
+      "name": {
+        "en": "Mango",
+        "ar": "مانجو"
+      },
+      "taxon": "Mangifera indica",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#d5a354",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 240,
+        "regrowth_ticks": 67,
+        "yield_units": 2,
+        "harvest_item": "mango_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "avocado",
+      "name": {
+        "en": "Avocado",
+        "ar": "أفوكادو"
+      },
+      "taxon": "Persea americana",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#64864c",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "hot",
+        "ticks_to_first_harvest": 245,
+        "regrowth_ticks": 69,
+        "yield_units": 2,
+        "harvest_item": "avocado_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "raspberry",
+      "name": {
+        "en": "Raspberry",
+        "ar": "توت العليق"
+      },
+      "taxon": "Rubus idaeus",
+      "category": "fruit",
+      "form": "shrub",
+      "accent": "#b44f65",
+      "propagation": "cane",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 120,
+        "regrowth_ticks": 34,
+        "yield_units": 2,
+        "harvest_item": "raspberry_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "blackberry",
+      "name": {
+        "en": "Blackberry",
+        "ar": "توت أسود"
+      },
+      "taxon": "Rubus fruticosus agg.",
+      "category": "fruit",
+      "form": "shrub",
+      "accent": "#54485f",
+      "propagation": "cane",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 130,
+        "regrowth_ticks": 36,
+        "yield_units": 2,
+        "harvest_item": "blackberry_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "hazel",
+      "name": {
+        "en": "Hazelnut",
+        "ar": "بندق"
+      },
+      "taxon": "Corylus avellana",
+      "category": "orchard",
+      "form": "shrub",
+      "accent": "#a88960",
+      "propagation": "layering",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 215,
+        "regrowth_ticks": 60,
+        "yield_units": 2,
+        "harvest_item": "hazel_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "walnut",
+      "name": {
+        "en": "Walnut",
+        "ar": "جوز"
+      },
+      "taxon": "Juglans regia",
+      "category": "orchard",
+      "form": "broadleaf",
+      "accent": "#8e795c",
+      "propagation": "grafted_tree",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 280,
+        "regrowth_ticks": 78,
+        "yield_units": 2,
+        "harvest_item": "walnut_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "lavender",
+      "name": {
+        "en": "Lavender",
+        "ar": "خزامى"
+      },
+      "taxon": "Lavandula angustifolia",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#9d82bd",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 60,
+        "regrowth_ticks": 17,
+        "yield_units": 2,
+        "harvest_item": "lavender_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "sage",
+      "name": {
+        "en": "Sage",
+        "ar": "مريمية"
+      },
+      "taxon": "Salvia officinalis",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#a0ab91",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 55,
+        "regrowth_ticks": 15,
+        "yield_units": 2,
+        "harvest_item": "sage_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "oregano",
+      "name": {
+        "en": "Oregano",
+        "ar": "أوريغانو"
+      },
+      "taxon": "Origanum vulgare",
+      "category": "herb",
+      "form": "herb",
+      "accent": "#899b70",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 55,
+        "regrowth_ticks": 15,
+        "yield_units": 2,
+        "harvest_item": "oregano_produce",
+        "edible_in_game": true
+      }
+    },
+    {
+      "id": "dandelion",
+      "name": {
+        "en": "Dandelion",
+        "ar": "هندباء برية"
+      },
+      "taxon": "Taraxacum officinale agg.",
+      "category": "wild",
+      "form": "flowerhead",
+      "accent": "#e2c35c",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "cool",
+        "ticks_to_first_harvest": 40,
+        "regrowth_ticks": 11,
+        "yield_units": 2,
+        "harvest_item": "dandelion_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "nettle",
+      "name": {
+        "en": "Stinging nettle",
+        "ar": "قراص"
+      },
+      "taxon": "Urtica dioica",
+      "category": "wild",
+      "form": "herb",
+      "accent": "#779a59",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 44,
+        "regrowth_ticks": 12,
+        "yield_units": 2,
+        "harvest_item": "nettle_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "bracken",
+      "name": {
+        "en": "Bracken fern",
+        "ar": "سرخس"
+      },
+      "taxon": "Pteridium aquilinum",
+      "category": "wild",
+      "form": "fern",
+      "accent": "#849d58",
+      "propagation": "rhizome",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 60,
+        "regrowth_ticks": 17,
+        "yield_units": 2,
+        "harvest_item": "bracken_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "reed",
+      "name": {
+        "en": "Common reed",
+        "ar": "قصب"
+      },
+      "taxon": "Phragmites australis",
+      "category": "wild",
+      "form": "grass",
+      "accent": "#c0a879",
+      "propagation": "rhizome",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "wetland",
+        "ticks_to_first_harvest": 60,
+        "regrowth_ticks": 17,
+        "yield_units": 2,
+        "harvest_item": "reed_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "cattail",
+      "name": {
+        "en": "Broadleaf cattail",
+        "ar": "بردي مائي"
+      },
+      "taxon": "Typha latifolia",
+      "category": "wild",
+      "form": "grass",
+      "accent": "#8b6c4d",
+      "propagation": "rhizome",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "wetland",
+        "ticks_to_first_harvest": 60,
+        "regrowth_ticks": 17,
+        "yield_units": 2,
+        "harvest_item": "cattail_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "cork_oak",
+      "name": {
+        "en": "Cork oak",
+        "ar": "بلوط فليني"
+      },
+      "taxon": "Quercus suber",
+      "category": "forest",
+      "form": "broadleaf",
+      "accent": "#9c805a",
+      "propagation": "acorn",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 330,
+        "regrowth_ticks": 92,
+        "yield_units": 3,
+        "harvest_item": "cork_oak_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "cedar",
+      "name": {
+        "en": "Atlas cedar",
+        "ar": "أرز أطلسي"
+      },
+      "taxon": "Cedrus atlantica",
+      "category": "forest",
+      "form": "conifer",
+      "accent": "#8b795e",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 330,
+        "regrowth_ticks": 92,
+        "yield_units": 3,
+        "harvest_item": "cedar_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "cypress",
+      "name": {
+        "en": "Mediterranean cypress",
+        "ar": "سرو متوسطي"
+      },
+      "taxon": "Cupressus sempervirens",
+      "category": "forest",
+      "form": "conifer",
+      "accent": "#7c7054",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 310,
+        "regrowth_ticks": 87,
+        "yield_units": 3,
+        "harvest_item": "cypress_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "willow",
+      "name": {
+        "en": "White willow",
+        "ar": "صفصاف أبيض"
+      },
+      "taxon": "Salix alba",
+      "category": "forest",
+      "form": "broadleaf",
+      "accent": "#b0a37b",
+      "propagation": "cutting",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "wetland",
+        "ticks_to_first_harvest": 240,
+        "regrowth_ticks": 67,
+        "yield_units": 3,
+        "harvest_item": "willow_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "beech",
+      "name": {
+        "en": "European beech",
+        "ar": "زان أوروبي"
+      },
+      "taxon": "Fagus sylvatica",
+      "category": "forest",
+      "form": "broadleaf",
+      "accent": "#a38a65",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 340,
+        "regrowth_ticks": 95,
+        "yield_units": 3,
+        "harvest_item": "beech_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "maple",
+      "name": {
+        "en": "Norway maple",
+        "ar": "قيقب نرويجي"
+      },
+      "taxon": "Acer platanoides",
+      "category": "forest",
+      "form": "broadleaf",
+      "accent": "#bd7754",
+      "propagation": "seed",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "temperate",
+        "ticks_to_first_harvest": 310,
+        "regrowth_ticks": 87,
+        "yield_units": 3,
+        "harvest_item": "maple_produce",
+        "edible_in_game": false
+      }
+    },
+    {
+      "id": "bamboo",
+      "name": {
+        "en": "Moso bamboo",
+        "ar": "خيزران"
+      },
+      "taxon": "Phyllostachys edulis",
+      "category": "forest",
+      "form": "grass",
+      "accent": "#9da86a",
+      "propagation": "rhizome",
+      "real": {
+        "emergence_days": null,
+        "first_harvest_days": null,
+        "timing_basis": "unverified",
+        "harvest_window_days": null,
+        "forest_reproduction": null,
+        "source": null,
+        "emergence_source": null,
+        "window_source": null,
+        "status": "unverified_no_numeric_claim"
+      },
+      "game": {
+        "profile": "warm",
+        "ticks_to_first_harvest": 180,
+        "regrowth_ticks": 50,
+        "yield_units": 3,
+        "harvest_item": "bamboo_produce",
+        "edible_in_game": false
+      }
+    }
+  ]
+}
