@@ -54,9 +54,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "panthera_leo"
+        "profile": "panthera_leo",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/panthera_leo.glb"
       }
     },
     {
@@ -95,9 +96,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "acinonyx_jubatus"
+        "profile": "acinonyx_jubatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/acinonyx_jubatus.glb"
       }
     },
     {
@@ -130,9 +132,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "leptailurus_serval"
+        "profile": "leptailurus_serval",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/leptailurus_serval.glb"
       }
     },
     {
@@ -165,9 +168,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "caracal_caracal"
+        "profile": "caracal_caracal",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/caracal_caracal.glb"
       }
     },
     {
@@ -200,9 +204,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "felis_lybica"
+        "profile": "felis_lybica",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/felis_lybica.glb"
       }
     },
     {
@@ -251,9 +256,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "panthera_pardus"
+        "profile": "panthera_pardus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/panthera_pardus.glb"
       }
     },
     {
@@ -294,9 +300,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "panthera_tigris"
+        "profile": "panthera_tigris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/panthera_tigris.glb"
       }
     },
     {
@@ -331,9 +338,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "panthera_uncia"
+        "profile": "panthera_uncia",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/panthera_uncia.glb"
       }
     },
     {
@@ -368,9 +376,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lynx_lynx"
+        "profile": "lynx_lynx",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/lynx_lynx.glb"
       }
     },
     {
@@ -405,9 +414,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "felis_silvestris"
+        "profile": "felis_silvestris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch01/felis_silvestris.glb"
       }
     },
     {

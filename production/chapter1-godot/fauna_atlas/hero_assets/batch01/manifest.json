@@ -1,0 +1,119 @@
+{
+  "batch": 1,
+  "assets": [
+    {
+      "id": "panthera_leo",
+      "path": "res://fauna_atlas/hero_assets/batch01/panthera_leo.glb",
+      "vertices": 6760,
+      "triangles": 13510,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 427316,
+      "blob_sha": "d7fcb255d4e910d4ab601fa69ecc7385769bd318",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "acinonyx_jubatus",
+      "path": "res://fauna_atlas/hero_assets/batch01/acinonyx_jubatus.glb",
+      "vertices": 4980,
+      "triangles": 9936,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 327712,
+      "blob_sha": "50c8386f8979ce1f873d0be581b0fbd09b1900e5",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "leptailurus_serval",
+      "path": "res://fauna_atlas/hero_assets/batch01/leptailurus_serval.glb",
+      "vertices": 6342,
+      "triangles": 12676,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 403960,
+      "blob_sha": "956c1cc02406ebc75535ef71504348948409b532",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "caracal_caracal",
+      "path": "res://fauna_atlas/hero_assets/batch01/caracal_caracal.glb",
+      "vertices": 6540,
+      "triangles": 13068,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 415064,
+      "blob_sha": "052ea366b06bfa91583c37e8435062bf99a76765",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "felis_lybica",
+      "path": "res://fauna_atlas/hero_assets/batch01/felis_lybica.glb",
+      "vertices": 7256,
+      "triangles": 14508,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 455188,
+      "blob_sha": "6ff1af69910f21b85469c82b96876b4c91148550",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "panthera_pardus",
+      "path": "res://fauna_atlas/hero_assets/batch01/panthera_pardus.glb",
+      "vertices": 5556,
+      "triangles": 11100,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 359968,
+      "blob_sha": "155a20220ddf3bbbb50f5a59d3450ab7534c9dcf",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "panthera_tigris",
+      "path": "res://fauna_atlas/hero_assets/batch01/panthera_tigris.glb",
+      "vertices": 5502,
+      "triangles": 10996,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 356980,
+      "blob_sha": "7944b1f20e5db130e3431f7bf7b9c7db04294ac6",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "panthera_uncia",
+      "path": "res://fauna_atlas/hero_assets/batch01/panthera_uncia.glb",
+      "vertices": 6748,
+      "triangles": 13496,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 426744,
+      "blob_sha": "56f8f6b69e28e72bfa27862026d5780fb3359fa3",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "lynx_lynx",
+      "path": "res://fauna_atlas/hero_assets/batch01/lynx_lynx.glb",
+      "vertices": 6768,
+      "triangles": 13532,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 427876,
+      "blob_sha": "c039e59f56b785561d591832d2d4f3e6127b7b3b",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "felis_silvestris",
+      "path": "res://fauna_atlas/hero_assets/batch01/felis_silvestris.glb",
+      "vertices": 7466,
+      "triangles": 14924,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 466900,
+      "blob_sha": "7767c195e54ef3d39d8783b09504619f70b90c0a",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "scope": "first ten catalog entries",
+  "method": "smooth union sampled mesh, vertex pigment, embedded skeleton and joint animation",
+  "limitations": "Artistic dimensions; no authored PBR textures, fur groom, native import, IK or LOD verification."
+}
