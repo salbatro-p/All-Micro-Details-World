@@ -225,6 +225,14 @@ static func objective(e: Dictionary,has_beacon: bool=true) -> Array:
 		return ["Commission the field circuit","Start the works from Operations."]
 	if int(e.get("produce",0))>0:
 		return ["Harvest ready","Collect produce at Foundation Works."]
+	# A collected crop already fulfills the harvest requirement. The remaining
+	# cumulative pump goal does not require another seed.
+	if int(e.get("harvests",0))>=1 and int(e.get("flow",0))<8:
+		var remaining: int=8-int(e.get("flow",0))
+		var cycles: String="1 pump cycle" if remaining==1 else "%d pump cycles"%remaining
+		if int(e.get("source",0))==0:
+			return ["Refill the intake","%s remaining. Load water or connect the surveyed cistern. No second seed required."%cycles]
+		return ["Complete the pump cycles","%s remaining. Return to the shore and let the circuit run."%cycles]
 	if int(e.get("source",0))==0 and int(e.get("irrigation",0))==0:
 		return ["Refill the intake","Load water or connect the surveyed cistern."]
 	if int(e.get("seeds",0))==0:
@@ -234,10 +242,14 @@ static func objective(e: Dictionary,has_beacon: bool=true) -> Array:
 static func status(e: Dictionary) -> String:
 	if e.is_empty() or not e.enabled:
 		return "Stopped. Connect equipment and start the circuit."
+	if e.produce>0:
+		return "Field crop ready to collect."
+	if int(e.harvests)>=1 and int(e.flow)<8:
+		return str(objective(e)[1])
+	if qualified(e):
+		return "Pump and harvest goals met. Check the beacon and file the trial."
 	if e.source==0 and e.irrigation==0:
 		return "Dry intake. Add source water or connect the drip cistern."
 	if e.seeds==0 and e.produce==0:
 		return "Bed is empty. Add a berry seed."
-	if e.produce>0:
-		return "Field crop ready to collect."
 	return "Circuit online. Return to the shore for time to advance."
