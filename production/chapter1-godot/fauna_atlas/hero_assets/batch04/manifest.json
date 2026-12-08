@@ -1,0 +1,129 @@
+{
+  "batch": 4,
+  "base": "bad6677537635b263b62ab99816bd0188d2f0b99",
+  "assets": [
+    {
+      "id": "meles_meles",
+      "path": "res://fauna_atlas/hero_assets/batch04/meles_meles.glb",
+      "vertices": 7612,
+      "triangles": 15217,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 477284,
+      "blob_sha": "6238a05e4fac369db3a69c1a6d63c185601b121e",
+      "status": "NOT_VERIFIED",
+      "family": "mustelid"
+    },
+    {
+      "id": "loxodonta_africana",
+      "path": "res://fauna_atlas/hero_assets/batch04/loxodonta_africana.glb",
+      "vertices": 17346,
+      "triangles": 34684,
+      "joints": 29,
+      "clips": 5,
+      "bytes": 1038568,
+      "blob_sha": "1ec58a262af0cca7fb72dbc7afaea24da693c390",
+      "status": "NOT_VERIFIED",
+      "family": "elephant"
+    },
+    {
+      "id": "loxodonta_cyclotis",
+      "path": "res://fauna_atlas/hero_assets/batch04/loxodonta_cyclotis.glb",
+      "vertices": 16118,
+      "triangles": 32225,
+      "joints": 29,
+      "clips": 5,
+      "bytes": 969804,
+      "blob_sha": "1113423bbd3f9d5dd6428b074314a5a1e4701d00",
+      "status": "NOT_VERIFIED",
+      "family": "elephant"
+    },
+    {
+      "id": "giraffa_camelopardalis",
+      "path": "res://fauna_atlas/hero_assets/batch04/giraffa_camelopardalis.glb",
+      "vertices": 6608,
+      "triangles": 13184,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 420916,
+      "blob_sha": "97e7b84999865cd02ae9c7b2255d9b402a1676e6",
+      "status": "NOT_VERIFIED",
+      "family": "giraffe"
+    },
+    {
+      "id": "ceratotherium_simum",
+      "path": "res://fauna_atlas/hero_assets/batch04/ceratotherium_simum.glb",
+      "vertices": 9036,
+      "triangles": 18068,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 557104,
+      "blob_sha": "b6174dc102c02016f445e359732fa9806259b41a",
+      "status": "NOT_VERIFIED",
+      "family": "rhino"
+    },
+    {
+      "id": "diceros_bicornis",
+      "path": "res://fauna_atlas/hero_assets/batch04/diceros_bicornis.glb",
+      "vertices": 9070,
+      "triangles": 18131,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 558812,
+      "blob_sha": "0fa05d32b09444983b029b0d0610635b4d3940d2",
+      "status": "NOT_VERIFIED",
+      "family": "rhino"
+    },
+    {
+      "id": "equus_quagga",
+      "path": "res://fauna_atlas/hero_assets/batch04/equus_quagga.glb",
+      "vertices": 5496,
+      "triangles": 10944,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 358516,
+      "blob_sha": "1b50811af3e622b8fda0baebb502a6de7105f0c6",
+      "status": "NOT_VERIFIED",
+      "family": "equid"
+    },
+    {
+      "id": "equus_grevyi",
+      "path": "res://fauna_atlas/hero_assets/batch04/equus_grevyi.glb",
+      "vertices": 5314,
+      "triangles": 10588,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 348356,
+      "blob_sha": "0ba292125998836545ee30424d9545e1139054f0",
+      "status": "NOT_VERIFIED",
+      "family": "equid"
+    },
+    {
+      "id": "syncerus_caffer",
+      "path": "res://fauna_atlas/hero_assets/batch04/syncerus_caffer.glb",
+      "vertices": 8446,
+      "triangles": 16888,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 524036,
+      "blob_sha": "225ad2009629016b67a1781e14028f01ae5d092c",
+      "status": "NOT_VERIFIED",
+      "family": "bovid"
+    },
+    {
+      "id": "connochaetes_taurinus",
+      "path": "res://fauna_atlas/hero_assets/batch04/connochaetes_taurinus.glb",
+      "vertices": 9262,
+      "triangles": 18516,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 569756,
+      "blob_sha": "119d388b98a7ca81c61cf92e29a64b2a41cda5c5",
+      "status": "NOT_VERIFIED",
+      "family": "bovid"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Original implicit surfaces and species parameters; elephant ear/tusk/7-joint trunk, giraffe neck, rhino horns, equid mane and bovid horns; static GLB header/metadata validation only.",
+  "limitations": "Thin horn/tusk/ear features may be lost at mesh sampling resolution. No native import or visual approval, authored PBR/groom/IK/LOD. Anatomy and gait remain provisional."
+}
