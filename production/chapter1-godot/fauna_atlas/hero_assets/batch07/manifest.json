@@ -1,0 +1,129 @@
+{
+  "batch": 7,
+  "base": "69bf7452b5c07ddec1cedcb2994aa1dee55043f0",
+  "assets": [
+    {
+      "id": "lama_guanicoe",
+      "path": "res://fauna_atlas/hero_assets/batch07/lama_guanicoe.glb",
+      "vertices": 5270,
+      "triangles": 10496,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 345956,
+      "blob_sha": "2c3977bc6d4aa0de72c75da86bf172a184fd7501",
+      "status": "NOT_VERIFIED",
+      "family": "camel"
+    },
+    {
+      "id": "vicugna_vicugna",
+      "path": "res://fauna_atlas/hero_assets/batch07/vicugna_vicugna.glb",
+      "vertices": 5336,
+      "triangles": 10626,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 349624,
+      "blob_sha": "ff788e4c729ffee514c20e0e1fdb80546a96fb47",
+      "status": "NOT_VERIFIED",
+      "family": "camel"
+    },
+    {
+      "id": "camelus_ferus",
+      "path": "res://fauna_atlas/hero_assets/batch07/camelus_ferus.glb",
+      "vertices": 7492,
+      "triangles": 14940,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 470416,
+      "blob_sha": "5d3472c63c1bba6f363c5e10243268e4d83ee725",
+      "status": "NOT_VERIFIED",
+      "family": "camel"
+    },
+    {
+      "id": "gorilla_gorilla",
+      "path": "res://fauna_atlas/hero_assets/batch07/gorilla_gorilla.glb",
+      "vertices": 25264,
+      "triangles": 50520,
+      "joints": 17,
+      "clips": 7,
+      "bytes": 1468552,
+      "blob_sha": "6a00f40d59dd4757f796455e7aa2ac4b02f8bd43",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "pan_troglodytes",
+      "path": "res://fauna_atlas/hero_assets/batch07/pan_troglodytes.glb",
+      "vertices": 15642,
+      "triangles": 31280,
+      "joints": 17,
+      "clips": 7,
+      "bytes": 929560,
+      "blob_sha": "2c4f2f93e71318e532ff75974725a789d92c2a3b",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "pan_paniscus",
+      "path": "res://fauna_atlas/hero_assets/batch07/pan_paniscus.glb",
+      "vertices": 14692,
+      "triangles": 29380,
+      "joints": 17,
+      "clips": 7,
+      "bytes": 876568,
+      "blob_sha": "0434f78ec7c8cac782a63678a2c6ef9c2136c36c",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "pongo_pygmaeus",
+      "path": "res://fauna_atlas/hero_assets/batch07/pongo_pygmaeus.glb",
+      "vertices": 19396,
+      "triangles": 38788,
+      "joints": 17,
+      "clips": 7,
+      "bytes": 1139964,
+      "blob_sha": "17afb5016910d39efc0e947cdaa929b2a8396f04",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "pongo_abelii",
+      "path": "res://fauna_atlas/hero_assets/batch07/pongo_abelii.glb",
+      "vertices": 18498,
+      "triangles": 36983,
+      "joints": 17,
+      "clips": 7,
+      "bytes": 1089728,
+      "blob_sha": "ac3272f22be87b0ad6a87bde1c6c3ab45c9a249b",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "papio_anubis",
+      "path": "res://fauna_atlas/hero_assets/batch07/papio_anubis.glb",
+      "vertices": 10428,
+      "triangles": 20852,
+      "joints": 22,
+      "clips": 7,
+      "bytes": 653468,
+      "blob_sha": "f2dccdcaee0c4d6393fc4d3ab528a2ca055d1a4b",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "mandrillus_sphinx",
+      "path": "res://fauna_atlas/hero_assets/batch07/mandrillus_sphinx.glb",
+      "vertices": 12174,
+      "triangles": 24344,
+      "joints": 22,
+      "clips": 7,
+      "bytes": 751280,
+      "blob_sha": "42a0d9e634be7327256b3ccc318da1ed34d15dac",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Implicit skin surfaces; camelid neck and twin humps; ape-specific torso, arms, fingers and tailless skeleton, differentiated primate faces and climb/reach clips. Static GLB header/metadata checks.",
+  "limitations": "Fine finger/ear geometry may be lost at sampling resolution. Primate posture and motion are provisional. No native Godot import, authored textures, groom, IK, automatic LOD, or visual acceptance."
+}

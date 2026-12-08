@@ -2375,9 +2375,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lama_guanicoe"
+        "profile": "lama_guanicoe",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/lama_guanicoe.glb"
       }
     },
     {
@@ -2412,9 +2413,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "vicugna_vicugna"
+        "profile": "vicugna_vicugna",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/vicugna_vicugna.glb"
       }
     },
     {
@@ -2449,9 +2451,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "camelus_ferus"
+        "profile": "camelus_ferus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/camelus_ferus.glb"
       }
     },
     {
@@ -2486,9 +2489,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "gorilla_gorilla"
+        "profile": "gorilla_gorilla",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/gorilla_gorilla.glb"
       }
     },
     {
@@ -2523,9 +2527,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pan_troglodytes"
+        "profile": "pan_troglodytes",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/pan_troglodytes.glb"
       }
     },
     {
@@ -2560,9 +2565,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pan_paniscus"
+        "profile": "pan_paniscus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/pan_paniscus.glb"
       }
     },
     {
@@ -2597,9 +2603,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pongo_pygmaeus"
+        "profile": "pongo_pygmaeus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/pongo_pygmaeus.glb"
       }
     },
     {
@@ -2634,9 +2641,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pongo_abelii"
+        "profile": "pongo_abelii",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/pongo_abelii.glb"
       }
     },
     {
@@ -2671,9 +2679,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "papio_anubis"
+        "profile": "papio_anubis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/papio_anubis.glb"
       }
     },
     {
@@ -2708,9 +2717,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "mandrillus_sphinx"
+        "profile": "mandrillus_sphinx",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch07/mandrillus_sphinx.glb"
       }
     },
     {
