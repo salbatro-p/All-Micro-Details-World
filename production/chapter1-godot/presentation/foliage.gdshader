@@ -5,6 +5,8 @@ uniform float motion_scale = 1.0;
 uniform float weather_wind = 1.0;
 uniform float detail_distance = 0.0;
 uniform bool camera_clearance = false;
+uniform bool production_corridor=false;
+uniform vec3 production_player=vec3(0.0);
 uniform bool needle_pattern = false;
 uniform sampler2D needle_mask : filter_linear_mipmap, repeat_disable;
 varying vec3 world;
@@ -39,6 +41,12 @@ void fragment() {
 	if(camera_clearance) {
 		float distance_to_camera = distance(world,CAMERA_POSITION_WORLD);
 		float coverage = smoothstep(.59,1.10,distance_to_camera);
+		if(production_corridor){
+			vec3 ray=production_player-CAMERA_POSITION_WORLD;
+			float t=clamp(dot(world-CAMERA_POSITION_WORLD,ray)/max(dot(ray,ray),.0001),0.,1.);
+			float clearance=length(world-(CAMERA_POSITION_WORLD+t*ray));
+			coverage=min(coverage,smoothstep(.68,1.25,clearance));
+		}
 		float dither = fract(52.9829189*fract(dot(floor(FRAGCOORD.xy),vec2(0.06711056,0.00583715))));
 		if(coverage<dither) { discard; }
 	}

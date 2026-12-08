@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://art/p02/asset_node.gd" id="1"]
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(1.32,0.92,1.05)
+[node name="rock_shale" type="Node3D"]
+script = ExtResource("1")
+asset_id = "rock_shale"
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+[node name="Proxy0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0,0.39,0)
+shape = SubResource("shape0")

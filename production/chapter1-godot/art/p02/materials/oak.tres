@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/a4b079c70bb80eb2bea93567c34dbe7de1e3cafab83b8dbb48341bda155788b9.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/d0f40783b2c81b36d385d601fe5eb5ce27ab40d97b66406fcb92b7c6d9658166.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/f83cfdd176fcf3cd3fac99363660d0859d7049457a8318659bb29912799542c4.png" id="3"]
+[resource]
+resource_name = "oak"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 0

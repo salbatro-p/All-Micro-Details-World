@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/bf15567cc2d2d75557995b626297ea61b8c91e89f60d8e24f7c38d15db018098.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/0d1211f6e404111a0a81e5bfe40a65b00f800b94fa415e64966e2ad66b8b486c.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/ed7cc285056744c841859cfad148204420c149c549016df0aca4fcb11acc6dd7.png" id="3"]
+[resource]
+resource_name = "ash"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 0

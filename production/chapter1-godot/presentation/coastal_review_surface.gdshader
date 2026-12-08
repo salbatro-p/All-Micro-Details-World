@@ -15,6 +15,7 @@ uniform float environment_wetness = 0.0;
 uniform bool headland_trail = false;
 uniform bool lookout_trails = false;
 // Private look-development maps; normal game uses the original shader branch.
+uniform bool production_art_grade = false;
 uniform bool review_materials = false;
 uniform bool review_bark = false;
 uniform bool review_finish = false;
@@ -216,6 +217,14 @@ void fragment(){
 		vec3 grain_gradient=vec3(cos(position_ws.x*19.0+position_ws.z*7.0),0.0,sin(position_ws.z*21.0-position_ws.x*5.0));
 		grain_gradient-=normal_ws*dot(grain_gradient,normal_ws);
 		NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*grain_gradient*relief);
+	}
+	// Production art grading only, preserves private review and base appearance.
+	if(production_art_grade && vertex_palette){
+		float lum=dot(base,vec3(.2126,.7152,.0722));
+		float shore=1.0-smoothstep(.35,1.25,position_ws.y);
+		vec3 neutral=mix(vec3(.38,.46,.35),vec3(.62,.53,.41),max(shore,review_path));
+		base=mix(base,vec3(lum)*neutral*2.0,.28);
+		base*=mix(vec3(.82,.88,.91),vec3(.94,.91,.82),max(shore,review_path));
 	}
 	vec3 cool=vec3(0.79,0.90,1.02);
 	vec3 warm=vec3(1.14,1.065,0.92);

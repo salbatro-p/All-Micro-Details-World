@@ -403,8 +403,24 @@ func restore(d: Variant) -> bool:
 		for field in ["seeds", "water", "harvest"]:
 			if not natural(w.farm.get(field), 1000000):
 				return false
+		if w.has("crate_packed") and (key!="overworld" or not w.crate_packed is bool):
+			return false
+		var saved_waypoint:Variant=w.get("atlas_waypoint",[])
+		if not saved_waypoint is Array or saved_waypoint.size() not in [0,2]:return false
+		for coordinate in saved_waypoint:
+			if not (coordinate is int or coordinate is float) or not is_finite(float(coordinate)) or absf(float(coordinate))>MAX_COORD:return false
+		var atlas_seen:Variant=w.get("atlas_seen",{})
+		if not atlas_seen is Dictionary or atlas_seen.size()>4096:
+			return false
+		for cell in atlas_seen:
+			if not cell is String or cell.length()>20 or atlas_seen[cell]!=true: return false
+			var coords:PackedStringArray=cell.split(":")
+			if coords.size()!=2 or not coords[0].is_valid_int() or not coords[1].is_valid_int(): return false
+			if absi(int(coords[0]))>MAX_COORD/16+1 or absi(int(coords[1]))>MAX_COORD/16+1: return false
 		var prop_data: Variant = w.get("physics",{})
 		if not prop_data is Dictionary or prop_data.size() > 2:
+			return false
+		if w.get("crate_packed",false) and prop_data.has("trail_crate"):
 			return false
 		for prop_id in prop_data:
 			if prop_id not in ["trail_crate","drift_stone"]:

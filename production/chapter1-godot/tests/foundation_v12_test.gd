@@ -150,6 +150,28 @@ func run() -> void:
 	check(e.harvests==1 and game.state.count("berries")==inventory and Rules.qualified(e),"harvest pays once and qualifies actual commissioning")
 	check(Rules.objective(e)[0]=="File the foundation trial","earned flow and harvest unlock filing guidance")
 	check(Rules.objective(e,false)[0]=="Raise the beacon","qualified works without beacon still guide to required blueprint")
+	# Isolated ledger regression: harvest at 6, then advance the pump with no seed.
+	var early: Dictionary=Rules.EMPTY.duplicate(true)
+	early.built={"rotor":true,"pump":true,"bed":true}
+	early.enabled=true
+	early.flow=6
+	early.harvests=1
+	early.source=3
+	early.seeds=0
+	early.cursor=15
+	var early_before: Dictionary=early.duplicate(true)
+	check(Rules.objective(early)[0]=="Complete the pump cycles" and Rules.objective(early)[1].contains("2 pump cycles") and not Rules.status(early).contains("Add a berry seed"),"harvest at six asks for two remaining pump cycles rather than another seed")
+	check(early==early_before,"early-harvest guidance is read-only")
+	var dry: Dictionary=early.duplicate(true)
+	dry.source=0
+	check(Rules.objective(dry)[0]=="Refill the intake" and Rules.objective(dry)[1].contains("2 pump cycles"),"early harvest with dry intake requests only required water")
+	Rules.advance(early,16,{})
+	check(early.flow==7 and early.seeds==0 and Rules.objective(early)[1].contains("1 pump cycle"),"one remaining pump cycle uses singular guidance and no second seed")
+	Rules.advance(early,17,{})
+	check(early.flow==8 and early.seeds==0 and Rules.objective(early)[0]=="File the foundation trial","eight pump cycles and existing harvest satisfy the trial")
+	Rules.advance(early,18,{})
+	check(early.flow==9 and early.seeds==0 and Rules.objective(early)[0]=="File the foundation trial","nine cycles retain completed guidance without a seed")
+	check(Rules.objective(early,false)[0]=="Raise the beacon","early harvest still cannot bypass beacon prerequisite")
 
 	check(ui_button("works-page") and ui_button("works-install-accumulator") and ui_button("works-ops") and ui_button("works-route"),"optional buffered route can be built and switched in the UI")
 	check(e.buffered and Rules.network_valid(e.built,Rules.BUFFERED) and not Rules.network_valid(e.built,[["rotor","accumulator"],["accumulator","rotor"]]),"buffer chain is valid; cycle/backfeed is rejected")

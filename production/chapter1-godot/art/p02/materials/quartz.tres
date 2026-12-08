@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/fef4fc49f67c6a6a2998401affc640a565e4db827aa1bdbf6ad3bb399e58b6eb.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/767bbf694ae6bebacbd7cc1379abe3f9d0aac5827b4f5b42af06817a0c210a37.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/aa693e36924474a4d144b6000aaae43bf6296a7aae46ab67138432c371cf6055.png" id="3"]
+[resource]
+resource_name = "quartz"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 0

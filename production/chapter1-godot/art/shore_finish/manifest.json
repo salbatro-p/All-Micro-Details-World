@@ -1,0 +1,271 @@
+{
+  "status": "UNAPPROVED_STAGING",
+  "license": "Original generated mesh data; no external inputs",
+  "assets": {
+    "woodland_litter": [
+      {
+        "path": "woodland_litter_lod0.glb",
+        "triangles": 1056,
+        "bounds": [
+          [
+            -0.282935,
+            0.003738,
+            -0.295272
+          ],
+          [
+            0.277848,
+            0.034248,
+            0.269247
+          ]
+        ],
+        "sha256": "8e26271a1ccfbe64e9d96066ad6a36ae3c3c8a1ec97cd8983552a2fd52c154d7"
+      },
+      {
+        "path": "woodland_litter_lod1.glb",
+        "triangles": 400,
+        "bounds": [
+          [
+            -0.282935,
+            0.003738,
+            -0.295272
+          ],
+          [
+            0.277848,
+            0.034248,
+            0.228174
+          ]
+        ],
+        "sha256": "29eab7d5dfa9aae6036bddcb1f86d16922a5d145698539cad5cc47009c882bdd"
+      },
+      {
+        "path": "woodland_litter_lod2.glb",
+        "triangles": 160,
+        "bounds": [
+          [
+            -0.217922,
+            0.003738,
+            -0.295272
+          ],
+          [
+            0.277848,
+            0.034248,
+            0.228174
+          ]
+        ],
+        "sha256": "d59e4e5d9f09ad785a78d2a12e3712bf73875c85dd4e9f52d2ee46607e815664"
+      }
+    ],
+    "coastal_shingle": [
+      {
+        "path": "coastal_shingle_lod0.glb",
+        "triangles": 860,
+        "bounds": [
+          [
+            -0.326935,
+            0.0,
+            -0.299494
+          ],
+          [
+            0.287795,
+            0.037188,
+            0.333268
+          ]
+        ],
+        "sha256": "1dadbb583999504b9d3a1d372f668504037cf36f355a1e8a8a11e0431e2c01a9"
+      },
+      {
+        "path": "coastal_shingle_lod1.glb",
+        "triangles": 384,
+        "bounds": [
+          [
+            -0.271119,
+            0.0,
+            -0.308037
+          ],
+          [
+            0.287795,
+            0.03259,
+            0.32341
+          ]
+        ],
+        "sha256": "72c3fe773b878304bfc794ce03e19a1efdc6d045dbd5ea3b45f84ca4df31396f"
+      },
+      {
+        "path": "coastal_shingle_lod2.glb",
+        "triangles": 156,
+        "bounds": [
+          [
+            -0.268879,
+            0.0,
+            -0.3138
+          ],
+          [
+            0.166584,
+            0.031331,
+            0.247512
+          ]
+        ],
+        "sha256": "e8decf116c379a062c684c0ba07c9ab88b5b695d3b8e915cfc460a3dfe41b86a"
+      }
+    ],
+    "ruin_spall": [
+      {
+        "path": "ruin_spall_lod0.glb",
+        "triangles": 860,
+        "bounds": [
+          [
+            -0.306254,
+            0.0,
+            -0.278016
+          ],
+          [
+            0.304244,
+            0.038887,
+            0.285982
+          ]
+        ],
+        "sha256": "57591737210369b6990c62459417effacd8fa15979d36a4ae28f4c208dedfd3b"
+      },
+      {
+        "path": "ruin_spall_lod1.glb",
+        "triangles": 384,
+        "bounds": [
+          [
+            -0.279582,
+            0.0,
+            -0.281941
+          ],
+          [
+            0.288095,
+            0.037549,
+            0.280953
+          ]
+        ],
+        "sha256": "d2fbfe1f83451158b778a996ef3478ead5b8b30d4f9acb20aa8e00064a668b65"
+      },
+      {
+        "path": "ruin_spall_lod2.glb",
+        "triangles": 156,
+        "bounds": [
+          [
+            -0.264141,
+            0.0,
+            -0.28448
+          ],
+          [
+            0.288095,
+            0.038774,
+            0.284445
+          ]
+        ],
+        "sha256": "5a0e789e4cfad38b1037e010520a69f7e19c4c9cdc81953012838d3b11bf429f"
+      }
+    ],
+    "camp_shavings": [
+      {
+        "path": "camp_shavings_lod0.glb",
+        "triangles": 1084,
+        "bounds": [
+          [
+            -0.341842,
+            0.0,
+            -0.278275
+          ],
+          [
+            0.291137,
+            0.038802,
+            0.291214
+          ]
+        ],
+        "sha256": "37e6a16f913984e797d2c6fa3cbe8684cefaee22ff664ce9037ab669fc18b4e7"
+      },
+      {
+        "path": "camp_shavings_lod1.glb",
+        "triangles": 464,
+        "bounds": [
+          [
+            -0.312768,
+            0.0,
+            -0.276572
+          ],
+          [
+            0.262326,
+            0.037944,
+            0.297173
+          ]
+        ],
+        "sha256": "f2d81202316292bc3226915b09a11972752ff63465ec1a4712fef5d63d7c5832"
+      },
+      {
+        "path": "camp_shavings_lod2.glb",
+        "triangles": 180,
+        "bounds": [
+          [
+            -0.258778,
+            0.0,
+            -0.209876
+          ],
+          [
+            0.262326,
+            0.03739,
+            0.280069
+          ]
+        ],
+        "sha256": "aee73cf4c5f2f3d86eb33da55f8b6f869aca12ec14c2849f3e786aa8fa9c5d61"
+      }
+    ],
+    "workshop_apron": [
+      {
+        "path": "workshop_apron_lod0.glb",
+        "triangles": 3078,
+        "bounds": [
+          [
+            -0.26,
+            -0.290162,
+            -0.013122
+          ],
+          [
+            0.26,
+            0.000266,
+            0.045804
+          ]
+        ],
+        "sha256": "dde8be704f2637825333ebbc1c1848ffe1d8172df91b5f6a22df928a29f1f58d"
+      },
+      {
+        "path": "workshop_apron_lod1.glb",
+        "triangles": 982,
+        "bounds": [
+          [
+            -0.26,
+            -0.290159,
+            -0.012786
+          ],
+          [
+            0.26,
+            0.00027,
+            0.042291
+          ]
+        ],
+        "sha256": "7c209571573312a442c569b58330c43a7e84dfb1d3c751d0148693f94d6541c8"
+      },
+      {
+        "path": "workshop_apron_lod2.glb",
+        "triangles": 374,
+        "bounds": [
+          [
+            -0.26,
+            -0.290148,
+            -0.012649
+          ],
+          [
+            0.26,
+            0.000278,
+            0.042133
+          ]
+        ],
+        "sha256": "e61a5c222236e372fd08f3259e3b3bc1dab2b6ea304010f109a4dfb0b91cef2f"
+      }
+    ]
+  }
+}

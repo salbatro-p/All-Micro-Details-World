@@ -1,4 +1,5 @@
 extends RefCounted
+const P02=preload("res://art/p02/kit.gd")
 ## Authored wind-worn coast. One measured stump pinch-point rock is relocated with its solid.
 const Solid = preload("res://physics/world_solids.gd")
 const Art = preload("res://presentation/art.gd")
@@ -106,11 +107,13 @@ static func rock(stage: Node3D, p: Vector3,size: Vector3,tint: String,rot := Vec
 	shape.rotation = rot
 
 static func masonry_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:=Vector3.ZERO,decorative:bool=false) -> void:
+	if not CoastReview.enabled and P02.fit_visual(stage,"masonry_block",p,size,rot): return
 	var mesh:Mesh=CoastReview.meshes.get("Ashlar") if decorative and CoastReview.enabled else stone_mesh()
 	var shape:=Art.attach(stage,mesh,p,size,Art.masonry(Color(tint)))
 	shape.rotation=rot
 
 static func geological_rock(stage:Node3D,p:Vector3,size:Vector3,tint:String,rot:Vector3,variant:int=-1) -> void:
+	if not CoastReview.enabled and P02.fit_visual(stage,"coastal_slab",p,size,rot): return
 	var mesh:Mesh=stone_mesh() if variant<0 else natural_stone(variant)
 	var shape:=Art.attach(stage,mesh,p,size,Art.geology(Color(tint)))
 	shape.rotation=rot

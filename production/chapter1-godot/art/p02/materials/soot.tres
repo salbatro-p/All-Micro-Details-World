@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/39f5d2fdda4f88614eeca6b22270d8114d6452e617e6d63bef4e4f1902dd788d.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/b9b5d9e217e3bf6716601d60055973b502d77677da502c8f297a7888b2b7b373.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/b4902fc1dd593bd92316dab6500aad5a1da8b2ceac0f7ad114d7c59bdc3c58ee.png" id="3"]
+[resource]
+resource_name = "soot"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 0

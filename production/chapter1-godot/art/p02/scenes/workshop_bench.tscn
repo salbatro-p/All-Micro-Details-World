@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+[ext_resource type="Script" path="res://art/p02/asset_node.gd" id="1"]
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(0.9,0.62,0.52)
+[node name="workshop_bench" type="Node3D"]
+script = ExtResource("1")
+asset_id = "workshop_bench"
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+[node name="Proxy0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0,0.48,0)
+shape = SubResource("shape0")

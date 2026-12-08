@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/1cc831fd4c813468e80f6eb689639686a915dcc5d57d754a314ca07defc47e5f.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/267ab3aa52149b2796617d38ed2c2770784e67b1d4eed1ffe4d9f15ed3fa560a.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/2f7770813902e27e4e1d355868643783692ddab73bf440ba4087c1cc8c45fb2b.png" id="3"]
+[resource]
+resource_name = "weathered_oak"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 0

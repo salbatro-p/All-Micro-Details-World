@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/737f885bc98278497c5c45df0521b499139fb774ec12d15264d6aa7528a5d015.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/d60e50d63ac7195f44b3075ee7ef51bc14edc84890ce6f2d688a9ea06f4125af.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/86cf15d49c173732f46f628c02d9a899a88a4802f7e6e04e720f4d6039cba658.png" id="3"]
+[resource]
+resource_name = "bronze"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 0

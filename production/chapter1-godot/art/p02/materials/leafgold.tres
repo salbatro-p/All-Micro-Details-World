@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/80624aa8ca3a0043de8e625ce1080e9133422e7975812062b198ccc12883fa43.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/9ce2aab74b92b8ba39464ddb62fb432260ce9d7e965bac58e4c200b82056249e.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/4b7118507a295a48424220bff093699d4093ae4ca2cdb34a0090801aa5b1c12b.png" id="3"]
+[resource]
+resource_name = "leafgold"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 2

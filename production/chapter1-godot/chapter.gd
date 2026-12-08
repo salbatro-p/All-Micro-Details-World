@@ -26,6 +26,10 @@ var stone_relay: Node3D
 const Gathering = preload("res://fieldcraft/gather_actions.gd")
 var fieldcraft: Node3D
 const Props = preload("res://physics/loose_props.gd")
+const P02=preload("res://art/p02/kit.gd")
+const Atlas=preload("res://presentation/navigation_atlas.gd")
+var atlas:Control
+var workshop_camera=preload("res://presentation/workshop_camera.gd").new()
 const Bindings = preload("res://presentation/input_bindings.gd")
 const Prefs = preload("res://presentation/preferences.gd")
 const Solid = preload("res://physics/world_solids.gd")
@@ -159,6 +163,8 @@ func _ready() -> void:
 				get_tree().quit(1)
 				return
 		print("COAST ART REVIEW baseline: ",CoastReview.reason)
+	if not CoastReview.enabled and P02.apply_terrain(terrain_material):
+		terrain_material.set_shader_parameter("production_art_grade",true)
 	is_test = "--qa-fresh" in OS.get_cmdline_user_args()
 	integrated=not is_test or "--qa-campaign" in OS.get_cmdline_user_args()
 	Bindings.install()
@@ -294,6 +300,8 @@ func settle_shoulder(delta: float) -> void:
 		yaw.position.y=minf(yaw.position.y,target) if crouching else lerpf(yaw.position.y,target,1.0-exp(-12.0*delta))
 		boom.spring_length=3.22 if inside_shelter else (3.15 if crouching else 5.60)
 		var width_live: float=(.26 if inside_shelter else (.45 if crouching else .73))*shoulder_sign
+		if "--adaptive-workshop-camera" in OS.get_cmdline_user_args():
+			width_live=workshop_camera.choose(self,width_live,delta)
 		var reach_live:=yaw.global_basis.x*width_live
 		var safe_live:=contact.shoulder_limit(player,yaw.global_position,reach_live)
 		var current:=camera_shoulder.position.x
@@ -480,6 +488,7 @@ func load_world() -> void:
 		loose_props = Props.new()
 		scene_world.add_child(loose_props)
 		loose_props.place(self,state.world().physics)
+		loose_props.push_feedback.connect(set_message)
 		synchronize_prop_pause()
 	if state.occupied=="overworld":
 		var horizon:=DistantCoast.new()
@@ -672,8 +681,9 @@ func build_markers() -> void:
 	scene_world.add_child(local_markers)
 	if state.occupied == "overworld":
 		var shelter := Vector3(-2, ground(-2,-1), -1)
-		block(local_markers, shelter + Vector3(0,0.23,0), Vector3(2.2,0.46,1.5), Color("#454a42"))
-		block(local_markers, shelter + Vector3(0,0.47,0), Vector3(1.3,0.07,0.95), Color("#353b39"))
+		if not P02.attach(local_markers,"weathered_hatch",shelter):
+			block(local_markers, shelter + Vector3(0,0.23,0), Vector3(2.2,0.46,1.5), Color("#454a42"))
+			block(local_markers, shelter + Vector3(0,0.47,0), Vector3(1.3,0.07,0.95), Color("#353b39"))
 		Solid.box(Solid.body(local_markers,"ShelterHatchBody"),shelter+Vector3(0,0.23,0),Vector3(2.18,0.46,1.49))
 	var gate := Vector3(GATE.x, ground(GATE.x,GATE.y), GATE.y)
 	if state.occupied != "overworld":
@@ -714,6 +724,7 @@ func build_markers() -> void:
 		if entry.size()>4:
 			match entry[2]:
 				"wood":
+					if P02.attach(local_markers,"driftwood_bundle",p): continue
 					for n in range(4):
 						var t := Vector3((n-1.5)*.072,.075,(n%2)*.086)
 						var a:=p+t+Vector3(-.31,0,-.11)
@@ -724,12 +735,14 @@ func build_markers() -> void:
 						if n%2==0:
 							Art.tube(local_markers,a.lerp(z,.48),a.lerp(z,.48)+Vector3(-.12,.10,.09),.016,"#876348",0)
 				"stone":
+					if P02.attach(local_markers,"rock_shale",p,Vector3(.40,.24,.38)): continue
 					for n in range(6):
 						var angle := n*2.399
 						var t := Vector3(cos(angle)*.19,.055,sin(angle)*.17)
 						var chip:=Art.sphere(local_markers,p+t,Vector3(.24,.12+(n%3)*.025,.17),["#778184","#a6a8a0","#c4ba9f"][n%3],true)
 						chip.rotation=Vector3(.12*(n%3),angle,.18*sin(angle))
 				"fiber":
+					if P02.attach(local_markers,"reed_clump",p,Vector3(.85,.68,.85)): continue
 					for n in range(6):
 						var angle := n*2.399
 						var t := Vector3(cos(angle),0,sin(angle))*.15
@@ -763,12 +776,14 @@ func build_markers() -> void:
 					var offset := Vector3(cos(angle)*0.57,2.1+(lobe%3)*0.26,sin(angle)*0.62)
 					if int(entry[0]) == -3 and int(entry[1]) == 3:
 						offset.y += 0.9
-					var cluster:=Art.attach(wood,crown_mesh,p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),Grove.leaf_material)
-					cluster.rotation.y=angle
+					if CoastReview.enabled or Vector2(p.x,p.z).distance_to(Vector2(2,1))<5.0 or not P02.attach(wood,"oak_crown",p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),angle):
+						var cluster:=Art.attach(wood,crown_mesh,p+offset,Vector3(1.07+.12*sin(angle),1.04+.09*cos(angle),1.09),Grove.leaf_material)
+						cluster.rotation.y=angle
 					# Upper branching only: keep the lower bark surface and swing reach unchanged.
 					Art.tube(wood,top-Vector3.UP*.43,p+offset-Vector3.UP*.24,.040,"#685543",.02)
-				var cap:=Art.attach(wood,crown_mesh,p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),Grove.leaf_material)
-				cap.rotation.y=float(i)*.41
+				if CoastReview.enabled or Vector2(p.x,p.z).distance_to(Vector2(2,1))<5.0 or not P02.attach(wood,"oak_crown",p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),float(i)*.41):
+					var cap:=Art.attach(wood,crown_mesh,p+Vector3(.17,3.75 if int(entry[0])==-3 and int(entry[1])==3 else 2.84,.11),Vector3(.88,.94,.92),Grove.leaf_material)
+					cap.rotation.y=float(i)*.41
 			"stone":
 				ContactArt.seam(local_markers,p,i)
 			"quartz":
@@ -881,6 +896,9 @@ func create_ui() -> void:
 	shell.profile_selected.connect(choose_profile)
 	shell.visibility_changed.connect(synchronize_prop_pause)
 	asag.visibility_changed.connect(synchronize_prop_pause)
+	atlas=Atlas.new()
+	screen.add_child(atlas)
+	atlas.setup(self)
 
 func synchronize_prop_pause() -> void:
 	if is_instance_valid(loose_props) and is_instance_valid(shell):
@@ -1340,6 +1358,9 @@ func craft_feedback(id:String) -> String:
 	return earned
 
 func back_or_pause() -> void:
+	if is_instance_valid(atlas) and atlas.full:
+		atlas.close_map()
+		return
 	if asag.visible:
 		asag.hide()
 		if asag_from_kit:
@@ -1364,6 +1385,21 @@ func set_message(value: String) -> void:
 		hud.announce(value)
 		_refresh_ui()
 
+# A precise, visible crate target may outrank proximity-only interfaces.
+func aimed_push_crate() -> bool:
+	if not is_instance_valid(loose_props) or shell.visible or asag.visible or tide.zone!=Tide.Zone.DRY:
+		return false
+	var crate: RigidBody3D=loose_props.push_candidate(player,-yaw.global_basis.z)
+	if crate==null or camera.is_position_behind(crate.global_position):
+		return false
+	var center:=get_viewport().get_visible_rect().size*.5
+	var distance: float=(camera.unproject_position(crate.global_position)-center).length()/maxf(center.y*2.0,1.0)
+	if distance>.128:
+		return false
+	var ray:=PhysicsRayQueryParameters3D.create(camera.global_position,crate.global_position,37,[player.get_rid()])
+	var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+	return not hit.is_empty() and hit.collider==crate
+
 # One resolved action is used by both the prompt and the E/X/right-click handler.
 func interaction_choice(aimed:int) -> Dictionary:
 	if inside_shelter:
@@ -1383,6 +1419,8 @@ func interaction_choice(aimed:int) -> Dictionary:
 		return {"kind":"bridge","text":shore_span.prompt(using_pad)}
 	if is_instance_valid(stone_relay) and stone_relay.visible and not stone_relay.taken() and stone_relay.at_cache(player.position):
 		return {"kind":"relay","text":"Recover field supplies"}
+	if aimed_push_crate():
+		return {"kind":"push-crate","text":loose_props.action_text()}
 	if is_instance_valid(works_view) and works_view.near(player.position):
 		return {"kind":"works","text":"Open Foundation Works"}
 	if is_instance_valid(garden) and garden.near(player.position):
@@ -1400,11 +1438,13 @@ func interaction_choice(aimed:int) -> Dictionary:
 	if nearby>=0:
 		return {"kind":"resource","index":nearby,"text":fieldcraft.prompt(nearby,using_pad,false)}
 	if is_instance_valid(loose_props) and not shell.visible and not asag.visible and tide.zone==Tide.Zone.DRY and loose_props.push_candidate(player,-yaw.global_basis.z)!=null:
-		return {"kind":"push-crate","text":"Push the crate clear"}
+		return {"kind":"push-crate","text":loose_props.action_text()}
 	if state.world().farm.harvest>0 and Vector2(player.position.x-2,player.position.z-1).length()<3.0:
 		return {"kind":"harvest","text":"Collect harvest"}
 	if near_gateway() and not is_gateway_open():
 		return {"kind":"arch-note","text":"Inspect sealed arch"}
+	if is_instance_valid(loose_props) and loose_props.packed_state() and tide.zone==Tide.Zone.DRY:
+		return {"kind":"rebuild-crate","text":"Rebuild packed crate on clear ground"}
 	return {}
 
 func execute_interaction(choice:Dictionary) -> void:
@@ -1428,7 +1468,12 @@ func execute_interaction(choice:Dictionary) -> void:
 			if not recovered.is_empty(): set_message(recovered)
 		"push-crate":
 			if is_instance_valid(loose_props) and loose_props.push_crate(player,-yaw.global_basis.z):
-				set_message("Crate pushed. Keep the approach clear.")
+				if loose_props.push_mode=="salvage":
+					avatar.place_gesture()
+				else: set_message("Pushing crate. Checking movement...")
+		"rebuild-crate":
+			if is_instance_valid(loose_props) and loose_props.rebuild_crate(player,-yaw.global_basis.z): avatar.place_gesture()
+			else: set_message("Cannot rebuild here. Aim at clear, level ground away from the workshop.")
 		"works": show_shell("works")
 		"garden": show_shell("camp-garden")
 		"trial": file_trial()
@@ -1541,6 +1586,8 @@ func _refresh_ui() -> void:
 			local_action=shore_span.prompt(using_pad)
 		elif is_instance_valid(stone_relay):
 			local_action=stone_relay.prompt(player.position)
+	if local_action.is_empty() and is_instance_valid(loose_props) and loose_props.packed_state() and not inside_shelter:
+		local_action="Crate kit packed • K: rebuild on clear ground"
 	var build_hint := ""
 	var building: bool = is_instance_valid(builder) and builder.active
 	if building:
@@ -1552,6 +1599,8 @@ func _refresh_ui() -> void:
 		hud.show_build_catalog(false,state)
 	var bearing_text := ""
 	var bearing_measurement: Dictionary = {}
+	var atlas_guidance:Dictionary={}
+	var atlas_manual_allowed:=false
 	var calibration_title := ""
 	if is_instance_valid(field_survey) and build_hint.is_empty():
 		calibration_title=field_survey.calibration.focus_title(player.position)
@@ -1567,9 +1616,14 @@ func _refresh_ui() -> void:
 				var needed:String="axe" if not owned.has("axe") else ("bench" if not owned.has("bench") else ("hammer" if not owned.has("hammer") else ""))
 				if not needed.is_empty() and not state.craft_status(needed).is_empty() and (state.count("wood")<int(State.RECIPES[needed].get("wood",0)) or state.count("stone")<int(State.RECIPES[needed].get("stone",0))):
 					pin={"title":"Stone Relay • free supplies via east walkway","at":StoneRelay.SIDE_END}
-			if not (aimed>=0 and nearby==aimed and CourseGuide.pin_matches_resource(pin,STARTER,aimed)):
+			atlas_manual_allowed=true
+			atlas_guidance=pin if not (aimed>=0 and nearby==aimed and CourseGuide.pin_matches_resource(pin,STARTER,aimed)) else {}
+			if is_instance_valid(atlas) and atlas.has_waypoint:
+				pin={"title":"Custom waypoint","at":atlas.waypoint}
+			if (is_instance_valid(atlas) and atlas.has_waypoint) or not (aimed>=0 and nearby==aimed and CourseGuide.pin_matches_resource(pin,STARTER,aimed)):
 				bearing_text=Bearing.reading(here,yaw.rotation.y,pin)
 				bearing_measurement=Bearing.measurement(here,yaw.rotation.y,pin)
+	if is_instance_valid(atlas): atlas.set_guidance(atlas_guidance,atlas_manual_allowed)
 	hud.set_bearing(bearing_text,float(bearing_measurement.get("relative",0.)),float(bearing_measurement.get("distance",-1.)))
 	hud.set_build_line(build_hint)
 	hud.set_wildlife_line(wildlife_status())
@@ -1654,7 +1708,12 @@ func _physics_process(delta: float) -> void:
 	if not is_instance_valid(player) or story_playing():
 		return
 	if not wanted.is_empty():
-		create_chunk(wanted.pop_front())
+		var stream_started:=Time.get_ticks_usec()
+		var stream_id:Vector2i=wanted.pop_front()
+		create_chunk(stream_id)
+		if "--qa-profile-streaming" in OS.get_cmdline_user_args():
+			var stream_us:=Time.get_ticks_usec()-stream_started
+			if stream_us>8000: print("WH_STREAM ",JSON.stringify({"chunk":str(stream_id),"us":stream_us,"frame":Engine.get_process_frames()}))
 	if is_instance_valid(builder):
 		builder.tick(delta)
 	if asag.visible or shell.visible or lock_input:
@@ -1682,6 +1741,8 @@ func _physics_process(delta: float) -> void:
 	step_traversal(move_aim,sprinting,Input.is_action_pressed("wild_jump"),Input.is_action_pressed("wild_dive"),delta)
 	# Sweep from the current pose after collision/stance changes, not the preceding position.
 	settle_shoulder(delta)
+	P02.update_camera_corridor(player.global_position+Vector3.UP*.9,not inside_shelter)
+	if not CoastReview.enabled: Grove.production_clearance(player.global_position+Vector3.UP*.9,not inside_shelter)
 	if not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
 		if Input.is_action_just_pressed("wild_gather"):
 			var picked:=aimed_resource()
@@ -1873,7 +1934,7 @@ func save_pose_clear() -> bool:
 	return not story_playing() and (not integrated or (contact.path.is_empty() and (not contact.ducked or contact.can_stand(player))))
 
 func request_save() -> bool:
-	if terrain_job!=null or not save_pose_clear():
+	if terrain_job!=null or not save_pose_clear() or (is_instance_valid(loose_props) and not loose_props.push_mode.is_empty()):
 		return false
 	store_position()
 	if is_test and (not integrated or qa_campaign_folder.is_empty()):
@@ -1933,6 +1994,31 @@ func _notification(what: int) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(shell):
 		return
+	if is_instance_valid(atlas) and atlas.full:
+		atlas.map_input(event)
+		get_viewport().set_input_as_handled()
+		return
+	if is_instance_valid(atlas) and atlas.active() and not shell.visible and not asag.visible and not lock_input:
+		if event is InputEventKey and not event.echo:
+			var atlas_key:int=event.physical_keycode if event.physical_keycode!=0 else event.keycode
+			if atlas_key==KEY_TAB and event.pressed:
+				atlas.toggle()
+				get_viewport().set_input_as_handled()
+				return
+			if atlas_key==KEY_ALT:
+				atlas.focus_cursor(event.pressed)
+				get_viewport().set_input_as_handled()
+				return
+		if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT and atlas.cursor_held and atlas.mini_rect.has_point(event.position):
+			atlas.cursor_held=false
+			atlas.open_map()
+			get_viewport().set_input_as_handled()
+			return
+		if event is InputEventJoypadButton and event.pressed and event.button_index==JOY_BUTTON_DPAD_DOWN and (not is_instance_valid(builder) or not builder.active):
+			using_pad=true
+			atlas.open_map()
+			get_viewport().set_input_as_handled()
+			return
 	if story_playing():
 		var escape: bool=event is InputEventKey and event.pressed and not event.echo and (event.physical_keycode==KEY_ESCAPE or event.keycode==KEY_ESCAPE)
 		var start: bool=event is InputEventJoypadButton and event.pressed and (event.button_index==JOY_BUTTON_START or event.button_index==JOY_BUTTON_B)
@@ -2026,6 +2112,11 @@ func handle_key(key: int) -> void:
 		return
 	if key == KEY_M:
 		soundscape.toggle()
+		return
+	if key==KEY_K and not shell.visible and not asag.visible and not lock_input and not inside_shelter and tide.zone==Tide.Zone.DRY and (not is_instance_valid(builder) or not builder.active):
+		if is_instance_valid(loose_props) and loose_props.packed_state():
+			if loose_props.rebuild_crate(player,-yaw.global_basis.z): avatar.place_gesture()
+			else: set_message("Cannot rebuild here. Aim at clear, level ground away from the workshop.")
 		return
 	if key == KEY_ESCAPE:
 		back_or_pause()
@@ -2145,6 +2236,7 @@ func commit_terrain_edit(at: Vector3i,fill: bool) -> bool:
 		set_message("Edit denied: tool, materials, height, empty brush or protected approach.")
 		return false
 	render_edits(at.x,at.z,dirty)
+	if is_instance_valid(atlas): atlas.invalidate_surface(at)
 	set_message("Changed %d solid samples (game units)." % changed)
 	return true
 

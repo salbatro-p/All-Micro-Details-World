@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/dccdb75dcc8430e2c8f7ff07fc14b1ea106fd1716358eac3cf3c347db43f74cd.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/aeb595ffe13ab165612df62c5baf4fcf7e281469bd70ca42121219eb71032956.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/00d642760145d31cdda4d8a15f07fd0afda706f4ea4b20197f3806daf2644260.png" id="3"]
+[resource]
+resource_name = "canvas"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 2

@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/c46ce97b55b271bb78dea7e03d214276bea5405b32e77aa4639cf60072e24b61.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/37c66e536d770e114eb5fc795783a00c69bad20e8bad50383880edfc1e3e35b7.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/bcb330af295a101066a9ce115b83229dd40a62675f9d471cb57cfe973a912d41.png" id="3"]
+[resource]
+resource_name = "reed"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 2

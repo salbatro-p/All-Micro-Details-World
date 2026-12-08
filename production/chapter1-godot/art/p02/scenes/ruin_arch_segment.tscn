@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3]
+[ext_resource type="Script" path="res://art/p02/asset_node.gd" id="1"]
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(0.48,1.56,0.4)
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(0.48,1.56,0.4)
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(1.25,0.3,0.4)
+[node name="ruin_arch_segment" type="Node3D"]
+script = ExtResource("1")
+asset_id = "ruin_arch_segment"
+[node name="Solid" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+[node name="Proxy0" type="CollisionShape3D" parent="Solid"]
+position = Vector3(-0.9,0.78,0)
+shape = SubResource("shape0")
+[node name="Proxy1" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0.9,0.78,0)
+shape = SubResource("shape1")
+[node name="Proxy2" type="CollisionShape3D" parent="Solid"]
+position = Vector3(0,2.16,0)
+shape = SubResource("shape2")

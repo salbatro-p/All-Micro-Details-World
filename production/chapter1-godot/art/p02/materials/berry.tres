@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/af5b08f1add45304e2165fa099d8d5a7c89162072ef2099bdc6820247e6d96b1.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/7012ce897cfa1bba6ee2abcf225f0188cd1ab1cf0ae358e97472367d15091c63.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/6ab0c9512b275452a421f3c83b346937b31ae9808c8aefa21a48856610939441.png" id="3"]
+[resource]
+resource_name = "berry"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 2

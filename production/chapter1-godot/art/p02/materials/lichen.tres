@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+[ext_resource type="Texture2D" path="res://art/p02/shared/94163925d8a3feeff122f3ba3073f43e1e416ed7931440ec3e93087456df22fb.png" id="1"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/1d5a6081abd5c12b46283e8a0f657e013e44b1b9d824a12c002be0dab7cc0963.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/p02/shared/db97db17f359613ad2d9136c20590d5faa4c46ce8b02fe13bdb073d304078c99.png" id="3"]
+[resource]
+resource_name = "lichen"
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("2")
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+metallic = 1.0
+metallic_texture = ExtResource("3")
+metallic_texture_channel = 2
+ao_enabled = true
+ao_texture = ExtResource("3")
+ao_texture_channel = 0
+cull_mode = 0

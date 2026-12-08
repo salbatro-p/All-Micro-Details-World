@@ -1,0 +1,1751 @@
+{
+  "status": "UNAPPROVED_STAGING",
+  "version": "0.3",
+  "baseline": "c7407471d86f74f1797268e6531ff2a395a6c258",
+  "units": "metres",
+  "assets": [
+    {
+      "id": "rock_limestone",
+      "lods": [
+        {
+          "path": "rock_limestone_lod0.gltf",
+          "triangles": 1128,
+          "bounds": [
+            [
+              -0.79736,
+              -0.2004,
+              -0.66266
+            ],
+            [
+              0.79679,
+              1.04274,
+              0.64798
+            ]
+          ],
+          "bytes": 125680,
+          "sha256": "277d74cba53320eb18a19411d69441b9c29c6330e06aa19dc97da56f30e64aef",
+          "bin_sha256": "8ea2e48c9d6cc8b95ff6d5f325ebbf70a3cb97b581340a10e8352aafa456af4f"
+        },
+        {
+          "path": "rock_limestone_lod1.gltf",
+          "triangles": 696,
+          "bounds": [
+            [
+              -0.79736,
+              -0.2004,
+              -0.66266
+            ],
+            [
+              0.79679,
+              1.04274,
+              0.64798
+            ]
+          ],
+          "bytes": 79014,
+          "sha256": "ea73e4ff746a62689991e25ac45447897005934d293a278d8a1fa0fadfe306b6",
+          "bin_sha256": "01efa4567c22ab6c66f648ed19adac3d810ad36cabc06b263c28071bbbb2625d"
+        },
+        {
+          "path": "rock_limestone_lod2.gltf",
+          "triangles": 240,
+          "bounds": [
+            [
+              -0.79736,
+              -0.2004,
+              -0.66266
+            ],
+            [
+              0.79679,
+              1.04274,
+              0.64798
+            ]
+          ],
+          "bytes": 29757,
+          "sha256": "26ccd14e5eb62e4ca6fa963325b418d94fc9800195d9742dc94fbe47f9aec154",
+          "bin_sha256": "06ee63c0bed2859869e37b7382046af5193687f1d8609174225707daca550448"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.39,
+          0
+        ],
+        "size": [
+          1.32,
+          0.92,
+          1.05
+        ]
+      }
+    },
+    {
+      "id": "rock_shale",
+      "lods": [
+        {
+          "path": "rock_shale_lod0.gltf",
+          "triangles": 1128,
+          "bounds": [
+            [
+              -0.82981,
+              -0.26488,
+              -0.70436
+            ],
+            [
+              0.84523,
+              1.04488,
+              0.68627
+            ]
+          ],
+          "bytes": 123885,
+          "sha256": "b37ee07bb8fa745c370b0151b7585bd7fb4142557f78302d05c92376c57fa288",
+          "bin_sha256": "4076a92e798de23c7b2bab67da8271e0c9d1c35e662198ba24bd05a2f666b780"
+        },
+        {
+          "path": "rock_shale_lod1.gltf",
+          "triangles": 696,
+          "bounds": [
+            [
+              -0.82981,
+              -0.26488,
+              -0.70436
+            ],
+            [
+              0.84523,
+              1.04488,
+              0.68627
+            ]
+          ],
+          "bytes": 77228,
+          "sha256": "c86418d111d97b383ed281fe12b353dc0fd5e911f374e12aefeeebe42cbedffe",
+          "bin_sha256": "db6887e9079fdc79487e2df84c849b9790275da97d7d8a32dba4166aa77c5442"
+        },
+        {
+          "path": "rock_shale_lod2.gltf",
+          "triangles": 240,
+          "bounds": [
+            [
+              -0.82981,
+              -0.26488,
+              -0.70436
+            ],
+            [
+              0.84523,
+              1.04488,
+              0.68627
+            ]
+          ],
+          "bytes": 27972,
+          "sha256": "7fa547da3edc3844a0e1243392abf5afcfcf49d2374ee9f5988381846d185dfe",
+          "bin_sha256": "94d7fc6c567b18f77196860b447db7fec03551bce67b3b6efe1521b3541eb1b1"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.39,
+          0
+        ],
+        "size": [
+          1.32,
+          0.92,
+          1.05
+        ]
+      }
+    },
+    {
+      "id": "oak_tree",
+      "lods": [
+        {
+          "path": "oak_tree_lod0.gltf",
+          "triangles": 19694,
+          "bounds": [
+            [
+              -1.23295,
+              -0.02008,
+              -1.44362
+            ],
+            [
+              1.6912,
+              3.9088,
+              1.93148
+            ]
+          ],
+          "bytes": 894123,
+          "sha256": "7d2de1de950d5197069da2c560125829edcd30430500dad470d3b236cfe8b3a7",
+          "bin_sha256": "361fbb03a47400ee4d94d1a1234f11c10b63e30053a6ff8a199f46108425d885"
+        },
+        {
+          "path": "oak_tree_lod1.gltf",
+          "triangles": 9950,
+          "bounds": [
+            [
+              -1.23295,
+              -0.02008,
+              -1.44362
+            ],
+            [
+              1.6912,
+              3.9088,
+              1.93148
+            ]
+          ],
+          "bytes": 455898,
+          "sha256": "78e6e0bc2d4bc85f64ecf2c2c08a8e5eb42cef8615798b175a93f1c278999924",
+          "bin_sha256": "d603029c373b73ad97b72d5adfaec1259afa96f27076af440d8294f9cf91a129"
+        },
+        {
+          "path": "oak_tree_lod2.gltf",
+          "triangles": 5560,
+          "bounds": [
+            [
+              -1.23295,
+              -0.02008,
+              -1.44362
+            ],
+            [
+              1.6912,
+              3.9088,
+              1.93148
+            ]
+          ],
+          "bytes": 258733,
+          "sha256": "7c2bd8b20ce165d97861dceb9daf1a9942327d685aedf396059d8397b0dab190",
+          "bin_sha256": "3aee5e3339d8ca30aaad977445d73ceda5c66e2736c720b9f5bbcc0f17c8d9ee"
+        }
+      ],
+      "collision": {
+        "type": "cylinder",
+        "center": [
+          0.02,
+          1.2,
+          0
+        ],
+        "radius": 0.14,
+        "height": 2.4
+      }
+    },
+    {
+      "id": "pine_tree",
+      "lods": [
+        {
+          "path": "pine_tree_lod0.gltf",
+          "triangles": 31294,
+          "bounds": [
+            [
+              -1.56095,
+              -0.02008,
+              -1.75813
+            ],
+            [
+              1.63432,
+              4.63673,
+              2.0296
+            ]
+          ],
+          "bytes": 1428119,
+          "sha256": "fc6e44276e9d2340ba6fef0945626e6285ffc26aa832763fc933cf8d67714dec",
+          "bin_sha256": "cb5376137151a6c8cbe8d69d08117ac7a63e52a8e80511afc751414df1690632"
+        },
+        {
+          "path": "pine_tree_lod1.gltf",
+          "triangles": 15742,
+          "bounds": [
+            [
+              -1.56095,
+              -0.02008,
+              -1.75813
+            ],
+            [
+              1.63432,
+              4.63673,
+              2.0296
+            ]
+          ],
+          "bytes": 723105,
+          "sha256": "89bacd14cadbf394688821bd29650c4df46a7a73ed56cecea00cf064e00b3ed2",
+          "bin_sha256": "2934c12995ecb2ce7578ae8223f8db8422e93cc8d56ab28d867546c65382b272"
+        },
+        {
+          "path": "pine_tree_lod2.gltf",
+          "triangles": 8216,
+          "bounds": [
+            [
+              -1.56095,
+              -0.02008,
+              -1.75813
+            ],
+            [
+              1.63432,
+              4.63673,
+              2.0296
+            ]
+          ],
+          "bytes": 379505,
+          "sha256": "73181a8bc32904814b847c5fbb6176ad6c88aad036c3171b9c02e5b326821c85",
+          "bin_sha256": "136108b781642e531d2474d82eaa10189a4f6e9008b01feab43a193f410fac76"
+        }
+      ],
+      "collision": {
+        "type": "cylinder",
+        "center": [
+          0.02,
+          1.2,
+          0
+        ],
+        "radius": 0.14,
+        "height": 2.4
+      }
+    },
+    {
+      "id": "fern",
+      "lods": [
+        {
+          "path": "fern_lod0.gltf",
+          "triangles": 2464,
+          "bounds": [
+            [
+              -0.64284,
+              0.03245,
+              -0.64426
+            ],
+            [
+              0.64162,
+              0.54349,
+              0.63672
+            ]
+          ],
+          "bytes": 102957,
+          "sha256": "5edc7f9a2796caf85989c2fde78e1ba2c8ae14458daefbb64392dc919faf1ba0",
+          "bin_sha256": "46f4bee13dd922e8d865de37cabdfdf3ff9cba7cf8c06ef185d0870f1610ed30"
+        },
+        {
+          "path": "fern_lod1.gltf",
+          "triangles": 1232,
+          "bounds": [
+            [
+              -0.64284,
+              0.03245,
+              -0.64426
+            ],
+            [
+              0.64162,
+              0.54349,
+              0.63672
+            ]
+          ],
+          "bytes": 50276,
+          "sha256": "1a26a6b3a3c28ba434ecdc809a4d18296383352b8b25594329824ac9342f0329",
+          "bin_sha256": "c5d69adc08e335492101293bea65c6a9ec9b04b5e7a224caa3b13eff3f82ae37"
+        },
+        {
+          "path": "fern_lod2.gltf",
+          "triangles": 760,
+          "bounds": [
+            [
+              -0.64284,
+              0.03245,
+              -0.64426
+            ],
+            [
+              0.64162,
+              0.54349,
+              0.63672
+            ]
+          ],
+          "bytes": 31043,
+          "sha256": "a26db179d8702fd35dfd93ec81e8b4802e25bc9fdf76f9d34ddbc13c289dbfee",
+          "bin_sha256": "dc2320a288af57ff6cf5d6a3c192c38d8cfd0ba72c8e9a50a1b5ccc516a0834a"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "decorative foliage"
+      }
+    },
+    {
+      "id": "reed_clump",
+      "lods": [
+        {
+          "path": "reed_clump_lod0.gltf",
+          "triangles": 436,
+          "bounds": [
+            [
+              -0.42855,
+              0.0,
+              -0.45695
+            ],
+            [
+              0.46159,
+              0.73409,
+              0.4516
+            ]
+          ],
+          "bytes": 22025,
+          "sha256": "8fb382009d6226a84f5a95507ced575bc9330f8deb599eb523e15e68c5052e65",
+          "bin_sha256": "154d7a32fa270b52d30b35ad857c92969f5e0eeeee56945a31deca2b05062073"
+        },
+        {
+          "path": "reed_clump_lod1.gltf",
+          "triangles": 256,
+          "bounds": [
+            [
+              -0.42855,
+              0.0,
+              -0.45695
+            ],
+            [
+              0.46159,
+              0.73409,
+              0.4516
+            ]
+          ],
+          "bytes": 14324,
+          "sha256": "cf47b10c53c21946054ff7fef32150dde3b4a282a2b0b15ab91978c4f2a4a3c2",
+          "bin_sha256": "580e6b6245db2eea62210a004f67fd5be26876932fb5be3654a2a4dc1efd8e9f"
+        },
+        {
+          "path": "reed_clump_lod2.gltf",
+          "triangles": 112,
+          "bounds": [
+            [
+              -0.42855,
+              0.0,
+              -0.45695
+            ],
+            [
+              0.46159,
+              0.73409,
+              0.4516
+            ]
+          ],
+          "bytes": 8388,
+          "sha256": "186ee455b34ad9a10436c80ff8f81e762a9bee44a2e4f722db8140888e51f7d1",
+          "bin_sha256": "5d058201d570e0a4a4777098622997b356a474110a57d2da777c76e019dd92c4"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "decorative foliage"
+      }
+    },
+    {
+      "id": "berry_shrub",
+      "lods": [
+        {
+          "path": "berry_shrub_lod0.gltf",
+          "triangles": 5610,
+          "bounds": [
+            [
+              -0.61881,
+              -0.06005,
+              -0.67312
+            ],
+            [
+              0.62255,
+              0.70913,
+              0.50543
+            ]
+          ],
+          "bytes": 485436,
+          "sha256": "6d266d94415bbf39ffea475b8a00fffc757de9f505799c521d496e2785073792",
+          "bin_sha256": "6469b98590afe6bd8772a8255c228036715c64b36c812e64ebd57b8cfa55cc88"
+        },
+        {
+          "path": "berry_shrub_lod1.gltf",
+          "triangles": 2010,
+          "bounds": [
+            [
+              -0.61881,
+              -0.06005,
+              -0.67312
+            ],
+            [
+              0.62255,
+              0.70913,
+              0.50543
+            ]
+          ],
+          "bytes": 153257,
+          "sha256": "5049d46c8962ee7ff281e8df7a506650b13b46fd4e8dd28754fb6b34b2a7e29e",
+          "bin_sha256": "d1885a91613d6bdfa8490d597cea5a68e94f64b6b0cce689e563e69feb1261d8"
+        },
+        {
+          "path": "berry_shrub_lod2.gltf",
+          "triangles": 1560,
+          "bounds": [
+            [
+              -0.61881,
+              -0.06005,
+              -0.67312
+            ],
+            [
+              0.62255,
+              0.70913,
+              0.50543
+            ]
+          ],
+          "bytes": 128831,
+          "sha256": "4016580c2eac8bb8fa0748545aed7be6a18f001c517c5a96bb39614e95b252b7",
+          "bin_sha256": "045cf8e0a67a0551ed8ac7c659918bebf3db1c3659edb146deb99329b6751f44"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "decorative foliage"
+      }
+    },
+    {
+      "id": "terrain_tile",
+      "lods": [
+        {
+          "path": "terrain_tile_lod0.gltf",
+          "triangles": 8192,
+          "bounds": [
+            [
+              -2.0,
+              -0.0558,
+              -2.0
+            ],
+            [
+              2.0,
+              0.0558,
+              2.0
+            ]
+          ],
+          "bytes": 235456,
+          "sha256": "d67a7171669f63d2d053294be4b2f79db4892dd5564067112596373474ec93f3",
+          "bin_sha256": "b2d071a443a3de97c1779386cea1dc70c9ffa7106e92218dbb4581d64fa030cd"
+        },
+        {
+          "path": "terrain_tile_lod1.gltf",
+          "triangles": 2048,
+          "bounds": [
+            [
+              -2.0,
+              -0.0558,
+              -2.0
+            ],
+            [
+              2.0,
+              0.0558,
+              2.0
+            ]
+          ],
+          "bytes": 61372,
+          "sha256": "f11aefe6ce911a4bb12fa07568655a08ef20b37755b74afe55d291146f431e3a",
+          "bin_sha256": "eae93708b8876d4f169868e40565b8d479e64f35c43740329be32619fbcc7315"
+        },
+        {
+          "path": "terrain_tile_lod2.gltf",
+          "triangles": 512,
+          "bounds": [
+            [
+              -2.0,
+              -0.0558,
+              -2.0
+            ],
+            [
+              2.0,
+              0.0558,
+              2.0
+            ]
+          ],
+          "bytes": 17331,
+          "sha256": "5777fe0ab7b439fc9940b08dc1a33b158a496006a1bb6a9e68a410c5086f2122",
+          "bin_sha256": "1bf7d16e5100c84467b64b51281c17108982ddcbb6ed61b8c44325d09fc922c0"
+        }
+      ],
+      "collision": {
+        "type": "heightfield_reference_only",
+        "note": "Preserve canonical terrain collider; do not overlap."
+      }
+    },
+    {
+      "id": "camp_hearth",
+      "lods": [
+        {
+          "path": "camp_hearth_lod0.gltf",
+          "triangles": 4288,
+          "bounds": [
+            [
+              -0.40196,
+              -0.04528,
+              -0.3877
+            ],
+            [
+              0.39967,
+              0.2237,
+              0.3866
+            ]
+          ],
+          "bytes": 443922,
+          "sha256": "43a7bfe47fad868e1bfcc16e93115b70ae354c36465327c83430a718c5ed21b5",
+          "bin_sha256": "0a62d1dcef91ac6b05ab098b4793a2c10c78d5408c7795d265d5ef38ea5ac1a6"
+        },
+        {
+          "path": "camp_hearth_lod1.gltf",
+          "triangles": 1228,
+          "bounds": [
+            [
+              -0.40196,
+              -0.04528,
+              -0.3877
+            ],
+            [
+              0.39967,
+              0.2237,
+              0.3866
+            ]
+          ],
+          "bytes": 123012,
+          "sha256": "8862d4f964f6c6857ebdccc433831c328c597249b51c0bc83a8301289d759232",
+          "bin_sha256": "b18b95565de7daf1e8eb6e11cf83041222e835f2db02672eeec636c40bdd9c8b"
+        },
+        {
+          "path": "camp_hearth_lod2.gltf",
+          "triangles": 388,
+          "bounds": [
+            [
+              -0.40196,
+              -0.04528,
+              -0.3877
+            ],
+            [
+              0.39967,
+              0.2237,
+              0.3866
+            ]
+          ],
+          "bytes": 41858,
+          "sha256": "b17d997b15c7c1075783617a5e41340b213d6fcc30596c64ce67f207f6f96cf9",
+          "bin_sha256": "077e28543a780ab64df7e2247e11794018ec1169c8cc1ffd22d3688216c7e89f"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.24,
+          0
+        ],
+        "size": [
+          0.7,
+          0.48,
+          0.7
+        ]
+      }
+    },
+    {
+      "id": "workshop_bench",
+      "lods": [
+        {
+          "path": "workshop_bench_lod0.gltf",
+          "triangles": 1348,
+          "bounds": [
+            [
+              -0.44671,
+              -0.00107,
+              -0.24591
+            ],
+            [
+              0.4467,
+              0.86434,
+              0.24628
+            ]
+          ],
+          "bytes": 96894,
+          "sha256": "908b1c43925951657c52d199951760e2eca5d5f0dc9e315fa67bd83ea8aa9d76",
+          "bin_sha256": "9c5e36994fe72da412f89f238be8db44f45578dbb308267acb699b6e004600ad"
+        },
+        {
+          "path": "workshop_bench_lod1.gltf",
+          "triangles": 1092,
+          "bounds": [
+            [
+              -0.44671,
+              -0.00107,
+              -0.24591
+            ],
+            [
+              0.4467,
+              0.86434,
+              0.24628
+            ]
+          ],
+          "bytes": 89726,
+          "sha256": "7fee25013e5c971f7e5151304f68fe0a40b0296b1af5d2f5d4c20d5317f6e845",
+          "bin_sha256": "9a312b6eb59b692448febc942f6410859667e0a1cb1022cb268ddbb5fb687b9a"
+        },
+        {
+          "path": "workshop_bench_lod2.gltf",
+          "triangles": 836,
+          "bounds": [
+            [
+              -0.44671,
+              -0.00107,
+              -0.24591
+            ],
+            [
+              0.4467,
+              0.86434,
+              0.24628
+            ]
+          ],
+          "bytes": 82044,
+          "sha256": "ca0b08ec9c37775a24a7ac178046b0e49d576b74d20252ce63dd380a156abfa8",
+          "bin_sha256": "f1cb5a129bf4cddf0da31979ce29cef00edb4779c5fca1d08fd05e5f9a329320"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.48,
+          0
+        ],
+        "size": [
+          0.9,
+          0.62,
+          0.52
+        ]
+      }
+    },
+    {
+      "id": "ruin_wall",
+      "lods": [
+        {
+          "path": "ruin_wall_lod0.gltf",
+          "triangles": 2260,
+          "bounds": [
+            [
+              -1.07172,
+              -0.07,
+              -0.57757
+            ],
+            [
+              1.11596,
+              1.75324,
+              0.58442
+            ]
+          ],
+          "bytes": 247922,
+          "sha256": "e95be49b483bf83ed83c21be583f622e3fa479b47aa683534bc46d60e67673ab",
+          "bin_sha256": "f2f7f07da0780fe2208c5569f7d2239b82e552dabfc22fe813317db172ef9d83"
+        },
+        {
+          "path": "ruin_wall_lod1.gltf",
+          "triangles": 1548,
+          "bounds": [
+            [
+              -1.07172,
+              -0.07,
+              -0.57757
+            ],
+            [
+              1.11596,
+              1.75324,
+              0.58442
+            ]
+          ],
+          "bytes": 171034,
+          "sha256": "2413e3fcecdce8702346123992ff00bc37b4d1e7b1c437feb47d6ed89366400e",
+          "bin_sha256": "df28bdc853d501598f928eea38244eb0de72eed1628a3205bdf5c1d9676f1d24"
+        },
+        {
+          "path": "ruin_wall_lod2.gltf",
+          "triangles": 384,
+          "bounds": [
+            [
+              -1.07172,
+              -0.07,
+              -0.57757
+            ],
+            [
+              1.11596,
+              1.75324,
+              0.58442
+            ]
+          ],
+          "bytes": 45291,
+          "sha256": "167845d2e03bd7ad62d2d3ace06c490f3f673690050fc2e6e723d4d91b30575b",
+          "bin_sha256": "eb09fdde7174c5aefae21c11f599d603b65be33e818466e787f93d72463a9cd3"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.8,
+          0
+        ],
+        "size": [
+          1.75,
+          1.6,
+          0.35
+        ]
+      }
+    },
+    {
+      "id": "camp_shelter",
+      "lods": [
+        {
+          "path": "camp_shelter_lod0.gltf",
+          "triangles": 1544,
+          "bounds": [
+            [
+              -0.94553,
+              -0.00107,
+              -0.68
+            ],
+            [
+              0.94435,
+              1.77736,
+              0.68
+            ]
+          ],
+          "bytes": 51562,
+          "sha256": "93ea77c388cc0aa4637291d974e72cc4ad898f2a77389dbdc0d655ebc80401e4",
+          "bin_sha256": "a25d7f908cbc4b518894b5e0b9fe551069431a4f815702ed5df0e731d9a45c7c"
+        },
+        {
+          "path": "camp_shelter_lod1.gltf",
+          "triangles": 568,
+          "bounds": [
+            [
+              -0.94553,
+              -0.00107,
+              -0.68
+            ],
+            [
+              0.94435,
+              1.77736,
+              0.68
+            ]
+          ],
+          "bytes": 23464,
+          "sha256": "0c3fc99b9b7abc53646c5bada619e80269a64b76b72bfb9b96a3096a9d99b3c0",
+          "bin_sha256": "8f4d885de382bcf76fd7ac992b14fb301ed29cbcd985da73e39925e4d52b6a6d"
+        },
+        {
+          "path": "camp_shelter_lod2.gltf",
+          "triangles": 296,
+          "bounds": [
+            [
+              -0.94553,
+              -0.00107,
+              -0.68
+            ],
+            [
+              0.94435,
+              1.77736,
+              0.68
+            ]
+          ],
+          "bytes": 15445,
+          "sha256": "c0a5a547ca8770bb13b11e3e1f5c0e7b9fba6e78908a66316c0c91fccc2d4613",
+          "bin_sha256": "fa4bd17fd42a18f1d185e9645708fd11c86b9f0434ff03ef59b8bfe67e19db2d"
+        }
+      ],
+      "collision": {
+        "type": "multiple_cylinders",
+        "radius": 0.055,
+        "height": 1.2,
+        "centers": [
+          [
+            -0.75,
+            0.6,
+            -0.5
+          ],
+          [
+            -0.75,
+            0.6,
+            0.5
+          ],
+          [
+            0.75,
+            0.6,
+            -0.5
+          ],
+          [
+            0.75,
+            0.6,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "id": "coastal_slab",
+      "lods": [
+        {
+          "path": "coastal_slab_lod0.gltf",
+          "triangles": 1504,
+          "bounds": [
+            [
+              -1.0167,
+              -0.05207,
+              -0.64877
+            ],
+            [
+              1.0748,
+              1.0131,
+              0.67577
+            ]
+          ],
+          "bytes": 166285,
+          "sha256": "4beb8010ad1f0f6cf8b30aee39037a2b3a24a40e92e4b1b9d26ce8be9ad6e0be",
+          "bin_sha256": "33a19b7b24ea8fcd5cee4da0ef825a5a367079b6e3e638650112a0b539171c15"
+        },
+        {
+          "path": "coastal_slab_lod1.gltf",
+          "triangles": 928,
+          "bounds": [
+            [
+              -1.0167,
+              -0.05207,
+              -0.64877
+            ],
+            [
+              1.0748,
+              1.0131,
+              0.67577
+            ]
+          ],
+          "bytes": 104067,
+          "sha256": "d1e5e61b45cb8b6e9a35caa153fedee220f538db30d09ab02a20e9702ba4379e",
+          "bin_sha256": "686e508e7844dfe9bb559dee496b821be293fa90c23f651c7bb02d22724c383c"
+        },
+        {
+          "path": "coastal_slab_lod2.gltf",
+          "triangles": 360,
+          "bounds": [
+            [
+              -1.0167,
+              -0.05207,
+              -0.64877
+            ],
+            [
+              1.0748,
+              1.0131,
+              0.67577
+            ]
+          ],
+          "bytes": 42710,
+          "sha256": "eaacbdf28c9cb0ef039989f08d381caa937144e608392f23bcebb88fe9a30c5f",
+          "bin_sha256": "501d9692b4ac6c4ff2f1e4c123d7b0acd1a8f692a41d522b44fd98cce5e1fe19"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0.08,
+          0.48,
+          -0.04
+        ],
+        "size": [
+          1.68,
+          0.95,
+          1.08
+        ]
+      }
+    },
+    {
+      "id": "oak_crown",
+      "lods": [
+        {
+          "path": "oak_crown_lod0.gltf",
+          "triangles": 4340,
+          "bounds": [
+            [
+              -0.72587,
+              -0.43453,
+              -0.6755
+            ],
+            [
+              0.71809,
+              0.59067,
+              0.67001
+            ]
+          ],
+          "bytes": 214080,
+          "sha256": "86b3d34da1a222c7542783127d85ca2bc4885c9a9558d9cbfe7e1f06fa74250d",
+          "bin_sha256": "c3be92177b0dcfa5dc954a38a43ceffd0e14a796590fcf3562698d75f2ca0950"
+        },
+        {
+          "path": "oak_crown_lod1.gltf",
+          "triangles": 2240,
+          "bounds": [
+            [
+              -0.72587,
+              -0.43453,
+              -0.6755
+            ],
+            [
+              0.71809,
+              0.59067,
+              0.67001
+            ]
+          ],
+          "bytes": 112269,
+          "sha256": "8f3d98b38bfb6dd214c9fbe152b2d1798041631e48f3b2193f67b0f9335ed1b2",
+          "bin_sha256": "72126793934b865b04f8b5970079c5500e38ed72e17e586add5f4768bb453844"
+        },
+        {
+          "path": "oak_crown_lod2.gltf",
+          "triangles": 1148,
+          "bounds": [
+            [
+              -0.72587,
+              -0.43453,
+              -0.6755
+            ],
+            [
+              0.71809,
+              0.59067,
+              0.67001
+            ]
+          ],
+          "bytes": 60187,
+          "sha256": "6ff998980e0b733d490979ca82bf4f083967fceb2eef24e375572a92ca365835",
+          "bin_sha256": "45ba5b3512dd43d7e2aacbf4988cd168684ff2581ca9916ac793de90681209b7"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "visual overlay or existing authoritative gameplay collider"
+      }
+    },
+    {
+      "id": "pine_crown",
+      "lods": [
+        {
+          "path": "pine_crown_lod0.gltf",
+          "triangles": 6200,
+          "bounds": [
+            [
+              -0.54652,
+              -0.12759,
+              -0.50029
+            ],
+            [
+              0.60092,
+              2.07076,
+              0.47563
+            ]
+          ],
+          "bytes": 301784,
+          "sha256": "81f70b3cb475fdf8d7acb637c936e449b3a16601f6875d34b38581f1ed693391",
+          "bin_sha256": "f941ea3431da4dba0e6d7a38da098ea10719cb8079d86ddef08bdd322c4641a7"
+        },
+        {
+          "path": "pine_crown_lod1.gltf",
+          "triangles": 3200,
+          "bounds": [
+            [
+              -0.54652,
+              -0.12759,
+              -0.50029
+            ],
+            [
+              0.60092,
+              2.07076,
+              0.47563
+            ]
+          ],
+          "bytes": 156343,
+          "sha256": "c356bb700573c1b8cb14be8d0c37a39eea5a6781c8774c9522a4f671a90ba13d",
+          "bin_sha256": "0f4e0704aa69f32e95daae6c905f43751ed19ff77b3c8ecd3f4f25aac5f71f47"
+        },
+        {
+          "path": "pine_crown_lod2.gltf",
+          "triangles": 1640,
+          "bounds": [
+            [
+              -0.54652,
+              -0.12759,
+              -0.50029
+            ],
+            [
+              0.60092,
+              2.07076,
+              0.47563
+            ]
+          ],
+          "bytes": 81941,
+          "sha256": "2427eef6922d1baab7e166ecbd66075d1540874654ba55bdb64748a6daf14e1c",
+          "bin_sha256": "67bb3f489afcffb06d811f3ae4d125708b7b6de8bf94cac377c515af811be454"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "visual overlay or existing authoritative gameplay collider"
+      }
+    },
+    {
+      "id": "field_kiln",
+      "lods": [
+        {
+          "path": "field_kiln_lod0.gltf",
+          "triangles": 4800,
+          "bounds": [
+            [
+              -0.53599,
+              0.00717,
+              -0.53049
+            ],
+            [
+              0.5562,
+              1.12511,
+              0.5478
+            ]
+          ],
+          "bytes": 522245,
+          "sha256": "062fe5c577a5bf36f8e4328335234560249a58d810861b1314961f34a8dee2b2",
+          "bin_sha256": "1275cedf2d7ae1d17b05bfc621339ec600365d535c34eae93a9ba34f61292e70"
+        },
+        {
+          "path": "field_kiln_lod1.gltf",
+          "triangles": 3520,
+          "bounds": [
+            [
+              -0.53599,
+              0.00717,
+              -0.53049
+            ],
+            [
+              0.5562,
+              1.12511,
+              0.5478
+            ]
+          ],
+          "bytes": 384020,
+          "sha256": "7f93243feeb77d6040b5447fe0c1413be0490ead1e6830508ab44fcdecade751",
+          "bin_sha256": "2f37de2070d23677f1a23e7a0e2ba3e95e09fa93ff6a016a2ab806971db0290b"
+        },
+        {
+          "path": "field_kiln_lod2.gltf",
+          "triangles": 960,
+          "bounds": [
+            [
+              -0.53599,
+              0.00717,
+              -0.53049
+            ],
+            [
+              0.5562,
+              1.12511,
+              0.5478
+            ]
+          ],
+          "bytes": 107499,
+          "sha256": "47185e341a5d48241ae90df288c403737c0f7b805185a34a9f566bf04ddbe3b0",
+          "bin_sha256": "15c0831f056d8db559b31fb7ffb2f6226af38ccbfd8e2754a19e81bfcce12963"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.58,
+          0
+        ],
+        "size": [
+          0.9,
+          1.1,
+          0.9
+        ]
+      }
+    },
+    {
+      "id": "supply_crate",
+      "lods": [
+        {
+          "path": "supply_crate_lod0.gltf",
+          "triangles": 1272,
+          "bounds": [
+            [
+              -0.33479,
+              -0.27036,
+              -0.27083
+            ],
+            [
+              0.33476,
+              0.30864,
+              0.27081
+            ]
+          ],
+          "bytes": 119742,
+          "sha256": "49db2bf2c3bb45ddd4fb2bad56fe03be61e55e9db24b22ed9085df374b4a081e",
+          "bin_sha256": "945e39ded1ffd0ce31928c8c77690f1e4b156862ab816029ac4bd972603d2065"
+        },
+        {
+          "path": "supply_crate_lod1.gltf",
+          "triangles": 1152,
+          "bounds": [
+            [
+              -0.33479,
+              -0.27036,
+              -0.27083
+            ],
+            [
+              0.33476,
+              0.30864,
+              0.27081
+            ]
+          ],
+          "bytes": 116379,
+          "sha256": "6573a0d6f6f6e634f54ec722580df5999a2f2cf05687526368be26ec81f6c1fa",
+          "bin_sha256": "c851d42d408cfe3897ffd45d3c452d0d0b873156b3fbe04421a0334843a6a13a"
+        },
+        {
+          "path": "supply_crate_lod2.gltf",
+          "triangles": 1056,
+          "bounds": [
+            [
+              -0.33479,
+              -0.27036,
+              -0.27083
+            ],
+            [
+              0.33476,
+              0.30864,
+              0.27081
+            ]
+          ],
+          "bytes": 113686,
+          "sha256": "434707f42d3c87ea9f96acd7f5cf88763a34b40e1677ea5fc7a821a86e2b7034",
+          "bin_sha256": "9208a84a3b2e09f6fd21511cdf8214ee9117cc66306f44a65e0e3f0babb84386"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "size": [
+          0.67,
+          0.56,
+          0.49
+        ]
+      }
+    },
+    {
+      "id": "driftwood_bundle",
+      "lods": [
+        {
+          "path": "driftwood_bundle_lod0.gltf",
+          "triangles": 920,
+          "bounds": [
+            [
+              -0.32752,
+              0.00584,
+              -0.19421
+            ],
+            [
+              0.3274,
+              0.21002,
+              0.24308
+            ]
+          ],
+          "bytes": 28673,
+          "sha256": "0708c5292dd17229724e2f1ef3b06b2c6b754173eea45128904866a3aec99ab9",
+          "bin_sha256": "aaab440ddafe803d56cd17c8ec76b7323b28f79083b749838fcc7d3a00df3895"
+        },
+        {
+          "path": "driftwood_bundle_lod1.gltf",
+          "triangles": 570,
+          "bounds": [
+            [
+              -0.32752,
+              0.00584,
+              -0.19421
+            ],
+            [
+              0.3274,
+              0.21002,
+              0.24308
+            ]
+          ],
+          "bytes": 20473,
+          "sha256": "d8eb86cc0f6429f5f056f1587fc7ecc00db714f542059b8c80d40911a2742610",
+          "bin_sha256": "b92fc1b24d7b88f12672d787b57dfee86fd0b2cf0583d77517ed2761383a9613"
+        },
+        {
+          "path": "driftwood_bundle_lod2.gltf",
+          "triangles": 290,
+          "bounds": [
+            [
+              -0.32752,
+              0.00584,
+              -0.19421
+            ],
+            [
+              0.3274,
+              0.21002,
+              0.24308
+            ]
+          ],
+          "bytes": 13891,
+          "sha256": "8c63524826d2d2b9448a1c828cc036a50c206a482c4b0b8ebd8b9c5aa077dd66",
+          "bin_sha256": "2612ac6f33b03a1f9dcef16cff3724366918f543292f58a588d861eb37f8daea"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "visual overlay or existing authoritative gameplay collider"
+      }
+    },
+    {
+      "id": "quartz_outcrop",
+      "lods": [
+        {
+          "path": "quartz_outcrop_lod0.gltf",
+          "triangles": 1632,
+          "bounds": [
+            [
+              -0.51342,
+              -0.16763,
+              -0.37801
+            ],
+            [
+              0.46998,
+              0.52646,
+              0.40676
+            ]
+          ],
+          "bytes": 153164,
+          "sha256": "88bdaf95b9234665d3b67cd86b03d74644a84c2d9f76a10945a98f53133734be",
+          "bin_sha256": "cdbbd5214f062bbbd84c75cbe246199fa527b5a4e981dff52f1fe3386a386283"
+        },
+        {
+          "path": "quartz_outcrop_lod1.gltf",
+          "triangles": 576,
+          "bounds": [
+            [
+              -0.51342,
+              -0.16763,
+              -0.37801
+            ],
+            [
+              0.46998,
+              0.52646,
+              0.40676
+            ]
+          ],
+          "bytes": 46776,
+          "sha256": "4de54f7669ecc8b66e635407130a4b97287a0eae0b3226b17d4f567cb83c3df3",
+          "bin_sha256": "c255f13912850df5dd8f4f943a1cbc97bb1461a8a6d4acd71031f296376f346b"
+        },
+        {
+          "path": "quartz_outcrop_lod2.gltf",
+          "triangles": 240,
+          "bounds": [
+            [
+              -0.51342,
+              -0.16763,
+              -0.37801
+            ],
+            [
+              0.46998,
+              0.52646,
+              0.40676
+            ]
+          ],
+          "bytes": 18162,
+          "sha256": "256c7a79d2c14f051015aef232cf22a410d500dea5aa574c15cc7456dd5ec414",
+          "bin_sha256": "4520df9aac3eeaaca31ad2290a53ede4f8ff15d45c7ac1f82dbf424418cacf68"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "visual overlay or existing authoritative gameplay collider"
+      }
+    },
+    {
+      "id": "ruin_arch_segment",
+      "lods": [
+        {
+          "path": "ruin_arch_segment_lod0.gltf",
+          "triangles": 9280,
+          "bounds": [
+            [
+              -1.20212,
+              -0.04777,
+              -0.35255
+            ],
+            [
+              1.21241,
+              2.43314,
+              0.34825
+            ]
+          ],
+          "bytes": 1006119,
+          "sha256": "1f020d75b6070dfad6d43e9acda9bf2016bb60f566be67f00d7f769117756a01",
+          "bin_sha256": "8621f6f3142ab50e0c72f0bde6cb7dcb6ef0ab40a4ed7ac4ad9a9ef2ab837271"
+        },
+        {
+          "path": "ruin_arch_segment_lod1.gltf",
+          "triangles": 2320,
+          "bounds": [
+            [
+              -1.20212,
+              -0.04777,
+              -0.35255
+            ],
+            [
+              1.21241,
+              2.43314,
+              0.34825
+            ]
+          ],
+          "bytes": 254425,
+          "sha256": "db9c606542d32b612cc71d9e924592bc06bad6d62b721e029d5529f470bd4423",
+          "bin_sha256": "c4c3c890fe47037c09306faa3292c094c96c3cd2ec271042ed9267c9271294f0"
+        },
+        {
+          "path": "ruin_arch_segment_lod2.gltf",
+          "triangles": 580,
+          "bounds": [
+            [
+              -1.20212,
+              -0.04777,
+              -0.35255
+            ],
+            [
+              1.21241,
+              2.43314,
+              0.34825
+            ]
+          ],
+          "bytes": 66485,
+          "sha256": "6ed218373790a9092f446f8bbae34e9280b58e0211b88a11960baee11bcf5678",
+          "bin_sha256": "57580505afaeee5e2126fe4f272e85d2265dd5dd913fa6aafd8105dbb867471d"
+        }
+      ],
+      "collision": {
+        "type": "boxes",
+        "boxes": [
+          {
+            "center": [
+              -0.9,
+              0.78,
+              0
+            ],
+            "size": [
+              0.48,
+              1.56,
+              0.4
+            ]
+          },
+          {
+            "center": [
+              0.9,
+              0.78,
+              0
+            ],
+            "size": [
+              0.48,
+              1.56,
+              0.4
+            ]
+          },
+          {
+            "center": [
+              0,
+              2.16,
+              0
+            ],
+            "size": [
+              1.25,
+              0.3,
+              0.4
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "weathered_hatch",
+      "lods": [
+        {
+          "path": "weathered_hatch_lod0.gltf",
+          "triangles": 540,
+          "bounds": [
+            [
+              -1.028,
+              0.00441,
+              -0.74721
+            ],
+            [
+              1.02861,
+              0.61981,
+              0.74654
+            ]
+          ],
+          "bytes": 39299,
+          "sha256": "739ab7a31e4008e1e787aff570adb076abca3976756a2b869496d0fef0fcf3af",
+          "bin_sha256": "b7102fac6a85c732d8565212a1cd048540fa130a046f186616f83b3c8a3e0162"
+        },
+        {
+          "path": "weathered_hatch_lod1.gltf",
+          "triangles": 420,
+          "bounds": [
+            [
+              -1.028,
+              0.00441,
+              -0.74721
+            ],
+            [
+              1.02861,
+              0.61981,
+              0.74654
+            ]
+          ],
+          "bytes": 35936,
+          "sha256": "e247710047d567cb3e3ab629b12521b47f61bc0ad9eb2b506a62edca3172f107",
+          "bin_sha256": "6ec7ceb5cb316428d16d4d3491ce6dc35dcbc6adc8819271c476a2d01e874412"
+        },
+        {
+          "path": "weathered_hatch_lod2.gltf",
+          "triangles": 324,
+          "bounds": [
+            [
+              -1.028,
+              0.00441,
+              -0.74721
+            ],
+            [
+              1.02861,
+              0.61981,
+              0.74654
+            ]
+          ],
+          "bytes": 33245,
+          "sha256": "bd10383ed4bab7960de59e4118211de3c94a0e61ae60d7fb890a781516e0c421",
+          "bin_sha256": "59bd742f9b6312f26b7c6c1c68e9cd7c22b619b7ff9ad4426f6f032bc7f155c6"
+        }
+      ],
+      "collision": {
+        "type": "box",
+        "center": [
+          0,
+          0.23,
+          0
+        ],
+        "size": [
+          2.18,
+          0.46,
+          1.49
+        ]
+      }
+    },
+    {
+      "id": "salt_grass",
+      "lods": [
+        {
+          "path": "salt_grass_lod0.gltf",
+          "triangles": 252,
+          "bounds": [
+            [
+              -0.30419,
+              0.0,
+              -0.31097
+            ],
+            [
+              0.31947,
+              0.42185,
+              0.30783
+            ]
+          ],
+          "bytes": 16077,
+          "sha256": "a268f2136e1ab720ab87f95003d7ce13ac8cc2836571dc5fcfadf67205c61375",
+          "bin_sha256": "4ad51574000adb3764afb53499cab8d2e4cd7ea0a0c7b9472b7ae550c84de973"
+        },
+        {
+          "path": "salt_grass_lod1.gltf",
+          "triangles": 126,
+          "bounds": [
+            [
+              -0.30419,
+              0.0,
+              -0.31097
+            ],
+            [
+              0.31947,
+              0.42185,
+              0.30783
+            ]
+          ],
+          "bytes": 9855,
+          "sha256": "fed9488dd8b7c1bfd387b54b6b8a870b768979b378f6da3bd50d4bd7e2448530",
+          "bin_sha256": "2e053df548755d56f51a65ecf0d7087ce2e4e07d52c830280daa612f6a46b8f2"
+        },
+        {
+          "path": "salt_grass_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -0.30419,
+              0.0,
+              -0.31097
+            ],
+            [
+              0.31947,
+              0.42185,
+              0.30783
+            ]
+          ],
+          "bytes": 7781,
+          "sha256": "bd65bbad6e8deb43fac9ea4886b7d9f837463fc39e64667c2910ad3635273fb1",
+          "bin_sha256": "8de804dca4e1beeb63d4ecf5eaff90faec73627afb81ce9ecfbab4a65cab9fcd"
+        }
+      ],
+      "collision": {
+        "type": "none",
+        "reason": "visual overlay or existing authoritative gameplay collider"
+      }
+    },
+    {
+      "id": "masonry_block",
+      "collision": {
+        "type": "none",
+        "reason": "visual-only; existing world collision unchanged"
+      },
+      "lods": [
+        {
+          "path": "masonry_block_lod0.gltf",
+          "bounds": [
+            [
+              -0.51007,
+              -0.51252,
+              -0.50586
+            ],
+            [
+              0.4966,
+              0.51189,
+              0.48417
+            ]
+          ],
+          "triangles": 60,
+          "bytes": 8543,
+          "sha256": "81df177f576440f9f75f39fc434ba7f83fdd6a64254c7c0b1955e7010baa699f",
+          "bin_sha256": "6ff1c32054b2f76f2a59f1b376579341f10a3d09f41710dae266f17068eae176"
+        },
+        {
+          "path": "masonry_block_lod1.gltf",
+          "bounds": [
+            [
+              -0.51007,
+              -0.51252,
+              -0.50586
+            ],
+            [
+              0.4966,
+              0.51189,
+              0.48417
+            ]
+          ],
+          "triangles": 44,
+          "bytes": 6814,
+          "sha256": "f5ed8458a656526313ef5dcb0a3f5fc86bc03eaa826b675087a92d5ca304220b",
+          "bin_sha256": "4b606bcd1c7fd6f4fa6ba03df4444ffde8a72b1e518d11a9d3785d4e89c95d1e"
+        },
+        {
+          "path": "masonry_block_lod2.gltf",
+          "bounds": [
+            [
+              -0.51007,
+              -0.51252,
+              -0.50586
+            ],
+            [
+              0.4966,
+              0.51189,
+              0.48417
+            ]
+          ],
+          "triangles": 12,
+          "bytes": 3348,
+          "sha256": "236d5f9d9e3a7293f240778d3e334cc6d7d725fb52dfa1b033ad38aa27d22136",
+          "bin_sha256": "e7567ac36dc5d9e2395e4c4a851835d8209633d25136cce300d60d26fccd5406"
+        }
+      ]
+    },
+    {
+      "id": "camp_flame",
+      "collision": {
+        "type": "none",
+        "reason": "visual-only; existing world collision unchanged"
+      },
+      "lods": [
+        {
+          "path": "camp_flame_lod0.gltf",
+          "bounds": [
+            [
+              -0.12162,
+              0.03015,
+              -0.14849
+            ],
+            [
+              0.14935,
+              0.39089,
+              0.12564
+            ]
+          ],
+          "triangles": 368,
+          "bytes": 13082,
+          "sha256": "67b7d9a4d82fc7f4c4eb20db106a786d43b3085d468e253adbabf5640b8193b1",
+          "bin_sha256": "1966ebe9a22f40ece9e95477e78936e19e8186fd7279b568a0d0647ef842dec9"
+        },
+        {
+          "path": "camp_flame_lod1.gltf",
+          "bounds": [
+            [
+              -0.12162,
+              0.03015,
+              -0.14849
+            ],
+            [
+              0.14935,
+              0.39089,
+              0.12564
+            ]
+          ],
+          "triangles": 240,
+          "bytes": 9496,
+          "sha256": "1ab9402687ee775a3b0c10e2dd5f1a95554e1c4c4614d9c339e9bda817812fd7",
+          "bin_sha256": "1c3c479b46a51750fdbd90c4e5eb2f7d3e10185fa22f57763c50f72240572658"
+        },
+        {
+          "path": "camp_flame_lod2.gltf",
+          "bounds": [
+            [
+              -0.12162,
+              0.03015,
+              -0.14849
+            ],
+            [
+              0.14935,
+              0.39089,
+              0.12564
+            ]
+          ],
+          "triangles": 144,
+          "bytes": 6798,
+          "sha256": "7547b5c8a3ee2ef4873c5df59dd8527b405a337dbabda9d40db0f4f088352a5a",
+          "bin_sha256": "6f980159f309f3d0601a2571ef7df66e7159857a42fc35b67613d694d3c8f8d3"
+        }
+      ]
+    }
+  ],
+  "textures": {
+    "image_references": 684,
+    "unique_images": 66,
+    "unique_bytes": 4913602,
+    "equivalent_embedded_bytes": 43469730
+  }
+}

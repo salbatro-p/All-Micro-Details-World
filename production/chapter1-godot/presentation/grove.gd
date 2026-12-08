@@ -1,6 +1,8 @@
 extends RefCounted
 ## Deterministic coastal flora. Only trunk geometry blocks movement; ground cover is decorative.
 const Solid = preload("res://physics/world_solids.gd")
+const P02=preload("res://art/p02/kit.gd")
+const GroundFinish=preload("res://presentation/ground_detail.gd")
 const Art = preload("res://presentation/art.gd")
 const Leaf = preload("res://presentation/foliage.gdshader")
 const Botanical=preload("res://presentation/botanical_canopy.gd")
@@ -326,6 +328,7 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 		var shade := (0.25+shore*0.37)*random.randf_range(0.35,1.35)
 		colors.append(Color("#628d32").lerp(Color("#d4cc74"),shade))
 	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material,CoastReview.enabled and game.state.occupied=="overworld")
+	if not CoastReview.enabled and game.state.occupied=="overworld" and "--shore-detail" in OS.get_cmdline_user_args() and not "--qa-no-shore-detail" in OS.get_cmdline_user_args(): GroundFinish.scatter(game,chunk,entries)
 	if game.state.occupied=="overworld":
 		# Reuse a deterministic subset of existing grass transforms, no new random stream or collision.
 		var flowers:Array[Transform3D]=[]
@@ -365,8 +368,10 @@ static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 			tones.append(Color("#477e70").lerp(Color("#a2b779"),rng.randf_range(.12,.67)))
 		else:
 			stones.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3(size*.72,size*.46,size*.83)),at))
-	batch(chunk,"CoastalFerns",fern_mesh,plants,tones,grass_material,CoastReview.enabled)
-	batch(chunk,"CoastalShale",slate_mesh,stones,[],Art.surface(Color("#657479"),4.4,.32),CoastReview.enabled)
+	if CoastReview.enabled or not P02.batch(chunk,"CoastalFerns","fern",plants,Vector3(.80,.75,.80)):
+		batch(chunk,"CoastalFerns",fern_mesh,plants,tones,grass_material,CoastReview.enabled)
+	if CoastReview.enabled or not P02.batch(chunk,"CoastalShale","rock_shale",stones,Vector3(.60,.32,.60)):
+		batch(chunk,"CoastalShale",slate_mesh,stones,[],Art.surface(Color("#657479"),4.4,.32),CoastReview.enabled)
 
 # Independent local RNG, no changes to trees, resources or collision.
 static func meadow_clusters(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_text:String) -> void:
@@ -404,6 +409,10 @@ static func meadow_clusters(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 static func batch(root: Node3D,id: String,mesh: Mesh,entries: Array[Transform3D],colors: Array[Color],mat: Material,review:bool=false) -> void:
 	if entries.is_empty(): return
 	var tree:bool=id in ["GroveBroadleaf","GroveCedar"]
+	if tree and not review:
+		if P02.batch(root,id,"pine_crown" if id=="GroveCedar" else "oak_crown",entries,Vector3.ONE,true): return
+	if id=="GroveGroundCover" and not review:
+		if P02.ground_batch(root,id,entries,Vector3(.94,.96,.94)): return
 	var far_mesh:Mesh=Botanical.mesh(id=="GroveCedar",false) if tree else mesh
 	var far_colors:Array[Color]=[]
 	if not tree: far_colors=colors
@@ -455,3 +464,9 @@ static func batch_one(root:Node3D,id:String,mesh:Mesh,entries:Array[Transform3D]
 	root.add_child(visual)
 	return visual
 
+
+static func production_clearance(at:Vector3,enabled:bool)->void:
+	if leaf_material==null or cedar_material==null:return
+	for mat in [leaf_material,cedar_material]:
+		mat.set_shader_parameter("production_player",at)
+		mat.set_shader_parameter("production_corridor",enabled)
