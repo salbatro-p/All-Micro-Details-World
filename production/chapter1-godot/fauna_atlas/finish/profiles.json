@@ -1,0 +1,2348 @@
+{
+  "schema": 1,
+  "base": "7e4d409a62bdee9531abd4c9490ea3363592c3d4",
+  "profiles": {
+    "panthera_leo": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.15646940822467403,
+        0.04137235116044399
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/panthera_leo.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "acinonyx_jubatus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.9699097291875627,
+        0.7891019172552977
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/acinonyx_jubatus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "leptailurus_serval": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.8104312938816449,
+        0.6639757820383451
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/leptailurus_serval.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "caracal_caracal": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.283851554663992,
+        0.3753784056508577
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/caracal_caracal.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "felis_lybica": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.839518555667001,
+        0.5378405650857719
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/felis_lybica.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "panthera_pardus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.03811434302908726,
+        0.9606458123107972
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/panthera_pardus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "panthera_tigris": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.05917753259779338,
+        0.8698284561049445
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/panthera_tigris.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "panthera_uncia": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.6960882647943831,
+        0.958627648839556
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/panthera_uncia.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "lynx_lynx": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.9277833500501504,
+        0.786074672048436
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/lynx_lynx.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "felis_silvestris": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.35807422266800404,
+        0.5711402623612513
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch01/felis_silvestris.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "panthera_onca": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.26479438314944836,
+        0.9798183652875883
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/panthera_onca.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "puma_concolor": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.23671013039117353,
+        0.24520686175580222
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/puma_concolor.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "leopardus_pardalis": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.526579739217653,
+        0.1099899091826438
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/leopardus_pardalis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "lynx_rufus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.5356068204613842,
+        0.8768920282542886
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/lynx_rufus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "canis_lupus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.9037111334002006,
+        0.934409687184662
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/canis_lupus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "vulpes_vulpes": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.7321965897693079,
+        0.26337033299697277
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/vulpes_vulpes.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "vulpes_lagopus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.7773319959879639,
+        0.7608476286579213
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/vulpes_lagopus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "canis_latrans": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.29087261785356067,
+        0.21695257315842584
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/canis_latrans.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "lycaon_pictus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.20762286860581744,
+        0.9747729566094854
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/lycaon_pictus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "canis_mesomelas": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.4282848545636911,
+        0.6740665993945509
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch02/canis_mesomelas.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "vulpes_zerda": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.551654964894684,
+        0.14934409687184663
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/vulpes_zerda.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ursus_arctos": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.9017051153460381,
+        0.8678102926337034
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/ursus_arctos.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ursus_americanus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.01805416248746239,
+        0.17759838546922302
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/ursus_americanus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ursus_thibetanus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.7763289869608826,
+        0.05953582240161453
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/ursus_thibetanus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ursus_maritimus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.6359077231695085,
+        0.6104944500504541
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/ursus_maritimus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ailuropoda_melanoleuca": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.8866599799398195,
+        0.10898082744702321
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/ailuropoda_melanoleuca.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "gulo_gulo": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.23671013039117353,
+        0.14833501513622604
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/gulo_gulo.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "lutra_lutra": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.09929789368104312,
+        0.19677093844601412
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/lutra_lutra.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "enhydra_lutris": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.7301905717151455,
+        0.7537840565085772
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/enhydra_lutris.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "mustela_erminea": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.9307923771313942,
+        0.8002018163471241
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch03/mustela_erminea.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "meles_meles": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.2748244734202608,
+        0.2613521695257316
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/meles_meles.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "loxodonta_africana": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.1675025075225677,
+        0.4863773965691221
+      ],
+      "pace": 0.68,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/loxodonta_africana.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "loxodonta_cyclotis": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.3791374122367101,
+        0.32996972754793136
+      ],
+      "pace": 0.68,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/loxodonta_cyclotis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "giraffa_camelopardalis": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.9869608826479438,
+        0.8002018163471241
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/giraffa_camelopardalis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ceratotherium_simum": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.26278836509528586,
+        0.6781029263370333
+      ],
+      "pace": 0.8,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/ceratotherium_simum.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "diceros_bicornis": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.7813440320962889,
+        0.09788092835519677
+      ],
+      "pace": 0.8,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/diceros_bicornis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "equus_quagga": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.6700100300902708,
+        0.012108980827447022
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/equus_quagga.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "equus_grevyi": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.35005015045135407,
+        0.6528758829465187
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/equus_grevyi.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "syncerus_caffer": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.5787362086258776,
+        0.9868819374369324
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/syncerus_caffer.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "connochaetes_taurinus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.6860581745235708,
+        0.9404641775983855
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch04/connochaetes_taurinus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "aepyceros_melampus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.7592778335005015,
+        0.006054490413723511
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/aepyceros_melampus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "gazella_dorcas": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.33901705115346037,
+        0.21493440968718466
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/gazella_dorcas.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "hippopotamus_amphibius": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.24072216649949849,
+        0.5610494450050454
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/hippopotamus_amphibius.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "phacochoerus_africanus": {
+      "family": "bristle",
+      "roughness": 0.82,
+      "relief": 0.075,
+      "repeat": [
+        9,
+        11
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.8936810431293881,
+        0.4248234106962664
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/phacochoerus_africanus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "cervus_elaphus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.2948846539618857,
+        0.34611503531786075
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/cervus_elaphus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "alces_alces": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.20260782347041123,
+        0.026236125126135216
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/alces_alces.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "rangifer_tarandus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.8856569709127382,
+        0.09384460141271443
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/rangifer_tarandus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "capreolus_capreolus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.05717151454363089,
+        0.4682139253279516
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/capreolus_capreolus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "bison_bison": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.1765295887662989,
+        0.012108980827447022
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/bison_bison.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "bison_bonasus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.6940822467402207,
+        0.5529767911200807
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch05/bison_bonasus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "capra_ibex": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.39518555667001004,
+        0.8809283551967709
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/capra_ibex.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ovis_ammon": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.3440320962888666,
+        0.644803229061554
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/ovis_ammon.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "saiga_tatarica": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.30992978936810434,
+        0.6548940464177598
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/saiga_tatarica.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ovibos_moschatus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.8264794383149449,
+        0.8839556004036327
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/ovibos_moschatus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "antilocapra_americana": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.7662988966900702,
+        0.1977800201816347
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/antilocapra_americana.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "elephas_maximus": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.06318956870611836,
+        0.5116044399596368
+      ],
+      "pace": 0.68,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/elephas_maximus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "rhinoceros_unicornis": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.6328986960882648,
+        0.08779011099899092
+      ],
+      "pace": 0.8,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/rhinoceros_unicornis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "dicerorhinus_sumatrensis": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.5336008024072216,
+        0.5529767911200807
+      ],
+      "pace": 0.8,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/dicerorhinus_sumatrensis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "tapirus_indicus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.9107321965897693,
+        0.834510595358224
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/tapirus_indicus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "tapirus_terrestris": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.970912738214644,
+        0.044399596367305755
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch06/tapirus_terrestris.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "lama_guanicoe": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.8234704112337011,
+        0.9838546922300706
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/lama_guanicoe.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "vicugna_vicugna": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.5937813440320963,
+        0.08375378405650857
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/vicugna_vicugna.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "camelus_ferus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.1905717151454363,
+        0.9273461150353178
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/camelus_ferus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "gorilla_gorilla": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.22868605817452356,
+        0.18365287588294651
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/gorilla_gorilla.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "pan_troglodytes": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.15045135406218657,
+        0.01917255297679112
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/pan_troglodytes.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "pan_paniscus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.3139418254764293,
+        0.6881937436932392
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/pan_paniscus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "pongo_pygmaeus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.43430290872617855,
+        0.9788092835519677
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/pongo_pygmaeus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "pongo_abelii": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.8816449348044132,
+        0.7214934409687185
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/pongo_abelii.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "papio_anubis": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.25376128385155466,
+        0.056508577194752774
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/papio_anubis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "mandrillus_sphinx": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.3721163490471414,
+        0.5560040363269425
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch07/mandrillus_sphinx.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "macaca_mulatta": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.9919759277833501,
+        0.36427850655903127
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/macaca_mulatta.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "lemur_catta": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.16349047141424272,
+        0.36730575176589303
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/lemur_catta.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "alouatta_seniculus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.048144433299899696,
+        0.7780020181634713
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/alouatta_seniculus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "sus_scrofa": {
+      "family": "bristle",
+      "roughness": 0.82,
+      "relief": 0.075,
+      "repeat": [
+        9,
+        11
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.728184553660983,
+        0.17255297679112008
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/sus_scrofa.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "oryctolagus_cuniculus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.958876629889669,
+        0.9717457114026236
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/oryctolagus_cuniculus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "lepus_europaeus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.05616850551654965,
+        0.8163471241170535
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/lepus_europaeus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "sciurus_vulgaris": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.5255767301905717,
+        0.49747729566094856
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/sciurus_vulgaris.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "castor_fiber": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.6589769307923772,
+        0.21594349142280525
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/castor_fiber.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "castor_canadensis": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.37011033099297896,
+        0.32795156407669024
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/castor_canadensis.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "hydrochoerus_hydrochaeris": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.21965897693079237,
+        0.4066599394550959
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch08/hydrochoerus_hydrochaeris.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "procyon_lotor": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.1464393179538616,
+        0.5539858728557013
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/procyon_lotor.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "erinaceus_europaeus": {
+      "family": "bristle",
+      "roughness": 0.82,
+      "relief": 0.075,
+      "repeat": [
+        9,
+        11
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.8114343029087262,
+        0.9364278506559032
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/erinaceus_europaeus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "hyaena_hyaena": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.7622868605817452,
+        0.2209889001009082
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/hyaena_hyaena.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "crocuta_crocuta": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.3069207622868606,
+        0.6326942482341069
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/crocuta_crocuta.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "myrmecophaga_tridactyla": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.708124373119358,
+        0.8486377396569122
+      ],
+      "pace": 1.12,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/myrmecophaga_tridactyla.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "manis_pentadactyla": {
+      "family": "scute",
+      "roughness": 0.69,
+      "relief": 0.085,
+      "repeat": [
+        5,
+        7
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.7211634904714143,
+        0.9626639757820383
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/manis_pentadactyla.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "desmodus_rotundus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.6609829488465396,
+        0.23612512613521694
+      ],
+      "pace": 1.12,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/desmodus_rotundus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "osphranter_rufus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.9719157472417251,
+        0.3067608476286579
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/osphranter_rufus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "phascolarctos_cinereus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.876629889669007,
+        0.1301715438950555
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/phascolarctos_cinereus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "vombatus_ursinus": {
+      "family": "long_fur",
+      "roughness": 0.86,
+      "relief": 0.09,
+      "repeat": [
+        7,
+        10
+      ],
+      "detail": 0.81,
+      "phase": [
+        0.9779338014042126,
+        0.4682139253279516
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch09/vombatus_ursinus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "sarcophilus_harrisii": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.567703109327984,
+        0.8799192734611504
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/sarcophilus_harrisii.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ornithorhynchus_anatinus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.10531594784353059,
+        0.0615539858728557
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/ornithorhynchus_anatinus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "tachyglossus_aculeatus": {
+      "family": "bristle",
+      "roughness": 0.82,
+      "relief": 0.075,
+      "repeat": [
+        9,
+        11
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.3440320962888666,
+        0.14530776992936428
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/tachyglossus_aculeatus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "balaenoptera_musculus": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.48946840521564694,
+        0.7679112008072654
+      ],
+      "pace": 0.74,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/balaenoptera_musculus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "megaptera_novaeangliae": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.4573721163490471,
+        0.627648839556004
+      ],
+      "pace": 0.74,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/megaptera_novaeangliae.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "physeter_macrocephalus": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.19157472417251756,
+        0.13723511604439959
+      ],
+      "pace": 0.74,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/physeter_macrocephalus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "orcinus_orca": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.08926780341023069,
+        0.6215943491422805
+      ],
+      "pace": 0.74,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/orcinus_orca.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "tursiops_truncatus": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.7261785356068204,
+        0.12714429868819374
+      ],
+      "pace": 0.74,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/tursiops_truncatus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "delphinapterus_leucas": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.0320962888665998,
+        0.4046417759838547
+      ],
+      "pace": 0.74,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/delphinapterus_leucas.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "monodon_monoceros": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.37612838515546637,
+        0.2623612512613522
+      ],
+      "pace": 0.74,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch10/monodon_monoceros.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "odobenus_rosmarus": {
+      "family": "folded_skin",
+      "roughness": 0.84,
+      "relief": 0.11,
+      "repeat": [
+        4,
+        5
+      ],
+      "detail": 0.76,
+      "phase": [
+        0.9789368104312939,
+        0.3683148335015136
+      ],
+      "pace": 0.78,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/odobenus_rosmarus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "phoca_vitulina": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.18956870611835505,
+        0.08375378405650857
+      ],
+      "pace": 0.78,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/phoca_vitulina.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "mirounga_leonina": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.43329989969909727,
+        0.7144298688193743
+      ],
+      "pace": 0.78,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/mirounga_leonina.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "zalophus_californianus": {
+      "family": "fine_fur",
+      "roughness": 0.79,
+      "relief": 0.065,
+      "repeat": [
+        9,
+        13
+      ],
+      "detail": 0.68,
+      "phase": [
+        0.2748244734202608,
+        0.3360242179616549
+      ],
+      "pace": 0.78,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/zalophus_californianus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "dugong_dugon": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.7271815446339017,
+        0.9848637739656912
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/dugong_dugon.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "trichechus_manatus": {
+      "family": "aquatic_skin",
+      "roughness": 0.39,
+      "relief": 0.025,
+      "repeat": [
+        5,
+        6
+      ],
+      "detail": 0.38,
+      "phase": [
+        0.2296890672016048,
+        0.35519677093844604
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/trichechus_manatus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "aquila_chrysaetos": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.9297893681043129,
+        0.9354187689202825
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/aquila_chrysaetos.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "haliaeetus_leucocephalus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.7071213640922769,
+        0.33703329969727547
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/haliaeetus_leucocephalus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "falco_peregrinus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.40521564694082246,
+        0.07063572149344097
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/falco_peregrinus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "bubo_bubo": {
+      "family": "down",
+      "roughness": 0.87,
+      "relief": 0.035,
+      "repeat": [
+        10,
+        12
+      ],
+      "detail": 0.6,
+      "phase": [
+        0.19859578736208625,
+        0.011099899091826439
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch11/bubo_bubo.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "tyto_alba": {
+      "family": "down",
+      "roughness": 0.87,
+      "relief": 0.035,
+      "repeat": [
+        10,
+        12
+      ],
+      "detail": 0.6,
+      "phase": [
+        0.6619859578736209,
+        0.29263370332996974
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/tyto_alba.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "gyps_fulvus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.6690070210631895,
+        0.12209889001009082
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/gyps_fulvus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "harpia_harpyja": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.2136409227683049,
+        0.9021190716448032
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/harpia_harpyja.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "corvus_corax": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.8716148445336008,
+        0.5812310797174571
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/corvus_corax.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "pica_pica": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.7071213640922769,
+        0.8123107971745711
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/pica_pica.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "passer_domesticus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.835506519558676,
+        0.5186680121089808
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/passer_domesticus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "columba_livia": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.5015045135406219,
+        0.47124117053481335
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/columba_livia.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "anas_platyrhynchos": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.5626880641925778,
+        0.9495459132189707
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/anas_platyrhynchos.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "cygnus_olor": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.0010030090270812437,
+        0.3057517658930373
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/cygnus_olor.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ciconia_ciconia": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.46940822467402205,
+        0.03733602421796166
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch12/ciconia_ciconia.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "phoenicopterus_roseus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.5827482447342026,
+        0.5297679112008072
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/phoenicopterus_roseus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "pavo_cristatus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.3691073219658977,
+        0.8405650857719476
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/pavo_cristatus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "ara_macao": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.7973921765295887,
+        0.004036326942482341
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/ara_macao.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "psittacus_erithacus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.6148445336008024,
+        0.8375378405650857
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/psittacus_erithacus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "gallus_gallus": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.05616850551654965,
+        0.5227043390514632
+      ],
+      "pace": 1,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/gallus_gallus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "struthio_camelus": {
+      "family": "down",
+      "roughness": 0.87,
+      "relief": 0.035,
+      "repeat": [
+        10,
+        12
+      ],
+      "detail": 0.6,
+      "phase": [
+        0.05115346038114343,
+        0.5327951564076691
+      ],
+      "pace": 0.92,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/struthio_camelus.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "dromaius_novaehollandiae": {
+      "family": "down",
+      "roughness": 0.87,
+      "relief": 0.035,
+      "repeat": [
+        10,
+        12
+      ],
+      "detail": 0.6,
+      "phase": [
+        0.35907723169508526,
+        0.7891019172552977
+      ],
+      "pace": 0.92,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/dromaius_novaehollandiae.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "casuarius_casuarius": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.14844533600802406,
+        0.039354187689202826
+      ],
+      "pace": 0.92,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/casuarius_casuarius.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "apteryx_mantelli": {
+      "family": "down",
+      "roughness": 0.87,
+      "relief": 0.035,
+      "repeat": [
+        10,
+        12
+      ],
+      "detail": 0.6,
+      "phase": [
+        0.6158475426278837,
+        0.6337033299697276
+      ],
+      "pace": 0.92,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/apteryx_mantelli.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "aptenodytes_forsteri": {
+      "family": "feather",
+      "roughness": 0.72,
+      "relief": 0.055,
+      "repeat": [
+        5,
+        8
+      ],
+      "detail": 0.78,
+      "phase": [
+        0.24373119358074222,
+        0.3955600403632694
+      ],
+      "pace": 0.92,
+      "lod_bias": 1.2,
+      "source_asset": "res://fauna_atlas/hero_assets/batch13/aptenodytes_forsteri.glb",
+      "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    }
+  },
+  "acceptance": "NOT_VERIFIED",
+  "notes": "Art-directed procedural surface families and per-species tuning; not individually painted maps, feather cards, groom, or visual sign-off."
+}
