@@ -1991,9 +1991,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "capra_ibex"
+        "profile": "capra_ibex",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/capra_ibex.glb"
       }
     },
     {
@@ -2029,9 +2030,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ovis_ammon"
+        "profile": "ovis_ammon",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/ovis_ammon.glb"
       }
     },
     {
@@ -2067,9 +2069,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "saiga_tatarica"
+        "profile": "saiga_tatarica",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/saiga_tatarica.glb"
       }
     },
     {
@@ -2105,9 +2108,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ovibos_moschatus"
+        "profile": "ovibos_moschatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/ovibos_moschatus.glb"
       }
     },
     {
@@ -2143,9 +2147,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "antilocapra_americana"
+        "profile": "antilocapra_americana",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/antilocapra_americana.glb"
       }
     },
     {
@@ -2180,9 +2185,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "elephas_maximus"
+        "profile": "elephas_maximus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/elephas_maximus.glb"
       }
     },
     {
@@ -2217,9 +2223,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "rhinoceros_unicornis"
+        "profile": "rhinoceros_unicornis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/rhinoceros_unicornis.glb"
       }
     },
     {
@@ -2254,9 +2261,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dicerorhinus_sumatrensis"
+        "profile": "dicerorhinus_sumatrensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/dicerorhinus_sumatrensis.glb"
       }
     },
     {
@@ -2291,9 +2299,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "tapirus_indicus"
+        "profile": "tapirus_indicus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/tapirus_indicus.glb"
       }
     },
     {
@@ -2328,9 +2337,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "tapirus_terrestris"
+        "profile": "tapirus_terrestris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch06/tapirus_terrestris.glb"
       }
     },
     {

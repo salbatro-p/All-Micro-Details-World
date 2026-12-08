@@ -1,0 +1,129 @@
+{
+  "batch": 6,
+  "base": "39eed4aafba5cdc2e82a7ea63a0d622afa658ca4",
+  "assets": [
+    {
+      "id": "capra_ibex",
+      "path": "res://fauna_atlas/hero_assets/batch06/capra_ibex.glb",
+      "vertices": 6416,
+      "triangles": 12816,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 410196,
+      "blob_sha": "7c09da9bd657ae0ca3833d7edc79b0e8089693ac",
+      "status": "NOT_VERIFIED",
+      "family": "bovid"
+    },
+    {
+      "id": "ovis_ammon",
+      "path": "res://fauna_atlas/hero_assets/batch06/ovis_ammon.glb",
+      "vertices": 7274,
+      "triangles": 14509,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 458076,
+      "blob_sha": "63ce8eb5efdbc4eb22f3aa500763105fb8797402",
+      "status": "NOT_VERIFIED",
+      "family": "bovid"
+    },
+    {
+      "id": "saiga_tatarica",
+      "path": "res://fauna_atlas/hero_assets/batch06/saiga_tatarica.glb",
+      "vertices": 5536,
+      "triangles": 11024,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 360776,
+      "blob_sha": "e36eacce02a0329b033ffb9e79bc32f23324bf81",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "ovibos_moschatus",
+      "path": "res://fauna_atlas/hero_assets/batch06/ovibos_moschatus.glb",
+      "vertices": 9466,
+      "triangles": 18928,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 581176,
+      "blob_sha": "2ffdc0c740da2b934ef3fc2767dfaabce281aec3",
+      "status": "NOT_VERIFIED",
+      "family": "bovid"
+    },
+    {
+      "id": "antilocapra_americana",
+      "path": "res://fauna_atlas/hero_assets/batch06/antilocapra_americana.glb",
+      "vertices": 5522,
+      "triangles": 11004,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 360056,
+      "blob_sha": "6996ed8ed7971f0616ea258f2828084a2c13a9eb",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "elephas_maximus",
+      "path": "res://fauna_atlas/hero_assets/batch06/elephas_maximus.glb",
+      "vertices": 14866,
+      "triangles": 29724,
+      "joints": 29,
+      "clips": 5,
+      "bytes": 899632,
+      "blob_sha": "e83a09b90db43bbcbcabf83cacf4a45a242289c5",
+      "status": "NOT_VERIFIED",
+      "family": "elephant"
+    },
+    {
+      "id": "rhinoceros_unicornis",
+      "path": "res://fauna_atlas/hero_assets/batch06/rhinoceros_unicornis.glb",
+      "vertices": 9196,
+      "triangles": 18388,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 566016,
+      "blob_sha": "15e67e2ca7ad24445fe65cb352d50ff1296c1694",
+      "status": "NOT_VERIFIED",
+      "family": "rhino"
+    },
+    {
+      "id": "dicerorhinus_sumatrensis",
+      "path": "res://fauna_atlas/hero_assets/batch06/dicerorhinus_sumatrensis.glb",
+      "vertices": 9050,
+      "triangles": 18096,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 557888,
+      "blob_sha": "76020bc3913d64d154a792c79cffa16f787836b3",
+      "status": "NOT_VERIFIED",
+      "family": "rhino"
+    },
+    {
+      "id": "tapirus_indicus",
+      "path": "res://fauna_atlas/hero_assets/batch06/tapirus_indicus.glb",
+      "vertices": 7366,
+      "triangles": 14728,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 463396,
+      "blob_sha": "982a1c20fabb59d2eedc2fb3134fd13cf3ee606a",
+      "status": "NOT_VERIFIED",
+      "family": "tapir"
+    },
+    {
+      "id": "tapirus_terrestris",
+      "path": "res://fauna_atlas/hero_assets/batch06/tapirus_terrestris.glb",
+      "vertices": 7546,
+      "triangles": 15088,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 473616,
+      "blob_sha": "0fb1ff5efd32ff78f2f17da37ff1c2664fb02d2f",
+      "status": "NOT_VERIFIED",
+      "family": "tapir"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Original implicit surfaces, curved ibex and argali horns, saiga/tapir nose shapes, Asian elephant smaller ears, one-horned rhinoceros and Malayan coat partition. Static header/metadata validation only.",
+  "limitations": "Sampling may remove thin features. No native Godot import, visual approval, independent PBR textures, fur groom, validated IK, or production LOD."
+}
