@@ -1,0 +1,129 @@
+{
+  "batch": 5,
+  "base": "ed198b232874ba1a9245eed59284c6721e740810",
+  "assets": [
+    {
+      "id": "aepyceros_melampus",
+      "path": "res://fauna_atlas/hero_assets/batch05/aepyceros_melampus.glb",
+      "vertices": 4484,
+      "triangles": 8920,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 301852,
+      "blob_sha": "9a962c424f80c49ebf112b491dd0ff09c5c45e83",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "gazella_dorcas",
+      "path": "res://fauna_atlas/hero_assets/batch05/gazella_dorcas.glb",
+      "vertices": 4050,
+      "triangles": 8064,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 277752,
+      "blob_sha": "ad5f682f555a894504524ab9f9b77fd1a07f9300",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "hippopotamus_amphibius",
+      "path": "res://fauna_atlas/hero_assets/batch05/hippopotamus_amphibius.glb",
+      "vertices": 11262,
+      "triangles": 22517,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 681728,
+      "blob_sha": "c0933a95eed21a09928e508e8984218151093647",
+      "status": "NOT_VERIFIED",
+      "family": "hippo"
+    },
+    {
+      "id": "phacochoerus_africanus",
+      "path": "res://fauna_atlas/hero_assets/batch05/phacochoerus_africanus.glb",
+      "vertices": 8700,
+      "triangles": 17393,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 538184,
+      "blob_sha": "f96226adca3363c80dad2b93a0f6d1cdd56b7130",
+      "status": "NOT_VERIFIED",
+      "family": "suid"
+    },
+    {
+      "id": "cervus_elaphus",
+      "path": "res://fauna_atlas/hero_assets/batch05/cervus_elaphus.glb",
+      "vertices": 4762,
+      "triangles": 9444,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 317288,
+      "blob_sha": "5f938833cee905e9bdc9be4ebc1f024212015090",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "alces_alces",
+      "path": "res://fauna_atlas/hero_assets/batch05/alces_alces.glb",
+      "vertices": 6056,
+      "triangles": 12084,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 390008,
+      "blob_sha": "4cfaef2f11444760c0a6fe3fcd6815e6fffd3c20",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "rangifer_tarandus",
+      "path": "res://fauna_atlas/hero_assets/batch05/rangifer_tarandus.glb",
+      "vertices": 5650,
+      "triangles": 11256,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 367172,
+      "blob_sha": "6824fe97cb4093ef5a206c27980fd9a5cdbbecea",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "capreolus_capreolus",
+      "path": "res://fauna_atlas/hero_assets/batch05/capreolus_capreolus.glb",
+      "vertices": 5070,
+      "triangles": 10088,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 334676,
+      "blob_sha": "ed6cc9173fbbe98c0ed5ab0c5cf74df628023993",
+      "status": "NOT_VERIFIED",
+      "family": "deer"
+    },
+    {
+      "id": "bison_bison",
+      "path": "res://fauna_atlas/hero_assets/batch05/bison_bison.glb",
+      "vertices": 8050,
+      "triangles": 16092,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 501872,
+      "blob_sha": "d31d8f903c580860864ec3bc25ec98b2cfcbdfa6",
+      "status": "NOT_VERIFIED",
+      "family": "bovid"
+    },
+    {
+      "id": "bison_bonasus",
+      "path": "res://fauna_atlas/hero_assets/batch05/bison_bonasus.glb",
+      "vertices": 7278,
+      "triangles": 14556,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 458708,
+      "blob_sha": "4f953dce31b1641eb2def16bd4ea6394516d1d88",
+      "status": "NOT_VERIFIED",
+      "family": "bovid"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Original implicit surfaces, cervid antler branches and moose palm shapes, bison shoulder hump, hippo broad muzzle and warthog tusks. Static GLB header/metadata checks only.",
+  "limitations": "Sampling may remove thin antlers/tusks. No native import, approved anatomy/gait, authored textures, groom, IK, or production LOD."
+}
