@@ -4298,9 +4298,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "gyps_fulvus"
+        "profile": "gyps_fulvus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/gyps_fulvus.glb"
       }
     },
     {
@@ -4335,9 +4336,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "harpia_harpyja"
+        "profile": "harpia_harpyja",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/harpia_harpyja.glb"
       }
     },
     {
@@ -4371,9 +4373,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "corvus_corax"
+        "profile": "corvus_corax",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/corvus_corax.glb"
       }
     },
     {
@@ -4407,9 +4410,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pica_pica"
+        "profile": "pica_pica",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/pica_pica.glb"
       }
     },
     {
@@ -4443,9 +4447,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "passer_domesticus"
+        "profile": "passer_domesticus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/passer_domesticus.glb"
       }
     },
     {
@@ -4479,9 +4484,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "columba_livia"
+        "profile": "columba_livia",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/columba_livia.glb"
       }
     },
     {
@@ -4515,9 +4521,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "anas_platyrhynchos"
+        "profile": "anas_platyrhynchos",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/anas_platyrhynchos.glb"
       }
     },
     {
@@ -4551,9 +4558,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "cygnus_olor"
+        "profile": "cygnus_olor",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/cygnus_olor.glb"
       }
     },
     {
@@ -4587,9 +4595,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ciconia_ciconia"
+        "profile": "ciconia_ciconia",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/ciconia_ciconia.glb"
       }
     },
     {
