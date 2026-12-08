@@ -5110,9 +5110,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "crocodylus_porosus"
+        "profile": "crocodylus_porosus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus.glb",
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus_lod2.glb"
+        ]
       }
     },
     {
@@ -5149,9 +5155,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "crocodylus_acutus"
+        "profile": "crocodylus_acutus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus.glb",
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus_lod2.glb"
+        ]
       }
     },
     {
@@ -5188,9 +5200,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "alligator_mississippiensis"
+        "profile": "alligator_mississippiensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis.glb",
+          "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis_lod2.glb"
+        ]
       }
     },
     {
@@ -5227,9 +5245,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "caiman_crocodilus"
+        "profile": "caiman_crocodilus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus.glb",
+          "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus_lod2.glb"
+        ]
       }
     },
     {
@@ -5266,9 +5290,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "gavialis_gangeticus"
+        "profile": "gavialis_gangeticus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus.glb",
+          "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus_lod2.glb"
+        ]
       }
     },
     {
@@ -5303,9 +5333,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ophiophagus_hannah"
+        "profile": "ophiophagus_hannah",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah.glb",
+          "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah_lod2.glb"
+        ]
       }
     },
     {
@@ -5340,9 +5376,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "naja_naja"
+        "profile": "naja_naja",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/naja_naja.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/naja_naja.glb",
+          "res://fauna_atlas/hero_assets/batch14/naja_naja_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/naja_naja_lod2.glb"
+        ]
       }
     },
     {
@@ -5377,9 +5419,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "python_regius"
+        "profile": "python_regius",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/python_regius.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/python_regius.glb",
+          "res://fauna_atlas/hero_assets/batch14/python_regius_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/python_regius_lod2.glb"
+        ]
       }
     },
     {

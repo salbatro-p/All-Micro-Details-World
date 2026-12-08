@@ -95,10 +95,386 @@
       "texture_count": 3,
       "texture_resolution": 128,
       "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "crocodylus_porosus",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus.glb",
+      "vertices": 13419,
+      "triangles": 23120,
+      "joints": 25,
+      "clips": 7,
+      "bytes": 1022064,
+      "blob_sha": "10a42d2f0378a5afa8426bdbf0c34047a0fc7842",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus.glb",
+          "vertices": 13419,
+          "triangles": 23120,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 1022064,
+          "blob_sha": "10a42d2f0378a5afa8426bdbf0c34047a0fc7842"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus_lod1.glb",
+          "vertices": 4651,
+          "triangles": 7208,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 540788,
+          "blob_sha": "02e2c54a9b21fd9eab3ce8c684bd61eea4e6fcaf"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus_lod2.glb",
+          "vertices": 2399,
+          "triangles": 3408,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 418892,
+          "blob_sha": "9d7ca51f81cf4c5e8473d64ada3d3a7ed0611977"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "crocodylus_acutus",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus.glb",
+      "vertices": 13419,
+      "triangles": 23120,
+      "joints": 25,
+      "clips": 7,
+      "bytes": 1022060,
+      "blob_sha": "9c13756295deee5be4f826c83835005db8298138",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus.glb",
+          "vertices": 13419,
+          "triangles": 23120,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 1022060,
+          "blob_sha": "9c13756295deee5be4f826c83835005db8298138"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus_lod1.glb",
+          "vertices": 4651,
+          "triangles": 7208,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 540784,
+          "blob_sha": "30449174a06f90b4fd1d038198337662ea11f9d5"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus_lod2.glb",
+          "vertices": 2399,
+          "triangles": 3408,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 418892,
+          "blob_sha": "9a56addce718029515d1b3ff8514387a02963a0c"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "alligator_mississippiensis",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis.glb",
+      "vertices": 13419,
+      "triangles": 23120,
+      "joints": 25,
+      "clips": 7,
+      "bytes": 1022132,
+      "blob_sha": "66e24b93c5e91936df2ec79aa0323f4669de2436",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis.glb",
+          "vertices": 13419,
+          "triangles": 23120,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 1022132,
+          "blob_sha": "66e24b93c5e91936df2ec79aa0323f4669de2436"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis_lod1.glb",
+          "vertices": 4651,
+          "triangles": 7208,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 540856,
+          "blob_sha": "43076177784c2614b30f8141e65aa68446d9d007"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis_lod2.glb",
+          "vertices": 2399,
+          "triangles": 3408,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 418964,
+          "blob_sha": "10e51175b85197d33a535c45fd6b88bbdbefdbd6"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "caiman_crocodilus",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus.glb",
+      "vertices": 13487,
+      "triangles": 23216,
+      "joints": 25,
+      "clips": 7,
+      "bytes": 1025648,
+      "blob_sha": "fa2635d77af6d32b6ee4d300891554d64f60a031",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus.glb",
+          "vertices": 13487,
+          "triangles": 23216,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 1025648,
+          "blob_sha": "fa2635d77af6d32b6ee4d300891554d64f60a031"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus_lod1.glb",
+          "vertices": 4687,
+          "triangles": 7256,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 542676,
+          "blob_sha": "a4e925c93a51a8bbe47b277ad21fe73bbac7fb87"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus_lod2.glb",
+          "vertices": 2427,
+          "triangles": 3444,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 420356,
+          "blob_sha": "74c744256d5780a9384169b6513d2c740b17371e"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "gavialis_gangeticus",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus.glb",
+      "vertices": 13869,
+      "triangles": 23936,
+      "joints": 25,
+      "clips": 7,
+      "bytes": 1046632,
+      "blob_sha": "4875526680acadac51536e968ef1ccd0293b8330",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus.glb",
+          "vertices": 13869,
+          "triangles": 23936,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 1046632,
+          "blob_sha": "4875526680acadac51536e968ef1ccd0293b8330"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus_lod1.glb",
+          "vertices": 4768,
+          "triangles": 7400,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 546960,
+          "blob_sha": "9ac0cf254be94278cc95e9ff8e179e1578c70633"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus_lod2.glb",
+          "vertices": 2453,
+          "triangles": 3488,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 421624,
+          "blob_sha": "5a0d68908a9490e6708f96a730bb2de7ebafd49d"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "ophiophagus_hannah",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah.glb",
+      "vertices": 6639,
+      "triangles": 12464,
+      "joints": 29,
+      "clips": 5,
+      "bytes": 637212,
+      "blob_sha": "67f0571d8c6ea6f2a0a11e89e3e47eae256a8d89",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah.glb",
+          "vertices": 6639,
+          "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 637212,
+          "blob_sha": "67f0571d8c6ea6f2a0a11e89e3e47eae256a8d89"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah_lod1.glb",
+          "vertices": 1758,
+          "triangles": 3104,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 366272,
+          "blob_sha": "9c9221e251d377908f0764167ea5af710b15aa8f"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah_lod2.glb",
+          "vertices": 603,
+          "triangles": 960,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 302468,
+          "blob_sha": "a55214c90db3be91f585b557d5144d5463595050"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "naja_naja",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/naja_naja.glb",
+      "vertices": 6639,
+      "triangles": 12464,
+      "joints": 29,
+      "clips": 5,
+      "bytes": 637204,
+      "blob_sha": "8c3757be974283ee1dfbe9b858907b4b2e5a0970",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/naja_naja.glb",
+          "vertices": 6639,
+          "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 637204,
+          "blob_sha": "8c3757be974283ee1dfbe9b858907b4b2e5a0970"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/naja_naja_lod1.glb",
+          "vertices": 1758,
+          "triangles": 3104,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 366264,
+          "blob_sha": "59c55e07d75781e00ec8b84f4fde5da4a67d81b1"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/naja_naja_lod2.glb",
+          "vertices": 603,
+          "triangles": 960,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 302464,
+          "blob_sha": "442aff41b8d71ee76adbbe1ec0f945df2ea699ee"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "python_regius",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/python_regius.glb",
+      "vertices": 6639,
+      "triangles": 12464,
+      "joints": 29,
+      "clips": 5,
+      "bytes": 637512,
+      "blob_sha": "c5666911082939138080c2958931aa00ce036320",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/python_regius.glb",
+          "vertices": 6639,
+          "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 637512,
+          "blob_sha": "c5666911082939138080c2958931aa00ce036320"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/python_regius_lod1.glb",
+          "vertices": 1758,
+          "triangles": 3104,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 366572,
+          "blob_sha": "e910e8bc615ebc55b8ede2239898b21b5f7394f0"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/python_regius_lod2.glb",
+          "vertices": 603,
+          "triangles": 960,
+          "joints": 29,
+          "clips": 5,
+          "bytes": 302772,
+          "blob_sha": "2b911affaa1f397ab93b1505a079b6ca6a1e3a7f"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
     }
   ],
-  "batch_state": "PARTIAL_2_OF_10",
+  "batch_state": "10_OF_10_WITH_3_LODS_AND_EMBEDDED_PBR",
   "acceptance": "NOT_VERIFIED",
-  "method": "Three independent skinned GLB LODs per animal, three species-directed embedded PBR tiles, family-specific motion clips, indexed geometry and normalized skin weight checks.",
-  "limitations": "Procedural textures and meshes; native import, actual visual comparison, articulation/contact, automatic LOD switching and performance not verified. No AAA approval or campaign unlock."
+  "method": "30 real skinned GLBs across 10 species, three mesh resolutions and three embedded 128px procedural PBR maps per GLB, species-adjusted proportions/pigment, family-specific animations. Structural checks: header, image signature, joint/weight/index bounds and strictly decreasing triangle counts.",
+  "limitations": "No native Godot run or visual AAA acceptance. Procedural geometry uses intersecting parts and approximate anatomy; no groom or individually authored feather cards, full topology/UV validation, foot IK, validated ground contact, runtime LOD transition or performance benchmarks. Explicit gallery LOD selection is not runtime automatic switching. No spawning/campaign unlock."
 }

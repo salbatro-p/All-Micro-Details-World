@@ -2379,6 +2379,158 @@
       "source_asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus.glb",
       "embedded_pbr": true,
       "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "crocodylus_porosus": {
+      "family": "scute",
+      "roughness": 0.7,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "crocodylus_acutus": {
+      "family": "scute",
+      "roughness": 0.74,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "alligator_mississippiensis": {
+      "family": "scute",
+      "roughness": 0.79,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "caiman_crocodilus": {
+      "family": "scute",
+      "roughness": 0.81,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "gavialis_gangeticus": {
+      "family": "scute",
+      "roughness": 0.68,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "ophiophagus_hannah": {
+      "family": "scute",
+      "roughness": 0.56,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "naja_naja": {
+      "family": "scute",
+      "roughness": 0.62,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/naja_naja.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "python_regius": {
+      "family": "scute",
+      "roughness": 0.66,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/python_regius.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
     }
   },
   "acceptance": "NOT_VERIFIED",
