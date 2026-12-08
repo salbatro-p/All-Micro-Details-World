@@ -9,7 +9,33 @@ static func profile(id: String) -> Dictionary:
 	if _profiles.is_empty():
 		var parsed: Variant=JSON.parse_string(FileAccess.get_file_as_string(PROFILE_PATH))
 		if parsed is Dictionary: _profiles=parsed.get("profiles",{})
-	return _profiles.get(id,{})
+	if _profiles.has(id): return _profiles[id]
+	return _fallback_profile(id)
+static func _fallback_profile(id: String) -> Dictionary:
+	# Future batches remain finish candidates; never mark them approved automatically.
+	var catalog: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/catalog.json"))
+	if not catalog is Dictionary: return {}
+	for row: Dictionary in catalog.get("species",[]):
+		if str(row.id)!=id or not row.art.has("hero_asset"): continue
+		var rig:=str(row.rig_family)
+		var group:=str(row.group)
+		var family:="fine_fur"
+		if group=="bird": family="feather"
+		elif group=="reptile" or rig in ["crocodilian","snake","lizard","turtle"]: family="scute"
+		elif group=="fish" or rig in ["cetacean","sirenian","pinniped","fish","shark"]: family="aquatic_skin"
+		elif rig in ["elephant","rhinoceros","hippo"]: family="folded_skin"
+		elif group in ["amphibian","mollusc"]: family="aquatic_skin"
+		elif group in ["arthropod","insect","arachnid"]: family="scute"
+		var presets: Dictionary={
+			"fine_fur":[0.79,0.065,9,13,0.68],
+			"feather":[0.72,0.055,5,8,0.78],
+			"scute":[0.69,0.085,5,7,0.75],
+			"aquatic_skin":[0.39,0.025,5,6,0.38],
+			"folded_skin":[0.84,0.11,4,5,0.76]
+		}
+		var v: Array=presets[family]
+		return {"family":family,"roughness":v[0],"relief":v[1],"repeat":[v[2],v[3]],"detail":v[4],"phase":[0.17,0.43],"pace":1.0,"lod_bias":1.0,"source_asset":str(row.art.hero_asset),"status":"FALLBACK_REQUIRES_SPECIES_TUNING"}
+	return {}
 static func texture_for(family: String) -> Texture2D:
 	if _textures.has(family): return _textures[family]
 	var source: Texture2D=load(MAP_ROOT+family+".png") as Texture2D
