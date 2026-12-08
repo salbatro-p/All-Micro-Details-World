@@ -13,6 +13,8 @@ var phase:=0.0
 var clock:=0.0
 var base_height:=0.0
 var mode:="idle"
+var mesh_quality:=1
+var animation_gain:=0.0
 
 func pivot(parent: Node3D, pos: Vector3) -> Node3D:
 	var n:=Node3D.new()
@@ -29,6 +31,12 @@ func shape(parent: Node3D, center: Vector3, size: Vector3, color: Color, detail:
 	return MeshKit.attach(parent,rows,color,detail,mark)
 
 func setup(d: Dictionary, stage: int=3) -> void:
+	MeshKit.surface_kind=MeshKit.skin_for(str(d.kind))
+	MeshKit.quality=mesh_quality
+	head=null
+	phase=0.0
+	clock=0.0
+	animation_gain=0.0
 	for n: Node in get_children():
 		remove_child(n)
 		n.queue_free()
@@ -51,7 +59,7 @@ func setup(d: Dictionary, stage: int=3) -> void:
 	var tail_len: float=d.tail
 	var rump: float=d.rump
 	var aquatic:=k in ["shark","cetacean"]
-	base_height=1.25 if aquatic else leg+dep*.42
+	base_height=maxf(.012,dep*1.45) if aquatic else leg+dep*.42
 	core=pivot(self,Vector3.UP*base_height)
 	var rows: Array=[
 		[Vector3(0,0,-length*.53),w*.08,dep*.13],
@@ -200,8 +208,12 @@ func animate(dt: float, action: String) -> void:
 	var moving:=action in ["walk","run","swim","fly"]
 	var rate:=2.1 if action=="run" else 1.0
 	phase+=dt*TAU*rate if moving else 0.0
-	var amp:=.66 if action=="run" else (.34 if moving else 0.0)
-	core.position.y=base_height+sin(clock*2.5)*.013+absf(sin(phase))*.035*amp
+	var desired_amp:=.66 if action=="run" else (.34 if moving else 0.0)
+	animation_gain=move_toward(animation_gain,desired_amp,dt*2.5)
+	var amp:=animation_gain
+	var unit: float=maxf(.0001,float(profile.depth))
+	core.position.y=base_height+sin(clock*2.5)*unit*.022+absf(sin(phase))*unit*.06*amp
+	core.rotation.z=sin(phase)*amp*.026
 	for i: int in range(limbs.size()):
 		var offset:=PI if i%4 in [1,2] else 0.0
 		limbs[i].rotation.x=sin(phase+offset)*amp

@@ -5,6 +5,11 @@ var extra_kind:=""
 var home: Array[Vector3]=[]
 
 func setup(d: Dictionary, stage: int=3) -> void:
+	MeshKit.surface_kind=MeshKit.skin_for(str(d.kind))
+	MeshKit.quality=mesh_quality
+	phase=0.0
+	clock=0.0
+	animation_gain=0.0
 	extra.clear()
 	home.clear()
 	extra_kind=""
@@ -31,7 +36,7 @@ func setup(d: Dictionary, stage: int=3) -> void:
 	var leg: float=d.leg
 	var coat:=Color(d.coat)
 	var dark:=Color(d.detail)
-	base_height=maxf(.01,h*.42+leg)
+	base_height=maxf(.0001,h*.42+leg)
 	core=pivot(self,Vector3.UP*base_height)
 	extra_kind=k
 	match k:
@@ -55,7 +60,7 @@ func setup(d: Dictionary, stage: int=3) -> void:
 			if d.get("variant","")=="hood":
 				shape(head,Vector3(0,0,w*.9),Vector3(w*4.1,w*2.1,w*.72),coat,dark,"scales")
 		"fish","marine_reptile","ray","pinniped","sirenian","seahorse":
-			base_height=maxf(h*2.1,.2)
+			base_height=maxf(h*2.1,.0001)
 			core.position.y=base_height
 			shape(core,Vector3.ZERO,Vector3(w*2,h*2,l),coat,dark,d.mark)
 			head=pivot(core,Vector3(0,0,-l*.40))
@@ -212,6 +217,18 @@ func decorate(d: Dictionary) -> void:
 		for i: int in range(10):
 			var a:=Vector3(0,h*.78,-l*.38+float(i)*l*.078)
 			MeshKit.blade(core,a,a+Vector3(0,h*(1.05 if v=="sail" else .35),l*.025),w*.26,dark,coat)
+	if v in ["white_head","color_face","mask","panda"] and is_instance_valid(head):
+		var c:=Color("#e0d6bf") if v=="white_head" else (Color("#a76e65") if v=="color_face" else dark)
+		for side: float in [-1.,1.]:
+			shape(head,Vector3(side*w*.40,w*.10,-w*.35),Vector3(w*.42,w*.47,w*.32),c,coat)
+	if v in ["wide_antlers","frill_spikes"] and is_instance_valid(head):
+		for side: float in [-1.,1.]:
+			for i: int in range(4):
+				var a:=Vector3(side*w*.32,w*.48+float(i)*w*.22,0)
+				MeshKit.segment(head,a,a+Vector3(side*w*(.75+float(i)*.13),w*.42,-w*.12),w*.055,w*.008,Color("#c1b59a"),dark)
+	if v in ["tail_spikes","rattle"] and not tails.is_empty():
+		for side: float in [-1.,1.]:
+			MeshKit.segment(tails[-1],Vector3.ZERO,Vector3(side*w*.7,w*.25,w*.2),w*.09,w*.009,Color("#b7a389"),dark)
 	if v in ["thick_tail","flat_tail","club_tail"] and not tails.is_empty():
 		shape(tails[-1],Vector3(0,0,float(d.tail)*.12),Vector3(w*.8,w*(.18 if v=="flat_tail" else .7),w*.9),coat,dark)
 

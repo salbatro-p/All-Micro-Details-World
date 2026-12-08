@@ -2,6 +2,7 @@ extends Node3D
 const Rig=preload("res://fauna_atlas/extended_creature.gd")
 const Atlas=preload("res://fauna_atlas/atlas.gd")
 const Art=preload("res://presentation/art.gd")
+const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
 var profiles: Dictionary={}
 var atlas:=Atlas.new()
 var specimen: Node3D
@@ -15,6 +16,9 @@ var orbit:=0.65
 var distance:=6.0
 var target:=Vector3.UP
 var dragging:=false
+var quality:=OptionButton.new()
+var floor_mesh: MeshInstance3D
+var view_label:=Label.new()
 func _ready() -> void:
 	var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/art_profiles.json"))
 	if not raw is Dictionary: return
@@ -34,7 +38,7 @@ func _ready() -> void:
 		light.light_energy=a[2]
 		light.shadow_enabled=true
 		add_child(light)
-	Art.box(self,Vector3(0,-.12,0),Vector3(38,.22,38),"#566a62")
+	floor_mesh=Art.box(self,Vector3(0,-.12,0),Vector3(38,.22,38),"#566a62")
 	add_child(camera)
 	camera.current=true
 	var layer:=CanvasLayer.new()
@@ -56,9 +60,14 @@ func _ready() -> void:
 	column.add_child(stage)
 	for s: String in ["Newborn (design)","Juvenile (design)","Subadult (design)","Adult"]: stage.add_item(s)
 	stage.select(3)
+	column.add_child(quality)
+	for s: String in ["Economy mesh","Standard mesh","High detail mesh"]: quality.add_item(s)
+	quality.select(2)
+	quality.item_selected.connect(func(_i: int): rebuild())
 	column.add_child(action)
 	for a: String in ["idle","walk","run","alert","feed","swim","fly"]: action.add_item(a)
 	column.add_child(label)
+	column.add_child(view_label)
 	label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	label.custom_minimum_size.x=280
 	selection.item_selected.connect(func(_i: int): rebuild())
@@ -72,12 +81,17 @@ func rebuild() -> void:
 	var d: Dictionary=profiles[id]
 	specimen=Rig.new()
 	add_child(specimen)
+	specimen.mesh_quality=quality.selected
 	specimen.setup(d,stage.selected)
-	var factor: float=[.35,.60,.82,1.0][stage.selected]
-	target=Vector3.UP*float(d.height)*factor*.52
-	distance=maxf(.012,maxf(float(d.height),float(d.length)+float(d.tail))*factor*1.65)
-	camera.near=maxf(.0004,distance*.006)
-	camera.far=maxf(80.0,distance*12.0)
+	var bounds: AABB=Bounds.measure(specimen)
+	var extent: float=maxf(.0001,bounds.size.length())
+	target=bounds.get_center()
+	distance=extent*1.65
+	floor_mesh.position=Vector3(target.x,bounds.position.y-extent*.018,target.z)
+	floor_mesh.scale=Vector3(extent*6.0,extent*.032,extent*6.0)
+	camera.near=maxf(.000001,distance*.004)
+	camera.far=maxf(.01,distance*14.0)
+	view_label.text="Art scale · %s"%quality.get_item_text(quality.selected)
 	label.text="%s\n%s\n%s\nPreview only · locked from Chapter I\nDrag right mouse to orbit · wheel to zoom"%[atlas.species[id].name.ar,atlas.species[id].taxon,d.kind]
 func _process(dt: float) -> void:
 	if not is_instance_valid(specimen): return
@@ -87,6 +101,6 @@ func _process(dt: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index==MOUSE_BUTTON_RIGHT: dragging=event.pressed
-		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_UP: distance=maxf(.006,distance*.9)
-		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_DOWN: distance=minf(250.,distance*1.1)
+		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_UP: distance=maxf(camera.near*8.0,distance*.9)
+		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_DOWN: distance=minf(camera.far*.75,distance*1.1)
 	elif event is InputEventMouseMotion and dragging: orbit-=event.relative.x*.008
