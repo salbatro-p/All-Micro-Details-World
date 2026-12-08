@@ -1,0 +1,104 @@
+{
+  "batch": 14,
+  "base": "4af3ac4085f97b8726005b31eb2630c7386b8280",
+  "assets": [
+    {
+      "id": "pygoscelis_adeliae",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae.glb",
+      "vertices": 5871,
+      "triangles": 10600,
+      "joints": 11,
+      "clips": 5,
+      "bytes": 512048,
+      "blob_sha": "1209e96c1029d44d3e7914b121d4d1e18fdad7e6",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae.glb",
+          "vertices": 5871,
+          "triangles": 10600,
+          "joints": 11,
+          "clips": 5,
+          "bytes": 512048,
+          "blob_sha": "1209e96c1029d44d3e7914b121d4d1e18fdad7e6"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae_lod1.glb",
+          "vertices": 1764,
+          "triangles": 2872,
+          "joints": 11,
+          "clips": 5,
+          "bytes": 284956,
+          "blob_sha": "cdd5b5138003008708c71c8c921ff620a2ee7a9a"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae_lod2.glb",
+          "vertices": 859,
+          "triangles": 1236,
+          "joints": 11,
+          "clips": 5,
+          "bytes": 235268,
+          "blob_sha": "12ebe04430d0db90f253dcd45ebd9c8cbcf20cc7"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    {
+      "id": "crocodylus_niloticus",
+      "level": 0,
+      "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus.glb",
+      "vertices": 13419,
+      "triangles": 23120,
+      "joints": 25,
+      "clips": 7,
+      "bytes": 1022136,
+      "blob_sha": "49ab00f17794f86178f9367de586c7c97c5ed912",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus.glb",
+          "vertices": 13419,
+          "triangles": 23120,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 1022136,
+          "blob_sha": "49ab00f17794f86178f9367de586c7c97c5ed912"
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus_lod1.glb",
+          "vertices": 4651,
+          "triangles": 7208,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 540864,
+          "blob_sha": "a4b5f1b4c6807bfa2ec9e6fff2dcf5945d161e42"
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus_lod2.glb",
+          "vertices": 2399,
+          "triangles": 3408,
+          "joints": 25,
+          "clips": 7,
+          "bytes": 418968,
+          "blob_sha": "518ed3e757faa26cba443a52a7f430c9dbed4426"
+        }
+      ],
+      "embedded_pbr": true,
+      "texture_count": 3,
+      "texture_resolution": 128,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    }
+  ],
+  "batch_state": "PARTIAL_2_OF_10",
+  "acceptance": "NOT_VERIFIED",
+  "method": "Three independent skinned GLB LODs per animal, three species-directed embedded PBR tiles, family-specific motion clips, indexed geometry and normalized skin weight checks.",
+  "limitations": "Procedural textures and meshes; native import, actual visual comparison, articulation/contact, automatic LOD switching and performance not verified. No AAA approval or campaign unlock."
+}

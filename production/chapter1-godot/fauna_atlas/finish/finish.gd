@@ -2,7 +2,7 @@ extends RefCounted
 const SHADER=preload("res://fauna_atlas/finish/painterly.gdshader")
 const PROFILE_PATH="res://fauna_atlas/finish/profiles.json"
 const MAP_ROOT="res://fauna_atlas/finish/maps/"
-const LOOP_NAMES=["idle","walk","run","swim","fly","glide","cruise","climb","hop"]
+const LOOP_NAMES=["idle","walk","run","swim","fly","glide","cruise","climb","hop","slither"]
 static var _profiles: Dictionary={}
 static var _textures: Dictionary={}
 static func profile(id: String) -> Dictionary:
@@ -64,8 +64,9 @@ static func material_for(p: Dictionary) -> ShaderMaterial:
 static func apply(actor: Node, id: String, enabled: bool=true, lod_multiplier: float=1.0) -> int:
 	var p:=profile(id)
 	if p.is_empty(): return 0
-	var mat:=material_for(p) if enabled else null
-	if enabled and mat==null: return 0
+	var override_enabled: bool=enabled and not bool(p.get("embedded_pbr",false))
+	var mat:=material_for(p) if override_enabled else null
+	if override_enabled and mat==null: return 0
 	var count:=0
 	var stack: Array[Node]=[actor]
 	while not stack.is_empty():
@@ -76,7 +77,7 @@ static func apply(actor: Node, id: String, enabled: bool=true, lod_multiplier: f
 				if not mesh_node.has_meta("wh_original_override"):
 					mesh_node.set_meta("wh_original_override",mesh_node.material_override if mesh_node.material_override!=null else false)
 				var original: Variant=mesh_node.get_meta("wh_original_override")
-				mesh_node.material_override=mat if enabled else (original as Material if original is Material else null)
+				mesh_node.material_override=mat if override_enabled else (original as Material if original is Material else null)
 				mesh_node.lod_bias=clampf(float(p.lod_bias)*lod_multiplier,0.01,8.0)
 				count+=1
 		for child: Node in node.get_children(): stack.append(child)

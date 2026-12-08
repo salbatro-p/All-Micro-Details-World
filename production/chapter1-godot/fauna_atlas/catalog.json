@@ -5020,9 +5020,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pygoscelis_adeliae"
+        "profile": "pygoscelis_adeliae",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae.glb",
+          "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae_lod2.glb"
+        ]
       }
     },
     {
@@ -5059,9 +5065,15 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "crocodylus_niloticus"
+        "profile": "crocodylus_niloticus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus.glb",
+        "lods": [
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus.glb",
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus_lod1.glb",
+          "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus_lod2.glb"
+        ]
       }
     },
     {

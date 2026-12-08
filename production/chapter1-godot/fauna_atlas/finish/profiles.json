@@ -2341,6 +2341,44 @@
       "lod_bias": 1.2,
       "source_asset": "res://fauna_atlas/hero_assets/batch13/aptenodytes_forsteri.glb",
       "status": "FINISH_CANDIDATE_NATIVE_REVIEW_REQUIRED"
+    },
+    "pygoscelis_adeliae": {
+      "family": "feather",
+      "roughness": 0.76,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
+    },
+    "crocodylus_niloticus": {
+      "family": "scute",
+      "roughness": 0.78,
+      "relief": 0.06,
+      "repeat": [
+        6,
+        8
+      ],
+      "detail": 0.75,
+      "phase": [
+        0.12,
+        0.27
+      ],
+      "pace": 1,
+      "lod_bias": 1,
+      "source_asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus.glb",
+      "embedded_pbr": true,
+      "status": "NATIVE_REVIEW_REQUIRED"
     }
   },
   "acceptance": "NOT_VERIFIED",

@@ -8,6 +8,8 @@ var current_id: String=""
 var finish_button:=CheckButton.new()
 var lod_choice:=OptionButton.new()
 var lod_status:=Label.new()
+var baked_choice:=OptionButton.new()
+var selected_lod:=0
 var data: Dictionary
 var actor: Node3D
 var animator: AnimationPlayer
@@ -20,7 +22,8 @@ var distance:=3.0
 var angle:=.8
 func _ready() -> void:
 	data={"assets":[]}
-	for batch: int in range(1,14):
+	for batch: int in range(1,100):
+		if not FileAccess.file_exists("res://fauna_atlas/hero_assets/batch%02d/manifest.json"%batch): break
 		var part: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/hero_assets/batch%02d/manifest.json"%batch))
 		data.assets.append_array(part.assets)
 	var env:=WorldEnvironment.new()
@@ -63,6 +66,12 @@ func _ready() -> void:
 	lod_choice.add_item("LOD · Near detail")
 	lod_choice.add_item("LOD · Early simplification")
 	col.add_child(lod_choice)
+	for i: int in range(3): baked_choice.add_item("Authored LOD %d"%i)
+	col.add_child(baked_choice)
+	baked_choice.item_selected.connect(func(i: int):
+		selected_lod=i
+		rebuild()
+	)
 	lod_choice.item_selected.connect(func(i: int):
 		lod_multiplier=[1.0,4.0,0.25][i]
 		refresh_finish()
@@ -74,7 +83,11 @@ func _ready() -> void:
 	col.add_child(lod_status)
 	col.add_child(status)
 	for d: Dictionary in data.assets: choose.add_item(str(d.id))
-	choose.item_selected.connect(func(_i: int): rebuild())
+	choose.item_selected.connect(func(_i: int):
+		selected_lod=0
+		baked_choice.select(0)
+		rebuild()
+	)
 	clips.item_selected.connect(func(_i: int): play_clip())
 	rebuild()
 func find_player(n: Node) -> AnimationPlayer:
@@ -90,7 +103,13 @@ func rebuild() -> void:
 	var d: Dictionary=data.assets[choose.selected]
 	current_id=str(d.id)
 	lod_status.text="Imported LODs · generation unverified"
-	var packed: Resource=load(d.path)
+	var paths: Array=d.get("lods",[])
+	baked_choice.disabled=paths.is_empty()
+	var asset_path:=str(d.path)
+	if selected_lod<paths.size():
+		asset_path=str(paths[selected_lod].path)
+		lod_status.text="Authored LOD %d · %d triangles"%[selected_lod,paths[selected_lod].triangles]
+	var packed: Resource=load(asset_path)
 	if not packed is PackedScene:
 		status.text="Import unavailable: "+str(d.id)
 		return
