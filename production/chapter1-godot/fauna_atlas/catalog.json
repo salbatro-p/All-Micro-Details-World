@@ -54,8 +54,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "panthera_leo"
       }
     },
     {
@@ -78,7 +79,13 @@
         "africa"
       ],
       "geological_period": null,
-      "life_history": null,
+      "life_history": {
+        "gestation_days": [
+          90,
+          95
+        ],
+        "source": "https://animaldiversity.org/accounts/Acinonyx_jubatus/"
+      },
       "taxonomy_review": "pending_source_match",
       "habitat_review": "pending_species_review",
       "release": {
@@ -88,8 +95,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "acinonyx_jubatus"
       }
     },
     {
@@ -266,7 +274,13 @@
         "africa"
       ],
       "geological_period": null,
-      "life_history": null,
+      "life_history": {
+        "gestation_days": [
+          96,
+          111
+        ],
+        "source": "https://animaldiversity.org/accounts/Panthera_tigris/"
+      },
       "taxonomy_review": "pending_source_match",
       "habitat_review": "pending_species_review",
       "release": {
@@ -276,8 +290,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "panthera_tigris"
       }
     },
     {
@@ -409,7 +424,13 @@
         "americas"
       ],
       "geological_period": null,
-      "life_history": null,
+      "life_history": {
+        "gestation_days": [
+          91,
+          111
+        ],
+        "source": "https://animaldiversity.org/accounts/Panthera_onca/"
+      },
       "taxonomy_review": "pending_source_match",
       "habitat_review": "pending_species_review",
       "release": {
@@ -419,8 +440,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "panthera_onca"
       }
     },
     {
@@ -574,8 +596,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "canis_lupus"
       }
     },
     {
@@ -610,8 +633,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "vulpes_vulpes"
       }
     },
     {
@@ -820,8 +844,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "ursus_arctos"
       }
     },
     {
@@ -926,8 +951,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "ursus_maritimus"
       }
     },
     {
@@ -1190,8 +1216,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "loxodonta_africana"
       }
     },
     {
@@ -1248,7 +1275,14 @@
         "africa"
       ],
       "geological_period": null,
-      "life_history": null,
+      "life_history": {
+        "female_maturity_years": [
+          3,
+          4
+        ],
+        "source": "https://animaldiversity.org/accounts/Giraffa_camelopardalis/",
+        "note": "Sexual maturity precedes first breeding; taxonomy/range requires review."
+      },
       "taxonomy_review": "pending_source_match",
       "habitat_review": "pending_species_review",
       "release": {
@@ -1258,8 +1292,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "giraffa_camelopardalis"
       }
     },
     {
@@ -1293,8 +1328,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "ceratotherium_simum"
       }
     },
     {
@@ -1363,8 +1399,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "equus_quagga"
       }
     },
     {
@@ -1572,8 +1609,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "hippopotamus_amphibius"
       }
     },
     {
@@ -1644,8 +1682,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "cervus_elaphus"
       }
     },
     {
@@ -3509,7 +3548,11 @@
         "ocean"
       ],
       "geological_period": null,
-      "life_history": null,
+      "life_history": {
+        "gestation_months_approx": 14,
+        "source": "https://animaldiversity.org/accounts/Orcinus_orca/",
+        "note": "Source reports 539 days in captivity separately."
+      },
       "taxonomy_review": "pending_source_match",
       "habitat_review": "pending_species_review",
       "release": {
@@ -3519,8 +3562,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "orcinus_orca"
       }
     },
     {
@@ -3867,8 +3911,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "aquila_chrysaetos"
       }
     },
     {
@@ -4769,8 +4814,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "crocodylus_niloticus"
       }
     },
     {
@@ -5881,8 +5927,9 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "carcharodon_carcharias"
       }
     },
     {
@@ -7667,8 +7714,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "smilodon_fatalis"
       }
     },
     {
@@ -7812,8 +7860,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "mammuthus_primigenius"
       }
     },
     {
@@ -8504,8 +8553,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "raphus_cucullatus"
       }
     },
     {
@@ -8720,8 +8770,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "tyrannosaurus_rex"
       }
     },
     {
@@ -8866,8 +8917,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "velociraptor_mongoliensis"
       }
     },
     {
@@ -9165,8 +9217,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "triceratops_horridus"
       }
     },
     {
@@ -9313,8 +9366,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "brachiosaurus_altithorax"
       }
     },
     {
@@ -9534,8 +9588,9 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "unbuilt",
-        "asset": null
+        "status": "procedural_review_candidate",
+        "asset": "res://fauna_atlas/creature.gd",
+        "profile": "stegosaurus_stenops"
       }
     },
     {
