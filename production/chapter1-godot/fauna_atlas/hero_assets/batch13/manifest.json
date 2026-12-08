@@ -23,10 +23,98 @@
       "blob_sha": "55912d4aa7108d9f1888762fe56b1ced5e20bd56",
       "path": "res://fauna_atlas/hero_assets/batch13/pavo_cristatus.glb",
       "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "ara_macao",
+      "vertices": 11566,
+      "triangles": 23117,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 698200,
+      "blob_sha": "b871894eccb6fd6a62e9f8e7de863de75237157b",
+      "path": "res://fauna_atlas/hero_assets/batch13/ara_macao.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "psittacus_erithacus",
+      "vertices": 15050,
+      "triangles": 30065,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 893184,
+      "blob_sha": "1da121c76b8cb1ba271e08a743bfdd0e3d33a8a0",
+      "path": "res://fauna_atlas/hero_assets/batch13/psittacus_erithacus.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "gallus_gallus",
+      "vertices": 11496,
+      "triangles": 22942,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 694008,
+      "blob_sha": "6230c13f23046aded144c05458f4b80285053805",
+      "path": "res://fauna_atlas/hero_assets/batch13/gallus_gallus.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "struthio_camelus",
+      "vertices": 13788,
+      "triangles": 27563,
+      "joints": 21,
+      "clips": 5,
+      "bytes": 810208,
+      "blob_sha": "b95dfd3827d7cc91b92138b3c983cf37d45a7657",
+      "path": "res://fauna_atlas/hero_assets/batch13/struthio_camelus.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "dromaius_novaehollandiae",
+      "vertices": 9946,
+      "triangles": 19884,
+      "joints": 21,
+      "clips": 5,
+      "bytes": 595108,
+      "blob_sha": "a72f474044b01c10198dc973a36c9eb77937e2da",
+      "path": "res://fauna_atlas/hero_assets/batch13/dromaius_novaehollandiae.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "casuarius_casuarius",
+      "vertices": 11186,
+      "triangles": 22348,
+      "joints": 21,
+      "clips": 5,
+      "bytes": 664344,
+      "blob_sha": "c66c0af4348a1be05614c3c4a45cf81952525a75",
+      "path": "res://fauna_atlas/hero_assets/batch13/casuarius_casuarius.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "apteryx_mantelli",
+      "vertices": 11828,
+      "triangles": 23646,
+      "joints": 16,
+      "clips": 5,
+      "bytes": 699656,
+      "blob_sha": "14dc79a466057b8dd2fecd475a40accc0169342e",
+      "path": "res://fauna_atlas/hero_assets/batch13/apteryx_mantelli.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "aptenodytes_forsteri",
+      "vertices": 15432,
+      "triangles": 30853,
+      "joints": 16,
+      "clips": 6,
+      "bytes": 908008,
+      "blob_sha": "1dc4021a661d9d160c8aed9401c0b373eb8b62b5",
+      "path": "res://fauna_atlas/hero_assets/batch13/aptenodytes_forsteri.glb",
+      "status": "NOT_VERIFIED"
     }
   ],
-  "batch_state": "PARTIAL_2_OF_10",
+  "batch_state": "10_OF_10_CANDIDATES_STORED",
   "acceptance": "NOT_VERIFIED",
-  "method": "Differentiated avian mesh, skin and clips; binary header, index and joint bounds and normalized weights checked. Source retained.",
-  "limitations": "No native import, visual review, LOD performance, authored textures, IK or final AAA acceptance. No campaign unlock."
+  "method": "Distinct avian and flightless avian geometry, vertex pigments, 16–21 articulated joints and 5–8 provisional motion clips. GLB magic and length, index bounds, joint bounds and skin weight sums checked for all ten. Reproducible generation source retained.",
+  "limitations": "No native Godot import, visual review, complete glTF validator, authored feather/PBR textures, species-correct locomotion, neck deformation review, foot IK, collision, runtime LOD or performance verification. No AAA acceptance or campaign unlock. Long-neck segments are provisional and their coordinated deformation needs review. No modifications to campaign, save or spawn code."
 }

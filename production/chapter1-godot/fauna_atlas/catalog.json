@@ -4706,9 +4706,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ara_macao"
+        "profile": "ara_macao",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/ara_macao.glb"
       }
     },
     {
@@ -4742,9 +4743,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "psittacus_erithacus"
+        "profile": "psittacus_erithacus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/psittacus_erithacus.glb"
       }
     },
     {
@@ -4778,9 +4780,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "gallus_gallus"
+        "profile": "gallus_gallus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/gallus_gallus.glb"
       }
     },
     {
@@ -4817,9 +4820,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "struthio_camelus"
+        "profile": "struthio_camelus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/struthio_camelus.glb"
       }
     },
     {
@@ -4856,9 +4860,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dromaius_novaehollandiae"
+        "profile": "dromaius_novaehollandiae",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/dromaius_novaehollandiae.glb"
       }
     },
     {
@@ -4895,9 +4900,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "casuarius_casuarius"
+        "profile": "casuarius_casuarius",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/casuarius_casuarius.glb"
       }
     },
     {
@@ -4934,9 +4940,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "apteryx_mantelli"
+        "profile": "apteryx_mantelli",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/apteryx_mantelli.glb"
       }
     },
     {
@@ -4973,9 +4980,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "aptenodytes_forsteri"
+        "profile": "aptenodytes_forsteri",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/aptenodytes_forsteri.glb"
       }
     },
     {
