@@ -2755,9 +2755,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "macaca_mulatta"
+        "profile": "macaca_mulatta",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/macaca_mulatta.glb"
       }
     },
     {
@@ -2792,9 +2793,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lemur_catta"
+        "profile": "lemur_catta",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/lemur_catta.glb"
       }
     },
     {
@@ -2829,9 +2831,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "alouatta_seniculus"
+        "profile": "alouatta_seniculus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/alouatta_seniculus.glb"
       }
     },
     {
@@ -2867,9 +2870,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "sus_scrofa"
+        "profile": "sus_scrofa",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/sus_scrofa.glb"
       }
     },
     {
@@ -2905,9 +2909,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "oryctolagus_cuniculus"
+        "profile": "oryctolagus_cuniculus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/oryctolagus_cuniculus.glb"
       }
     },
     {
@@ -2943,9 +2948,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lepus_europaeus"
+        "profile": "lepus_europaeus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/lepus_europaeus.glb"
       }
     },
     {
@@ -2981,9 +2987,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "sciurus_vulgaris"
+        "profile": "sciurus_vulgaris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/sciurus_vulgaris.glb"
       }
     },
     {
@@ -3019,9 +3026,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "castor_fiber"
+        "profile": "castor_fiber",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/castor_fiber.glb"
       }
     },
     {
@@ -3057,9 +3065,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "castor_canadensis"
+        "profile": "castor_canadensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/castor_canadensis.glb"
       }
     },
     {
@@ -3095,9 +3104,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "hydrochoerus_hydrochaeris"
+        "profile": "hydrochoerus_hydrochaeris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch08/hydrochoerus_hydrochaeris.glb"
       }
     },
     {

@@ -1,0 +1,129 @@
+{
+  "batch": 8,
+  "base": "c1e2de2eeef378fc00ccacb26c7511f3cf03e24e",
+  "assets": [
+    {
+      "id": "macaca_mulatta",
+      "path": "res://fauna_atlas/hero_assets/batch08/macaca_mulatta.glb",
+      "vertices": 11314,
+      "triangles": 22622,
+      "joints": 22,
+      "clips": 7,
+      "bytes": 703044,
+      "blob_sha": "23ce33aa660b464d6cfc27e778ecbcd98b329781",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "lemur_catta",
+      "path": "res://fauna_atlas/hero_assets/batch08/lemur_catta.glb",
+      "vertices": 8220,
+      "triangles": 16420,
+      "joints": 22,
+      "clips": 7,
+      "bytes": 529644,
+      "blob_sha": "562549b9560815fcdde77f32058b6b8bff8ac02f",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "alouatta_seniculus",
+      "path": "res://fauna_atlas/hero_assets/batch08/alouatta_seniculus.glb",
+      "vertices": 12548,
+      "triangles": 25091,
+      "joints": 22,
+      "clips": 7,
+      "bytes": 772016,
+      "blob_sha": "4ecfab1e83c8582fb2028b2cb40b7d6b6cf4dcd5",
+      "status": "NOT_VERIFIED",
+      "family": "primate"
+    },
+    {
+      "id": "sus_scrofa",
+      "path": "res://fauna_atlas/hero_assets/batch08/sus_scrofa.glb",
+      "vertices": 8522,
+      "triangles": 17040,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 528300,
+      "blob_sha": "90eb0f0c3dc253e567dc004d4c001ec1caee6cf0",
+      "status": "NOT_VERIFIED",
+      "family": "suid"
+    },
+    {
+      "id": "oryctolagus_cuniculus",
+      "path": "res://fauna_atlas/hero_assets/batch08/oryctolagus_cuniculus.glb",
+      "vertices": 12256,
+      "triangles": 24490,
+      "joints": 18,
+      "clips": 6,
+      "bytes": 735560,
+      "blob_sha": "60545e5783562f8ef065c7a9aa737ea5b2d08c29",
+      "status": "NOT_VERIFIED",
+      "family": "rabbit"
+    },
+    {
+      "id": "lepus_europaeus",
+      "path": "res://fauna_atlas/hero_assets/batch08/lepus_europaeus.glb",
+      "vertices": 9036,
+      "triangles": 18066,
+      "joints": 18,
+      "clips": 6,
+      "bytes": 555320,
+      "blob_sha": "d9935ae1252fc7f9c6a25320858282f1d923c1a0",
+      "status": "NOT_VERIFIED",
+      "family": "rabbit"
+    },
+    {
+      "id": "sciurus_vulgaris",
+      "path": "res://fauna_atlas/hero_assets/batch08/sciurus_vulgaris.glb",
+      "vertices": 11318,
+      "triangles": 22632,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 684872,
+      "blob_sha": "9064c3cc43191949f41fd3bf0ed5f3b955de6541",
+      "status": "NOT_VERIFIED",
+      "family": "rodent"
+    },
+    {
+      "id": "castor_fiber",
+      "path": "res://fauna_atlas/hero_assets/batch08/castor_fiber.glb",
+      "vertices": 9130,
+      "triangles": 18256,
+      "joints": 18,
+      "clips": 6,
+      "bytes": 560552,
+      "blob_sha": "b6b0499dabb922bcbdc4a38c99be2f82d65d941a",
+      "status": "NOT_VERIFIED",
+      "family": "rodent"
+    },
+    {
+      "id": "castor_canadensis",
+      "path": "res://fauna_atlas/hero_assets/batch08/castor_canadensis.glb",
+      "vertices": 9090,
+      "triangles": 18174,
+      "joints": 18,
+      "clips": 6,
+      "bytes": 558332,
+      "blob_sha": "7c2e8abc31825ef1d9e9a27ebbc451511924549c",
+      "status": "NOT_VERIFIED",
+      "family": "rodent"
+    },
+    {
+      "id": "hydrochoerus_hydrochaeris",
+      "path": "res://fauna_atlas/hero_assets/batch08/hydrochoerus_hydrochaeris.glb",
+      "vertices": 9298,
+      "triangles": 18592,
+      "joints": 17,
+      "clips": 6,
+      "bytes": 567236,
+      "blob_sha": "798011ee8c111777089c0747fabd67f1c2e2f00d",
+      "status": "NOT_VERIFIED",
+      "family": "rodent"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Implicit surfaces, primate hand/face geometry, rabbit hind limb and ears, beaver flattened tail, capybara tailless body, squirrel tail, provisional hop and swim clips. Static GLB headers and metadata checks.",
+  "limitations": "No Godot import, approved gait, authored texture/groom, IK or LOD; tail patterns and thin details require visual review."
+}
