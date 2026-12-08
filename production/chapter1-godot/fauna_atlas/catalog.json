@@ -4260,9 +4260,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "tyto_alba"
+        "profile": "tyto_alba",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch12/tyto_alba.glb"
       }
     },
     {

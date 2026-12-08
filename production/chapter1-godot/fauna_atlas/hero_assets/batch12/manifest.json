@@ -1,0 +1,22 @@
+{
+  "batch": 12,
+  "base": "11c19625f9ddf744899e6328018406f688b4afff",
+  "assets": [
+    {
+      "id": "tyto_alba",
+      "path": "res://fauna_atlas/hero_assets/batch12/tyto_alba.glb",
+      "vertices": 16120,
+      "triangles": 32207,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 953120,
+      "blob_sha": "e76eee74687e6fa14fa4c20588b9a6760e6552a0",
+      "status": "NOT_VERIFIED",
+      "family": "bird"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "batch_state": "PARTIAL_1_OF_10",
+  "method": "Reused existing batch 11 implicit skinned pipeline with separate barn owl facial lobes, lower facial disc, dark pupil, flattened flight feathers and corrected head joint location. GLB magic and total byte length checked. Native Godot import and visual review not performed.",
+  "limitations": "No final AAA approval, no authored feather maps or IK or LOD, no campaign unlock. Continue catalog order after this asset; no duplicates."
+}
