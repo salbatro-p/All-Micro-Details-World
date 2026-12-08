@@ -3521,9 +3521,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "sarcophilus_harrisii"
+        "profile": "sarcophilus_harrisii",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/sarcophilus_harrisii.glb"
       }
     },
     {
@@ -3555,9 +3556,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ornithorhynchus_anatinus"
+        "profile": "ornithorhynchus_anatinus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/ornithorhynchus_anatinus.glb"
       }
     },
     {
@@ -3590,9 +3592,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "tachyglossus_aculeatus"
+        "profile": "tachyglossus_aculeatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/tachyglossus_aculeatus.glb"
       }
     },
     {
@@ -3625,9 +3628,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "balaenoptera_musculus"
+        "profile": "balaenoptera_musculus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/balaenoptera_musculus.glb"
       }
     },
     {
@@ -3660,9 +3664,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "megaptera_novaeangliae"
+        "profile": "megaptera_novaeangliae",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/megaptera_novaeangliae.glb"
       }
     },
     {
@@ -3695,9 +3700,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "physeter_macrocephalus"
+        "profile": "physeter_macrocephalus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/physeter_macrocephalus.glb"
       }
     },
     {
@@ -3734,9 +3740,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "orcinus_orca"
+        "profile": "orcinus_orca",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/orcinus_orca.glb"
       }
     },
     {
@@ -3769,9 +3776,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "tursiops_truncatus"
+        "profile": "tursiops_truncatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/tursiops_truncatus.glb"
       }
     },
     {
@@ -3804,9 +3812,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "delphinapterus_leucas"
+        "profile": "delphinapterus_leucas",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/delphinapterus_leucas.glb"
       }
     },
     {
@@ -3839,9 +3848,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "monodon_monoceros"
+        "profile": "monodon_monoceros",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch10/monodon_monoceros.glb"
       }
     },
     {

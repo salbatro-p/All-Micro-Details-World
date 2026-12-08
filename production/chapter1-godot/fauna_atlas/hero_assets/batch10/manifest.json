@@ -1,0 +1,129 @@
+{
+  "batch": 10,
+  "base": "82e80d56bb51a3ff4024123df5b8ffc0619b0472",
+  "assets": [
+    {
+      "id": "sarcophilus_harrisii",
+      "path": "res://fauna_atlas/hero_assets/batch10/sarcophilus_harrisii.glb",
+      "vertices": 10124,
+      "triangles": 20244,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 618140,
+      "blob_sha": "b0d2596bfc161bf2e538004de9e4d31555e34744",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "ornithorhynchus_anatinus",
+      "path": "res://fauna_atlas/hero_assets/batch10/ornithorhynchus_anatinus.glb",
+      "vertices": 8168,
+      "triangles": 16329,
+      "joints": 18,
+      "clips": 6,
+      "bytes": 506760,
+      "blob_sha": "492fd5cfc69fc778039a677bf2c5d95c2d9bd5ce",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "tachyglossus_aculeatus",
+      "path": "res://fauna_atlas/hero_assets/batch10/tachyglossus_aculeatus.glb",
+      "vertices": 9988,
+      "triangles": 19828,
+      "joints": 18,
+      "clips": 5,
+      "bytes": 600292,
+      "blob_sha": "903893723ae75ca717f3157097ea8a3056ef160f",
+      "status": "NOT_VERIFIED",
+      "family": "small"
+    },
+    {
+      "id": "balaenoptera_musculus",
+      "path": "res://fauna_atlas/hero_assets/batch10/balaenoptera_musculus.glb",
+      "vertices": 4750,
+      "triangles": 9488,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 296372,
+      "blob_sha": "7c216053cba5d1362a0a31c9b36ca057cbd8f506",
+      "status": "NOT_VERIFIED",
+      "family": "cetacean"
+    },
+    {
+      "id": "megaptera_novaeangliae",
+      "path": "res://fauna_atlas/hero_assets/batch10/megaptera_novaeangliae.glb",
+      "vertices": 7726,
+      "triangles": 15444,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 463092,
+      "blob_sha": "3a8dda437e6a60d5d2924f43dba02e92fb2a0248",
+      "status": "NOT_VERIFIED",
+      "family": "cetacean"
+    },
+    {
+      "id": "physeter_macrocephalus",
+      "path": "res://fauna_atlas/hero_assets/batch10/physeter_macrocephalus.glb",
+      "vertices": 6868,
+      "triangles": 13724,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 414956,
+      "blob_sha": "1db22efa75dce8ed06e7a3d6d9c01c3594b188cc",
+      "status": "NOT_VERIFIED",
+      "family": "cetacean"
+    },
+    {
+      "id": "orcinus_orca",
+      "path": "res://fauna_atlas/hero_assets/batch10/orcinus_orca.glb",
+      "vertices": 6990,
+      "triangles": 13980,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 421836,
+      "blob_sha": "7d6ad9802da22f6444950c725f079cd45528f28f",
+      "status": "NOT_VERIFIED",
+      "family": "cetacean"
+    },
+    {
+      "id": "tursiops_truncatus",
+      "path": "res://fauna_atlas/hero_assets/batch10/tursiops_truncatus.glb",
+      "vertices": 6948,
+      "triangles": 13896,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 419536,
+      "blob_sha": "03606580aac86dd71ee072adcc793ab311338910",
+      "status": "NOT_VERIFIED",
+      "family": "cetacean"
+    },
+    {
+      "id": "delphinapterus_leucas",
+      "path": "res://fauna_atlas/hero_assets/batch10/delphinapterus_leucas.glb",
+      "vertices": 7482,
+      "triangles": 14960,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 449428,
+      "blob_sha": "8c051628b5a2aec60986e5fc054e0639ec2423ba",
+      "status": "NOT_VERIFIED",
+      "family": "cetacean"
+    },
+    {
+      "id": "monodon_monoceros",
+      "path": "res://fauna_atlas/hero_assets/batch10/monodon_monoceros.glb",
+      "vertices": 7230,
+      "triangles": 14456,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 435332,
+      "blob_sha": "72eff86bb89dbc0ad1c1937b0aeb399ebb192c86",
+      "status": "NOT_VERIFIED",
+      "family": "cetacean"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Separate aquatic anatomy path with no terrestrial legs; articulated peduncle, flippers, horizontal flukes, whale/dolphin head variations and swimming clips; monotreme bill and spines. Static GLB header and metadata checks.",
+  "limitations": "Thin fins and tusks may be lost at sampling resolution. No native Godot import, approved anatomy, authored textures, groom, IK or LOD."
+}
