@@ -23,6 +23,7 @@ var garden: Node3D
 var flora_slot := "0"
 var flora_selection := "radish"
 var flora_page := 0
+var flora_clear_pending := ""
 var relay_course: String=""
 var opening_course:String="" # Optional session-local compass choice, not a quest or save flag.
 var stone_relay: Node3D
@@ -946,6 +947,7 @@ func cancel_deferred_controls() -> void:
 	if is_instance_valid(fieldcraft): fieldcraft.clear_input()
 
 func show_shell(page: String) -> void:
+	if page!="botany": flora_clear_pending=""
 	cancel_deferred_controls()
 	asag_from_kit = false
 	asag.hide()
@@ -1088,41 +1090,62 @@ func fill_botany() -> void:
 	var d: Dictionary=rules.data(w)
 	var ids: Array=rules.catalog.definitions.keys()
 	var selected: Dictionary=rules.catalog.definitions[flora_selection]
-	shell.standfirst.text="Choose a bed and propagation stock. Water feeds 60 expedition ticks. Trees require a workbench."
-	shell.badge.text="Water %d  |  Fiber %d  |  Produce %d"%[state.count("water"),state.count("fiber"),state.count(selected.game.harvest_item)]
+	shell.standfirst.text="Select a crop and a bed. One water supports 60 growth ticks."
+	shell.badge.text="Water %d  |  Fiber %d  |  %s ×%d"%[state.count("water"),state.count("fiber"),selected.name.en,state.count(selected.game.harvest_item)]
+	var nav:=HBoxContainer.new()
+	shell.body.add_child(nav)
+	var page_count: int=ceili(float(ids.size())/8.0)
+	flora_page=clampi(flora_page,0,maxi(0,page_count-1))
+	for entry: Array in [["botany-prev","‹"],["botany-next","%d/%d  ›"%[flora_page+1,page_count]],["botany-back","Back"]]:
+		var b: Button=shell.button(entry[0],entry[1],"",false,nav)
+		b.custom_minimum_size=Vector2(76,36)
+		b.disabled=(entry[0]=="botany-prev" and flora_page==0) or (entry[0]=="botany-next" and flora_page>=page_count-1)
+	var cards:=GridContainer.new()
+	cards.columns=4
+	shell.body.add_child(cards)
+	for i: int in range(flora_page*8,mini(ids.size(),flora_page*8+8)):
+		var id: String=ids[i]
+		var species: Dictionary=rules.catalog.definitions[id]
+		var b: Button=shell.button("botany-species:"+id,str(species.name.en),"",id==flora_selection,cards)
+		b.custom_minimum_size=Vector2(88,62)
+		b.add_theme_font_size_override("font_size",13)
+		b.icon=load("res://flora/icons/%s.svg"%id)
+		b.add_theme_constant_override("icon_max_width",32)
+		b.tooltip_text="%s · %s"%[species.name.ar,species.taxon]
+	var beds:=GridContainer.new()
+	beds.columns=2
+	shell.body.add_child(beds)
 	for slot: String in rules.SLOTS:
 		var text: String="Bed %d · empty"%(int(slot)+1)
 		if d.plots.has(slot):
 			var plot: Dictionary=d.plots[slot]
-			text="Bed %d · %s · %d%% · water %d"%( [int(slot)+1,rules.catalog.definitions[plot.species].name.en,int(float(plot.progress)/float(plot.target)*100.0),int(d.water[slot])])
-		shell.button("botany-slot:"+slot,text,"",slot==flora_slot)
-	var current: Dictionary=rules.catalog.definitions[flora_selection]
+			text="Bed %d · %s · %d%% · water %d"%[int(slot)+1,rules.catalog.definitions[plot.species].name.en,int(float(plot.progress)/float(plot.target)*100.0),int(d.water[slot])]
+		var bed: Button=shell.button("botany-slot:"+slot,text,"",slot==flora_slot,beds)
+		bed.custom_minimum_size=Vector2(120,38)
+		bed.add_theme_font_size_override("font_size",14)
 	var active: bool=d.plots.has(flora_slot)
 	if active:
 		var plant: Dictionary=d.plots[flora_slot]
-		current=rules.catalog.definitions[plant.species]
+		var current: Dictionary=rules.catalog.definitions[plant.species]
 		var h: Button=shell.button("botany-harvest","Harvest "+str(current.name.en),"",true)
 		h.disabled=rules.stage(w,flora_slot)!=4
 		var water_btn: Button=shell.button("botany-water","Irrigate · 1 water","")
-		water_btn.disabled=int(d.water[flora_slot])>60 or state.count("water")<1
-		shell.button("botany-clear","Clear bed (no refund)","")
+		water_btn.disabled=rules.stage(w,flora_slot)==4 or int(d.water[flora_slot])>60 or state.count("water")<1
+		if flora_clear_pending==flora_slot:
+			shell.button("botany-cancel","Keep plant","",true)
+			shell.button("botany-confirm-clear","Confirm removal · no refund","")
+		else:
+			shell.button("botany-clear","Remove plant…","")
 	else:
-		var select_btn: Button=shell.button("botany-plant","Plant "+str(current.name.en)+" · 1 fiber + 1 water","",true)
-		select_btn.icon=load("res://flora/icons/%s.svg"%current.id)
-		select_btn.disabled=state.count("water")<1 or state.count("fiber")<1 or (current.category in ["forest","orchard"] and not w.buildings.has("bench"))
-	var consume: Button=shell.button("botany-eat","Eat selected fresh produce · %s (%d)"%[selected.name.en,state.count(selected.game.harvest_item)],"")
-	consume.disabled=state.count(selected.game.harvest_item)<1 or state.food>=100
-	var page_count: int=ceili(float(ids.size())/8.0)
-	flora_page=clampi(flora_page,0,maxi(0,page_count-1))
-	for i: int in range(flora_page*8,mini(ids.size(),flora_page*8+8)):
-		var id: String=ids[i]
-		var species: Dictionary=rules.catalog.definitions[id]
-		var b: Button=shell.button("botany-species:"+id,"%s · %s"%[species.name.en,species.name.ar],"",id==flora_selection)
-		b.icon=load("res://flora/icons/%s.svg"%id)
-	shell.button("botany-prev","Previous varieties","<").disabled=flora_page==0
-	shell.button("botany-next","Next varieties · %d/%d"%[flora_page+1,page_count],">").disabled=flora_page>=page_count-1
-	shell.button("botany-back","Back to berry bed","<")
+		var select_btn: Button=shell.button("botany-plant","Plant "+str(selected.name.en)+" · 1 fiber + 1 water","",true)
+		select_btn.icon=load("res://flora/icons/%s.svg"%selected.id)
+		select_btn.disabled=state.count("water")<1 or state.count("fiber")<1 or (selected.category in ["forest","orchard"] and not w.buildings.has("bench"))
+	if rules.consumption(flora_selection)=="fresh":
+		var consume: Button=shell.button("botany-eat","Eat %s ×%d"%[selected.name.en,state.count(selected.game.harvest_item)],"")
+		consume.disabled=not rules.can_eat(state,flora_selection)
 	shell.restore_focus.call_deferred()
+	if flora_clear_pending==flora_slot:
+		shell.focus_action.call_deferred("botany-cancel")
 
 func botany_action(action: String) -> void:
 	if not is_instance_valid(garden) or not garden.near(player.position):
@@ -1134,6 +1157,7 @@ func botany_action(action: String) -> void:
 		return
 	var rules: RefCounted=state.flora
 	var notice := ""
+	if action not in ["botany-clear","botany-confirm-clear","botany-cancel"]: flora_clear_pending=""
 	if action.begins_with("botany-slot:"):
 		var slot:=action.trim_prefix("botany-slot:")
 		if slot in rules.SLOTS: flora_slot=slot
@@ -1149,7 +1173,12 @@ func botany_action(action: String) -> void:
 			"botany-next": flora_page+=1
 			"botany-plant": notice="Planted." if rules.plant(state,flora_slot,flora_selection) else "Planting unavailable."
 			"botany-water": notice="Irrigated." if rules.irrigate(state,flora_slot) else "Irrigation unavailable."
-			"botany-clear": notice="Bed cleared." if rules.remove(state,flora_slot) else "Already empty."
+			"botany-clear": flora_clear_pending=flora_slot
+			"botany-cancel": flora_clear_pending=""
+			"botany-confirm-clear":
+				if flora_clear_pending==flora_slot:
+					notice="Bed cleared." if rules.remove(state,flora_slot) else "Already empty."
+				flora_clear_pending=""
 			"botany-eat": notice="Fresh produce eaten." if rules.eat(state,flora_selection) else "This stock is not ready to eat."
 			"botany-harvest":
 				var receipt: Dictionary=rules.harvest(state,flora_slot)
@@ -1302,6 +1331,13 @@ func choose_profile(id: String) -> void:
 	resume_game()
 
 func route_menu(action: String) -> void:
+	if action.begins_with("kit-produce:"):
+		if shell.current=="kit" and shell.visible and not inside_shelter:
+			var item:=action.trim_prefix("kit-produce:")
+			if state.flora.item_valid(item) and state.flora.eat(state,item.trim_suffix("_produce")):
+				set_message("Fresh produce eaten.")
+				show_shell("kit")
+		return
 	if action.begins_with("botany-"):
 		botany_action(action)
 		return

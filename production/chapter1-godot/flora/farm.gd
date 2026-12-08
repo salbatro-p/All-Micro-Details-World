@@ -9,6 +9,21 @@ func item_valid(id: Variant) -> bool:
 		return false
 	return id.ends_with("_produce") and catalog.definitions.has(id.trim_suffix("_produce"))
 
+func consumption(id: String) -> String:
+	if not catalog.definitions.has(id):
+		return "not_fresh"
+	return str(catalog.definitions[id].game.get("consumption","not_fresh"))
+
+func can_eat(s: RefCounted, id: String) -> bool:
+	return consumption(id)=="fresh" and s.food<100 and s.count(id+"_produce")>0
+
+func item_metadata(item: String) -> Dictionary:
+	if not item_valid(item):
+		return {}
+	var id:=item.trim_suffix("_produce")
+	var d: Dictionary=catalog.definitions[id]
+	return {"name":str(d.name.en),"ar":str(d.name.ar),"icon":"res://flora/icons/%s.svg"%id,"consumption":consumption(id)}
+
 func data(w: Dictionary) -> Dictionary:
 	return w.get("botany", {"schema":1,"plots":{},"water":{}})
 
@@ -44,7 +59,7 @@ func plant(s: RefCounted, slot: String, id: String) -> bool:
 
 func irrigate(s: RefCounted, slot: String) -> bool:
 	var d: Dictionary = data(s.world())
-	if not d.plots.has(slot) or int(d.water[slot]) > 60 or not s.spend({"water":1}):
+	if not d.plots.has(slot) or stage(s.world(),slot)==4 or int(d.water[slot]) > 60 or not s.spend({"water":1}):
 		return false
 	d.water[slot] = mini(120,int(d.water[slot])+60)
 	return true
@@ -68,11 +83,15 @@ func advance(w: Dictionary, elapsed: int) -> void:
 		var plot: Dictionary = d.plots[slot]
 		# Irrigated nursery beds have protected crop-specific microclimates.
 		# One unit of water buys 60 earned ticks, independent of frame rate or batching.
-		var active: int = mini(elapsed,int(d.water[slot]))
-		d.water[slot] = maxi(0,int(d.water[slot])-elapsed)
+		if elapsed<=0 or float(plot.progress)>=float(plot.target):
+			continue
 		var profile: Dictionary = catalog.profiles[catalog.definitions[plot.species].game.profile]
 		var moisture := (float(profile.moisture[0])+float(profile.moisture[1]))*0.5
 		var rate: float = catalog.suitability(plot.species,float(profile.optimum_c),moisture,1.0)
+		if rate<=0.0: continue
+		var needed:=ceili((float(plot.target)-float(plot.progress))/rate)
+		var active:=mini(needed,mini(elapsed,int(d.water[slot])))
+		d.water[slot]=int(d.water[slot])-active
 		plot.progress = minf(float(plot.target),float(plot.progress)+float(active)*rate)
 
 func harvest(s: RefCounted, slot: String) -> Dictionary:
@@ -105,13 +124,7 @@ func remove(s: RefCounted, slot: String) -> bool:
 	return true
 
 func eat(s: RefCounted, id: String) -> bool:
-	if not catalog.definitions.has(id) or s.food>=100:
-		return false
-	var d: Dictionary = catalog.definitions[id]
-	# Only explicitly selected fresh produce: no raw grains, toxic roots, wild plants or herbs.
-	if id not in ["carrot","radish","lettuce","head_lettuce","cucumber","tomato","pepper","pea","watermelon","cantaloupe","apple_dwarf","apple_standard","apricot","nectarine","peach","pear_dwarf","plum","sour_cherry","sweet_cherry","blueberry","strawberry","grape","fig","orange","banana","mango","raspberry","blackberry","pomegranate"]:
-		return false
-	if not s.spend({d.game.harvest_item:1}):
+	if not can_eat(s,id) or not s.spend({id+"_produce":1}):
 		return false
 	s.food=mini(100,s.food+12)
 	return true

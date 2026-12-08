@@ -425,7 +425,7 @@ func clear_rows() -> void:
 		child.queue_free()
 	actions.clear()
 
-func button(id: String, name_of_action: String, icon: String, primary: bool = false) -> Button:
+func button(id: String, name_of_action: String, icon: String, primary: bool = false, parent_override: Control = null) -> Button:
 	var item := Button.new()
 	item.text = name_of_action if icon.is_empty() or MENU_ICONS.has(id) else "%s   %s" % [icon,name_of_action]
 	if MENU_ICONS.has(id):
@@ -443,6 +443,7 @@ func button(id: String, name_of_action: String, icon: String, primary: bool = fa
 	item.add_theme_font_size_override("font_size",19)
 	Look.button_style(item,primary)
 	var destination: Control = kit_target if current=="kit" and is_instance_valid(kit_target) else body
+	if is_instance_valid(parent_override): destination=parent_override
 	destination.add_child(item)
 	actions[id] = item
 	item.pressed.connect(func() -> void:
@@ -813,6 +814,18 @@ func search_box(parent: Control, hint_text: String, initial: String) -> LineEdit
 	parent.add_child(search)
 	return search
 
+func stock_label(id: String) -> String:
+	var d: Dictionary=kit_state.flora.item_metadata(id)
+	return str(d.name) if not d.is_empty() else id.capitalize()
+
+func stock_icon(id: String) -> Texture2D:
+	var d: Dictionary=kit_state.flora.item_metadata(id)
+	var path: String=str(d.icon) if not d.is_empty() else "res://presentation/icons/%s.svg"%id
+	return load(path)
+
+func stock_food(id: String) -> bool:
+	return id in SUPPLIES or kit_state.flora.item_metadata(id).get("consumption","")=="fresh"
+
 func stock_summary(state:RefCounted) -> void:
 	stock_search=search_box(kit_target,"Find a material…",kit_stock_query)
 	stock_search.text_changed.connect(func(query: String) -> void:
@@ -853,10 +866,10 @@ func stock_summary(state:RefCounted) -> void:
 	grid.add_theme_constant_override("h_separation",6)
 	grid.add_theme_constant_override("v_separation",6)
 	kit_target.add_child(grid)
-	for id: String in state.ITEMS:
+	for id: String in state.pack_items():
 		var cell := Button.new()
-		cell.text = "%s\n×%d" % [id.capitalize(),state.count(id)]
-		cell.icon = load("res://presentation/icons/%s.svg"%id)
+		cell.text = "%s\n×%d" % [stock_label(id),state.count(id)]
+		cell.icon = stock_icon(id)
 		cell.expand_icon = true
 		cell.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cell.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
@@ -865,7 +878,7 @@ func stock_summary(state:RefCounted) -> void:
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.add_theme_constant_override("icon_max_width",64)
 		cell.add_theme_font_size_override("font_size",13)
-		cell.tooltip_text = "%s · %d in pack" % [id.capitalize(),state.count(id)]
+		cell.tooltip_text = "%s · %d in pack" % [stock_label(id),state.count(id)]
 		grid.add_child(cell)
 		kit_items[id] = cell
 		actions["stock-"+id] = cell
@@ -917,7 +930,7 @@ func stock_summary(state:RefCounted) -> void:
 	stock_inspect.pressed.connect(func() -> void: toggle_studio(false))
 	if not kit_items.has(kit_selected):
 		kit_selected = "wood"
-		for id: String in state.ITEMS:
+		for id: String in state.pack_items():
 			if state.count(id)>0:
 				kit_selected = id
 				break
@@ -930,7 +943,7 @@ func apply_stock_filter(id: String) -> void:
 	kit_filter = id
 	var shown := 0
 	var first := ""
-	var order: Array = kit_state.ITEMS.duplicate()
+	var order: Array = kit_items.keys()
 	if kit_sort==1:
 		order.sort_custom(func(a: String,b: String) -> bool:
 			var ca: int=kit_state.count(a)
@@ -943,8 +956,8 @@ func apply_stock_filter(id: String) -> void:
 	var query := kit_stock_query.strip_edges().to_lower()
 	for key: String in order:
 		var cell: Button = kit_items[key]
-		var category := id=="all" or (key in SUPPLIES if id=="supplies" else key not in SUPPLIES)
-		cell.visible = category and (query.is_empty() or key.contains(query))
+		var category := id=="all" or (stock_food(key) if id=="supplies" else not stock_food(key))
+		cell.visible = category and (query.is_empty() or key.contains(query) or stock_label(key).to_lower().contains(query))
 		if cell.visible:
 			shown += 1
 			if first.is_empty():
@@ -970,6 +983,10 @@ func use_selected_supply() -> void:
 		last_action = "stock-"+kit_selected
 		kit_active_section = "pack"
 		command.emit("kit-eat" if kit_selected=="berries" else "kit-drink")
+	elif kit_state.flora.can_eat(kit_state,kit_selected.trim_suffix("_produce")):
+		last_action="stock-"+kit_selected
+		kit_active_section="pack"
+		command.emit("kit-produce:"+kit_selected)
 
 func select_stock(id: String) -> void:
 	if not kit_items.has(id) or not is_instance_valid(kit_detail_title) or kit_state==null:
@@ -990,9 +1007,9 @@ func select_stock(id: String) -> void:
 	if is_instance_valid(stock_studio):
 		stock_studio.hide()
 		stock_inspect.text="Inspect 3D model"
-	kit_detail_icon.texture = load("res://presentation/icons/%s.svg"%id)
-	kit_detail_title.text = "%s  ×%d" % [id.capitalize(),kit_state.count(id)]
-	kit_detail_copy.text = str(ITEM_NOTES.get(id,"Material."))
+	kit_detail_icon.texture = stock_icon(id)
+	kit_detail_title.text = "%s  ×%d" % [stock_label(id),kit_state.count(id)]
+	kit_detail_copy.text = ("Fresh produce · +12 food." if stock_food(id) else "Harvested resource · not edible in its current form.") if kit_state.flora.item_valid(id) else str(ITEM_NOTES.get(id,"Material."))
 	for child in kit_links.get_children():
 		kit_links.remove_child(child)
 		child.queue_free()
@@ -1012,12 +1029,12 @@ func select_stock(id: String) -> void:
 		kit_links.add_child(link)
 		kit_link_buttons[recipe] = link
 		link.pressed.connect(func() -> void: inspect_blueprint(recipe))
-	kit_use.visible = kit_can_consume and id in SUPPLIES
+	kit_use.visible = kit_can_consume and (id in SUPPLIES or kit_state.flora.item_metadata(id).get("consumption","")=="fresh")
 	if kit_use.visible:
-		var full: bool = kit_state.food>=100 if id=="berries" else kit_state.water>=100
+		var full: bool = kit_state.water>=100 if id=="water" else kit_state.food>=100
 		kit_use.disabled = full or kit_state.count(id)<1
-		var gain: int = mini(20,100-int(kit_state.food)) if id=="berries" else mini(35,100-int(kit_state.water))
-		kit_use.text = ("%s  ·  +%d %s" % ["Eat" if id=="berries" else "Drink",gain,"food" if id=="berries" else "water"]) if not kit_use.disabled else ("Already full" if full else "None in pack")
+		var gain: int = mini(35,100-int(kit_state.water)) if id=="water" else mini(20 if id=="berries" else 12,100-int(kit_state.food))
+		kit_use.text = ("%s  ·  +%d %s" % ["Drink" if id=="water" else "Eat",gain,"water" if id=="water" else "food"]) if not kit_use.disabled else ("Already full" if full else "None in pack")
 		kit_use.icon = kit_detail_icon.texture
 		kit_use.expand_icon = true
 		kit_use.add_theme_constant_override("icon_max_width",28)
@@ -1273,7 +1290,7 @@ func supply_focus(material: String, action: String) -> void:
 func restore_focus() -> void:
 	if not is_inside_tree() or not is_visible_in_tree():
 		return
-	var retained:BaseButton=actions.get(last_action) if current=="kit" else null
+	var retained:BaseButton=actions.get(last_action) if current in ["kit","botany"] else null
 	if is_instance_valid(retained) and not retained.disabled and retained.is_visible_in_tree():
 		focus_action(last_action)
 		return

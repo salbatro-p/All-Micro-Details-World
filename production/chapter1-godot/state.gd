@@ -76,6 +76,16 @@ func height(x: int, z: int, which: String) -> float:
 		return unedited+0.0
 	return unedited+float(edits.get(coord_id(x,z),0))
 
+func pack_items() -> Array:
+	var ids: Array=ITEMS.duplicate()
+	var extra: Array=[]
+	for item: String in bag:
+		if flora.item_valid(item) and count(item)>0:
+			extra.append(item)
+	extra.sort()
+	ids.append_array(extra)
+	return ids
+
 func count(item: String) -> int:
 	return int(bag.get(item, 0))
 

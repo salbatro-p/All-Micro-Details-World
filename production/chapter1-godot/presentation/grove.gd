@@ -315,6 +315,7 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 		var x := float(id.x*width)+random.randf_range(0.24,width-0.24)
 		var z := float(id.y*width)+random.randf_range(0.24,width-0.24)
 		var height: float = game.ground(x,z)
+		if game.state.occupied=="overworld" and x>-.22 and x<5.12 and z>2.90 and z<4.40: continue
 		if height<0.61 or Vector2(x,z).length()<2.1 or Vector2(x-18.0,z-10.0).length()<2.2:
 			continue
 		if sin(x*0.72+sin(z*0.38))*cos(z*0.61-x*0.24)<-0.17:
@@ -354,6 +355,7 @@ static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 	var stones:Array[Transform3D]=[]
 	for i in range(DETAIL_SAMPLES):
 		var p:=Vector2(id*width)+Vector2(rng.randf_range(.5,width-.5),rng.randf_range(.5,width-.5))
+		if game.state.occupied=="overworld" and p.x>-.22 and p.x<5.12 and p.y>2.90 and p.y<4.40: continue
 		if not detail_clear(p,game.STARTER): continue
 		var y:float=game.ground(p.x,p.y)
 		if y<.72: continue
@@ -382,6 +384,7 @@ static func meadow_clusters(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 	var tones:Array[Color]=[]
 	for i in range(SHRUB_SAMPLES):
 		var p:=Vector2(id*width)+Vector2(rng.randf_range(.5,width-.5),rng.randf_range(.5,width-.5))
+		if game.state.occupied=="overworld" and p.x>-.22 and p.x<5.12 and p.y>2.90 and p.y<4.40: continue
 		if not detail_clear(p,game.STARTER) or game.state.terrain_build_protected(p): continue
 		if is_instance_valid(game.stone_relay) and game.stone_relay.clearance(p): continue
 		if game.lookout_available and p.x>41.5 and p.x<71.1 and p.y>6.0 and p.y<15.5: continue
