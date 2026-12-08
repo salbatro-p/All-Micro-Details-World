@@ -11,7 +11,10 @@ var center:=Vector3.ZERO
 var distance:=3.0
 var angle:=.8
 func _ready() -> void:
-	data=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/hero_assets/batch01/manifest.json"))
+	data={"assets":[]}
+	for batch: int in range(1,3):
+		var part: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/hero_assets/batch%02d/manifest.json"%batch))
+		data.assets.append_array(part.assets)
 	var env:=WorldEnvironment.new()
 	env.environment=Environment.new()
 	env.environment.background_mode=Environment.BG_COLOR
@@ -37,7 +40,7 @@ func _ready() -> void:
 	var col:=VBoxContainer.new()
 	panel.add_child(col)
 	var title:=Label.new()
-	title.text="WILDHAVEN / SKINNED FELID ASSETS"
+	title.text="WILDHAVEN / SKINNED FAUNA ASSETS"
 	col.add_child(title)
 	col.add_child(choose)
 	col.add_child(clips)

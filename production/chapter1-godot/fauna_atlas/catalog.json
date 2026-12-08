@@ -457,9 +457,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "panthera_onca"
+        "profile": "panthera_onca",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/panthera_onca.glb"
       }
     },
     {
@@ -493,9 +494,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "puma_concolor"
+        "profile": "puma_concolor",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/puma_concolor.glb"
       }
     },
     {
@@ -529,9 +531,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "leopardus_pardalis"
+        "profile": "leopardus_pardalis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/leopardus_pardalis.glb"
       }
     },
     {
@@ -565,9 +568,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lynx_rufus"
+        "profile": "lynx_rufus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/lynx_rufus.glb"
       }
     },
     {
@@ -616,9 +620,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "canis_lupus"
+        "profile": "canis_lupus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/canis_lupus.glb"
       }
     },
     {
@@ -653,9 +658,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "vulpes_vulpes"
+        "profile": "vulpes_vulpes",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/vulpes_vulpes.glb"
       }
     },
     {
@@ -690,9 +696,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "vulpes_lagopus"
+        "profile": "vulpes_lagopus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/vulpes_lagopus.glb"
       }
     },
     {
@@ -727,9 +734,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "canis_latrans"
+        "profile": "canis_latrans",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/canis_latrans.glb"
       }
     },
     {
@@ -762,9 +770,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lycaon_pictus"
+        "profile": "lycaon_pictus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/lycaon_pictus.glb"
       }
     },
     {
@@ -797,9 +806,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "canis_mesomelas"
+        "profile": "canis_mesomelas",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch02/canis_mesomelas.glb"
       }
     },
     {
