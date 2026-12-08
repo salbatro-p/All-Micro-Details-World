@@ -4632,9 +4632,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "phoenicopterus_roseus"
+        "profile": "phoenicopterus_roseus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/phoenicopterus_roseus.glb"
       }
     },
     {
@@ -4668,9 +4669,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pavo_cristatus"
+        "profile": "pavo_cristatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch13/pavo_cristatus.glb"
       }
     },
     {

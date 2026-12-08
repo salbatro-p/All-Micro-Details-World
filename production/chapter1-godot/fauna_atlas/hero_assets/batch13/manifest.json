@@ -1,0 +1,32 @@
+{
+  "batch": 13,
+  "base": "ebd748beab82a4d907e2625095d3bc66764f0d8e",
+  "assets": [
+    {
+      "id": "phoenicopterus_roseus",
+      "vertices": 10582,
+      "triangles": 21072,
+      "joints": 21,
+      "clips": 8,
+      "bytes": 650164,
+      "blob_sha": "2ae411a0db95467f6e69f02d081c6042328ce16e",
+      "path": "res://fauna_atlas/hero_assets/batch13/phoenicopterus_roseus.glb",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "pavo_cristatus",
+      "vertices": 14398,
+      "triangles": 28516,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 855120,
+      "blob_sha": "55912d4aa7108d9f1888762fe56b1ced5e20bd56",
+      "path": "res://fauna_atlas/hero_assets/batch13/pavo_cristatus.glb",
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "batch_state": "PARTIAL_2_OF_10",
+  "acceptance": "NOT_VERIFIED",
+  "method": "Differentiated avian mesh, skin and clips; binary header, index and joint bounds and normalized weights checked. Source retained.",
+  "limitations": "No native import, visual review, LOD performance, authored textures, IK or final AAA acceptance. No campaign unlock."
+}
