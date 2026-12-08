@@ -6,7 +6,9 @@ const FieldLedger = preload("res://expedition/survey_ledger.gd")
 const TrackLedger = preload("res://wildlife/track_ledger.gd")
 const Works = preload("res://settlement/works_ledger.gd")
 const Build = preload("res://construction/build_ledger.gd")
+const FloraFarm = preload("res://flora/farm.gd")
 const BUILD := 6
+var flora := FloraFarm.new()
 const MAX_SAFE_TICK := 1000000000
 const MAX_COORD := 1000000
 const ITEMS := ["wood", "stone", "fiber", "quartz", "berries", "water", "glass", "ceramic"]
@@ -78,7 +80,7 @@ func count(item: String) -> int:
 	return int(bag.get(item, 0))
 
 func add(item: String, quantity: int) -> void:
-	if item in ITEMS:
+	if item in ITEMS or flora.item_valid(item):
 		bag[item] = maxi(0, count(item) + quantity)
 
 func spend(cost: Dictionary) -> bool:
@@ -302,6 +304,7 @@ func advance(steps: int) -> void:
 		farm.seeds -= growth
 		farm.water -= growth
 		farm.harvest += growth * 2
+		flora.advance(entry,elapsed)
 		Industry.advance(entry.factory,next_tick)
 		if key=="overworld" and entry.has("island_works"):
 			Works.advance(entry.island_works,next_tick,entry.get("field_survey",{}))
@@ -335,7 +338,7 @@ func restore(d: Variant) -> bool:
 	if not d.get("bag") is Dictionary or not d.get("knowledge") is Dictionary or not d.get("worlds") is Dictionary:
 		return false
 	for item in d.bag:
-		if item not in ITEMS or not natural(d.bag[item], 1000000):
+		if (item not in ITEMS and not flora.item_valid(item)) or not natural(d.bag[item], 1000000):
 			return false
 	for key in d.knowledge:
 		if key not in ["quartz_observed", "optics_tested"] or d.knowledge[key] != true:
@@ -350,6 +353,8 @@ func restore(d: Variant) -> bool:
 			return false
 		var w: Variant = d.worlds[key]
 		if not w is Dictionary or w.get("cursor") != d.tick:
+			return false
+		if w.has("botany") and (key!="overworld" or not flora.valid(w.botany)):
 			return false
 		if w.has("animal_tracks") and (key!="overworld" or not TrackLedger.valid(w.animal_tracks)):
 			return false

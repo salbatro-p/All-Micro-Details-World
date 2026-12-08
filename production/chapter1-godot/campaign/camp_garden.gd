@@ -1,6 +1,8 @@
 extends Node3D
 ## A visible camp interface over the existing farm counters. No new clock or save fields.
 const Art=preload("res://presentation/art.gd")
+const Nursery=preload("res://flora/beds.gd")
+var nursery: Node3D
 const SITE:=Vector2(2.0,2.43)
 const ACCESS:=1.31
 var game: Node3D
@@ -32,6 +34,9 @@ func setup(host: Node3D) -> void:
 	growth_sign.visibility_range_end=4.0
 	growth_sign.modulate=Color("#f1dfb9")
 	add_child(growth_sign)
+	nursery=Nursery.new()
+	add_child(nursery)
+	nursery.setup(game)
 	refresh()
 
 func near(feet: Vector3) -> bool:
@@ -47,6 +52,7 @@ static func crop_status(farm:Dictionary,tick:int) -> String:
 	return "EMPTY BED"
 
 func refresh() -> void:
+	if is_instance_valid(nursery): nursery.refresh()
 	var farm: Dictionary=game.state.world().farm
 	var stage:int=crop_stage(farm)
 	var copy:String=crop_status(farm,game.state.tick)

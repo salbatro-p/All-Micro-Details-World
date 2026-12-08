@@ -1,21 +1,20 @@
 extends Node3D
-## Original procedural specimen renderer for review. Not a final authored mesh library.
+## Original botanical art: curved leaf blades, layered painterly surfaces and species variation.
+const Art=preload("res://presentation/art.gd")
+const Leaf=preload("res://flora/leaf_mesh.gd")
 var materials: Dictionary = {}
 var geometry: Node3D
 var last_key := ""
 
-func material(c: Color) -> StandardMaterial3D:
+func material(c: Color) -> Material:
 	if not materials.has(c):
-		var m := StandardMaterial3D.new()
-		m.albedo_color = c
-		m.roughness = 0.86
-		materials[c] = m
+		materials[c] = Art.surface(c,15.0,.19,0.0)
 	return materials[c]
 
 func ellipsoid(parent: Node3D, at: Vector3, extent: Vector3, c: Color, angle: float = 0.0) -> void:
 	var mesh := SphereMesh.new()
-	mesh.radial_segments = 12
-	mesh.rings = 6
+	mesh.radial_segments = 24
+	mesh.rings = 12
 	var n := MeshInstance3D.new()
 	n.mesh = mesh
 	n.scale = extent
@@ -51,7 +50,9 @@ func show_species(d: Dictionary, stage: int) -> void:
 	geometry = Node3D.new()
 	add_child(geometry)
 	var soil := Color("#493c35")
-	var green := Color("#648858")
+	var rng:=RandomNumberGenerator.new()
+	rng.seed=hash(str(d.id))
+	var green := Color("#648858").lerp(Color("#9bb56b"),rng.randf_range(.05,.46))
 	var accent := Color(d.accent)
 	var bark := Color("#75614d")
 	ellipsoid(geometry, Vector3(0,-0.1,0), Vector3(1.5,0.22,1.5), soil)
@@ -93,7 +94,9 @@ func show_species(d: Dictionary, stage: int) -> void:
 			if ready and d.category=="orchard":
 				ellipsoid(geometry,tip-Vector3.UP*0.17,Vector3(0.16,0.18,0.16),accent)
 		return
-	var count := 7 if stage >= 3 else 4
+	var leaves:=SurfaceTool.new()
+	leaves.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var count := 10 if stage >= 3 else 5
 	for i: int in range(count):
 		var theta := float(i)*2.39996
 		var spread := 0.38*growth
@@ -107,7 +110,12 @@ func show_species(d: Dictionary, stage: int) -> void:
 			leaf = Vector3(0.07,0.47,0.11)*growth
 		elif form == "rosette":
 			leaf = Vector3(0.48,0.12,0.30)*growth
-		ellipsoid(geometry,tip,leaf,green.lightened(float(i%3)*0.10),theta)
+		for j: int in range(3 if stage>=3 else 2):
+			var yaw:=theta+float(j-1)*.64
+			var end:=tip+Vector3(cos(yaw)*leaf.x,leaf.y*.5,sin(yaw)*leaf.x)
+			if form in ["grass","allium","fern"]:
+				end=tip+Vector3(cos(yaw)*.16,leaf.y,sin(yaw)*.16)
+			Leaf.blade(leaves,tip,end,maxf(.025,leaf.z*.48),green.lightened(float((i+j)%3)*.08),.22 if form in ["root","herb","fern"] else .04)
 		if ready and form in ["fruiting","pod","shrub","vine","grass","flowerhead"]:
 			var fruit_size := Vector3(0.16,0.16,0.16)
 			if form=="pod":
@@ -118,5 +126,6 @@ func show_species(d: Dictionary, stage: int) -> void:
 			elif form=="flowerhead":
 				fruit_size=Vector3(0.34,0.22,0.34)
 			ellipsoid(geometry,tip+Vector3.UP*0.07,fruit_size,accent,theta)
+	Leaf.finish(leaves,geometry)
 	if ready and form in ["root","allium"]:
 		ellipsoid(geometry,Vector3(0,0.13,0),Vector3(0.29,0.34,0.29),accent)

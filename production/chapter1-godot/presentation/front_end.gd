@@ -35,7 +35,7 @@ var wildlife_cards: Dictionary = {}
 const PAGE_ART := {
 	"kit":"workshop","technology":"science","settings":"system","controls":"system",
 	"saves":"expedition","pause":"expedition","wildlife":"wildlife","opening-routes":"navigation",
-	"relay-chart":"navigation","camp-garden":"workshop","works":"workshop","works-ops":"workshop",
+	"relay-chart":"navigation","camp-garden":"workshop","botany":"workshop","works":"workshop","works-ops":"workshop",
 	"shore-view":"expedition","foundation-finale":"expedition"
 }
 var badge: Label
@@ -345,7 +345,7 @@ func reflow() -> void:
 	title_detail.visible = current=="title" and size.x>=1080.0 and size.y>=620.0
 	pause_detail.visible = current=="pause" and size.x>=1080.0 and size.y>=600.0
 	chart_caption.visible = title_detail.visible
-	atlas_surface.visible=current in ["kit","technology","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","works","works-ops","foundation-finale"]
+	atlas_surface.visible=current in ["kit","technology","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","botany","works","works-ops","foundation-finale"]
 	chart.visible = current in ["kit","technology"] and size.y>=800.
 	if is_instance_valid(route_grid):
 		route_grid.columns=2 if width>=700. else 1
@@ -1450,6 +1450,9 @@ func page(id: String, available_save: bool) -> void:
 		"opening-routes":
 			headline.text = "Choose your way"
 			standfirst.text = "Optional bearings. No locked route, no required tutorial. You can change your mind at any time."
+		"botany":
+			headline.text = "Botanical Nursery"
+			standfirst.text = "Cultivate living resources."
 		"camp-garden":
 			headline.text = "Camp Berry Bed"
 			standfirst.text = "Food grows when time passes in the expedition."

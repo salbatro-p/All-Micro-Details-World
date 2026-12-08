@@ -1,0 +1,42 @@
+extends SceneTree
+const State=preload("res://state.gd")
+var errors: Array[String]=[]
+func check(ok: bool, label: String) -> void:
+	if not ok: errors.append(label)
+func _initialize() -> void:
+	var s:=State.new()
+	s.start(123)
+	s.world().buildings.camp=true
+	s.add("fiber",8)
+	s.add("water",8)
+	check(s.flora.plant(s,"0","radish"),"plant")
+	check(not s.flora.plant(s,"0","carrot"),"occupied")
+	check(not s.flora.plant(s,"1","apple_standard"),"tree gated")
+	check(s.count("fiber")==7 and s.count("water")==7,"cost")
+	check(s.flora.harvest(s,"0").is_empty(),"early harvest")
+	s.advance(28)
+	check(s.flora.stage(s.world(),"0")==4,"mature")
+	check(s.flora.harvest(s,"0").get("quantity",0)==2,"yield")
+	check(s.count("radish_produce")==2,"bag")
+	check(s.flora.harvest(s,"0").is_empty(),"no duplication")
+	s.food=70
+	check(s.flora.eat(s,"radish") and s.food==82,"food")
+	check(s.flora.plant(s,"1","tomato"),"tomato")
+	s.advance(70)
+	check(s.flora.stage(s.world(),"1")<4,"dry pauses")
+	check(s.flora.irrigate(s,"1"),"water")
+	s.advance(10)
+	check(s.flora.stage(s.world(),"1")==4,"resumed")
+	check(not s.flora.harvest(s,"1").is_empty(),"tomato harvest")
+	check(s.flora.stage(s.world(),"1")==3,"regrowth")
+	var r:=State.new()
+	check(r.restore(JSON.parse_string(JSON.stringify(s.snapshot()))),"save restore")
+	check(r.count("radish_produce")==1 and r.flora.stage(r.world(),"1")==3,"persistent")
+	var invalid: Dictionary=s.snapshot()
+	invalid.worlds.overworld.botany.water["1"]=999
+	check(not r.restore(invalid),"invalid water rejected")
+	var old:=State.new()
+	old.start(3)
+	check(r.restore(old.snapshot()),"old save")
+	print("BOTANY_CAMPAIGN errors=",errors)
+	quit(0 if errors.is_empty() else 1)
