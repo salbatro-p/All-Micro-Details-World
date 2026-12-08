@@ -1,0 +1,129 @@
+{
+  "batch": 11,
+  "base": "99436b67e2ed9b91fd058d19add52b1bbae89392",
+  "assets": [
+    {
+      "id": "odobenus_rosmarus",
+      "path": "res://fauna_atlas/hero_assets/batch11/odobenus_rosmarus.glb",
+      "vertices": 9418,
+      "triangles": 18828,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 557828,
+      "blob_sha": "a9898af5dec0b6e57054ddcc65a6a5ad2a345926",
+      "status": "NOT_VERIFIED",
+      "family": "pinniped"
+    },
+    {
+      "id": "phoca_vitulina",
+      "path": "res://fauna_atlas/hero_assets/batch11/phoca_vitulina.glb",
+      "vertices": 8234,
+      "triangles": 16460,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 491552,
+      "blob_sha": "79dbb83c5252aaffb990c9650991e680baeccc48",
+      "status": "NOT_VERIFIED",
+      "family": "pinniped"
+    },
+    {
+      "id": "mirounga_leonina",
+      "path": "res://fauna_atlas/hero_assets/batch11/mirounga_leonina.glb",
+      "vertices": 7884,
+      "triangles": 15764,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 471960,
+      "blob_sha": "6ea0dfeeba8a8b666d11cf27965e8fa3e5dca930",
+      "status": "NOT_VERIFIED",
+      "family": "pinniped"
+    },
+    {
+      "id": "zalophus_californianus",
+      "path": "res://fauna_atlas/hero_assets/batch11/zalophus_californianus.glb",
+      "vertices": 7834,
+      "triangles": 15657,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 469180,
+      "blob_sha": "ea5dbf651c47e20bea74f390e08f1af8fb1f5567",
+      "status": "NOT_VERIFIED",
+      "family": "pinniped"
+    },
+    {
+      "id": "dugong_dugon",
+      "path": "res://fauna_atlas/hero_assets/batch11/dugong_dugon.glb",
+      "vertices": 9060,
+      "triangles": 18116,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 537824,
+      "blob_sha": "24d88ab16ca6cd0cf91485cb75a36f11a2e3240a",
+      "status": "NOT_VERIFIED",
+      "family": "sirenian"
+    },
+    {
+      "id": "trichechus_manatus",
+      "path": "res://fauna_atlas/hero_assets/batch11/trichechus_manatus.glb",
+      "vertices": 9080,
+      "triangles": 18156,
+      "joints": 13,
+      "clips": 5,
+      "bytes": 538916,
+      "blob_sha": "c344232322778137a2dc642fb8287147e0cbf457",
+      "status": "NOT_VERIFIED",
+      "family": "sirenian"
+    },
+    {
+      "id": "aquila_chrysaetos",
+      "path": "res://fauna_atlas/hero_assets/batch11/aquila_chrysaetos.glb",
+      "vertices": 12326,
+      "triangles": 24604,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 740528,
+      "blob_sha": "629e07875f36a3a9c418cc12d3bda224ba9f002d",
+      "status": "NOT_VERIFIED",
+      "family": "bird"
+    },
+    {
+      "id": "haliaeetus_leucocephalus",
+      "path": "res://fauna_atlas/hero_assets/batch11/haliaeetus_leucocephalus.glb",
+      "vertices": 11458,
+      "triangles": 22900,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 692152,
+      "blob_sha": "2a9a612622e8dd4af4411ff95f08929fc356014d",
+      "status": "NOT_VERIFIED",
+      "family": "bird"
+    },
+    {
+      "id": "falco_peregrinus",
+      "path": "res://fauna_atlas/hero_assets/batch11/falco_peregrinus.glb",
+      "vertices": 11286,
+      "triangles": 22535,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 682416,
+      "blob_sha": "6633e1727060476aadc7b0f81f32bc9db033c203",
+      "status": "NOT_VERIFIED",
+      "family": "bird"
+    },
+    {
+      "id": "bubo_bubo",
+      "path": "res://fauna_atlas/hero_assets/batch11/bubo_bubo.glb",
+      "vertices": 18590,
+      "triangles": 37159,
+      "joints": 16,
+      "clips": 7,
+      "bytes": 1091528,
+      "blob_sha": "7e8c17c86b95c141661342cbca7abd8cf4f7caf9",
+      "status": "NOT_VERIFIED",
+      "family": "bird"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Distinct aquatic flippers and hind flippers; avian two-legged skeleton, paired wing joints, primary feather volumes, beak and tail fan; provisional flight and glide clips. Static GLB header/metadata checks.",
+  "limitations": "Feather geometry, wing fold, toe detail, species markings and flight motion require native review. No authored texture/groom, IK, LOD, or AAA acceptance."
+}

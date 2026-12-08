@@ -3885,9 +3885,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "odobenus_rosmarus"
+        "profile": "odobenus_rosmarus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/odobenus_rosmarus.glb"
       }
     },
     {
@@ -3921,9 +3922,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "phoca_vitulina"
+        "profile": "phoca_vitulina",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/phoca_vitulina.glb"
       }
     },
     {
@@ -3957,9 +3959,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "mirounga_leonina"
+        "profile": "mirounga_leonina",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/mirounga_leonina.glb"
       }
     },
     {
@@ -3993,9 +3996,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "zalophus_californianus"
+        "profile": "zalophus_californianus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/zalophus_californianus.glb"
       }
     },
     {
@@ -4029,9 +4033,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dugong_dugon"
+        "profile": "dugong_dugon",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/dugong_dugon.glb"
       }
     },
     {
@@ -4065,9 +4070,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "trichechus_manatus"
+        "profile": "trichechus_manatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/trichechus_manatus.glb"
       }
     },
     {
@@ -4102,9 +4108,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "aquila_chrysaetos"
+        "profile": "aquila_chrysaetos",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/aquila_chrysaetos.glb"
       }
     },
     {
@@ -4139,9 +4146,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "haliaeetus_leucocephalus"
+        "profile": "haliaeetus_leucocephalus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/haliaeetus_leucocephalus.glb"
       }
     },
     {
@@ -4176,9 +4184,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "falco_peregrinus"
+        "profile": "falco_peregrinus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/falco_peregrinus.glb"
       }
     },
     {
@@ -4213,9 +4222,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "bubo_bubo"
+        "profile": "bubo_bubo",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch11/bubo_bubo.glb"
       }
     },
     {
