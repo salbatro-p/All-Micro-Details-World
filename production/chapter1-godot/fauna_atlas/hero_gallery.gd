@@ -12,7 +12,7 @@ var distance:=3.0
 var angle:=.8
 func _ready() -> void:
 	data={"assets":[]}
-	for batch: int in range(1,3):
+	for batch: int in range(1,4):
 		var part: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/hero_assets/batch%02d/manifest.json"%batch))
 		data.assets.append_array(part.assets)
 	var env:=WorldEnvironment.new()

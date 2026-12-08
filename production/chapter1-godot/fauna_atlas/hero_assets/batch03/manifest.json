@@ -1,0 +1,129 @@
+{
+  "batch": 3,
+  "base": "be8de06032f80b1a136fce77430829a3313d03b8",
+  "assets": [
+    {
+      "id": "vulpes_zerda",
+      "path": "res://fauna_atlas/hero_assets/batch03/vulpes_zerda.glb",
+      "vertices": 7516,
+      "triangles": 15028,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 471832,
+      "blob_sha": "47351a79880e3d35ff220913381cae2f9a102af6",
+      "status": "NOT_VERIFIED",
+      "family": "canid"
+    },
+    {
+      "id": "ursus_arctos",
+      "path": "res://fauna_atlas/hero_assets/batch03/ursus_arctos.glb",
+      "vertices": 11494,
+      "triangles": 22988,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 694704,
+      "blob_sha": "600b7bb7d47ed26145cea8feee128387b7b5d904",
+      "status": "NOT_VERIFIED",
+      "family": "bear"
+    },
+    {
+      "id": "ursus_americanus",
+      "path": "res://fauna_atlas/hero_assets/batch03/ursus_americanus.glb",
+      "vertices": 10640,
+      "triangles": 21276,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 646760,
+      "blob_sha": "6f930f4d8a3f53ced3158ea38be0b07fcf1d474b",
+      "status": "NOT_VERIFIED",
+      "family": "bear"
+    },
+    {
+      "id": "ursus_thibetanus",
+      "path": "res://fauna_atlas/hero_assets/batch03/ursus_thibetanus.glb",
+      "vertices": 11220,
+      "triangles": 22431,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 679304,
+      "blob_sha": "288ef80752b93507c6b91bd12e7fc14cadca0036",
+      "status": "NOT_VERIFIED",
+      "family": "bear"
+    },
+    {
+      "id": "ursus_maritimus",
+      "path": "res://fauna_atlas/hero_assets/batch03/ursus_maritimus.glb",
+      "vertices": 8426,
+      "triangles": 16852,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 522916,
+      "blob_sha": "303664b8c02350612faa70cbcf193e08934ce605",
+      "status": "NOT_VERIFIED",
+      "family": "bear"
+    },
+    {
+      "id": "ailuropoda_melanoleuca",
+      "path": "res://fauna_atlas/hero_assets/batch03/ailuropoda_melanoleuca.glb",
+      "vertices": 13404,
+      "triangles": 26804,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 801700,
+      "blob_sha": "3fd30cb459f7966f42b300db43de1f533985f7f0",
+      "status": "NOT_VERIFIED",
+      "family": "bear"
+    },
+    {
+      "id": "gulo_gulo",
+      "path": "res://fauna_atlas/hero_assets/batch03/gulo_gulo.glb",
+      "vertices": 7562,
+      "triangles": 15116,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 474536,
+      "blob_sha": "2320fd58c00001b3bcd6c86335a762d673003745",
+      "status": "NOT_VERIFIED",
+      "family": "mustelid"
+    },
+    {
+      "id": "lutra_lutra",
+      "path": "res://fauna_atlas/hero_assets/batch03/lutra_lutra.glb",
+      "vertices": 5994,
+      "triangles": 11980,
+      "joints": 22,
+      "clips": 6,
+      "bytes": 395972,
+      "blob_sha": "32e629d86312b01cd91a25d3d85336543c3f485b",
+      "status": "NOT_VERIFIED",
+      "family": "mustelid"
+    },
+    {
+      "id": "enhydra_lutris",
+      "path": "res://fauna_atlas/hero_assets/batch03/enhydra_lutris.glb",
+      "vertices": 7490,
+      "triangles": 14976,
+      "joints": 22,
+      "clips": 6,
+      "bytes": 479720,
+      "blob_sha": "3b56ca5f8fec7b5ae3d67b42733183e9b2dd7eaf",
+      "status": "NOT_VERIFIED",
+      "family": "mustelid"
+    },
+    {
+      "id": "mustela_erminea",
+      "path": "res://fauna_atlas/hero_assets/batch03/mustela_erminea.glb",
+      "vertices": 4630,
+      "triangles": 9252,
+      "joints": 22,
+      "clips": 5,
+      "bytes": 310320,
+      "blob_sha": "59653f2bbe4680cad9ce7f4aa63e47e90ccd5c62",
+      "status": "NOT_VERIFIED",
+      "family": "mustelid"
+    }
+  ],
+  "acceptance": "NOT_VERIFIED",
+  "method": "Original implicit surfaces, bear shoulder and paw geometry, muzzle/ear variations, otter foot and swim clip, species pigment variants. Static GLB header/metadata validation only.",
+  "limitations": "No native Godot import, visual approval, authored PBR textures, groom, IK or production LOD. Proportions and clips are design approximations. Otter swim clip is a provisional motion."
+}

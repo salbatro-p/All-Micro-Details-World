@@ -12,7 +12,7 @@
       "bytes": 525264,
       "blob_sha": "5ca1f4d58a6e42b9ed216298e9843f0c36aa0afe",
       "status": "NOT_VERIFIED",
-      "family": "#ead2ad"
+      "family": "felid"
     },
     {
       "id": "puma_concolor",
@@ -24,7 +24,7 @@
       "bytes": 409180,
       "blob_sha": "3cda3ed7921df06a2f8e2f32cf9dcce0d39e8961",
       "status": "NOT_VERIFIED",
-      "family": "#e6d6bc"
+      "family": "felid"
     },
     {
       "id": "leopardus_pardalis",
@@ -36,7 +36,7 @@
       "bytes": 434140,
       "blob_sha": "144072ffa82adfbeb3f12f06ffbbd644b8f81d9f",
       "status": "NOT_VERIFIED",
-      "family": "#ede0c4"
+      "family": "felid"
     },
     {
       "id": "lynx_rufus",
@@ -48,7 +48,7 @@
       "bytes": 523332,
       "blob_sha": "577d133cbec831ed9f94273f836f0765368c923d",
       "status": "NOT_VERIFIED",
-      "family": "#e3cdb1"
+      "family": "felid"
     },
     {
       "id": "canis_lupus",
@@ -60,7 +60,7 @@
       "bytes": 430616,
       "blob_sha": "4fc7ee2b1642bd8b935286c64a63b4c30992ff36",
       "status": "NOT_VERIFIED",
-      "family": "#d0c9b5"
+      "family": "canid"
     },
     {
       "id": "vulpes_vulpes",
@@ -72,7 +72,7 @@
       "bytes": 399680,
       "blob_sha": "9141bc3b8de22ae1cfff705f90aa5d2a2e43fb7b",
       "status": "NOT_VERIFIED",
-      "family": "#e5d9c2"
+      "family": "canid"
     },
     {
       "id": "vulpes_lagopus",
@@ -84,7 +84,7 @@
       "bytes": 598120,
       "blob_sha": "ab64cb348aec43080cff78d6994dc5f8a6330a4b",
       "status": "NOT_VERIFIED",
-      "family": "#ece8dc"
+      "family": "canid"
     },
     {
       "id": "canis_latrans",
@@ -96,7 +96,7 @@
       "bytes": 417468,
       "blob_sha": "f9166a1002f92c023cd92defd8d40e96be9d6b1d",
       "status": "NOT_VERIFIED",
-      "family": "#e3d6bd"
+      "family": "canid"
     },
     {
       "id": "lycaon_pictus",
@@ -108,7 +108,7 @@
       "bytes": 418412,
       "blob_sha": "2e6e20a9e3c6330d5aa50a081c6b0dff1e9bac82",
       "status": "NOT_VERIFIED",
-      "family": "#e2d4be"
+      "family": "canid"
     },
     {
       "id": "canis_mesomelas",
@@ -120,7 +120,7 @@
       "bytes": 407324,
       "blob_sha": "f52613c089cbd6a53370e1add543ad53757e7ab5",
       "status": "NOT_VERIFIED",
-      "family": "#e7d5bb"
+      "family": "canid"
     }
   ],
   "acceptance": "NOT_VERIFIED",

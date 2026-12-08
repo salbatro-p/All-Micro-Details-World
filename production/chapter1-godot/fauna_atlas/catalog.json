@@ -842,9 +842,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "vulpes_zerda"
+        "profile": "vulpes_zerda",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/vulpes_zerda.glb"
       }
     },
     {
@@ -879,9 +880,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "ursus_arctos"
+        "profile": "ursus_arctos",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/ursus_arctos.glb"
       }
     },
     {
@@ -916,9 +918,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ursus_americanus"
+        "profile": "ursus_americanus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/ursus_americanus.glb"
       }
     },
     {
@@ -953,9 +956,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ursus_thibetanus"
+        "profile": "ursus_thibetanus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/ursus_thibetanus.glb"
       }
     },
     {
@@ -988,9 +992,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "ursus_maritimus"
+        "profile": "ursus_maritimus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/ursus_maritimus.glb"
       }
     },
     {
@@ -1023,9 +1028,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ailuropoda_melanoleuca"
+        "profile": "ailuropoda_melanoleuca",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/ailuropoda_melanoleuca.glb"
       }
     },
     {
@@ -1060,9 +1066,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "gulo_gulo"
+        "profile": "gulo_gulo",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/gulo_gulo.glb"
       }
     },
     {
@@ -1097,9 +1104,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lutra_lutra"
+        "profile": "lutra_lutra",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/lutra_lutra.glb"
       }
     },
     {
@@ -1134,9 +1142,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "enhydra_lutris"
+        "profile": "enhydra_lutris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/enhydra_lutris.glb"
       }
     },
     {
@@ -1171,9 +1180,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "mustela_erminea"
+        "profile": "mustela_erminea",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch03/mustela_erminea.glb"
       }
     },
     {
