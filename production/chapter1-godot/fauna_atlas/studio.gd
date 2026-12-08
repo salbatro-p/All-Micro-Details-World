@@ -1,5 +1,5 @@
 extends Node3D
-const Rig=preload("res://fauna_atlas/creature.gd")
+const Rig=preload("res://fauna_atlas/extended_creature.gd")
 const Atlas=preload("res://fauna_atlas/atlas.gd")
 const Art=preload("res://presentation/art.gd")
 var profiles: Dictionary={}
@@ -75,7 +75,9 @@ func rebuild() -> void:
 	specimen.setup(d,stage.selected)
 	var factor: float=[.35,.60,.82,1.0][stage.selected]
 	target=Vector3.UP*float(d.height)*factor*.52
-	distance=maxf(2.0,maxf(float(d.height),float(d.length)+float(d.tail))*factor*1.65)
+	distance=maxf(.012,maxf(float(d.height),float(d.length)+float(d.tail))*factor*1.65)
+	camera.near=maxf(.0004,distance*.006)
+	camera.far=maxf(80.0,distance*12.0)
 	label.text="%s\n%s\n%s\nPreview only · locked from Chapter I\nDrag right mouse to orbit · wheel to zoom"%[atlas.species[id].name.ar,atlas.species[id].taxon,d.kind]
 func _process(dt: float) -> void:
 	if not is_instance_valid(specimen): return
@@ -85,6 +87,6 @@ func _process(dt: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index==MOUSE_BUTTON_RIGHT: dragging=event.pressed
-		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_UP: distance=maxf(.8,distance*.9)
-		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_DOWN: distance=minf(80.,distance*1.1)
+		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_UP: distance=maxf(.006,distance*.9)
+		if event.pressed and event.button_index==MOUSE_BUTTON_WHEEL_DOWN: distance=minf(250.,distance*1.1)
 	elif event is InputEventMouseMotion and dragging: orbit-=event.relative.x*.008
