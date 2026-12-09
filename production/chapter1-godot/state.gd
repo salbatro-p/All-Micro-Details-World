@@ -7,6 +7,7 @@ const TrackLedger = preload("res://wildlife/track_ledger.gd")
 const Works = preload("res://settlement/works_ledger.gd")
 const Build = preload("res://construction/build_ledger.gd")
 const FloraFarm = preload("res://flora/farm.gd")
+const StarterIsland=preload("res://frontier/starter_island.gd")
 const BUILD := 6
 var flora := FloraFarm.new()
 const MAX_SAFE_TICK := 1000000000
@@ -66,7 +67,7 @@ func baseline(x: int, z: int, which: String) -> float:
 	land += 1.25 * sin(float(x + z) * 0.081 + phase)
 	# A continuous starter island eases naturally into the larger deterministic archipelago.
 	var starter := 6.0 - Vector2(x, z).length() * 0.16 + 0.55 * sin(x * 0.17) * cos(z * 0.13)
-	return maxf(land - 3.6, starter)
+	return StarterIsland.expand(maxf(land - 3.6, starter),x,z,which)
 
 func height(x: int, z: int, which: String) -> float:
 	var w: Dictionary = worlds.get(which, {})

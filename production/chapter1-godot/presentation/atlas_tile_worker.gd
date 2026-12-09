@@ -4,6 +4,7 @@ const SIDE:=129
 const IMAGE_SIDE:=257
 const STRIDE:=259
 const SEA_LEVEL=preload("res://physics/ocean_motion.gd").SURFACE
+const StarterIsland=preload("res://frontier/starter_island.gd")
 
 static func bake(job:Dictionary)->Dictionary:
 	var started:=Time.get_ticks_usec()
@@ -38,7 +39,7 @@ static func bake(job:Dictionary)->Dictionary:
 			var land:float=4.5+sx[x]+sz[z]
 			land+=diag[x+z]
 			var starter:=6.0-Vector2(wx,wz).length()*.16+.55*ax[x]*az[z]
-			var h:=maxf(land-3.6,starter)
+			var h:=StarterIsland.expand(maxf(land-3.6,starter),wx,wz,world)
 			if not terrain.is_empty():h+=float(terrain.get("%s:%s"%[wx,wz],0))
 			var at:=Vector2i(wx,wz)
 			if columns.has(at):
