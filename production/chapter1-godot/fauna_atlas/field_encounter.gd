@@ -1,0 +1,175 @@
+extends Node3D
+## Explicit opt-in, in-world observation of provisional atlas art.
+## Deliberately separate from the two campaign animals, saves, combat and release gates.
+const AtlasData=preload("res://fauna_atlas/atlas.gd")
+const Procedural=preload("res://fauna_atlas/extended_creature.gd")
+const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
+const Finish=preload("res://fauna_atlas/finish/finish.gd")
+const WATER_KINDS=["cetacean","shark","sirenian","ray","fish","seahorse","eel","cephalopod","jelly","star","urchin","coral","sponge","marine_reptile"]
+const FLYING_KINDS=["bird","bat","pterosaur","butterfly"]
+const STATIONARY_KINDS=["coral","sponge","shell","urchin","star"]
+var atlas:=AtlasData.new()
+var profiles: Dictionary={}
+var ids: Array[String]=[]
+var selected_id: String=""
+var active_id: String=""
+var actor: Node3D
+var animator: AnimationPlayer
+var marker: Label3D
+var world: Node3D
+var anchor:=Vector3.ZERO
+var visual_offset:=Vector3.ZERO
+var mode: String=""
+var medium: String=""
+var clock:=0.0
+var size_hint:=1.0
+var source: String=""
+var status: String="Choose a species to observe in the expedition."
+func _init() -> void:
+	var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/art_profiles.json"))
+	if raw is Dictionary: profiles=raw
+	for id: String in atlas.species:
+		if profiles.has(id): ids.append(id)
+	if not ids.is_empty(): selected_id=ids[0]
+func habitat_mode(id: String) -> String:
+	if not profiles.has(id): return ""
+	var kind: String=str(profiles[id].kind)
+	var row: Dictionary=atlas.species[id]
+	if kind in WATER_KINDS: return "water"
+	# Some shelled or crustacean profiles represent marine species.
+	if kind in ["shell","crustacean","worm","slug","turtle","pinniped"] and "ocean" in row.habitat_candidates and not ("woodland" in row.habitat_candidates or "soil" in row.habitat_candidates): return "water"
+	if kind in FLYING_KINDS: return "air"
+	return "land"
+func matching(query: String) -> Array[String]:
+	var matches: Array[String]=[]
+	var needle:=query.strip_edges().to_lower()
+	for id: String in ids:
+		var row: Dictionary=atlas.species[id]
+		var label: String="%s %s %s %s"%[id,row.name.en,row.name.ar,row.taxon]
+		if needle.is_empty() or needle in label.to_lower(): matches.append(id)
+	return matches
+func label_for(id: String) -> String:
+	var row: Dictionary=atlas.species[id]
+	return "%s | %s%s"%[row.name.en,row.name.ar," [extinct / fictional]" if row.extinction=="extinct_candidate" else ""]
+func _find_player(node: Node) -> AnimationPlayer:
+	if node is AnimationPlayer: return node
+	for child: Node in node.get_children():
+		var found:=_find_player(child)
+		if found!=null: return found
+	return null
+func clear() -> void:
+	if is_instance_valid(actor):
+		remove_child(actor)
+		actor.queue_free()
+	if is_instance_valid(marker):
+		remove_child(marker)
+		marker.queue_free()
+	actor=null
+	animator=null
+	marker=null
+	active_id=""
+	mode=""
+	source=""
+	status="No active atlas encounter."
+func build_visual(id: String) -> Node3D:
+	if not atlas.species.has(id) or not profiles.has(id): return null
+	var row: Dictionary=atlas.species[id]
+	var art: Dictionary=row.art
+	var path: String=str(art.get("hero_asset",""))
+	if not path.is_empty() and ResourceLoader.exists(path,"PackedScene"):
+		var packed: Resource=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_IGNORE)
+		if packed is PackedScene:
+			source="skinned candidate"
+			return packed.instantiate() as Node3D
+	var fallback:=Procedural.new()
+	fallback.mesh_quality=1
+	source="procedural candidate"
+	return fallback
+func _site(origin: Vector3, box: AABB) -> Dictionary:
+	# Use the existing terrain and water queries; never manufacture a habitat.
+	var extent: float=maxf(box.size.x,box.size.z)
+	var radius: float=clampf(extent*.65+4.0,5.0,24.0)
+	var depth: float=maxf(.35,box.size.y*.60)
+	var bottom: float=box.position.y
+	var half: float=maxf(.25,box.size.y*.5)
+	for ring: int in range(4):
+		for i: int in range(12):
+			var a:=float(i)*TAU/12.0
+			var p:=origin+Vector3(sin(a),0,cos(a))*(radius+float(ring)*6.0)
+			var floor_y: float=world.ground(p.x,p.z)
+			if medium=="water":
+				p.y=world.SEA-depth
+				if not world.water_at(p) or floor_y>p.y-half: continue
+				return {"ok":true,"position":p-box.get_center()*Vector3(0,1,0)}
+			if floor_y<=world.SEA+.20: continue
+			p.y=floor_y-bottom
+			if medium=="air": p.y+=maxf(2.5,half+1.0)
+			return {"ok":true,"position":p}
+	return {"ok":false}
+func _play(candidates: Array[String]) -> void:
+	if not is_instance_valid(animator): return
+	for wanted: String in candidates:
+		for clip: StringName in animator.get_animation_list():
+			if str(clip).to_lower()==wanted:
+				Finish.play(animator,clip,active_id)
+				return
+func encounter(game: Node3D,id: String) -> bool:
+	clear()
+	world=game
+	if not ids.has(id):
+		status="Unknown species."
+		return false
+	selected_id=id
+	medium=habitat_mode(id)
+	actor=build_visual(id)
+	if actor==null:
+		status="Asset unavailable: "+id
+		return false
+	actor.visible=false
+	add_child(actor)
+	if actor.has_method("setup") and source=="procedural candidate":
+		actor.setup(profiles[id],3)
+	var box:=Bounds.measure(actor)
+	if box.size.length()<=.00001:
+		clear()
+		status="Asset has no measurable mesh: "+id
+		return false
+	var placement:=_site(game.player.global_position,box)
+	if not placement.get("ok",false):
+		clear()
+		status="No suitable nearby %s site. Move to %s and retry."%[medium,"deeper coastal water" if medium=="water" else "open dry ground"]
+		return false
+	anchor=placement.position
+	actor.global_position=anchor
+	actor.visible=true
+	active_id=id
+	size_hint=maxf(.1,box.size.length())
+	clock=0.0
+	mode="swim" if medium=="water" and not str(profiles[id].kind) in STATIONARY_KINDS else ("fly" if medium=="air" else "idle")
+	animator=_find_player(actor)
+	if animator!=null:
+		Finish.prepare_motion(animator)
+		_play([mode,"idle"])
+	marker=Label3D.new()
+	marker.text=label_for(id)+"\nExperimental · "+source
+	marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+	marker.pixel_size=.004
+	marker.font_size=36
+	marker.outline_size=6
+	marker.no_depth_test=false
+	add_child(marker)
+	marker.global_position=anchor+Vector3.UP*(maxf(box.end.y,.3)+.4)
+	visual_offset=marker.global_position-anchor
+	status="Encounter: "+label_for(id)+" ("+source+"). Observation only."
+	return true
+func tick(dt: float,player: Node3D) -> void:
+	if not is_instance_valid(actor): return
+	if not is_instance_valid(player) or player.global_position.distance_to(anchor)>maxf(60.0,size_hint*2.0):
+		clear()
+		return
+	clock+=dt
+	if actor.has_method("animate") and source=="procedural candidate":
+		actor.animate(dt,mode)
+	# No artificial forward translation: in-place clips are not navigation.
+	# Actual species AI, collisions, movement paths and ecological approval remain separate.
+	if is_instance_valid(marker): marker.global_position=actor.global_position+visual_offset

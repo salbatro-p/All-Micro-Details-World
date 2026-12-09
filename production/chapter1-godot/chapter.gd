@@ -59,6 +59,8 @@ const Bearing = preload("res://expedition/field_bearing.gd")
 const Survey = preload("res://expedition/wind_survey.gd")
 const Animal = preload("res://wildlife/woodland_animal.gd")
 const TrackLog = preload("res://wildlife/track_ledger.gd")
+const FaunaEncounter = preload("res://fauna_atlas/field_encounter.gd")
+var fauna_encounter: Node3D
 const Works = preload("res://settlement/works_ledger.gd")
 const WorksView = preload("res://settlement/works_view.gd")
 const FieldBuilder = preload("res://construction/field_builder.gd")
@@ -347,6 +349,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	fauna_encounter=null
 	fieldcraft.clear_effects()
 	hud.clear_gather_receipt()
 	garden=null
@@ -416,6 +419,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	fauna_encounter=null
 	hud.clear_gather_receipt()
 	stone_relay=null
 	terrain_epoch+=1
@@ -530,6 +534,9 @@ func load_world() -> void:
 			scene_world.add_child(creature)
 			creature.setup(self,species)
 			fauna.append(creature)
+	fauna_encounter=FaunaEncounter.new()
+	fauna_encounter.name="ExperimentalFaunaEncounters"
+	scene_world.add_child(fauna_encounter)
 func ground(x: float, z: float) -> float:
 	return HeightMesh.sample_ground(state,x,z)
 
@@ -987,6 +994,7 @@ func show_shell(page: String) -> void:
 		shell.button("back","Back","↩")
 		shell.restore_focus.call_deferred()
 	if page=="wildlife":
+		fill_fauna_encounter()
 		shell.wildlife_summary(state,TrackLog)
 		shell.restore_focus.call_deferred()
 	if page=="relay-chart":
@@ -1044,6 +1052,42 @@ func show_shell(page: String) -> void:
 			shell.decorate_recipe(part,recipe,reason,state)
 		shell.finish_recipe_summary(state,not inside_shelter)
 		shell.restore_focus.call_deferred()
+
+func fill_fauna_encounter() -> void:
+	if not is_instance_valid(fauna_encounter) or inside_shelter: return
+	var info:=Label.new()
+	info.text="Experimental field encounters · %d species\nProvisional art; extinct species are fictional previews. Observation only."%fauna_encounter.ids.size()
+	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	shell.body.add_child(info)
+	var search:=LineEdit.new()
+	search.placeholder_text="Search English, Arabic or scientific name"
+	shell.body.add_child(search)
+	var pick:=OptionButton.new()
+	pick.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	shell.body.add_child(pick)
+	var rebuild:=func(query: String) -> void:
+		pick.clear()
+		var matches: Array[String]=fauna_encounter.matching(query)
+		var selected: int=-1
+		for id: String in matches:
+			pick.add_item(fauna_encounter.label_for(id))
+			var index: int=pick.item_count-1
+			pick.set_item_metadata(index,id)
+			if id==fauna_encounter.selected_id: selected=index
+		if pick.item_count>0:
+			pick.select(maxi(0,selected))
+			fauna_encounter.selected_id=str(pick.get_item_metadata(pick.selected))
+		else:
+			fauna_encounter.selected_id=""
+	pick.item_selected.connect(func(index: int) -> void: fauna_encounter.selected_id=str(pick.get_item_metadata(index)))
+	search.text_changed.connect(rebuild)
+	rebuild.call("")
+	var notice:=Label.new()
+	notice.text=fauna_encounter.status
+	notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	shell.body.add_child(notice)
+	shell.button("fauna-encounter","Observe selected species in the world","+",true)
+	shell.button("fauna-clear","End experimental encounter","×")
 
 func fill_relay_chart() -> void:
 	var work: Dictionary=state.world().get("field_survey",{})
@@ -1349,6 +1393,16 @@ func route_menu(action: String) -> void:
 			else:
 				resume_game()
 		"wildlife": show_shell("wildlife")
+		"fauna-encounter":
+			if shell.current=="wildlife" and not inside_shelter and is_instance_valid(fauna_encounter):
+				if fauna_encounter.encounter(self,fauna_encounter.selected_id):
+					set_message(fauna_encounter.status)
+					resume_game()
+				else: shell.badge.text=fauna_encounter.status
+		"fauna-clear":
+			if shell.current=="wildlife" and is_instance_valid(fauna_encounter):
+				fauna_encounter.clear()
+				show_shell("wildlife")
 		"relay-chart":
 			if integrated and FieldChart.known(state):
 				show_shell("relay-chart")
@@ -1932,6 +1986,7 @@ func _physics_process(delta: float) -> void:
 	task_elapsed += delta
 	for animal in fauna:
 		animal.advance(delta,player,quiet,sprinting,feet_speed)
+	if is_instance_valid(fauna_encounter): fauna_encounter.tick(delta,player)
 	if recover_exhausted():
 		return
 	if task_elapsed >= 1.0:
