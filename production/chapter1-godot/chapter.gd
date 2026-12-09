@@ -61,6 +61,8 @@ const Animal = preload("res://wildlife/woodland_animal.gd")
 const TrackLog = preload("res://wildlife/track_ledger.gd")
 const FaunaEncounter = preload("res://fauna_atlas/field_encounter.gd")
 var fauna_encounter: Node3D
+const FloraField=preload("res://flora/field_patches.gd")
+var flora_field: Node3D
 const Works = preload("res://settlement/works_ledger.gd")
 const WorksView = preload("res://settlement/works_view.gd")
 const FieldBuilder = preload("res://construction/field_builder.gd")
@@ -349,6 +351,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 	return instance
 
 func start_intro() -> void:
+	flora_field=null
 	fauna_encounter=null
 	fieldcraft.clear_effects()
 	hud.clear_gather_receipt()
@@ -419,6 +422,7 @@ func intro_interact() -> void:
 	_refresh_ui()
 
 func load_world() -> void:
+	flora_field=null
 	fauna_encounter=null
 	hud.clear_gather_receipt()
 	stone_relay=null
@@ -537,6 +541,9 @@ func load_world() -> void:
 	fauna_encounter=FaunaEncounter.new()
 	fauna_encounter.name="ExperimentalFaunaEncounters"
 	scene_world.add_child(fauna_encounter)
+	flora_field=FloraField.new()
+	flora_field.name="BotanicalFieldPatches"
+	scene_world.add_child(flora_field)
 func ground(x: float, z: float) -> float:
 	return HeightMesh.sample_ground(state,x,z)
 
@@ -993,6 +1000,8 @@ func show_shell(page: String) -> void:
 			shell.badge.text="No verified local checkpoints available."
 		shell.button("back","Back","↩")
 		shell.restore_focus.call_deferred()
+	if page=="flora-field":
+		fill_flora_field()
 	if page=="wildlife":
 		fill_fauna_encounter()
 		shell.wildlife_summary(state,TrackLog)
@@ -1029,6 +1038,7 @@ func show_shell(page: String) -> void:
 		if is_instance_valid(builder) and state.world().buildings.has("bench"):
 			shell.button("build-mode","Field construction","▧")
 		shell.button("wildlife","Wildlife notes","•")
+		if not inside_shelter: shell.button("flora-field","Botanical field atlas · 92 varieties","")
 		shell.button("technology","Technology Atlas","")
 		shell.button("kit-asag","Science atlas / ASAG","◇")
 		shell.button("resume","Back to expedition","↩")
@@ -1088,6 +1098,47 @@ func fill_fauna_encounter() -> void:
 	shell.body.add_child(notice)
 	shell.button("fauna-encounter","Observe selected species in the world","+",true)
 	shell.button("fauna-clear","End experimental encounter","×")
+
+func fill_flora_field() -> void:
+	shell.headline.text="Botanical field atlas"
+	shell.standfirst.text="Explore provisional plants in the world or cultivate all catalog varieties at the camp nursery."
+	if not is_instance_valid(flora_field) or inside_shelter:
+		shell.button("back-kit","Back to Field Kit","<")
+		return
+	var info:=Label.new()
+	info.text="%d catalog varieties · Trees, fruit, vegetables, grains, herbs and wild plants."%flora_field.ids.size()
+	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	shell.body.add_child(info)
+	var search:=LineEdit.new()
+	search.placeholder_text="Search name, scientific name or category"
+	shell.body.add_child(search)
+	var pick:=OptionButton.new()
+	pick.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	shell.body.add_child(pick)
+	var rebuild:=func(query: String) -> void:
+		pick.clear()
+		var matches: Array[String]=flora_field.matching(query)
+		var selected: int=-1
+		for id: String in matches:
+			pick.add_item(flora_field.label_for(id))
+			var index: int=pick.item_count-1
+			pick.set_item_metadata(index,id)
+			if id==flora_field.selected_id: selected=index
+		if pick.item_count>0:
+			pick.select(maxi(0,selected))
+			flora_field.selected_id=str(pick.get_item_metadata(pick.selected))
+		else: flora_field.selected_id=""
+	pick.item_selected.connect(func(index: int) -> void: flora_field.selected_id=str(pick.get_item_metadata(index)))
+	search.text_changed.connect(rebuild)
+	rebuild.call("")
+	var notice:=Label.new()
+	notice.text=flora_field.status
+	notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	shell.body.add_child(notice)
+	shell.button("flora-field-observe","Observe selected plant on clear ground","+",true)
+	shell.button("flora-field-clear","End plant study","×")
+	shell.button("back-kit","Back to Field Kit","<")
+	shell.restore_focus.call_deferred()
 
 func fill_relay_chart() -> void:
 	var work: Dictionary=state.world().get("field_survey",{})
@@ -1392,6 +1443,17 @@ func route_menu(action: String) -> void:
 				begin_opening()
 			else:
 				resume_game()
+		"flora-field": show_shell("flora-field")
+		"flora-field-observe":
+			if shell.current=="flora-field" and not inside_shelter and is_instance_valid(flora_field):
+				if flora_field.observe(self,flora_field.selected_id):
+					set_message(flora_field.status)
+					resume_game()
+				else: shell.badge.text=flora_field.status
+		"flora-field-clear":
+			if shell.current=="flora-field" and is_instance_valid(flora_field):
+				flora_field.clear_study()
+				show_shell("flora-field")
 		"wildlife": show_shell("wildlife")
 		"fauna-encounter":
 			if shell.current=="wildlife" and not inside_shelter and is_instance_valid(fauna_encounter):
@@ -1552,7 +1614,7 @@ func back_or_pause() -> void:
 	if shell.visible:
 		match shell.current:
 			"pause","kit","shore-view": resume_game()
-			"wildlife","opening-routes","relay-chart","technology": show_shell("kit")
+			"wildlife","flora-field","opening-routes","relay-chart","technology": show_shell("kit")
 			"camp-garden": resume_game()
 			"botany": show_shell("camp-garden")
 			"works","foundation-finale": resume_game()
@@ -1623,6 +1685,8 @@ func interaction_choice(aimed:int) -> Dictionary:
 		return {"kind":"push-crate","text":loose_props.action_text()}
 	if state.world().farm.harvest>0 and Vector2(player.position.x-2,player.position.z-1).length()<3.0:
 		return {"kind":"harvest","text":"Collect harvest"}
+	if is_instance_valid(flora_field) and not flora_field.nearest_description(player.global_position).is_empty():
+		return {"kind":"flora-study","text":"Inspect botanical specimen"}
 	if near_gateway() and not is_gateway_open():
 		return {"kind":"arch-note","text":"Inspect sealed arch"}
 	if is_instance_valid(loose_props) and loose_props.packed_state() and tide.zone==Tide.Zone.DRY:
@@ -1632,6 +1696,10 @@ func interaction_choice(aimed:int) -> Dictionary:
 func execute_interaction(choice:Dictionary) -> void:
 	match str(choice.get("kind","")):
 		"intro": intro_interact()
+		"flora-study":
+			if is_instance_valid(flora_field):
+				var detail: String=flora_field.nearest_description(player.global_position)
+				if not detail.is_empty(): set_message(detail)
 		"resource": fieldcraft.request(int(choice.index))
 		"lookout":
 			if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
@@ -1987,6 +2055,7 @@ func _physics_process(delta: float) -> void:
 	for animal in fauna:
 		animal.advance(delta,player,quiet,sprinting,feet_speed)
 	if is_instance_valid(fauna_encounter): fauna_encounter.tick(delta,player)
+	if is_instance_valid(flora_field): flora_field.tick(delta,self)
 	if recover_exhausted():
 		return
 	if task_elapsed >= 1.0:
