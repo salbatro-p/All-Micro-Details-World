@@ -3,6 +3,10 @@ extends Node3D
 const LocalAsset=preload("res://presentation/anfa_p03_local_asset.gd")
 const GripFit=preload("res://presentation/anfa_p03_grip_fit.gd")
 const P04=preload("res://presentation/anfa_p04_motion.gd")
+const ClimbIK=preload("res://presentation/anfa_p04_climb_ik.gd")
+var climb_ik:=ClimbIK.new()
+var climb_bound:=false
+var last_climb_phase:float=-1.0
 var p04:=P04.new()
 var p04_states:Array[String]=[]
 const EXPECTED_SHA="cc04807b8f5510e12af8b61355804a315a98d8aa02eef3f10cc965dcc721e985"
@@ -156,6 +160,7 @@ func build(avatar:Node3D,path:String) -> bool:
 	if p03_requested():
 		p04_states=P04.install(player,graph)
 		graph_states.append_array(p04_states)
+		climb_bound=climb_ik.bind(self)
 	for source in graph_states:
 		for destination in graph_states:
 			if source==destination: continue
@@ -305,12 +310,16 @@ func close_fingers(side:String,weight:float) -> void:
 
 func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimming:bool,unsupported:bool) -> void:
 	if not loaded: return
-	if unsupported:
+	var climbing:=p04.active and bool(p04.context.get("climbing",false)) and climb_bound and "P04_ClimbUp" in p04_states
+	if not climbing:
+		climb_ik.reset()
+		last_climb_phase=-1.0
+	if unsupported and not climbing:
 		suspend("deep duck / mantle needs dedicated motion")
 		return
 	var dt:=clampf(delta,0.0,.1)
 	var active_tool:String=avatar.swinging_tool if avatar.harvest_motion>0.0 else avatar.carried_tool
-	if p03_requested() and P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args() and not active_tool.is_empty():
+	if not climbing and p03_requested() and P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args() and not active_tool.is_empty():
 		grip_weight=[0.0,0.0]
 		suspend("P03 locomotion-only: equipped tool uses shipped avatar")
 		return
@@ -328,7 +337,8 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		elif next!="Run":
 			transition_left=0.0
 	var action:=next.begins_with("Axe_") or next=="Hammer"
-	if next!=current:
+	var state_changed:=next!=current
+	if state_changed:
 		if action or next=="JumpLand" or (next.begins_with("P04_") and not next in ["P04_IdleBreath","P04_IdleLook","P04_Fatigue","P04_Uphill","P04_Downhill","P04_Dive","P04_Fall"]):
 			playback.start(next,true)
 			tree.advance(0.0)
@@ -337,6 +347,12 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	# Manual evaluation first; contact correction afterwards. Root motion never drives the player.
 	skeleton.reset_bone_poses()
 	var advance_time:=dt
+	if climbing and next in ["P04_ClimbUp","P04_ClimbDown","P04_ClimbTraverse"]:
+		var phase:float=float(p04.context.get("climb_phase",0.0))
+		var clip:Animation=player.get_animation("P04/"+next.trim_prefix("P04_"))
+		if state_changed or last_climb_phase<0.0:advance_time=phase/TAU*clip.length
+		else:advance_time=fposmod(phase-last_climb_phase,TAU)/TAU*clip.length
+		last_climb_phase=phase
 	if next=="P04Locomotion":advance_time=dt*lerpf(.75,1.15,clampf(pace,0.0,1.0))
 	if action:
 		var elapsed:float=avatar.SWING_LENGTH-avatar.harvest_motion
@@ -351,6 +367,16 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	foot_error=0.0
 	grip_error=0.0
 	wrist_angle=0.0
+	if climbing:
+		grip_weight=[0.0,0.0]
+		if not climb_ik.solve(self,avatar,p04.context):
+			suspend("mountain IK rejected: "+str(climb_ik.last_result))
+			return
+		valid_frames+=1
+		if valid_frames>=6:
+			reason="mountain four-limb contact candidate"
+			show_candidate(true)
+		return
 	if not swimming and grounded:
 		# Standing on a slope can leave the source ankle above its local floor.
 		# Permit a small visual-only downward fit at rest, never during the gait.

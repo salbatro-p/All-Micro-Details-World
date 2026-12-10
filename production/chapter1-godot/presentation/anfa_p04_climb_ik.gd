@@ -1,0 +1,196 @@
+extends RefCounted
+## Candidate four-limb rock contact layer. Render skeleton only; motor/collider never modified.
+const Mountain=preload("res://traversal/mountain_climb.gd")
+const Grip=preload("res://presentation/anfa_p03_grip_fit.gd")
+const CONTACT_LOW:=-.003
+const CONTACT_HIGH:=.012
+const ANCHOR_TOL:=.04
+const DUTY:=.70
+const SWING_CLEARANCE:=.075
+var anchors:Array[Dictionary]=[{}, {}, {}, {}]
+var hands:Array[Dictionary]=[]
+var last_result:Dictionary={}
+var last_phase:float=-1.0
+
+func reset()->void:
+	anchors=[{}, {}, {}, {}]
+	last_result.clear()
+	last_phase=-1.0
+
+static func stance(phase:float,slot:int)->bool:
+	var offset:=PI if slot==1 or slot==2 else 0.0
+	return fposmod(phase+offset,TAU)/TAU<DUTY
+
+static func valid_hit(hit:Dictionary,normal:Vector3)->bool:
+	if hit.is_empty():return false
+	var body:Variant=hit.get("collider")
+	if not is_instance_valid(body) or not body is StaticBody3D:return false
+	var n:Vector3=hit.get("normal",Vector3.ZERO)
+	return body.is_in_group("wild_mountain_terrain") and Mountain.usable_normal(n) and n.dot(normal)>=.78
+
+static func ray(body:CharacterBody3D,point:Vector3,normal:Vector3,span:float=.65)->Dictionary:
+	var q:=PhysicsRayQueryParameters3D.create(point+normal*span,point-normal*span,Mountain.TERRAIN_LAYER,[body.get_rid()])
+	var hit:=body.get_world_3d().direct_space_state.intersect_ray(q)
+	return hit if valid_hit(hit,normal) else {}
+
+# Cache actual hand skin arrays once, independently of the tool-grip geometry.
+func bind(review:Node3D)->bool:
+	hands.clear()
+	var rig:Skeleton3D=review.skeleton
+	for suffix in ["-1","1"]:
+		var mesh:=review.imported.find_child("Hand"+suffix,true,false) as MeshInstance3D
+		if mesh==null or mesh.skin==null or mesh.mesh==null:return false
+		var surfaces:Array[Dictionary]=[]
+		for s in range(mesh.mesh.get_surface_count()):
+			var a:=mesh.mesh.surface_get_arrays(s)
+			var vertices:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+			var weights:PackedFloat32Array=a[Mesh.ARRAY_WEIGHTS]
+			var indices:PackedInt32Array=a[Mesh.ARRAY_BONES]
+			if vertices.is_empty() or weights.size()!=vertices.size()*4 or indices.size()!=weights.size():return false
+			var active:Dictionary={}
+			for k in range(indices.size()):
+				if weights[k]<=0.0:continue
+				var b:=indices[k]
+				if b<0 or b>=mesh.skin.get_bind_count():return false
+				if active.has(b):continue
+				var id:=mesh.skin.get_bind_bone(b)
+				if id<0:id=rig.find_bone(mesh.skin.get_bind_name(b))
+				if id<0:return false
+				active[b]={"bone":id,"rest":mesh.skin.get_bind_pose(b)}
+			surfaces.append({"vertices":vertices,"weights":weights,"indices":indices,"active":active})
+		hands.append({"surfaces":surfaces})
+	return hands.size()==2
+
+func lowest_hand(review:Node3D,index:int,point:Vector3,normal:Vector3)->Vector3:
+	var rig:Skeleton3D=review.skeleton
+	var lowest:=Vector3.INF
+	var minimum:=INF
+	for surface:Dictionary in hands[index].surfaces:
+		var palette:Dictionary={}
+		for b:int in surface.active:
+			var row:Dictionary=surface.active[b]
+			palette[b]=rig.get_bone_global_pose(row.bone)*row.rest
+		for i in range(surface.vertices.size()):
+			var p:=Vector3.ZERO
+			for j in range(4):
+				var k:=i*4+j
+				if surface.weights[k]>0.0:
+					var transform:Transform3D=palette[surface.indices[k]]
+					p+=(transform*surface.vertices[i])*surface.weights[k]
+			p=rig.to_global(p)
+			var gap:=normal.dot(p-point)
+			if gap<minimum:
+				minimum=gap
+				lowest=p
+	return lowest
+
+static func contact_basis(review:Node3D,side:String,index:int,normal:Vector3,uphill:Vector3,hand:bool)->Basis:
+	var rig:Skeleton3D=review.skeleton
+	var inverse:=rig.global_basis.inverse()
+	var n:Vector3=(inverse*normal).normalized()
+	var u:Vector3=(inverse*uphill).slide(n).normalized()
+	if not hand:return Basis(u.cross(n).normalized(),n,-u).orthonormalized()
+	# Use actual finger rest direction and the inward component of the calibrated grip center.
+	var finger_id:int=review.ids["Middle1_"+side]
+	var finger:=rig.get_bone_rest(finger_id).origin.normalized()
+	var center:Vector3=Grip.CENTERS[index]
+	var palm:=center.slide(finger).normalized()
+	if finger.length_squared()<.9 or palm.length_squared()<.9:return Basis(Vector3.ZERO,Vector3.ZERO,Vector3.ZERO)
+	var local:=Basis(finger,palm,finger.cross(palm)).orthonormalized()
+	var world:=Basis(u,-n,u.cross(-n)).orthonormalized()
+	return (world*local.transposed()).orthonormalized()
+
+func anchor(review:Node3D,body:CharacterBody3D,slot:int,seed:Vector3,normal:Vector3,planted:bool)->Dictionary:
+	var previous:Dictionary=anchors[slot]
+	if planted and not previous.is_empty():
+		var point:Vector3=previous.point
+		var old_normal:Vector3=previous.normal
+		var still:=ray(body,point,old_normal,.09)
+		# No retargeting/sliding a planted anchor if the terrain moved or disappeared.
+		if still.is_empty() or Vector3(still.position).distance_to(point)>.012 or Vector3(still.normal).dot(normal)<.78:return {}
+		return previous
+	var hit:=ray(body,seed,normal)
+	if hit.is_empty():return {}
+	var result:Dictionary={"point":hit.position,"normal":hit.normal}
+	anchors[slot]=result if planted else {}
+	return result
+
+func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3,uphill:Vector3)->Dictionary:
+	var rig:Skeleton3D=review.skeleton
+	var hand:=slot<2
+	var index:=slot%2
+	var side:="NegX" if index==0 else "PosX"
+	var a:int=review.ids[("UpperArm_" if hand else "Thigh_")+side]
+	var b:int=review.ids[("Forearm_" if hand else "Shin_")+side]
+	var c:int=review.ids[("Hand_" if hand else "Foot_")+side]
+	var start:Vector3=rig.to_global(review.point_at(a))
+	var right:=uphill.cross(normal).normalized()
+	var side_sign:float=-1.0 if index==0 else 1.0
+	var q:=fposmod(phase+(PI if slot==1 or slot==2 else 0.0),TAU)/TAU
+	var planted:=stance(phase,slot)
+	var stride:=lerpf(-.13,.16,smoothstep(DUTY,1.0,q)) if not planted else .16
+	var seed:=start+uphill*((.13 if hand else -.43)+stride)+right*side_sign*.055
+	var hold:=anchor(review,body,slot,seed,normal,planted)
+	if hold.is_empty():return {}
+	var surface:Vector3=hold.point
+	var n:Vector3=hold.normal
+	var up:=Vector3.UP.slide(n).normalized()
+	var basis_value:=contact_basis(review,side,index,n,up,hand)
+	if not basis_value.is_finite() or absf(basis_value.determinant()-1.0)>.01:return {}
+	var clearance:float=.004 if planted else (.035+SWING_CLEARANCE*sin(PI*clampf((q-DUTY)/(1.0-DUTY),0.0,1.0)))
+	var wanted:=surface+n*clearance
+	var target:=rig.to_local(wanted+n*(.045 if hand else .13))
+	var pole:Vector3=rig.to_local(start+normal*.23+right*side_sign*.20-uphill*.12)
+	if hand:
+		for digit in Grip.DIGITS:rig.reset_bone_pose(review.ids[digit+"_"+side])
+	else:rig.reset_bone_pose(review.ids["Toe_"+side])
+	rig.force_update_all_bone_transforms()
+	var low:=Vector3.INF
+	var residual:=INF
+	for i in range(4):
+		residual=review.solve_limb(a,b,c,target,pole,basis_value)
+		if not is_finite(residual):return {}
+		low=lowest_hand(review,index,surface,n) if hand else review.lowest_sole(index,surface,n)
+		if not low.is_finite():return {}
+		var error:=wanted-low
+		if error.length()<.002:break
+		if i<3:target+=rig.global_basis.inverse()*error.limit_length(.13)
+	var gap:float=(low-surface).dot(n)
+	var lateral:float=(low-wanted).slide(n).length()
+	if residual>.010 or lateral>ANCHOR_TOL:return {}
+	if planted and (gap<CONTACT_LOW or gap>CONTACT_HIGH):return {}
+	if not planted and gap<.02:return {}
+	var actual:=ray(body,low,n,.12)
+	if actual.is_empty() or (low-Vector3(actual.position)).dot(Vector3(actual.normal))<CONTACT_LOW:return {}
+	# This compares actual bone bases; reject gross wrist bending, not the stricter
+	# 12-degree tool-grip limit (open hand climbing is a distinct pose).
+	if hand:
+		var wrist:float=review.pose_at(b).basis.get_rotation_quaternion().angle_to(review.pose_at(c).basis.get_rotation_quaternion())
+		if wrist>1.20:return {}
+	return {"slot":slot,"planted":planted,"gap":gap,"anchor_error":lateral,"residual":residual,"point":surface}
+
+func solve(review:Node3D,avatar:Node3D,context:Dictionary)->bool:
+	last_result={}
+	var body:=avatar.get_parent() as CharacterBody3D
+	if body==null or hands.size()!=2:return false
+	var normal:Vector3=context.get("climb_normal",Vector3.ZERO)
+	if not Mountain.usable_normal(normal):return false
+	var phase:float=float(context.get("climb_phase",0.0))
+	var uphill:=Vector3.UP.slide(normal).normalized()
+	if uphill.length_squared()<.9:return false
+	# Preserve anchors only during uninterrupted attachment; a discontinuity
+	# requires explicit acquisition, not a long-distance snap.
+	if last_phase>=0.0 and fposmod(phase-last_phase,TAU)>.40:reset()
+	last_phase=phase
+	var rows:Array[Dictionary]=[]
+	var supports:=0
+	for slot in range(4):
+		var row:=limb(review,body,slot,phase,normal,uphill)
+		if row.is_empty():
+			last_result={"reason":"limb contact or reach rejected","slot":slot}
+			return false
+		rows.append(row)
+		if row.planted:supports+=1
+	if supports<2:return false
+	last_result={"supports":supports,"limbs":rows}
+	return true
