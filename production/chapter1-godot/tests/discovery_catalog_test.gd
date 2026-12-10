@@ -2,6 +2,7 @@ extends SceneTree
 const Catalog=preload("res://discovery/catalog.gd")
 const State=preload("res://state.gd")
 const UI=preload("res://presentation/discovery_atlas.gd")
+const Guide=preload("res://discovery/field_guide.gd")
 func _initialize()->void:
 	call_deferred("run")
 func run()->void:
@@ -21,6 +22,16 @@ func run()->void:
 	if c.matching("",-1,"all",state,3).size()!=770:failures.append("volume three filter")
 	if c.matching("P3-7",-1,"all",state).size()!=1:failures.append("exact id filter")
 	if c.owned(c.by_id["P3-659"],state)!=3:failures.append("shared stock link")
+	for item:Dictionary in c.entries:
+		if not item.has("guide") or not ResourceLoader.exists(str(item.guide.image),"Texture2D"):failures.append("missing guide artwork "+str(item.id))
+		if item.status=="reference_only" and str(item.guide.mode)!="pending":failures.append("fake route "+str(item.id))
+	var sites:Array=[[3,7,"berries",4]]
+	var nearest:=Guide.nearest_starter(state,sites,Vector3.ZERO,"berries")
+	if nearest.is_empty() or nearest.at!=Vector2(3,7):failures.append("starter site")
+	state.world().removed["starter-0"]=state.tick+100
+	if not Guide.nearest_starter(state,sites,Vector3.ZERO,"berries").is_empty():failures.append("depleted site advertised")
+	state.world().removed.erase("starter-0")
+	if Guide.visual_label(c.by_id["P3-186"])!="Existing game item artwork":failures.append("crop image")
 	var before:=state.snapshot()
 	var ui:=UI.new()
 	root.add_child(ui)

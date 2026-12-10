@@ -1004,7 +1004,7 @@ func show_shell(page: String) -> void:
 		shell.trial_summary(Works.read(state),state.world().buildings.has("beacon"),state.knowledge)
 		shell.focus_action.call_deferred("resume")
 	if page=="discovery-index":
-		shell.discovery_summary(state)
+		shell.discovery_summary(state,STARTER,player.global_position)
 	if page=="technology":
 		shell.technology_summary(state,inside_shelter)
 		shell.restore_focus.call_deferred()
@@ -1058,7 +1058,7 @@ func show_shell(page: String) -> void:
 			shell.button("build-mode","Field construction","▧")
 		shell.button("wildlife","Wildlife notes","•")
 		if not inside_shelter: shell.button("flora-field","Botanical field atlas · 92 varieties","")
-		shell.button("discovery-index","Discovery & Invention · 1578 entries","")
+		shell.button("discovery-index","Discovery & Invention","")
 		shell.button("technology","Technology Atlas","")
 		shell.button("kit-asag","Science atlas / ASAG","◇")
 		shell.button("resume","Back to expedition","↩")

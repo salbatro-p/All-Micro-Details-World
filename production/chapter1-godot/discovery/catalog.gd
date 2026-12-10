@@ -48,6 +48,10 @@ func matching(query:String,era:int,filter:String,state:RefCounted,volume:int=-1)
 			if str(item.id).to_lower()!=q:continue
 		elif not q.is_empty() and not searchable.to_lower().contains(q):continue
 		result.append(item)
+	result.sort_custom(func(a:Dictionary,b:Dictionary)->bool:
+		if int(a.era)!=int(b.era):return int(a.era)<int(b.era)
+		if str(a.title)!=str(b.title):return str(a.title)<str(b.title)
+		return str(a.id)<str(b.id))
 	return result
 
 func status(entry:Dictionary,state:RefCounted)->String:

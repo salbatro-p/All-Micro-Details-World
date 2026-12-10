@@ -484,7 +484,7 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 		kit_nav_buttons[section] = jump
 		jump.pressed.connect(func() -> void: focus_kit_section(section))
 	var discovery_button:=Button.new()
-	discovery_button.text="1578 Index"
+	discovery_button.text="Discovery"
 	discovery_button.custom_minimum_size=Vector2(98,34)
 	Look.button_style(discovery_button)
 	kit_nav.add_child(discovery_button)
@@ -672,10 +672,10 @@ func pin_supply_action(item: Button) -> void:
 	item.autowrap_mode=TextServer.AUTOWRAP_OFF
 	item.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 
-func discovery_summary(state:RefCounted)->void:
+func discovery_summary(state:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void:
 	var index:=preload("res://presentation/discovery_atlas.gd").new()
 	body.add_child(index)
-	index.setup(state)
+	index.setup(state,sites,position)
 	button("back-kit","Back to Field Kit","↩",true)
 	button("kit-asag","Science atlas / ASAG","◇")
 	reflow()
@@ -1508,7 +1508,7 @@ func page(id: String, available_save: bool) -> void:
 		"discovery-index":
 			kicker.text="W I L D H A V E N    /    DISCOVERY"
 			headline.text="Discovery & Invention"
-			standfirst.text="Field reference · 1578 entries · real stock links"
+			standfirst.text="Unified encyclopedia · field locations & item artwork"
 		"technology":
 			kicker.text = "W I L D H A V E N    /    EXPEDITION"
 			headline.text = "Technology Atlas"
