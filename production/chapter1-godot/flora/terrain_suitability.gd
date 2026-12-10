@@ -31,3 +31,12 @@ static func at_site(state:RefCounted,x:float,z:float,height:float,tree:bool)->bo
 			for dx:int in range(floori(x-.32),floori(x+.32)+1):
 				if (dx!=ix or dz!=iz) and not allowed(height,cell_grade(state,dx,dz),true,starter):return false
 	return true
+
+# The heightfield can remain above a tunnel or excavated opening. Check the
+# actual tetrahedral density beneath all root-footprint points, including draft
+# edits prepared asynchronously. No trees balanced on a single solid vertex.
+static func supported(sample:RefCounted,base:Vector3,radius:float=.32)->bool:
+	for offset:Vector2 in [Vector2.ZERO,Vector2(radius,0),Vector2(-radius,0),Vector2(0,radius),Vector2(0,-radius)]:
+		var at:=base+Vector3(offset.x,-.28,offset.y)
+		if sample.density(at)<.015:return false
+	return true

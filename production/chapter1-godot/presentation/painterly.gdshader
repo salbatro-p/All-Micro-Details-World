@@ -51,6 +51,23 @@ void fragment(){
 	float tone=mix(broad,marks,0.42)*0.79+grain*0.21;
 	float stroke=smoothstep(0.25,0.72,tone);
 	vec3 base=tint.rgb;
+	// Match the gameplay vegetation zones without introducing hard color rings.
+	float mountain_zone=0.0;
+	float bare_rock=0.0;
+	float summit_tone=0.0;
+	if(vertex_palette && first_shore){
+		float radius=length(position_ws.xz);
+		mountain_zone=smoothstep(64.0,82.0,radius);
+		float remote=smoothstep(290.0,330.0,radius);
+		float treeline=mix(78.0,170.0,remote);
+		float coverline=mix(105.0,240.0,remote);
+		float up=normalize(normal_ws).y;
+		float face=1.0-smoothstep(.72,.86,up);
+		float altitude=smoothstep(treeline-12.0,coverline,position_ws.y);
+		bare_rock=max(face,altitude)*mountain_zone;
+		summit_tone=smoothstep(coverline-12.0,coverline+55.0,position_ws.y)*mountain_zone;
+	}
+
 	// Derive terrain colors continuously in world space so a remeshed chunk does not introduce a square palette edge.
 	if (vertex_palette) {
 		float high=clamp((position_ws.y-1.0)/7.0,0.0,1.0);
@@ -96,10 +113,6 @@ void fragment(){
 			float bands=smoothstep(.25,.72,marks);
 			base=mix(base,mix(vec3(.155,.196,.203),vec3(.365,.36,.298),bands),approach*.66);
 		}
-	}
-	// Only volume faces tagged with non-opaque geological vertex colors.
-	if(vertex_palette && strata_color.a<0.95){
-		base=mix(base,strata_color.rgb*(.86+.14*grain),clamp((1.0-strata_color.a)*.94,0.0,.85));
 	}
 	if(first_shore && position_ws.x > -4.0 && position_ws.x < 21.0 && position_ws.z > -3.0 && position_ws.z < 13.0 && normal_ws.y > .45){
 		vec2 r=position_ws.xz;
@@ -147,6 +160,16 @@ void fragment(){
 		base=mix(base,base*vec3(.77,.88,.83),runoff*.48);
 		base=mix(base,vec3(.25,.32,.26),patina*.34);
 		base=mix(base,base*vec3(1.12,1.08,.94),smoothstep(.55,.77,grain)*.18);
+	}
+	// Enforce rock-dominant cliffs even after texture and coastal color grading.
+	if(vertex_palette && mountain_zone>0.0){
+		vec3 cliff=mix(vec3(.25,.31,.34),vec3(.55,.53,.47),smoothstep(.20,.80,marks*.68+broad*.32));
+		base=mix(base,cliff*(.86+.22*grain),bare_rock*.82);
+		base=mix(base,vec3(.70,.72,.68)*(.84+.16*grain),summit_tone*.57);
+	}
+	// Exposed mineral faces are tagged by the volume mesher, including P02.
+	if(vertex_palette && strata_color.a<.95){
+		base=mix(base,strata_color.rgb*(.86+.14*grain),clamp((1.0-strata_color.a)*.94,0.0,.85));
 	}
 	float wet_surface=0.0;
 	if(vertex_palette || geological || ruin_masonry) {

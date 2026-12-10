@@ -33,10 +33,12 @@ uniform sampler2D review_stone_roughness : filter_linear_mipmap, repeat_enable;
 varying vec3 position_ws;
 varying vec3 position_local;
 varying vec3 normal_ws;
+varying vec4 strata_color;
 void vertex(){
 	position_local=VERTEX;
 	position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	normal_ws=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+	strata_color=COLOR;
 }
 float hash(vec3 p) {
 	p=fract(p*0.3183099+vec3(0.11,0.27,0.37))*19.19;
@@ -65,6 +67,23 @@ void fragment(){
 	float tone=mix(broad,marks,0.42)*0.79+grain*0.21;
 	float stroke=smoothstep(0.25,0.72,tone);
 	vec3 base=review_asset_palette ? COLOR.rgb : tint.rgb;
+	// Match the gameplay vegetation zones without introducing hard color rings.
+	float mountain_zone=0.0;
+	float bare_rock=0.0;
+	float summit_tone=0.0;
+	if(vertex_palette && first_shore){
+		float radius=length(position_ws.xz);
+		mountain_zone=smoothstep(64.0,82.0,radius);
+		float remote=smoothstep(290.0,330.0,radius);
+		float treeline=mix(78.0,170.0,remote);
+		float coverline=mix(105.0,240.0,remote);
+		float up=normalize(normal_ws).y;
+		float face=1.0-smoothstep(.72,.86,up);
+		float altitude=smoothstep(treeline-12.0,coverline,position_ws.y);
+		bare_rock=max(face,altitude)*mountain_zone;
+		summit_tone=smoothstep(coverline-12.0,coverline+55.0,position_ws.y)*mountain_zone;
+	}
+
 	float review_path=0.0;
 	// Derive terrain colors continuously in world space so a remeshed chunk does not introduce a square palette edge.
 	if (vertex_palette) {
@@ -156,11 +175,23 @@ void fragment(){
 	// The existing route, wet shore and slope masks remain authoritative.
 	if (review_materials && vertex_palette) {
 		float soil=max(review_path,1.0-smoothstep(.20,1.12,position_ws.y));
-		float rock=smoothstep(.16,.65,1.0-normal_ws.y)*(1.0-review_path);
+		float rock=max(smoothstep(.16,.65,1.0-normal_ws.y)*(1.0-review_path),bare_rock);
 		vec2 uv=position_ws.xz/2.4;
 		vec3 m=texture(review_moss_albedo,uv).rgb;
 		vec3 d=texture(review_soil_albedo,uv*.91).rgb;
 		vec3 r=texture(review_stone_albedo,uv*.78).rgb;
+		// Horizontal projection stretches on steep cliffs. Blend three world
+		// projections for rock only, with the same scale across chunk borders.
+		vec2 rock_x=position_ws.zy*(.78/2.4);
+		vec2 rock_y=uv*.78;
+		vec2 rock_z=position_ws.xy*(.78/2.4);
+		vec3 weights=pow(abs(normalize(normal_ws)),vec3(5.0));
+		weights/=max(dot(weights,vec3(1.0)),.0001);
+		float projected=smoothstep(.12,.6,bare_rock);
+		if(projected>.001){
+			vec3 cliffs=texture(review_stone_albedo,rock_x).rgb*weights.x+r*weights.y+texture(review_stone_albedo,rock_z).rgb*weights.z;
+			r=mix(r,cliffs,projected);
+		}
 		vec3 painted=mix(mix(m,d,soil),r,rock);
 		base=mix(base,painted,.60);
 		// Owner's sunlit limestone and meadow reference: retain mapped detail and route masks.
@@ -176,8 +207,13 @@ void fragment(){
 		vec3 axis=abs(normal_ws.x)<.95 ? vec3(1.0,0.0,0.0) : vec3(0.0,0.0,1.0);
 		vec3 tangent=normalize(axis-normal_ws*dot(axis,normal_ws));
 		vec3 bitangent=normalize(cross(normal_ws,tangent));
-		NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(tangent*map_n.x+bitangent*map_n.y)*.30);
-		mapped_rough=mix(mix(texture(review_moss_roughness,uv).r,texture(review_soil_roughness,uv*.91).r,soil),texture(review_stone_roughness,uv*.78).r,rock);
+		NORMAL=normalize(NORMAL+mat3(VIEW_MATRIX)*(tangent*map_n.x+bitangent*map_n.y)*mix(.30,.08,projected));
+		float stone_rough=texture(review_stone_roughness,rock_y).r;
+		if(projected>.001){
+			float cliff_rough=texture(review_stone_roughness,rock_x).r*weights.x+stone_rough*weights.y+texture(review_stone_roughness,rock_z).r*weights.z;
+			stone_rough=mix(stone_rough,cliff_rough,projected);
+		}
+		mapped_rough=mix(mix(texture(review_moss_roughness,uv).r,texture(review_soil_roughness,uv*.91).r,soil),stone_rough,rock);
 	}
 	if (review_materials && (geological || ruin_masonry || review_stone_surface)) {
 		vec2 uv=position_ws.xz/.95;
@@ -206,6 +242,16 @@ void fragment(){
 		base=mix(base*.72,base*1.18,1.-groove);
 		base=mix(base,vec3(.16,.24,.13),root*.60);
 		mapped_rough=.89;
+	}
+	// Enforce rock-dominant cliffs even after texture and coastal color grading.
+	if(vertex_palette && mountain_zone>0.0){
+		vec3 cliff=mix(vec3(.25,.31,.34),vec3(.55,.53,.47),smoothstep(.20,.80,marks*.68+broad*.32));
+		base=mix(base,cliff*(.86+.22*grain),bare_rock*.82);
+		base=mix(base,vec3(.70,.72,.68)*(.84+.16*grain),summit_tone*.57);
+	}
+	// Exposed mineral faces are tagged by the volume mesher, including P02.
+	if(vertex_palette && strata_color.a<.95){
+		base=mix(base,strata_color.rgb*(.86+.14*grain),clamp((1.0-strata_color.a)*.94,0.0,.85));
 	}
 	float wet_surface=0.0;
 	if(vertex_palette || geological || ruin_masonry) {
