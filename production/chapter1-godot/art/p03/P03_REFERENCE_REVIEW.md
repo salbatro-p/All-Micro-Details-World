@@ -1,0 +1,12 @@
+# P03 — actual private reference review and v0.9 deformation rejection
+
+The two owner original images were retrieved from the private Drive account and viewed, as was the previously generated actual v0.8/v0.9 GLB VTK comparison. No reference pixels are redistributed. Sources: [front](https://drive.google.com/file/d/19PQUN8DsU08bxUiZq2EJkZFkyTy0Bfq-/view), [rear](https://drive.google.com/file/d/1TJ-O4r0Gm9icwdCBZrVIzOKC_HjGqAij/view), [immutable v0.9 archive](https://drive.google.com/file/d/15uNL20Ye2SqRWTGR2E4xOJHj4meG3-E7/view).
+
+Visual observations (actual images, not new Godot renders):
+- Reference: sharp brow and almond-shaped eyes, angular jaw, distinct nose bridge, trimmed beard contour, irregular swept dark hair, realistic stylized head-to-body proportion. Existing v0.9: large protruding eyes, simplistic eyebrows, rounded ear shapes, flat lip and nose forms, hair as repeated broad spikes. Painting alone cannot resolve these shapes.
+- Reference: open ivory insulated jacket with layered hood and black lining, angular painterly quilting, visible zipper and pocket edges, shoulder/waist straps, fabric folding; teal crewneck underneath. Existing v0.9: repetitive smooth bands, rigid front straps, simple seam transitions and flattened hood shape. Backpack is too box-like relative to the reference's soft tall pack silhouette with clear side/base structure. Trousers need loose, varied folds and the trail shoe needs separate upper, lacing and outsole geometry.
+- No exact age or scale inferred from posed reference images; no logo copied into runtime.
+
+Executed an additional offline 160-pose LBS audit on the four sleeve/trouser primitives of the exact immutable v0.9. All 21 internal manifest payload hashes matched. Observed 75 compression instances (area <10% of rest) and 40 stretch instances (edge >2x rest), counted across samples, not unique triangles. Results in `v09_offline_audit.json`. Original v0.9 untouched. The 65-joint external donor is an anatomical source, not a clothing/face replacement or approved forward Anfa art. No native import, new sculpt, grip or foot contact repair, Godot game capture or promotion was achieved in this pass.
+
+Practical next production gate: true external-base fit, face sculpt, hands, garments and retopo with full private reference comparison, followed by calibrated grip/sole tests. Preserve default avatar and controller until all independent native and visual acceptance gates pass.

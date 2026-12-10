@@ -1,0 +1,56 @@
+{
+  "source_sha256": "4e5f50b3d448a167489646b0c91dd426728ae8863e291cbc1c1e563f6087e0e8",
+  "manifest_entries_verified": 21,
+  "sample_fractions": [
+    0.037,
+    0.096,
+    0.157,
+    0.217,
+    0.269,
+    0.337,
+    0.405,
+    0.463,
+    0.517,
+    0.583,
+    0.647,
+    0.709,
+    0.775,
+    0.837,
+    0.911,
+    0.967
+  ],
+  "poses": 160,
+  "scope": "Actually executed offline linear blend skinning audit on four garment primitives; no native engine, collisions, grip or artistic certification",
+  "results": {
+    "Sleeve-1": {
+      "compressed": 22,
+      "stretched": 0,
+      "min_area_ratio": 0.024588197469711304,
+      "max_edge_ratio": 1.886993169784546
+    },
+    "Trouser-1": {
+      "compressed": 17,
+      "stretched": 40,
+      "min_area_ratio": 0.04036574065685272,
+      "max_edge_ratio": 2.215399980545044
+    },
+    "Sleeve1": {
+      "compressed": 36,
+      "stretched": 0,
+      "min_area_ratio": 0.033343248069286346,
+      "max_edge_ratio": 1.886909008026123
+    },
+    "Trouser1": {
+      "compressed": 0,
+      "stretched": 0,
+      "min_area_ratio": 0.1001322790980339,
+      "max_edge_ratio": 1.8119852542877197
+    }
+  },
+  "thresholds": {
+    "compressed_area_ratio_below": 0.1,
+    "stretched_edge_ratio_above": 2
+  },
+  "native_status": "NOT_RUN",
+  "runtime_allowed": false
+}
