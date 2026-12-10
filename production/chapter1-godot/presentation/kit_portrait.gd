@@ -3,6 +3,8 @@ extends VBoxContainer
 ## No gameplay body, shared world, physics, private asset loading or new save state.
 const Avatar = preload("res://presentation/anfa.gd")
 const Look = preload("res://presentation/palette.gd")
+const Review = preload("res://presentation/anfa_production_review.gd")
+var note: Label
 const SIZE := Vector2i(480,360)
 var viewport: SubViewport
 var model: Node3D
@@ -106,7 +108,12 @@ func setup(owned: Dictionary, active: String) -> void:
 		controls.add_child(turn)
 		var step: float = pair[1]
 		turn.pressed.connect(func() -> void: rotate_portrait(step))
-	var note := Look.label(self,"ANFA  /  STANDARD FIELD MODEL",11,Look.MUTED)
+	note = Look.label(self,"ANFA  /  STANDARD FIELD MODEL",11,Look.MUTED)
+	# Private P03 neutral portrait only. Equipped previews keep the safe original.
+	if Review.p03_requested() and not Review.asset_argument().is_empty():
+		if avatar.enable_production_review(Review.asset_argument()):
+			avatar.production_review.show_candidate(tool.is_empty())
+			if tool.is_empty(): note.text="ANFA  /  P03 PRIVATE PREVIEW"
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	visibility_changed.connect(request_frame)
 	request_frame()
@@ -121,6 +128,9 @@ func preview_tool(id: String) -> void:
 	tool=id
 	model.carry(tool)
 	model.animate(.016,0.,true)
+	if is_instance_valid(model.production_review):
+		model.production_review.show_candidate(false)
+		note.text="ANFA  /  STANDARD FIELD MODEL"
 	request_frame()
 
 func rotate_portrait(amount: float) -> void:

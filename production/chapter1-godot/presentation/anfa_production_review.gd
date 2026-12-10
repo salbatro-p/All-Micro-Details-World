@@ -2,6 +2,9 @@ extends Node3D
 ## Private, opt-in integration candidate; never owns physics, damage, input or saves.
 const EXPECTED_SHA="cc04807b8f5510e12af8b61355804a315a98d8aa02eef3f10cc965dcc721e985"
 const EXPECTED_BYTES=7026076
+const P03_SHA="19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
+const P03_BYTES=20501572
+const P03_FLAG="--anfa-p03-owner-preview"
 const CLIPS:Array[String]=["Idle","Walk","Run","Sneak","WalkToRun","JumpLand","Swim","Axe_NegX","Axe_PosX","Hammer"]
 const LOOPS:Array[String]=["Idle","Walk","Run","Sneak","Swim"]
 const TOLERANCE:=0.010
@@ -29,7 +32,11 @@ var tool_art:Array[Dictionary]=[]
 var grip_weight:Array[float]=[0.0,0.0]
 var wrist_angle:=0.0
 
+static func p03_requested() -> bool:
+	return P03_FLAG in OS.get_cmdline_user_args()
+
 static func authorized() -> bool:
+	if p03_requested(): return true
 	var project:String=ProjectSettings.get_setting("application/config/name","")
 	return project.begins_with("WILDHAVEN-ANFA-REVIEW-") or ("--qa-fresh" in OS.get_cmdline_user_args() and "--anfa-review-test" in OS.get_cmdline_user_args())
 
@@ -46,15 +53,17 @@ func build(avatar:Node3D,path:String) -> bool:
 		return reject("explicit absolute GLB path required")
 	var file:=FileAccess.open(path,FileAccess.READ)
 	if file==null: return reject("asset unavailable")
-	if file.get_length()!=EXPECTED_BYTES:
+	var expected_size:=P03_BYTES if p03_requested() else EXPECTED_BYTES
+	var expected_hash:=P03_SHA if p03_requested() else EXPECTED_SHA
+	if file.get_length()!=expected_size:
 		file.close()
 		return reject("unexpected asset size")
-	var bytes:=file.get_buffer(EXPECTED_BYTES)
+	var bytes:=file.get_buffer(expected_size)
 	file.close()
 	var hash:=HashingContext.new()
 	if hash.start(HashingContext.HASH_SHA256)!=OK or hash.update(bytes)!=OK:
 		return reject("hash error")
-	if hash.finish().hex_encode()!=EXPECTED_SHA: return reject("asset digest mismatch")
+	if hash.finish().hex_encode()!=expected_hash: return reject("asset digest mismatch")
 	var document:=GLTFDocument.new()
 	var state:=GLTFState.new()
 	if document.append_from_buffer(bytes,"",state)!=OK: return reject("glTF import failed")
@@ -102,6 +111,9 @@ func build(avatar:Node3D,path:String) -> bool:
 	for side in ["NegX","PosX"]:
 		for part in ["Clavicle","UpperArm","Forearm","Hand","Thigh","Shin","Foot","Toe"]:
 			if not ids.has(part+"_"+side): return reject("missing joint "+part+"_"+side)
+		for digit in ["Index","Middle","Ring","Little","Thumb"]:
+			for joint in range(1,4):
+				if not ids.has(digit+str(joint)+"_"+side): return reject("missing finger joint")
 		for chain in [["UpperArm","Forearm","Hand"],["Thigh","Shin","Foot"]]:
 			var a:int=ids[chain[0]+"_"+side]
 			var b:int=ids[chain[1]+"_"+side]
@@ -378,6 +390,12 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 				correction+=step_y
 				target+=inverse.basis*Vector3.UP*step_y
 				foot_error=maxf(foot_error,solve_limb(thigh,shin,foot,target,pole,basis_value))
+			# P03: require actual final sole clearance, not only ankle proxy.
+			if p03_requested():
+				var final_gap:float=(lowest_sole(i,hit.position,hit.normal)-hit.position).dot(hit.normal)
+				if not is_finite(final_gap) or final_gap<-.003 or (planted_rest and final_gap>.010):
+					suspend("actual sole clearance outside limits")
+					return
 	if not swimming:
 		var tool:Node3D=null
 		var hand_index:=1
@@ -427,5 +445,5 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		return
 	valid_frames+=1
 	if valid_frames>=6:
-		reason="private preview; proxy contacts within tolerance"
+		reason="private preview; pose checks within tolerance"
 		show_candidate(true)
