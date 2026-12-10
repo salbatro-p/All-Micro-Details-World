@@ -25,7 +25,14 @@ func update_context(data:Dictionary)->void:
 	context=data.duplicate()
 static func clip_name(key:String)->String:
 	return "P04_"+key
-static func install(player:AnimationPlayer,graph:AnimationNodeStateMachine)->Array[String]:
+static func offset_rotation(q:Quaternion,d:Array)->Quaternion:
+	var rot:=Vector3(deg_to_rad(float(d[0])),deg_to_rad(float(d[1])),deg_to_rad(float(d[2])))
+	return (q*Basis.from_euler(rot).get_rotation_quaternion()).normalized()
+
+static func install(player:AnimationPlayer,graph:AnimationNodeStateMachine,rig:Skeleton3D,ids:Dictionary)->Array[String]:
+	var animation_root:=player.get_node_or_null(player.root_node)
+	if animation_root==null:return []
+	var skeleton_path:String=str(animation_root.get_path_to(rig))
 	var library:=AnimationLibrary.new()
 	var states:Array[String]=[]
 	for key:String in SPEC:
@@ -35,6 +42,7 @@ static func install(player:AnimationPlayer,graph:AnimationNodeStateMachine)->Arr
 		var anim:=Animation.new()
 		anim.length=float(row.duration)
 		anim.loop_mode=Animation.LOOP_LINEAR if bool(row.loop) else Animation.LOOP_NONE
+		var covered:Dictionary={}
 		for track in range(src.get_track_count()):
 			var kind:=src.track_get_type(track)
 			if not kind in [Animation.TYPE_ROTATION_3D,Animation.TYPE_POSITION_3D,Animation.TYPE_SCALE_3D]:continue
@@ -46,6 +54,7 @@ static func install(player:AnimationPlayer,graph:AnimationNodeStateMachine)->Arr
 			var bone:=String(path).get_slice(":",1)
 			if bone.ends_with("_2"):bone=bone.trim_suffix("_2")
 			var offsets:Array=row["keys"].get(bone,[])
+			if kind==Animation.TYPE_ROTATION_3D:covered[bone]=true
 			for i in range(PHASES.size()):
 				var phase:float=PHASES[i]
 				var source_time:float=src.length*phase if bool(row.loop) else minf(.1,src.length)
@@ -53,14 +62,26 @@ static func install(player:AnimationPlayer,graph:AnimationNodeStateMachine)->Arr
 				if kind==Animation.TYPE_ROTATION_3D:
 					var q:=src.rotation_track_interpolate(track,source_time)
 					if offsets.size()==PHASES.size():
-						var d:Array=offsets[i]
-						var rot:=Vector3(deg_to_rad(float(d[0])),deg_to_rad(float(d[1])),deg_to_rad(float(d[2])))
-						q=(q*Basis.from_euler(rot).get_rotation_quaternion()).normalized()
+						q=offset_rotation(q,offsets[i])
 					anim.rotation_track_insert_key(dest,at,q)
 				elif kind==Animation.TYPE_POSITION_3D:
 					anim.position_track_insert_key(dest,at,src.position_track_interpolate(track,source_time))
 				else:
 					anim.scale_track_insert_key(dest,at,src.scale_track_interpolate(track,source_time))
+		# A sparse source clip does not necessarily animate every authored bone.
+		# Create its missing rotation tracks from the exact imported rest basis.
+		for bone:String in row["keys"]:
+			if covered.has(bone):continue
+			if not ids.has(bone):
+				push_error("P04 missing authored joint: "+bone)
+				return []
+			var id:int=ids[bone]
+			var base:=rig.get_bone_rest(id).basis.get_rotation_quaternion()
+			var dest:=anim.add_track(Animation.TYPE_ROTATION_3D)
+			anim.track_set_path(dest,NodePath(skeleton_path+":"+String(rig.get_bone_name(id))))
+			anim.track_set_interpolation_type(dest,Animation.INTERPOLATION_LINEAR)
+			for i in range(PHASES.size()):
+				anim.rotation_track_insert_key(dest,anim.length*float(PHASES[i]),offset_rotation(base,row["keys"][bone][i]))
 		if anim.get_track_count()==0:continue
 		if library.add_animation(key,anim)!=OK:continue
 		var node:=AnimationNodeAnimation.new()

@@ -2,6 +2,7 @@ extends SceneTree
 ## Exact private skinned Anfa on a native collision slope. Not a full game route.
 const Climb=preload("res://traversal/mountain_climb.gd")
 const Avatar=preload("res://presentation/anfa.gd")
+const Motion=preload("res://presentation/anfa_p04_motion.gd")
 const DT:=1.0/60.0
 var body:CharacterBody3D
 var avatar:Node3D
@@ -107,6 +108,19 @@ func run()->void:
 		check(false,"exact private rig must load")
 		quit(1)
 		return
+	var review=avatar.production_review
+	for name_value:String in Motion.SPEC:
+		var clip_name:="P04/"+name_value
+		check(review.player.has_animation(clip_name),"all authored clips imported "+name_value)
+		if not review.player.has_animation(clip_name):continue
+		var animation:Animation=review.player.get_animation(clip_name)
+		var covered:Dictionary={}
+		for track in range(animation.get_track_count()):
+			if animation.track_get_type(track)!=Animation.TYPE_ROTATION_3D:continue
+			var bone:=String(animation.track_get_path(track)).get_slice(":",1).trim_suffix("_2")
+			covered[bone]=animation.track_get_key_count(track)
+		for bone:String in Motion.SPEC[name_value]["keys"]:
+			check(int(covered.get(bone,0))==5,"authored rotation track "+name_value+"/"+bone)
 	await phase("up",Vector2(0,-1),90)
 	await phase("traverse",Vector2(1,0),60)
 	await phase("down",Vector2(0,1),60)

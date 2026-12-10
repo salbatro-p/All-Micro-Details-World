@@ -158,7 +158,7 @@ func build(avatar:Node3D,path:String) -> bool:
 		graph.add_node(CLIPS[i],node,Vector2(float(i%5)*170.0,float(i/5)*100.0))
 	var graph_states:Array[String]=CLIPS.duplicate()
 	if p03_requested():
-		p04_states=P04.install(player,graph)
+		p04_states=P04.install(player,graph,skeleton,ids)
 		graph_states.append_array(p04_states)
 		climb_bound=climb_ik.bind(self)
 	for source in graph_states:
