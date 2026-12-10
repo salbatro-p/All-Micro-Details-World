@@ -5,6 +5,14 @@ const SIDE:=129
 const IMAGE_SIDE:=257
 const IMAGE_STEP:=1.0
 const TileWorker=preload("res://presentation/atlas_tile_worker.gd")
+const Overview=preload("res://presentation/atlas_overview_worker.gd")
+var overview_thread:=Thread.new()
+var overview_ticket:=0
+var overview_tex:ImageTexture
+var overview_center:=Vector2.ZERO
+var overview_step:=0
+var overview_requested:Dictionary={}
+var overview_dirty:=true
 var tile_thread:=Thread.new()
 var worker_ticket:=0
 var queued_bake:Dictionary={}
@@ -85,6 +93,7 @@ func schedule_worker()->void:
 
 func _exit_tree()->void:
 	if tile_thread.is_started():tile_thread.wait_to_finish()
+	if overview_thread.is_started():overview_thread.wait_to_finish()
 
 func poll_worker(started:int,budget:int)->void:
 	if tile_thread.is_started() and not tile_thread.is_alive():
@@ -266,6 +275,8 @@ func request_tile(at:Vector2)->void:
 	queue_redraw()
 
 func invalidate_surface(at:Vector3i)->void:
+	overview_ticket+=1
+	overview_dirty=true
 	# Called only after the canonical terrain transaction commits successfully.
 	if pending_world!=game.state.occupied or map_img==null:return
 	var xy:=Vector2i(Vector2(at.x,at.z)-pending_center+Vector2.ONE*HALF)
@@ -410,6 +421,11 @@ func _process(delta:float)->void:
 	var session: String="%s/%s/%s"%[game.prefs.active_profile,game.state.seed_value,game.state.occupied]
 	if session!=last_session:
 		last_session=session
+		overview_ticket+=1
+		overview_dirty=true
+		retire_texture(overview_tex)
+		overview_tex=null
+		overview_step=0
 		cancel_worker()
 		manual_allowed=true
 		var saved:Variant=game.state.world().get("atlas_waypoint",[])
@@ -432,7 +448,9 @@ func _process(delta:float)->void:
 	if full:
 		center+=Input.get_vector("wild_left","wild_right","wild_forward","wild_back")*delta*45./zoom
 		center=center.clamp(Vector2(-999800,-999800),Vector2(999800,999800))
-	var target:=center if full else here()
+	update_overview()
+	# Keep the fine route graph around Anfa while browsing at regional scale.
+	var target:=center if full and zoom>=.75 else here()
 	# No dictionary hash or full atlas build on each physics/render update.
 	if full or not "--qa-no-atlas-background" in OS.get_cmdline_user_args():
 		if next_row>=IMAGE_SIDE and (map_tex==null or tile_center.distance_to(target)>64.):
@@ -480,6 +498,56 @@ func update_route()->void:
 	for point in grid.get_id_path(a,b):
 		route.append(tile_center-Vector2.ONE*HALF+Vector2(point)*STEP)
 
+func full_map_rect()->Rect2:
+	return Rect2(34,84,maxf(200,size.x-290),maxf(160,size.y-155))
+
+func full_scale()->float:
+	return Overview.scale_for(full_map_rect(),zoom)
+
+func change_zoom(factor: float,anchor: Vector2)->void:
+	var old_scale:=full_scale()
+	var rect:=full_map_rect()
+	var world_at:=screen_to_world(anchor,rect,center,old_scale,0.0)
+	zoom=clampf(zoom*factor,Overview.MIN_ZOOM,Overview.MAX_ZOOM)
+	center=world_at-(anchor-rect.get_center())/full_scale()
+	center=center.clamp(Vector2(-999800,-999800),Vector2(999800,999800))
+	queue_redraw()
+
+func fit_island()->void:
+	center=Vector2.ZERO if game.state.occupied=="overworld" else here()
+	zoom=Overview.fit_zoom(full_map_rect())
+	queue_redraw()
+
+func overview_covers(at: Vector2,step: int)->bool:
+	if overview_tex==null or overview_step!=step or overview_dirty:return false
+	var rect:=full_map_rect()
+	var half_view:=rect.size/(2.0*full_scale())
+	var displacement:Vector2=(at-overview_center).abs()
+	return displacement.x+half_view.x<=128.0*step and displacement.y+half_view.y<=128.0*step
+
+func update_overview()->void:
+	if overview_thread.is_started() and not overview_thread.is_alive():
+		var result:Variant=overview_thread.wait_to_finish()
+		overview_requested.clear()
+		if result is Dictionary and int(result.ticket)==overview_ticket:
+			var img:=Image.create_from_data(Overview.SIDE,Overview.SIDE,false,Image.FORMAT_RGB8,result.rgb)
+			retire_texture(overview_tex)
+			overview_tex=ImageTexture.create_from_image(img)
+			overview_center=Vector2(result.center)
+			overview_step=int(result.step)
+			overview_dirty=false
+			queue_redraw()
+	if not full or overview_thread.is_started():return
+	var step:=Overview.spacing_for(full_map_rect(),zoom)
+	if overview_covers(center,step):return
+	var quantum:=float(step*16)
+	var at:=Vector2i((center/quantum).round()*quantum)
+	rebuild_column_index()
+	overview_ticket+=1
+	overview_requested={"ticket":overview_ticket,"center":at,"step":step,"seed":game.state.seed_value,"world":game.state.occupied,"terrain":game.state.world().get("terrain",{}).duplicate(true),"columns":edited_columns.duplicate(true)}
+	if overview_thread.start(Overview.bake.bind(overview_requested),Thread.PRIORITY_LOW)!=OK:
+		overview_requested.clear()
+
 func world_to_screen(p:Vector2,r:Rect2,c:Vector2,scale_value:float,angle:float)->Vector2:
 	return r.get_center()+(p-c).rotated(angle)*scale_value
 
@@ -520,7 +588,7 @@ func is_seen(p:Vector2)->bool:
 
 func draw_tile(tex:ImageTexture,origin:Vector2,spacing:float,side:int,r:Rect2,c:Vector2,scale_value:float)->void:
 	var world_min:=c-r.size/(2.*scale_value)
-	var src:=Rect2((world_min-origin+Vector2.ONE*HALF)/spacing+Vector2.ONE*.5,r.size/(scale_value*spacing))
+	var src:=Rect2((world_min-origin+Vector2.ONE*(float(side-1)*spacing*.5))/spacing+Vector2.ONE*.5,r.size/(scale_value*spacing))
 	var bounds:=Rect2(Vector2.ZERO,Vector2(side,side))
 	var clipped:=src.intersection(bounds)
 	if clipped.has_area():
@@ -532,26 +600,46 @@ func render_map(r:Rect2,c:Vector2,scale_value:float,angle:float,labels:bool)->vo
 	label_queue.clear()
 	if labels:panel(r,INK)
 	else:draw_rect(r,INK)
+	if labels and overview_tex!=null:
+		draw_tile(overview_tex,overview_center,float(overview_step),Overview.SIDE,r,c,scale_value)
 	# A newer preview must cover an older overlapping tile; a completed exact
 	# tile covers its own preview. Both keep live RIDs until publication.
-	if fallback_tex!=null and tile_center==fallback_center:
-		draw_tile(fallback_tex,fallback_center,PREVIEW_STEP,PREVIEW_SIDE,r,c,scale_value)
-	if map_tex!=null and preview_tex!=null and tile_center!=preview_center:
-		draw_tile(map_tex,tile_center,IMAGE_STEP,IMAGE_SIDE,r,c,scale_value)
-	if preview_tex!=null:
-		draw_tile(preview_tex,preview_center,PREVIEW_STEP,PREVIEW_SIDE,r,c,scale_value)
-	if map_tex!=null and (preview_tex==null or tile_center==preview_center):
-		draw_tile(map_tex,tile_center,IMAGE_STEP,IMAGE_SIDE,r,c,scale_value)
+	if not labels or zoom>=.75 or overview_tex==null:
+		if fallback_tex!=null and tile_center==fallback_center:
+			draw_tile(fallback_tex,fallback_center,PREVIEW_STEP,PREVIEW_SIDE,r,c,scale_value)
+		if map_tex!=null and preview_tex!=null and tile_center!=preview_center:
+			draw_tile(map_tex,tile_center,IMAGE_STEP,IMAGE_SIDE,r,c,scale_value)
+		if preview_tex!=null:
+			draw_tile(preview_tex,preview_center,PREVIEW_STEP,PREVIEW_SIDE,r,c,scale_value)
+		if map_tex!=null and (preview_tex==null or tile_center==preview_center):
+			draw_tile(map_tex,tile_center,IMAGE_STEP,IMAGE_SIDE,r,c,scale_value)
 	# Fog uses surveyed cells. It is an exploration overlay, not geometry.
 	var lo:=c-r.size/(2.*scale_value)
 	var hi:=c+r.size/(2.*scale_value)
-	for z in range(floori(lo.y/16.),ceili(hi.y/16.)):
-		for x in range(floori(lo.x/16.),ceili(hi.x/16.)):
-			var p:=Vector2(x,z)*16.
-			var rr:=Rect2(world_to_screen(p,r,c,scale_value,0.),Vector2.ONE*16.*scale_value).intersection(r)
-			if rr.has_area():
-				if not is_seen(p+Vector2.ONE*8.):draw_rect(rr,Color(.025,.055,.07,.31))
-				draw_rect(rr,Color(.65,.82,.8,.07),false,1.)
+	if labels and zoom<.75:
+		# Regional fog is bounded by discovered sectors, not every visible 16 m cell.
+		draw_rect(r,Color(.025,.055,.07,.24))
+		for key: String in seen:
+			var parts:=key.split(":")
+			if parts.size()!=2:continue
+			var p:=Vector2(int(parts[0]),int(parts[1]))*16.0
+			var rr:=Rect2(world_to_screen(p,r,c,scale_value,0.0),Vector2.ONE*16.0*scale_value).intersection(r)
+			if rr.has_area():draw_rect(rr,Color(.75,.90,.72,.16))
+		var grid_step:float=64.0 if zoom>=.25 else 128.0
+		for x: int in range(floori(lo.x/grid_step),ceili(hi.x/grid_step)):
+			var px:float=world_to_screen(Vector2(x*grid_step,c.y),r,c,scale_value,0.0).x
+			if px>=r.position.x and px<=r.end.x:draw_line(Vector2(px,r.position.y),Vector2(px,r.end.y),Color(.65,.82,.8,.09),1.0)
+		for z: int in range(floori(lo.y/grid_step),ceili(hi.y/grid_step)):
+			var py:float=world_to_screen(Vector2(c.x,z*grid_step),r,c,scale_value,0.0).y
+			if py>=r.position.y and py<=r.end.y:draw_line(Vector2(r.position.x,py),Vector2(r.end.x,py),Color(.65,.82,.8,.09),1.0)
+	else:
+		for z in range(floori(lo.y/16.),ceili(hi.y/16.)):
+			for x in range(floori(lo.x/16.),ceili(hi.x/16.)):
+				var p:=Vector2(x,z)*16.
+				var rr:=Rect2(world_to_screen(p,r,c,scale_value,0.),Vector2.ONE*16.*scale_value).intersection(r)
+				if rr.has_area():
+					if not is_seen(p+Vector2.ONE*8.):draw_rect(rr,Color(.025,.055,.07,.31))
+					draw_rect(rr,Color(.65,.82,.8,.07),false,1.)
 	if game.state.occupied=="overworld":
 		if show_landmarks:
 			mark(r,c,scale_value,0.,Vector2(-2,-1),"Refuge",MINT,2,labels)
@@ -595,7 +683,10 @@ func render_map(r:Rect2,c:Vector2,scale_value:float,angle:float,labels:bool)->vo
 			label_boxes.append(Rect2(q-Vector2.ONE*10.,Vector2.ONE*20.))
 		for entry in label_queue:place_label(r,entry)
 	print_at(r.position+Vector2(10,19) if labels else r.get_center()+Vector2(-5,-r.size.y*.5+19),"N" if not labels else "N ↑",13,MINT)
-	var scale_m:=20. if scale_value<4. else 5.
+	var scale_m:=5.0
+	for candidate: float in [5.0,10.0,20.0,50.0,100.0,200.0,500.0,1000.0]:
+		scale_m=candidate
+		if candidate*scale_value>=60.0:break
 	var p0:=r.end-Vector2(12.+scale_m*scale_value,16.) if labels else r.get_center()+Vector2(-scale_m*scale_value*.5,r.size.y*.5-29.)
 	draw_line(p0,p0+Vector2(scale_m*scale_value,0),Color.WHITE,2.)
 	print_at(p0-Vector2(0,5),"%d m"%int(scale_m),11)
@@ -646,8 +737,8 @@ func _draw()->void:
 		draw_rect(Rect2(Vector2.ZERO,size),Color("#101e25"))
 		print_at(Vector2(34,44),"W I L D H A V E N   /   FIELD ATLAS",22,MINT)
 		print_at(Vector2(34,67),"CHAPTER I    •    %s    •    SURVEYED TERRAIN"%str(game.state.occupied).to_upper(),13)
-		map_rect=Rect2(34,84,maxf(200,size.x-290),maxf(160,size.y-155))
-		render_map(map_rect,center,maxf(.4,maxf(map_rect.size.x,map_rect.size.y)/256.*zoom),0.,true)
+		map_rect=full_map_rect()
+		render_map(map_rect,center,full_scale(),0.,true)
 		var side:=Vector2(map_rect.end.x+22,110)
 		print_at(side,"NAVIGATION",17,MINT)
 		print_at(side+Vector2(0,34),"◆  Landmark",14)
@@ -657,7 +748,8 @@ func _draw()->void:
 		print_at(side+Vector2(0,151),"F   Toggle resources",13)
 		print_at(side+Vector2(0,174),"L   Toggle landmarks",13)
 		print_at(side+Vector2(0,197),"C   Clear waypoint",13)
-		print_at(side+Vector2(0,220),"TAB / ESC   Close",13)
+		print_at(side+Vector2(0,220),"O   Island overview",13)
+		print_at(side+Vector2(0,242),"TAB / ESC   Close",13)
 		print_at(side+Vector2(0,265),"Surveyed: %d sectors"%seen.size(),13,MINT)
 		var destination:Variant=waypoint if manual_visible() else objective.get("at")
 		if destination is Vector2:
@@ -665,8 +757,11 @@ func _draw()->void:
 			print_at(side+Vector2(0,317),"Terrain route" if route.size()>1 else "Bearing only",12,GOLD)
 		else:print_at(side+Vector2(0,295),"No tracked destination",12,GOLD)
 		print_at(side+Vector2(0,339),"Local obstacles unverified",12)
-		if not route_ready:
+		if zoom<.75:
+			print_at(side+Vector2(0,361),"Regional terrain" if overview_covers(center,Overview.spacing_for(map_rect,zoom)) else "Loading regional map…",12,MINT)
+		elif not route_ready:
 			print_at(side+Vector2(0,361),"Preview • refining terrain" if preview_tex!=null else "Surveying terrain…",12,MINT)
+		print_at(side+Vector2(0,386),"View: %d m across"%roundi(map_rect.size.x/full_scale()),12,MINT)
 		print_at(Vector2(34,size.y-25),"Drag / arrows: pan   •   Wheel / +/-: zoom   •   Click: waypoint   •   Solid: terrain estimate   •   Dashed: bearing only",13)
 	elif not game.shell.visible and not game.asag.visible:
 		mini_rect=mini_layout()
@@ -711,8 +806,9 @@ func map_input(event:InputEvent)->bool:
 			KEY_F:show_resources=not show_resources
 			KEY_L:show_landmarks=not show_landmarks
 			KEY_C:clear_waypoint()
-			KEY_EQUAL,KEY_KP_ADD:zoom=clampf(zoom*1.25,1.,8.)
-			KEY_MINUS,KEY_KP_SUBTRACT:zoom=clampf(zoom/1.25,1.,8.)
+			KEY_O:fit_island()
+			KEY_EQUAL,KEY_KP_ADD:change_zoom(1.25,full_map_rect().get_center())
+			KEY_MINUS,KEY_KP_SUBTRACT:change_zoom(1.0/1.25,full_map_rect().get_center())
 			KEY_UP:center.y-=12./zoom
 			KEY_DOWN:center.y+=12./zoom
 			KEY_LEFT:center.x-=12./zoom
@@ -724,8 +820,8 @@ func map_input(event:InputEvent)->bool:
 			JOY_BUTTON_B,JOY_BUTTON_START,JOY_BUTTON_DPAD_DOWN:close_map()
 			JOY_BUTTON_A:set_waypoint(center)
 			JOY_BUTTON_Y:clear_waypoint()
-			JOY_BUTTON_LEFT_SHOULDER:zoom=clampf(zoom/1.25,1.,8.)
-			JOY_BUTTON_RIGHT_SHOULDER:zoom=clampf(zoom*1.25,1.,8.)
+			JOY_BUTTON_LEFT_SHOULDER:change_zoom(1.0/1.25,full_map_rect().get_center())
+			JOY_BUTTON_RIGHT_SHOULDER:change_zoom(1.25,full_map_rect().get_center())
 			JOY_BUTTON_DPAD_LEFT:center.x-=12./zoom
 			JOY_BUTTON_DPAD_RIGHT:center.x+=12./zoom
 			JOY_BUTTON_DPAD_UP:center=here()
@@ -738,15 +834,15 @@ func map_input(event:InputEvent)->bool:
 			elif not event.pressed and dragged:
 				dragged=false
 				if drag_distance<6. and map_rect.has_point(p):
-					set_waypoint(screen_to_world(p,map_rect,center,maxf(.4,maxf(map_rect.size.x,map_rect.size.y)/256.*zoom),0.))
+					set_waypoint(screen_to_world(p,map_rect,center,full_scale(),0.))
 		elif event.pressed and map_rect.has_point(p):
-			if event.button_index==MOUSE_BUTTON_WHEEL_UP:zoom=clampf(zoom*1.2,1.,8.)
-			elif event.button_index==MOUSE_BUTTON_WHEEL_DOWN:zoom=clampf(zoom/1.2,1.,8.)
+			if event.button_index==MOUSE_BUTTON_WHEEL_UP:change_zoom(1.2,p)
+			elif event.button_index==MOUSE_BUTTON_WHEEL_DOWN:change_zoom(1.0/1.2,p)
 		queue_redraw();return true
 	if event is InputEventMouseMotion and dragged:
 		var d:Vector2=event.position-last_mouse
 		drag_distance+=d.length()
-		center-=d/maxf(.4,maxf(map_rect.size.x,map_rect.size.y)/256.*zoom)
+		center-=d/full_scale()
 		last_mouse=event.position
 		queue_redraw()
 	return true

@@ -1,0 +1,21 @@
+extends SceneTree
+const Overview=preload("res://presentation/atlas_overview_worker.gd")
+const State=preload("res://state.gd")
+func _initialize()->void:
+	var failures:Array[String]=[]
+	var rect:=Rect2(34,84,990,565)
+	var s:=Overview.scale_for(rect,Overview.MIN_ZOOM)
+	if absf(rect.size.x/s-2048.0)>.01:failures.append("wide span")
+	var fit:=Overview.scale_for(rect,Overview.fit_zoom(rect))
+	if minf(rect.size.x,rect.size.y)/fit<639.0:failures.append("island fit")
+	for z:float in [.125,.25,.5,1.0,8.0]:
+		if Overview.spacing_for(rect,z)*256.0<maxf(rect.size.x,rect.size.y)/Overview.scale_for(rect,z)*1.35:failures.append("overview coverage")
+	var state:=State.new()
+	state.start(8063)
+	state.world().terrain["120:80"]=1.0
+	for p:Vector2i in [Vector2i.ZERO,Vector2i(120,80),Vector2i(-180,20),Vector2i(300,300)]:
+		if absf(Overview.sample(p.x,p.y,state.seed_value,state.occupied,state.world().terrain,{})-state.height(p.x,p.y,state.occupied))>.0001:failures.append("canonical height")
+	var data:=Overview.bake({"ticket":1,"center":Vector2i.ZERO,"step":8,"seed":8063,"world":"overworld","terrain":{},"columns":{}})
+	if data.rgb.size()!=257*257*3:failures.append("image bytes")
+	print("ATLAS_OVERVIEW failures=",failures)
+	quit(0 if failures.is_empty() else 1)
