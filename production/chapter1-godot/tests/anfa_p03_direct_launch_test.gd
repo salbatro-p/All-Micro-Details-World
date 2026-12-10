@@ -45,9 +45,13 @@ func run() -> void:
 		a.animate(1.0/60.0,0.0,true)
 		a.sync_production_review(1.0/60.0,0.0,true,false,false)
 	check(a.production_review.displayed,"actual visible candidate at idle")
-	a.carry("axe")
-	a.sync_production_review(1.0/60.0,0.0,true,false,false)
-	check(not a.production_review.displayed,"unverified equipped pose safely refused")
+	for tool in ["axe","hammer"]:
+		a.carry(tool)
+		for i in range(60):
+			await physics_frame
+			a.animate(1.0/60.0,0.0,true)
+			a.sync_production_review(1.0/60.0,0.0,true,false,false)
+		check(a.production_review.displayed and a.production_review.grip_weight[1]>=.99,"direct equipped candidate holds "+tool+" with calibrated grip")
 	a.carry("")
 	for i in range(60):
 		await physics_frame

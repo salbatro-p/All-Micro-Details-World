@@ -1,6 +1,7 @@
 extends Node3D
 ## Private owner preview; never owns physics, damage, input or saves.
 const LocalAsset=preload("res://presentation/anfa_p03_local_asset.gd")
+const GripFit=preload("res://presentation/anfa_p03_grip_fit.gd")
 const EXPECTED_SHA="cc04807b8f5510e12af8b61355804a315a98d8aa02eef3f10cc965dcc721e985"
 const EXPECTED_BYTES=7026076
 const P03_SHA="19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
@@ -302,7 +303,7 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		return
 	var dt:=clampf(delta,0.0,.1)
 	var active_tool:String=avatar.swinging_tool if avatar.harvest_motion>0.0 else avatar.carried_tool
-	if p03_requested() and (direct_preview() or P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args()) and not active_tool.is_empty():
+	if p03_requested() and P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args() and not active_tool.is_empty():
 		grip_weight=[0.0,0.0]
 		suspend("P03 locomotion-only: equipped tool uses shipped avatar")
 		return
@@ -422,7 +423,16 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			hand_index=avatar.axe_hand
 		elif avatar.hammer_model.visible:
 			tool=avatar.hammer_model
-		if is_instance_valid(tool):
+		if is_instance_valid(tool) and p03_requested():
+			var calibrated:=GripFit.solve(self,avatar,tool,hand_index)
+			if calibrated.is_empty():
+				grip_weight=[0.0,0.0]
+				suspend("calibrated grip: wrist/reach or exact sampled contact failed")
+				return
+			grip_error=float(calibrated.center_error)
+			wrist_angle=float(calibrated.wrist)
+			grip_weight=[1.0 if hand_index==0 else 0.0,1.0 if hand_index==1 else 0.0]
+		elif is_instance_valid(tool):
 			var side:="NegX" if hand_index==0 else "PosX"
 			var sign_side:=-1.0 if hand_index==0 else 1.0
 			var clav_id:int=ids["Clavicle_"+side]
@@ -455,9 +465,12 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			wrist_angle=pose_at(lower).basis.get_rotation_quaternion().angle_to(pose_at(hand).basis.get_rotation_quaternion())
 			var actual:=pose_at(ids["Hand_"+side])*palm
 			grip_error=maxf(residual,actual.distance_to(handle))
-		for i in range(2):
-			grip_weight[i]=move_toward(grip_weight[i],1.0 if is_instance_valid(tool) and i==hand_index else 0.0,dt*9.0)
-			if grip_weight[i]>0.0: close_fingers("NegX" if i==0 else "PosX",grip_weight[i])
+		if not p03_requested():
+			for i in range(2):
+				grip_weight[i]=move_toward(grip_weight[i],1.0 if is_instance_valid(tool) and i==hand_index else 0.0,dt*9.0)
+				if grip_weight[i]>0.0: close_fingers("NegX" if i==0 else "PosX",grip_weight[i])
+		elif not is_instance_valid(tool):
+			grip_weight=[0.0,0.0]
 	if not is_finite(foot_error) or not is_finite(grip_error) or maxf(foot_error,grip_error)>TOLERANCE:
 		suspend("contact proxy exceeds 10mm")
 		return
