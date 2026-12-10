@@ -57,6 +57,7 @@ func build()->void:
 	view.transparent_bg=false
 	view.size=Vector2i(640,360)
 	view.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
+	view.msaa_3d=Viewport.MSAA_2X
 	add_child(view)
 	stage=Node3D.new()
 	view.add_child(stage)
@@ -67,6 +68,15 @@ func build()->void:
 	lighting.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	lighting.ambient_light_color=Color("#c0d5cb")
 	lighting.ambient_light_energy=.42
+	var sky_mat:=ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color=Color("#405c71")
+	sky_mat.sky_horizon_color=Color("#c6b69a")
+	sky_mat.ground_bottom_color=Color("#182729")
+	sky_mat.ground_horizon_color=Color("#66766e")
+	var studio_sky:=Sky.new()
+	studio_sky.sky_material=sky_mat
+	lighting.sky=studio_sky
+	lighting.reflected_light_source=Environment.REFLECTED_SOURCE_SKY
 	lighting.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 	env.environment=lighting
 	stage.add_child(env)

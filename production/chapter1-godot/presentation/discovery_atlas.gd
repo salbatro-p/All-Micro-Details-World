@@ -239,7 +239,10 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	results=ItemList.new()
 	results.custom_minimum_size.y=228
 	results.size_flags_vertical=Control.SIZE_EXPAND_FILL
-	results.fixed_icon_size=Vector2i(34,34)
+	results.fixed_icon_size=Vector2i(44,34)
+	results.add_theme_stylebox_override("panel",Cinema.frame(false,4))
+	results.add_theme_stylebox_override("selected",Cinema.frame(true,4))
+	results.add_theme_stylebox_override("selected_focus",Cinema.frame(true,4))
 	results.add_theme_font_size_override("font_size",15)
 	results.add_theme_constant_override("v_separation",7)
 	results.add_theme_constant_override("h_separation",6)
@@ -256,7 +259,10 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	entry_code=label(hero_heading,"",11,Look.MUTED)
 	entry_code.size_flags_horizontal=Control.SIZE_SHRINK_END
 	specimen_subtitle=label(middle,"",16,Look.PAPER)
-	status_text=label(middle,"",13,Look.MINT)
+	var status_frame:=PanelContainer.new()
+	status_frame.add_theme_stylebox_override("panel",Cinema.frame(false,4))
+	middle.add_child(status_frame)
+	status_text=label(status_frame,"",13,Look.MINT)
 	var showcase:=PanelContainer.new()
 	showcase.add_theme_stylebox_override("panel",Cinema.frame(false,5))
 	middle.add_child(showcase)
@@ -296,7 +302,10 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	heading(right,"الحصول  /  ACQUISITION")
 	locator=label(right,"",14)
 	route_caption=label(right,"",12,GOLD)
-	scan_button=action(right,"اعثر على مكمن / Find deposit",true)
+	scan_button=action(right,"اعثر على مكمن قريب\nFind Nearby Deposit",true)
+	scan_button.custom_minimum_size.y=54
+	if ResourceLoader.exists("res://presentation/icons/axe.svg","Texture2D"):scan_button.icon=load("res://presentation/icons/axe.svg")
+	scan_button.add_theme_constant_override("icon_max_width",26)
 	track_button=action(right,"تتبع / Track on map",true)
 	scan_button.pressed.connect(scan_deposit)
 	track_button.pressed.connect(track)
@@ -342,7 +351,7 @@ func set_gallery(enabled:bool)->void:
 	results.fixed_column_width=112 if enabled else 0
 	results.same_column_width=enabled
 	results.icon_mode=ItemList.ICON_MODE_TOP if enabled else ItemList.ICON_MODE_LEFT
-	results.fixed_icon_size=Vector2i(70,70) if enabled else Vector2i(34,34)
+	results.fixed_icon_size=Vector2i(70,54) if enabled else Vector2i(44,34)
 	results.max_text_lines=2 if enabled else 1
 	if not selected.is_empty():results.ensure_current_is_visible()
 
@@ -427,7 +436,8 @@ func recipe_icon(parent:Control,id:String,amount:int)->void:
 	frame.add_child(card)
 	var path:="res://presentation/icons/%s.svg"%id
 	if not ResourceLoader.exists(path,"Texture2D"):path=Guide.FALLBACK
-	icon_for(card,path,36)
+	var art:=icon_for(card,path,42)
+	if Guide.PORTRAITS.has(id):art.texture=Guide.PORTRAITS[id]
 	var text:=label(card,("%s ×%d"%[id.capitalize(),amount]) if amount>0 else id.capitalize(),11,Look.PAPER)
 	text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	if amount>0:
