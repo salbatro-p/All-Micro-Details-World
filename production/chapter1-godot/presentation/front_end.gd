@@ -1450,7 +1450,7 @@ func page(id: String, available_save: bool) -> void:
 				["Move / look","Left / Right stick"],["Jump / climb","A"],["Sprint / sneak","L3 / RB"],
 				["Gather","RT"],["Use / place","X"],["Pack / build","View / B"],
 				["Notebook","Y"],["Dig / fill","D-pad Left / Right"],["Cross gateway","LB"],["Pause / save","Menu / D-pad Up"]])
-			badge.text = "CAMERA  V / Home: swap side / center   ·   R3: center    |    Ctrl / RB: dive"
+			badge.text = "CAMERA  Wheel / PgUp / PgDn: distance · F6: cycle · V / Home: side / center · R3: center | Ctrl / RB: dive"
 			hint.text = "In play: F1 opens this guide   ·   Esc / B goes back"
 			button("back","Back","↩")
 		"saves":

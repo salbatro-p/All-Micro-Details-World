@@ -117,6 +117,8 @@ var camera_shoulder: Node3D
 var shoulder_return := preload("res://presentation/boom_recovery.gd").new()
 const CameraRecovery=preload("res://presentation/boom_recovery.gd")
 var camera_return := CameraRecovery.new()
+const ExplorationZoom=preload("res://presentation/exploration_zoom.gd")
+var exploration_zoom:=ExplorationZoom.new()
 const ContactArt = preload("res://fieldcraft/contact_art.gd")
 const FieldProps=preload("res://presentation/field_props.gd")
 var contact_marker: Label3D
@@ -285,7 +287,7 @@ func create_player() -> void:
 	pitch.rotation.x = -0.27
 	camera_shoulder.add_child(pitch)
 	boom = SpringArm3D.new()
-	boom.spring_length = 5.3
+	boom.spring_length = exploration_zoom.target(false,false)
 	boom.margin = 0.13
 	boom.collision_mask = 5
 	var camera_probe := SphereShape3D.new()
@@ -306,8 +308,8 @@ func settle_shoulder(delta: float) -> void:
 		var crouching:=contact.ducked and not inside_shelter
 		var target:=.87 if crouching else 1.46
 		yaw.position.y=minf(yaw.position.y,target) if crouching else lerpf(yaw.position.y,target,1.0-exp(-12.0*delta))
-		boom.spring_length=3.22 if inside_shelter else (3.15 if crouching else 5.60)
-		var width_live: float=(.26 if inside_shelter else (.45 if crouching else .73))*shoulder_sign
+		boom.spring_length=exploration_zoom.advance(boom.spring_length,delta,inside_shelter,crouching,prefs.values.reduced_motion)
+		var width_live: float=(.26 if inside_shelter else (.45 if crouching else exploration_zoom.shoulder_width()))*shoulder_sign
 		if "--adaptive-workshop-camera" in OS.get_cmdline_user_args():
 			width_live=workshop_camera.choose(self,width_live,delta)
 		var reach_live:=yaw.global_basis.x*width_live
@@ -318,7 +320,8 @@ func settle_shoulder(delta: float) -> void:
 			current*=contact.shoulder_limit(player,yaw.global_position,yaw.global_basis.x*current)
 		camera_shoulder.position.x=CameraRecovery.shoulder_step(current,allowed,delta,prefs.values.reduced_motion)
 		return
-	var width:=.26 if inside_shelter else .73
+	boom.spring_length=exploration_zoom.advance(boom.spring_length,delta,inside_shelter,false,prefs.values.reduced_motion)
+	var width:=.26 if inside_shelter else exploration_zoom.shoulder_width()
 	var from:=yaw.global_position
 	var reach:=yaw.global_basis.x*width
 	var q:=PhysicsRayQueryParameters3D.create(from,from+reach,5)
@@ -334,7 +337,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(camera_mount):
 		return
 	# SpringArm places its mount from the native sweep. The render camera only moves toward the pivot.
-	var safe:=maxf(0.0,camera_mount.position.z)
+	var safe:=clampf(camera_mount.position.z,0.0,boom.spring_length)
 	camera.position.z=camera_return.step(safe,delta,prefs.values.reduced_motion)
 
 func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
@@ -454,7 +457,7 @@ func load_world() -> void:
 	lookout_available=headland_available and QuartzLookout.compatible(state)
 	terrain_material.set_shader_parameter("headland_trail",headland_available)
 	terrain_material.set_shader_parameter("lookout_trails",lookout_available)
-	boom.spring_length = 5.6
+	boom.spring_length = exploration_zoom.target(false,false)
 	soundscape.set_room(false)
 	coast_atmosphere(false)
 	if is_instance_valid(scene_world):
@@ -2300,6 +2303,12 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if shell.visible or story_playing():
 		return
+	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN] and not asag.visible and not lock_input and not inside_shelter and Input.mouse_mode==Input.MOUSE_MODE_CAPTURED and (not is_instance_valid(atlas) or (not atlas.full and not atlas.cursor_held)):
+		if not is_instance_valid(builder) or not builder.active:
+			using_pad=false
+			if exploration_zoom.shift(1 if event.button_index==MOUSE_BUTTON_WHEEL_DOWN else -1): set_message("Camera: "+exploration_zoom.description())
+			get_viewport().set_input_as_handled()
+			return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not asag.visible:
 		using_pad = false
 		if event.relative.length_squared()>1.0:
@@ -2332,6 +2341,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	handle_key(key)
 
 func handle_key(key: int) -> void:
+	if key in [KEY_PAGEUP,KEY_PAGEDOWN,KEY_F6] and not shell.visible and not asag.visible and not lock_input and not inside_shelter and (not is_instance_valid(atlas) or (not atlas.full and not atlas.cursor_held)) and (not is_instance_valid(builder) or not builder.active):
+		if key==KEY_F6: exploration_zoom.cycle()
+		else: exploration_zoom.shift(1 if key==KEY_PAGEDOWN else -1)
+		set_message("Camera: "+exploration_zoom.description())
+		return
 	if is_instance_valid(builder) and not shell.visible and not asag.visible:
 		if key==KEY_B:
 			set_message(builder.toggle())

@@ -1,0 +1,26 @@
+extends SceneTree
+const Zoom=preload("res://presentation/exploration_zoom.gd")
+const Recovery=preload("res://presentation/boom_recovery.gd")
+func _initialize() -> void:
+	var z:=Zoom.new()
+	var failures: Array[String]=[]
+	if z.target(false,false)!=5.6: failures.append("default")
+	for i: int in range(20): z.shift(1)
+	if z.target(false,false)!=24.0 or z.shift(1): failures.append("maximum")
+	if z.target(true,false)!=3.22 or z.target(false,true)!=3.15: failures.append("restricted stance")
+	if z.advance(24.0,.016,true,false,false)!=3.22: failures.append("immediate indoor cap")
+	if z.advance(24.0,.016,false,true,false)!=3.15: failures.append("immediate crouch cap")
+	var distance:=5.6
+	for i: int in range(120): distance=z.advance(distance,1.0/60.0,false,false,false)
+	if absf(distance-24.0)>.001: failures.append("smooth convergence")
+	if z.advance(5.6,.016,false,false,true)!=24.0: failures.append("reduced motion")
+	var recovery:=Recovery.new()
+	recovery.step(24.0,.016)
+	if recovery.step(1.2,.016)>1.2: failures.append("instant collision retreat")
+	if recovery.step(24.0,.016)>=24.0: failures.append("smooth recovery")
+	for i: int in range(20): z.shift(-1)
+	if z.target(false,false)!=3.4 or z.shift(-1): failures.append("minimum")
+	z.cycle()
+	if z.target(false,false)!=5.6: failures.append("cycle")
+	print("EXPLORATION_ZOOM failures=",failures)
+	quit(0 if failures.is_empty() else 1)
