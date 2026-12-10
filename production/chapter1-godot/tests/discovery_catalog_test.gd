@@ -63,8 +63,18 @@ func run()->void:
 	var rotation:Vector3=ui.model.pivot.rotation
 	ui.model.rotate_by(25.0)
 	if ui.model.pivot.rotation.is_equal_approx(rotation):failures.append("specimen rotation")
+	var original_size:float=ui.model.camera.size
+	ui.specimen_action(3)
+	if ui.model.camera.size>=original_size:failures.append("specimen zoom")
+	for i:int in range(30):ui.model.zoom_by(1.2)
+	if not is_equal_approx(ui.model.zoom_factor,2.4):failures.append("zoom upper bound")
+	ui.model.tilt_by(100.0)
+	if not is_equal_approx(ui.model.orbit_pitch,68.0):failures.append("orbit pitch bound")
+	ui.specimen_action(4)
+	if not is_equal_approx(ui.model.camera.size,original_size) or not is_equal_approx(ui.model.zoom_factor,1.0):failures.append("specimen reset")
 	ui.model.show_item("quartz")
 	if ui.model.accents.get_child_count()!=5:failures.append("quartz crystal silhouette")
+	if ui.model.fit_radius<1.65 or not is_equal_approx(ui.model.zoom_factor,1.0):failures.append("quartz fit/reset")
 	ui.model.show_item("coal")
 	if ui.model.accents.get_child_count()!=0:failures.append("specimen accents leaked")
 	if ui.model.specimen.mesh==null or ui.model.specimen.mesh.get_surface_count()!=1:failures.append("coal mesh")

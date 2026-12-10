@@ -20,3 +20,6 @@ Fixed previously inert ASAG action when launched from Discovery. Added fixed Fie
 
 ## Botanical studio integration
 The isolated rotating viewer now displays existing mature botanical game meshes for the 18 linked nursery records (17 distinct species). Species are selected from the authoritative flora catalog; bounds-based camera framing, botanical identity and taxon, no mutation of the real nursery, and clean mineral/plant switching. Related entries remain labelled and do not imply an implemented exact acquisition. Current flora art is reused, not new individual final AAA sculptures. Test assertions added for barley, model geometry and switching back to copper. Native execution still pending.
+
+## Interactive specimen studio controls
+Added bounded zoom (wheel and explicit buttons), vertical orbit, reset, conservative orbit-safe geometry bounds, portrait-aware camera framing, and a restrained three-light filmic studio. Existing models remain illustrative, not finished custom AAA art. Added assertions for zoom, pitch, reset and selection-specific framing. Godot runtime, controller and screenshots remain unverified.

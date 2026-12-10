@@ -38,6 +38,13 @@ var camera:Camera3D
 var plinth:MeshInstance3D
 var rim_band:MeshInstance3D
 var dragging:=false
+var fit_radius:=1.65
+var zoom_factor:=1.0
+var orbit_pitch:=19.0
+var orbit_yaw:=42.0
+var default_target:=Vector3(0,.05,0)
+const MIN_ZOOM:=.85
+const MAX_ZOOM:=2.4
 
 func build()->void:
 	if is_instance_valid(view):return
@@ -57,7 +64,8 @@ func build()->void:
 	lighting.background_color=Color("#101d20")
 	lighting.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	lighting.ambient_light_color=Color("#c0d5cb")
-	lighting.ambient_light_energy=.55
+	lighting.ambient_light_energy=.42
+	lighting.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 	env.environment=lighting
 	stage.add_child(env)
 	var key:=DirectionalLight3D.new()
@@ -71,6 +79,11 @@ func build()->void:
 	rim.light_energy=.85
 	rim.rotation_degrees=Vector3(-25,125,0)
 	stage.add_child(rim)
+	var fill:=DirectionalLight3D.new()
+	fill.light_color=Color("#91b7c4")
+	fill.light_energy=.28
+	fill.rotation_degrees=Vector3(-12,-145,0)
+	stage.add_child(fill)
 	pivot=Node3D.new()
 	stage.add_child(pivot)
 	pivot.rotation_degrees=Vector3(-8,28,0)
@@ -107,6 +120,7 @@ func build()->void:
 	stage.add_child(rim_band)
 	camera=Camera3D.new()
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
+	camera.keep_aspect=Camera3D.KEEP_HEIGHT
 	camera.size=3.45
 	stage.add_child(camera)
 	camera.position=Vector3(3.8,2.1,4.2)
@@ -115,6 +129,8 @@ func build()->void:
 	botanical=Botany.new()
 	pivot.add_child(botanical)
 	botanical.hide()
+	resized.connect(update_camera)
+	mouse_exited.connect(func()->void:dragging=false)
 
 static func supports(id:String)->bool:
 	return COLORS.has(id)
@@ -142,10 +158,11 @@ func show_plant(definition:Dictionary)->void:
 			have_bounds=true
 	if have_bounds:
 		botanical.position=-bounds.get_center()
-		camera.size=maxf(1.7,maxf(bounds.size.y,maxf(bounds.size.x,bounds.size.z))*1.55)
+		fit_radius=maxf(.1,bounds.size.length()*.5)
 	else:
-		camera.size=3.45
-	camera.look_at(Vector3.ZERO)
+		fit_radius=1.65
+	default_target=Vector3.ZERO
+	reset_view()
 
 func show_item(id:String)->void:
 	if not supports(id):
@@ -161,8 +178,7 @@ func show_item(id:String)->void:
 	accents.show()
 	plinth.show()
 	rim_band.show()
-	camera.size=3.45
-	camera.look_at(Vector3(0,.05,0))
+	default_target=Vector3(0,.05,0)
 	for child:Node in accents.get_children():
 		accents.remove_child(child)
 		child.queue_free()
@@ -216,6 +232,54 @@ func show_item(id:String)->void:
 	material.set_shader_parameter("layer_strength",strata)
 	specimen.material_override=material
 	add_detail(id)
+	# Include crystal tips and the display base in a conservative orbit-safe frame.
+	var bounds:=mesh_bounds(pivot,Transform3D.IDENTITY)
+	fit_radius=maxf(1.65,maxf(bounds.position.length(),bounds.end.length()))
+	# The diagonal of the absolute-extents box bounds every rotated corner.
+	var extents:=Vector3(maxf(absf(bounds.position.x),absf(bounds.end.x)),maxf(absf(bounds.position.y),absf(bounds.end.y)),maxf(absf(bounds.position.z),absf(bounds.end.z)))
+	fit_radius=maxf(fit_radius,extents.length())
+	reset_view()
+
+func mesh_bounds(node:Node3D,relative:Transform3D)->AABB:
+	var bounds:=AABB()
+	var valid:=false
+	if node is MeshInstance3D and node.mesh!=null and node.visible:
+		bounds=relative*node.get_aabb()
+		valid=true
+	for child:Node in node.get_children():
+		if child is Node3D and child.visible:
+			var sub:=mesh_bounds(child,relative*child.transform)
+			if sub.size.length_squared()>0.0:
+				bounds=bounds.merge(sub) if valid else sub
+				valid=true
+	return bounds
+
+func update_camera()->void:
+	if not is_instance_valid(camera):return
+	var aspect:=maxf(.25,size.x/maxf(1.0,size.y))
+	camera.size=2.0*fit_radius*1.12/maxf(.25,minf(1.0,aspect))/zoom_factor
+	var pitch:=deg_to_rad(orbit_pitch)
+	var yaw:=deg_to_rad(orbit_yaw)
+	var direction:=Vector3(cos(pitch)*sin(yaw),sin(pitch),cos(pitch)*cos(yaw))
+	var distance:=maxf(6.0,fit_radius*4.0)
+	camera.position=default_target+direction*distance
+	camera.far=maxf(100.0,distance+fit_radius*4.0)
+	camera.look_at(default_target)
+
+func zoom_by(multiplier:float)->void:
+	zoom_factor=clampf(zoom_factor*multiplier,MIN_ZOOM,MAX_ZOOM)
+	update_camera()
+
+func tilt_by(degrees:float)->void:
+	orbit_pitch=clampf(orbit_pitch+degrees,-12.0,68.0)
+	update_camera()
+
+func reset_view()->void:
+	zoom_factor=1.0
+	orbit_pitch=19.0
+	orbit_yaw=42.0
+	if is_instance_valid(pivot):pivot.rotation_degrees=Vector3(0,28,0)
+	update_camera()
 
 func crystal(at:Vector3,height:float,width:float,tilt:Vector3,tone:Color,roughness:float)->void:
 	var root:=Node3D.new()
@@ -292,6 +356,10 @@ func _gui_input(event:InputEvent)->void:
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT:
 		dragging=event.pressed
 		accept_event()
+	elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+		zoom_by(1.12 if event.button_index==MOUSE_BUTTON_WHEEL_UP else 1.0/1.12)
+		accept_event()
 	elif event is InputEventMouseMotion and dragging:
-		rotate_by(event.relative.x*.65)
+		rotate_by(event.relative.x*.55)
+		tilt_by(event.relative.y*.30)
 		accept_event()

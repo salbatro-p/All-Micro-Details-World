@@ -244,10 +244,12 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	display.add_child(model)
 	rotate_row=HBoxContainer.new()
 	display.add_child(rotate_row)
-	var rotate_left:=action(rotate_row,"‹ Rotate")
-	var rotate_right:=action(rotate_row,"Rotate ›")
-	rotate_left.pressed.connect(func()->void:model.rotate_by(-25.0))
-	rotate_right.pressed.connect(func()->void:model.rotate_by(25.0))
+	var controls:Array=[["↶","Rotate left"],["↷","Rotate right"],["−","Zoom out"],["+","Zoom in"],["⌂","Reset view"]]
+	for i:int in range(controls.size()):
+		var button:=action(rotate_row,controls[i][0])
+		button.custom_minimum_size=Vector2(28,32)
+		button.tooltip_text=controls[i][1]
+		button.pressed.connect(specimen_action.bind(i))
 	rotate_row.hide()
 	visual_note=label(middle,"",12,Look.MUTED)
 	heading(middle,"الموطن  /  HABITAT")
@@ -280,6 +282,15 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	resized.connect(adapt)
 	refresh(true)
 	adapt.call_deferred()
+
+
+func specimen_action(index:int)->void:
+	match index:
+		0:model.rotate_by(-25.0)
+		1:model.rotate_by(25.0)
+		2:model.zoom_by(1.0/1.2)
+		3:model.zoom_by(1.2)
+		4:model.reset_view()
 
 func adapt()->void:
 	if not is_instance_valid(layout):return
@@ -440,7 +451,7 @@ func inspect(index:int)->void:
 	else:model.show_plant(plant)
 	visual_note.text=Guide.visual_label(item)
 	if show_model:
-		visual_note.text=("Mature botanical game model • drag to rotate" if not plant.is_empty() else "Interactive mineral illustration • drag to rotate") if item.status=="runtime_link" else "Related game model • exact entry pending"
+		visual_note.text=("Mature botanical game model • drag / zoom" if not plant.is_empty() else "Interactive mineral illustration • drag / zoom") if item.status=="runtime_link" else "Related game model • exact entry pending"
 	if not plant.is_empty():visual_note.text+="\n"+str(plant.name.en)+" · "+str(plant.taxon)
 	detail.text=str(item.title)
 	status_text.text="%s\n%s"%[item.era_label,catalog.status(item,state)]
