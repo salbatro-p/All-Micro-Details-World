@@ -50,6 +50,7 @@ func run()->void:
 	root.add_child(ui)
 	ui.setup(state)
 	if ui.visible_rows.size()!=20:failures.append("bounded rows")
+	if ui.category_rail.get_parent()!=ui.browse_split or ui.results.get_parent().get_parent()!=ui.browse_split:failures.append("reference browsing columns")
 	var selected_before:String=str(ui.selected.id)
 	ui.gallery_button.button_pressed=true
 	if not ui.gallery_mode or ui.results.icon_mode!=ItemList.ICON_MODE_TOP or ui.results.max_columns!=2:failures.append("gallery mode")
@@ -66,6 +67,8 @@ func run()->void:
 	if ui.map_preview.terrain==null:failures.append("local survey texture")
 	if not ui.model.visible or ui.model.current_id!="copper_ore":failures.append("copper specimen")
 	if ui.model.specimen.mesh==null:failures.append("specimen mesh")
+	if ui.entry_code.text!="P3-421":failures.append("specimen source identity")
+	if not ui.model.field_diorama.visible or ui.model.field_diorama.get_child_count()<20:failures.append("field stage")
 	if StudioMaterials.MINERALS.size()!=10 or StudioMaterials.BOTANICAL.size()!=17:failures.append("studio material coverage")
 	if StudioMaterials.GRAIN.width!=2048 or StudioMaterials.GRAIN.height!=2048 or StudioMaterials.STRUCTURE.width!=2048 or StudioMaterials.STRUCTURE.height!=2048:failures.append("studio 2k dimensions")
 	var copper_material:ShaderMaterial=ui.model.specimen.material_override
@@ -99,6 +102,7 @@ func run()->void:
 	ui.refresh(true)
 	if not ui.model.visible or ui.model.current_id!="barley_produce":failures.append("botanical barley viewer")
 	if not ui.model.botanical.visible or ui.model.specimen.visible:failures.append("botanical isolation")
+	if ui.model.field_diorama.visible:failures.append("rock stage leaked into plant")
 	if ui.model.botanical.geometry.get_child_count()==0:failures.append("botanical geometry")
 	else:
 		var plant_model:MeshInstance3D=ui.model.botanical.geometry.get_child(0)

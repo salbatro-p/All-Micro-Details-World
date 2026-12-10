@@ -37,6 +37,8 @@ var botanical:Botany
 var camera:Camera3D
 var plinth:MeshInstance3D
 var rim_band:MeshInstance3D
+var field_diorama:Node3D
+const FieldStage=preload("res://presentation/discovery_field_stage.gd")
 var dragging:=false
 var fit_radius:=1.65
 var zoom_factor:=1.0
@@ -61,7 +63,7 @@ func build()->void:
 	var env:=WorldEnvironment.new()
 	var lighting:=Environment.new()
 	lighting.background_mode=Environment.BG_COLOR
-	lighting.background_color=Color("#101d20")
+	lighting.background_color=Color("#20363b")
 	lighting.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	lighting.ambient_light_color=Color("#c0d5cb")
 	lighting.ambient_light_energy=.42
@@ -70,13 +72,13 @@ func build()->void:
 	stage.add_child(env)
 	var key:=DirectionalLight3D.new()
 	key.light_color=Color("#ffe0b0")
-	key.light_energy=1.7
+	key.light_energy=1.95
 	key.rotation_degrees=Vector3(-43,-38,0)
 	key.shadow_enabled=true
 	stage.add_child(key)
 	var rim:=DirectionalLight3D.new()
 	rim.light_color=Color("#a5d8dc")
-	rim.light_energy=.85
+	rim.light_energy=1.05
 	rim.rotation_degrees=Vector3(-25,125,0)
 	stage.add_child(rim)
 	var fill:=DirectionalLight3D.new()
@@ -118,6 +120,8 @@ func build()->void:
 	bronze.roughness=.48
 	rim_band.material_override=bronze
 	stage.add_child(rim_band)
+	field_diorama=FieldStage.build()
+	stage.add_child(field_diorama)
 	camera=Camera3D.new()
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 	camera.keep_aspect=Camera3D.KEEP_HEIGHT
@@ -151,6 +155,7 @@ func show_plant(definition:Dictionary)->void:
 	accents.hide()
 	plinth.hide()
 	rim_band.hide()
+	field_diorama.hide()
 	botanical.show()
 	botanical.position=Vector3(0,-.65,0)
 	botanical.show_species(definition,4)
@@ -187,8 +192,9 @@ func show_item(id:String)->void:
 				for surface:int in range(child.mesh.get_surface_count()):child.set_surface_override_material(surface,null)
 	specimen.show()
 	accents.show()
-	plinth.show()
-	rim_band.show()
+	plinth.hide()
+	rim_band.hide()
+	field_diorama.show()
 	default_target=Vector3(0,.05,0)
 	for child:Node in accents.get_children():
 		accents.remove_child(child)
@@ -244,6 +250,7 @@ func show_item(id:String)->void:
 	# The diagonal of the absolute-extents box bounds every rotated corner.
 	var extents:=Vector3(maxf(absf(bounds.position.x),absf(bounds.end.x)),maxf(absf(bounds.position.y),absf(bounds.end.y)),maxf(absf(bounds.position.z),absf(bounds.end.z)))
 	fit_radius=maxf(fit_radius,extents.length())
+	field_diorama.position.y=bounds.position.y-.14
 	reset_view()
 
 func mesh_bounds(node:Node3D,relative:Transform3D)->AABB:

@@ -5,6 +5,7 @@ const Look=preload("res://presentation/palette.gd")
 const MapPreview=preload("res://presentation/discovery_map_preview.gd")
 const Specimen=preload("res://presentation/discovery_specimen.gd")
 const State=preload("res://state.gd")
+const Cinema=preload("res://presentation/discovery_cinema_skin.gd")
 const PAGE_SIZE:=20
 const GOLD:=Color("#dfbf81")
 const DARK:=Color(.055,.09,.105,.95)
@@ -43,6 +44,10 @@ var category_meters:Dictionary={}
 var owned_meter:ProgressBar
 var summary_label:Label
 var category_rail:VBoxContainer
+var browse_split:BoxContainer
+var entry_code:Label
+var specimen_subtitle:Label
+var state_key:Label
 var left_column:VBoxContainer
 var category_grid:GridContainer
 var progression_cards:HBoxContainer
@@ -64,7 +69,7 @@ func panel(parent:Control,minimum:float,stretch:float=1.0)->VBoxContainer:
 	frame.custom_minimum_size.x=minimum
 	frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	frame.size_flags_stretch_ratio=stretch
-	frame.add_theme_stylebox_override("panel",Look.panel(DARK,BORDER,5,12))
+	frame.add_theme_stylebox_override("panel",Cinema.frame(false,8))
 	parent.add_child(frame)
 	var column:=VBoxContainer.new()
 	column.add_theme_constant_override("separation",8)
@@ -77,6 +82,7 @@ func action(parent:Control,value:String,primary:bool=false)->Button:
 	btn.custom_minimum_size.y=36
 	btn.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	Look.button_style(btn,primary)
+	Cinema.decorate(btn,primary)
 	parent.add_child(btn)
 	return btn
 
@@ -124,8 +130,8 @@ func icon_for(parent:Control,path:String,side:int=40)->TextureRect:
 
 func set_category_style(btn:Button,active:bool)->void:
 	Look.button_style(btn,active)
+	Cinema.decorate(btn,active)
 	if active:
-		btn.add_theme_stylebox_override("normal",Look.panel(Color("#493d29"),GOLD,5,8))
 		btn.add_theme_color_override("font_color",Color("#ffedbd"))
 
 func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void:
@@ -136,7 +142,17 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	var banner:=panel(self,0)
 	var summary:=HBoxContainer.new()
 	banner.add_child(summary)
-	label(summary,"الموسوعة العلمية  /  FIELD ENCYCLOPEDIA",20,GOLD)
+	var masthead:=VBoxContainer.new()
+	masthead.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	summary.add_child(masthead)
+	label(masthead,"WILDHAVEN — Discovery & Invention",22,GOLD)
+	label(masthead,"موسوعة الاكتشاف والاختراع",14,Look.PAPER)
+	var panorama:=TextureRect.new()
+	panorama.texture=Cinema.BACKDROP
+	panorama.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	panorama.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	panorama.custom_minimum_size.y=38
+	banner.add_child(panorama)
 	var earned:=catalog.matching("",-1,"acquired",state).size()
 	var total:=catalog.matching("",-1,"linked",state).size()
 	var exact:=0
@@ -151,7 +167,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	layout=BoxContainer.new()
 	layout.add_theme_constant_override("separation",10)
 	add_child(layout)
-	var left:=panel(layout,270,1.12)
+	var left:=panel(layout,365,1.48)
 	left_column=left
 	heading(left,"اكتشافات  /  DISCOVERIES")
 	query=LineEdit.new()
@@ -165,21 +181,31 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 		var group:=group_of(entry)
 		counts[group]=int(counts.get(group,0))+1
 		if catalog.acquired(entry,state):completed[group]=int(completed.get(group,0))+1
+	browse_split=BoxContainer.new()
+	browse_split.add_theme_constant_override("separation",7)
+	left.add_child(browse_split)
+	category_rail=VBoxContainer.new()
+	category_rail.custom_minimum_size.x=150
+	category_rail.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	browse_split.add_child(category_rail)
+	var records:=VBoxContainer.new()
+	records.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	browse_split.add_child(records)
 	category_grid=GridContainer.new()
-	category_grid.columns=2
+	category_grid.columns=1
 	category_grid.add_theme_constant_override("h_separation",5)
 	category_grid.add_theme_constant_override("v_separation",5)
-	left.add_child(category_grid)
+	category_rail.add_child(category_grid)
 	for item:Array in [["all","الكل / All","ui_book"],["minerals","معادن / Minerals","stone"],["plants","نباتات / Plants","fiber"],["tools","أدوات / Tools","axe"],["nature","طبيعة / Nature","ui_wildlife"],["inventions","اختراعات / Inventions","ui_craft"],["sites","مواقع / Sites","ui_compass"]]:
 		var key:String=item[0]
 		var cell:=VBoxContainer.new()
 		cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 		cell.add_theme_constant_override("separation",2)
 		category_grid.add_child(cell)
-		var button:=action(cell,"%s · %d"%[item[1],int(counts.get(key,0))],key=="all")
+		var button:=action(cell,"%s\n%d / %d"%[item[1],int(completed.get(key,0)),int(counts.get(key,0))],key=="all")
 		button.clip_text=true
 		button.add_theme_font_size_override("font_size",12)
-		button.custom_minimum_size.y=30
+		button.custom_minimum_size.y=43
 		var path:="res://presentation/icons/%s.svg"%item[2]
 		if ResourceLoader.exists(path,"Texture2D"):button.icon=load(path)
 		button.add_theme_constant_override("icon_max_width",18)
@@ -194,14 +220,14 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 		era_picker.add_item(str(catalog.eras.get(era,"Era %d"%era)))
 		era_picker.set_item_metadata(era+1,era)
 	era_picker.clip_text=true
-	left.add_child(era_picker)
+	records.add_child(era_picker)
 	mode_picker=OptionButton.new()
 	for option:Array in [["All entries","all"],["Natural","natural"],["Inventions","invention"],["Linked to game","linked"],["Acquired","acquired"],["In pack now","owned"],["Pending exact","pending"]]:
 		mode_picker.add_item(option[0])
 		mode_picker.set_item_metadata(mode_picker.item_count-1,option[1])
-	left.add_child(mode_picker)
+	records.add_child(mode_picker)
 	var browse_bar:=HBoxContainer.new()
-	left.add_child(browse_bar)
+	records.add_child(browse_bar)
 	counter=label(browse_bar,"",12,Look.MUTED)
 	gallery_button=action(browse_bar,"▦ Gallery")
 	gallery_button.size_flags_horizontal=Control.SIZE_SHRINK_END
@@ -218,19 +244,21 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	results.add_theme_constant_override("v_separation",7)
 	results.add_theme_constant_override("h_separation",6)
 	results.add_theme_constant_override("icon_margin",6)
-	left.add_child(results)
+	records.add_child(results)
 	var nav:=HBoxContainer.new()
-	left.add_child(nav)
+	records.add_child(nav)
 	previous=action(nav,"‹ Previous")
 	following=action(nav,"Next ›")
-	var middle:=panel(layout,270,1.85)
-	heading(middle,"العينة  /  SPECIMEN")
-	detail=label(middle,"",25,GOLD)
-	status_text=label(middle,"",15,Look.MINT)
+	var middle:=panel(layout,290,1.85)
+	var hero_heading:=HBoxContainer.new()
+	middle.add_child(hero_heading)
+	detail=label(hero_heading,"",25,GOLD)
+	entry_code=label(hero_heading,"",11,Look.MUTED)
+	entry_code.size_flags_horizontal=Control.SIZE_SHRINK_END
+	specimen_subtitle=label(middle,"",16,Look.PAPER)
+	status_text=label(middle,"",13,Look.MINT)
 	var showcase:=PanelContainer.new()
-	var stage_skin:=Look.panel(Color("#101d23"),GOLD,9,8)
-	stage_skin.shadow_size=5
-	showcase.add_theme_stylebox_override("panel",stage_skin)
+	showcase.add_theme_stylebox_override("panel",Cinema.frame(false,5))
 	middle.add_child(showcase)
 	preview=TextureRect.new()
 	preview.custom_minimum_size.y=188
@@ -259,7 +287,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	progression_cards.add_theme_constant_override("separation",5)
 	middle.add_child(progression_cards)
 	progression=label(middle,"",14)
-	var right:=panel(layout,245,1.0)
+	var right:=panel(layout,235,1.0)
 	heading(right,"الموقع  /  FIELD GUIDANCE")
 	map_preview=MapPreview.new()
 	right.add_child(map_preview)
@@ -273,6 +301,9 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	scan_button.pressed.connect(scan_deposit)
 	track_button.pressed.connect(track)
 	label(right,"A candidate is not a guaranteed safe route. Unimplemented entries have no live location.",12,Look.MUTED)
+	var footer:=panel(self,0)
+	state_key=label(footer,"✓ Acquired / مكتشف     ◈ Available / متاح     ◇ Related / مرتبط     · Reference / مرجع",12,Look.MUTED)
+	state_key.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	query.text_changed.connect(func(_value:String)->void:refresh(true))
 	era_picker.item_selected.connect(func(_index:int)->void:refresh(true))
 	mode_picker.item_selected.connect(func(_index:int)->void:refresh(true))
@@ -294,12 +325,14 @@ func specimen_action(index:int)->void:
 
 func adapt()->void:
 	if not is_instance_valid(layout):return
-	layout.vertical=size.x<920.0
+	layout.vertical=size.x<960.0
+	browse_split.vertical=layout.vertical
+	category_grid.columns=2 if layout.vertical else 1
 	var compact:=get_viewport_rect().size.y<800
-	preview.custom_minimum_size.y=160 if compact else 268
+	preview.custom_minimum_size.y=190 if compact else 300
 	model.custom_minimum_size.y=preview.custom_minimum_size.y
 	results.custom_minimum_size.y=176 if compact else 265
-	map_preview.custom_minimum_size.y=115 if compact else 170
+	map_preview.custom_minimum_size.y=150 if compact else 225
 	layout.add_theme_constant_override("separation",6 if compact else 10)
 
 func set_gallery(enabled:bool)->void:
@@ -342,6 +375,8 @@ func refresh(reset:bool)->void:
 		results.set_item_tooltip(results.item_count-1,"%s\n%s\n%s"%[item.title,item.id,catalog.status(item,state)])
 	if visible_rows.is_empty():
 		detail.text="No matching entries."
+		entry_code.text=""
+		specimen_subtitle.text=""
 		selected={}
 		preview.texture=null
 		preview.show()
@@ -454,8 +489,11 @@ func inspect(index:int)->void:
 		visual_note.text=("Mature botanical game model • drag / zoom" if not plant.is_empty() else "Interactive mineral illustration • drag / zoom") if item.status=="runtime_link" else "Related game model • exact entry pending"
 	if not plant.is_empty():visual_note.text+="\n"+str(plant.name.en)+" · "+str(plant.taxon)
 	detail.text=str(item.title)
-	status_text.text="%s\n%s"%[item.era_label,catalog.status(item,state)]
-	if not link.is_empty():status_text.text+=" · %s"%link.label
+	entry_code.text=str(item.id)
+	specimen_subtitle.text=linked_id.trim_suffix("_produce").replace("_"," ").capitalize() if not link.is_empty() else str(item.kind)
+	status_text.text="%s · %s"%[item.era_label,catalog.status(item,state)]
+	if not link.is_empty():status_text.tooltip_text=str(link.label)
+	else:status_text.tooltip_text=""
 	locator.text=Guide.describe(item,state,starter,here)
 	progression.text=recipe_copy(item)
 	show_progression(item)
