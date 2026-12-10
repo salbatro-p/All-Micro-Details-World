@@ -13,7 +13,7 @@ const FOOT_SEED:=-.24
 const MAX_WRIST:=1.20
 const MAX_ANKLE:=1.30
 var anchors:Array[Dictionary]=[{}, {}, {}, {}]
-var hands:Array[Dictionary]=[]
+var support_meshes:Array[Dictionary]=[]
 var last_result:Dictionary={}
 var last_phase:float=-1.0
 
@@ -40,10 +40,10 @@ static func ray(body:CharacterBody3D,point:Vector3,normal:Vector3,span:float=.65
 
 # Cache actual hand skin arrays once, independently of the tool-grip geometry.
 func bind(review:Node3D)->bool:
-	hands.clear()
+	support_meshes.clear()
 	var rig:Skeleton3D=review.skeleton
-	for suffix in ["-1","1"]:
-		var mesh:=review.imported.find_child("Hand"+suffix,true,false) as MeshInstance3D
+	for mesh_name in ["Hand-1","Hand1","Sole-1","Sole1"]:
+		var mesh:=review.imported.find_child(mesh_name,true,false) as MeshInstance3D
 		if mesh==null or mesh.skin==null or mesh.mesh==null:return false
 		var surfaces:Array[Dictionary]=[]
 		for s in range(mesh.mesh.get_surface_count()):
@@ -63,14 +63,15 @@ func bind(review:Node3D)->bool:
 				if id<0:return false
 				active[b]={"bone":id,"rest":mesh.skin.get_bind_pose(b)}
 			surfaces.append({"vertices":vertices,"weights":weights,"indices":indices,"active":active})
-		hands.append({"surfaces":surfaces})
-	return hands.size()==2
+		support_meshes.append({"surfaces":surfaces})
+	return support_meshes.size()==4
 
-func lowest_hand(review:Node3D,index:int,point:Vector3,normal:Vector3)->Vector3:
+# Actual minimum plane gap plus stable 1.5mm contact patch.
+func measure_patch(review:Node3D,slot:int,point:Vector3,normal:Vector3)->Dictionary:
 	var rig:Skeleton3D=review.skeleton
-	var lowest:=Vector3.INF
+	var positions:=PackedVector3Array()
 	var minimum:=INF
-	for surface:Dictionary in hands[index].surfaces:
+	for surface:Dictionary in support_meshes[slot].surfaces:
 		var palette:Dictionary={}
 		for b:int in surface.active:
 			var row:Dictionary=surface.active[b]
@@ -83,11 +84,18 @@ func lowest_hand(review:Node3D,index:int,point:Vector3,normal:Vector3)->Vector3:
 					var transform:Transform3D=palette[surface.indices[k]]
 					p+=(transform*surface.vertices[i])*surface.weights[k]
 			p=rig.to_global(p)
-			var gap:=normal.dot(p-point)
-			if gap<minimum:
-				minimum=gap
-				lowest=p
-	return lowest
+			if not p.is_finite():return {}
+			minimum=minf(minimum,normal.dot(p-point))
+			positions.append(p)
+	if positions.is_empty() or not is_finite(minimum):return {}
+	var center:=Vector3.ZERO
+	var count:=0
+	for p in positions:
+		if normal.dot(p-point)<=minimum+.0015:
+			center+=p
+			count+=1
+	if count==0:return {}
+	return {"center":center/float(count),"minimum":minimum,"samples":count}
 
 static func contact_basis(review:Node3D,side:String,index:int,normal:Vector3,uphill:Vector3,hand:bool)->Basis:
 	var rig:Skeleton3D=review.skeleton
@@ -103,7 +111,7 @@ static func contact_basis(review:Node3D,side:String,index:int,normal:Vector3,uph
 	if finger.length_squared()<.9 or palm.length_squared()<.9:return Basis(Vector3.ZERO,Vector3.ZERO,Vector3.ZERO)
 	var local:=Basis(finger,palm,finger.cross(palm)).orthonormalized()
 	var world:=Basis(u,-n,u.cross(-n)).orthonormalized()
-	return (world*local.transposed()).orthonormalized()
+	return (Basis(u.cross(n).normalized(),deg_to_rad(-18.0))*world*local.transposed()).orthonormalized()
 
 func anchor(review:Node3D,body:CharacterBody3D,slot:int,seed:Vector3,normal:Vector3,planted:bool)->Dictionary:
 	var previous:Dictionary=anchors[slot]
@@ -141,7 +149,7 @@ func solve_chain(review:Node3D,a:int,b:int,c:int,target:Vector3,outward:Vector3,
 		var basis_value:Basis=(Basis(Quaternion((end_basis*rest_dir).normalized(),direction))*end_basis).orthonormalized()
 		var angle:=basis_value.get_rotation_quaternion().angle_to(end_basis.get_rotation_quaternion())
 		var joint_clearance:float=(rig.to_global(middle)-surface).dot(normal)
-		if joint_clearance<(.070 if hand else .065) or angle>(MAX_WRIST if hand else MAX_ANKLE):continue
+		if joint_clearance<(.090 if hand else .065) or angle>(MAX_WRIST if hand else MAX_ANKLE):continue
 		var cost:=angle*.4+middle.distance_to(outward)*.2
 		if cost<best_cost:
 			best_cost=cost
@@ -189,16 +197,19 @@ func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3
 	else:rig.reset_bone_pose(review.ids["Toe_"+side])
 	rig.force_update_all_bone_transforms()
 	var low:=Vector3.INF
+	var gap:=INF
 	var residual:=INF
 	for i in range(4):
 		residual=solve_chain(review,a,b,c,target,pole,basis_value,surface,n,hand)
 		if not is_finite(residual):return {}
-		low=lowest_hand(review,index,surface,n) if hand else review.lowest_sole(index,surface,n)
-		if not low.is_finite():return {}
+		var patch:=measure_patch(review,slot,surface,n)
+		if patch.is_empty():return {}
+		low=patch.center
+		gap=float(patch.minimum)
+		if not low.is_finite() or not is_finite(gap):return {}
 		var error:=wanted-low
 		if error.length()<.002:break
 		if i<3:target+=rig.global_basis.inverse()*error.limit_length(.13)
-	var gap:float=(low-surface).dot(n)
 	var lateral:float=(low-wanted).slide(n).length()
 	if residual>.010 or lateral>ANCHOR_TOL:return {}
 	if planted and (gap<CONTACT_LOW or gap>CONTACT_HIGH):return {}
@@ -234,7 +245,7 @@ func fit_pelvis(review:Node3D,normal:Vector3,uphill:Vector3,point:Vector3)->bool
 func solve(review:Node3D,avatar:Node3D,context:Dictionary)->bool:
 	last_result={}
 	var body:=avatar.get_parent() as CharacterBody3D
-	if body==null or hands.size()!=2:return false
+	if body==null or support_meshes.size()!=4:return false
 	var normal:Vector3=context.get("climb_normal",Vector3.ZERO)
 	if not Mountain.usable_normal(normal):return false
 	var phase:float=float(context.get("climb_phase",0.0))

@@ -1,0 +1,28 @@
+{
+  "status": "CONTACT_PATCH_PASS_GARMENT_REJECTED_NATIVE_PENDING",
+  "source_sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906",
+  "scope": "192 ideal-plane animated skin poses, original Idle samples, authored P04 keys and analytic contact fit; not Godot runtime",
+  "initial": {
+    "poses": 192,
+    "support_failure_poses": 144,
+    "worst_plane_penetration_mm": 23.34637509998688
+  },
+  "selected": {
+    "poses": 192,
+    "fitted": 192,
+    "support_failure_poses": 0,
+    "max_support_lateral_mm": 0.00003172278286210829,
+    "min_all_mesh_plane_gap_mm": -1.6855898274513772,
+    "meshes_penetrating_over_3mm": 0,
+    "palm_tilt_deg": -18,
+    "elbow_clearance_m": 0.09,
+    "trouser_left_compressions": 14751,
+    "trouser_right_compressions": 12345,
+    "trouser_left_stretched_edge_instances": 33306,
+    "trouser_right_stretched_edge_instances": 30204,
+    "sleeve_left_compressions": 1338,
+    "sleeve_right_compressions": 1797
+  },
+  "native_execution": false,
+  "ordinary_p03_climb_preview_allowed": false
+}

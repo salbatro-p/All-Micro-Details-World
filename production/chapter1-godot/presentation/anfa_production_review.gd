@@ -310,12 +310,14 @@ func close_fingers(side:String,weight:float) -> void:
 
 func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimming:bool,unsupported:bool) -> void:
 	if not loaded: return
-	var climbing:=p04.active and bool(p04.context.get("climbing",false)) and climb_bound and "P04_ClimbUp" in p04_states
+	var climbing_context:=p04.active and bool(p04.context.get("climbing",false))
+	# Moving mesh garment audit rejected this candidate. Native review only.
+	var climbing:=climbing_context and "--p04-climb-review" in OS.get_cmdline_user_args() and climb_bound and "P04_ClimbUp" in p04_states
 	if not climbing:
 		climb_ik.reset()
 		last_climb_phase=-1.0
 	if unsupported and not climbing:
-		suspend("deep duck / mantle needs dedicated motion")
+		suspend("mountain visual pending garment correction" if climbing_context else "deep duck / mantle needs dedicated motion")
 		return
 	var dt:=clampf(delta,0.0,.1)
 	var active_tool:String=avatar.swinging_tool if avatar.harvest_motion>0.0 else avatar.carried_tool
