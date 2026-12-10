@@ -4,6 +4,9 @@ const LocalAsset=preload("res://presentation/anfa_p03_local_asset.gd")
 const GripFit=preload("res://presentation/anfa_p03_grip_fit.gd")
 const P04=preload("res://presentation/anfa_p04_motion.gd")
 const ClimbIK=preload("res://presentation/anfa_p04_climb_ik.gd")
+const TraversalIK=preload("res://presentation/anfa_p04_traversal_ik.gd")
+var traversal_ik:=TraversalIK.new()
+var traversal_bound:=false
 var climb_ik:=ClimbIK.new()
 var climb_bound:=false
 var last_climb_phase:float=-1.0
@@ -161,6 +164,7 @@ func build(avatar:Node3D,path:String) -> bool:
 		p04_states=P04.install(player,graph,skeleton,ids)
 		graph_states.append_array(p04_states)
 		climb_bound=climb_ik.bind(self)
+		if "--p04-traversal-review" in OS.get_cmdline_user_args():traversal_bound=traversal_ik.bind(self)
 	for source in graph_states:
 		for destination in graph_states:
 			if source==destination: continue
@@ -316,12 +320,14 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	if not climbing:
 		climb_ik.reset()
 		last_climb_phase=-1.0
-	if unsupported and not climbing:
-		suspend("mountain visual pending garment correction" if climbing_context else "deep duck / mantle needs dedicated motion")
+	var mode:="exhaustion" if not str(p04.context.get("exhaustion","")).is_empty() else ("mantle" if not str(p04.context.get("mantle","")).is_empty() else ("duck" if bool(p04.context.get("ducked",false)) else ""))
+	var traversal:=p04.active and traversal_bound and not mode.is_empty() and "--p04-traversal-review" in OS.get_cmdline_user_args()
+	if unsupported and not climbing and not traversal:
+		suspend("mountain visual pending garment correction" if climbing_context else "traversal visual pending native garment/contact acceptance")
 		return
 	var dt:=clampf(delta,0.0,.1)
 	var active_tool:String=avatar.swinging_tool if avatar.harvest_motion>0.0 else avatar.carried_tool
-	if not climbing and p03_requested() and P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args() and not active_tool.is_empty():
+	if not climbing and not traversal and p03_requested() and P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args() and not active_tool.is_empty():
 		grip_weight=[0.0,0.0]
 		suspend("P03 locomotion-only: equipped tool uses shipped avatar")
 		return
@@ -355,6 +361,10 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		if state_changed or last_climb_phase<0.0:advance_time=phase/TAU*clip.length
 		else:advance_time=fposmod(phase-last_climb_phase,TAU)/TAU*clip.length
 		last_climb_phase=phase
+	if traversal and mode=="exhaustion" and next in ["P04_Collapse","P04_RecoverRise"]:
+		var clip:Animation=player.get_animation("P04/"+next.trim_prefix("P04_"))
+		var desired_time:float=clampf(float(p04.context.get("exhaustion_clip_phase",0.0)),0.0,1.0)*clip.length
+		advance_time=maxf(0.0,desired_time-playback.get_current_play_position())
 	if next=="P04Locomotion":advance_time=dt*lerpf(.75,1.15,clampf(pace,0.0,1.0))
 	if action:
 		var elapsed:float=avatar.SWING_LENGTH-avatar.harvest_motion
@@ -369,6 +379,16 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	foot_error=0.0
 	grip_error=0.0
 	wrist_angle=0.0
+	if traversal:
+		grip_weight=[0.0,0.0]
+		if not traversal_ik.solve(self,avatar,p04.context,mode):
+			suspend("P04 traversal rejected: "+str(traversal_ik.result))
+			return
+		valid_frames+=1
+		if valid_frames>=6:
+			reason="private traversal contact/strain candidate"
+			show_candidate(true)
+		return
 	if climbing:
 		grip_weight=[0.0,0.0]
 		if not climb_ik.solve(self,avatar,p04.context):

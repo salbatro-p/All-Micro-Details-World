@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P04 deep crouch, mantle and exhaustion — 2026-12-11
+[Motion library](P04_TRAVERSAL_EXHAUSTION_20261211.md), [exhaustion flow](P04_EXHAUSTION_FLOW_20261211.md), [skeletal traversal review](P04_TRAVERSAL_IK_20261211.md). Real controller context and grounded recovery stages wired, 37 keyed definitions. Private skeletal review only for special states because garment strain remains unresolved. No native run or final AAA approval.
+
 ## P04 climbing visual gate — 2026-12-11
 [Moving mesh audit](P04_MOUNTAIN_MOVING_MESH_20261211.md): exact P03 mesh, 192 ideal-plane LBS poses; contact patch correction succeeds, severe trouser deformation persists. Physical climbing remains available; P03 climbing visuals are explicit native review only until garment gate passes. Native test now includes actual garment area, edge and clearance readback. Not executed. Do not claim final motion.
 
