@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P01 art production standard — 2026-12-10
+[Scope and gate](P01_ART_PRODUCTION_STANDARD_20261210.md). Six reference families, original source tool and cloth meshes, shared PBR, Blender bridge, preview atlas generator and native test. P00 remains pending; P01 not visually accepted. Drive unchanged.
+
 ## P00 release blockers — 2026-12-10
 [Historical evidence and exact current scope](P00_RELEASE_BLOCKERS_20261210.md). Precise crate ray and shape-checked impulse, remaining-cycle guidance, current HUD transition tests and official legacy route fixture. Native gate not executed here; P00 remains unaccepted until physical route and all official checks pass. Drive unchanged.
 

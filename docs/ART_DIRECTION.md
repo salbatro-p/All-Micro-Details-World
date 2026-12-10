@@ -24,3 +24,6 @@ Dark ink/gold scientific book, material illustrations, scientific instruments, e
 
 ## Coastal art kit v1.0 — private look development
 [Actual assets and integration review](COASTAL_ART_REVIEW_V1.md). Original seven-mesh kit and nine painterly maps; standalone real geometry renders, still polygonal and not artist-approved. Optional native review only; normal game art retained pending actual same-seed comparison and quality gates.
+
+## P01 production standard v1.0
+[Applied reference pipeline and acceptance](P01_ART_PRODUCTION_STANDARD_20261210.md). Machine-readable standard in art/p01; candidate reference meshes, existing P02 materials, Blender staging bridge and native review gate. Not approved visual assets.

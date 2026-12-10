@@ -1,5 +1,8 @@
 # Asset transaction log
 
+## 2026-12-10 — P01 source references
+Original Git text OBJ source: field_axe and folded_canvas v1.0.0, three LODs; reuse P02 candidate shared PBR. Metadata in art/p01/standard.json, development-only and unreviewed; GLB/atlas output requires private staging and immutable Drive transaction before approved distribution. No new binary or Drive registry change. [Scope](P01_ART_PRODUCTION_STANDARD_20261210.md).
+
 ## 2026-12-07 — UI studio source art
 - Original procedural mesh source `presentation/item_studio.gd` and small `presentation/skin/optics_plate.svg`; uses engine bundled font variations, no external binaries or font files. Git-managed source only; Drive registry unchanged. [Scope](UI_STUDIO_TYPOGRAPHY_20261207.md).
 

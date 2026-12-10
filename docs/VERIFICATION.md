@@ -453,3 +453,7 @@ See [scope and test evidence](SURVIVAL_INTERACTION_20261206.md). Arithmetic refe
 
 ## 2026-12-10 — P00 historical blocker follow-up
 [P00 scope and verification limits](P00_RELEASE_BLOCKERS_20261210.md). Latest main already incorporated several P00 changes; new strict historical crate fixture registered in extended runner. No native execution here, no acceptance promotion. Drive unchanged.
+
+
+## 2026-12-10 — P01 reference pipeline
+[Scope](P01_ART_PRODUCTION_STANDARD_20261210.md). Source geometry construction checked for nondegenerate faces and declared counts. Blender and Godot not executed; no native screenshots or acceptance. Drive unchanged.

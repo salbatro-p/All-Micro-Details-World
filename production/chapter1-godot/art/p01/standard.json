@@ -1,0 +1,491 @@
+{
+  "schema": 1,
+  "version": "1.0.0",
+  "status": "development_candidate",
+  "units": "metres",
+  "axes": {
+    "runtime": "right-handed +Y up, -Z forward",
+    "blender": "+Z up, -Y forward",
+    "pivot": "ground center; grip origin for equipped tools only after attachment approval"
+  },
+  "palette": {
+    "ink": "#10192C",
+    "teal": "#477E70",
+    "moss": "#638D69",
+    "brass": "#D5AA65",
+    "amber": "#F1CF90",
+    "violet": "#AE76D0",
+    "cobalt": "#797BD2",
+    "ivory": "#D7D2C2"
+  },
+  "character": {
+    "source": "docs/design/PROTAGONIST_VISUAL.md",
+    "proportions": "Proposed 7–8 head heights for adult character blockout; reference and rig acceptance override; no canon height or collider change",
+    "silhouette": "ivory quilted jacket, teal backpack, charcoal trousers, recognizable head and equipment; asymmetrical folds; readable at 6 m"
+  },
+  "materials": {
+    "wood": {
+      "materials": [
+        "bark",
+        "endgrain",
+        "oak",
+        "weathered_oak"
+      ],
+      "roughness": [
+        0.65,
+        0.95
+      ],
+      "metallic": 0
+    },
+    "stone": {
+      "materials": [
+        "limestone",
+        "shale",
+        "lichen"
+      ],
+      "roughness": [
+        0.6,
+        0.95
+      ],
+      "metallic": 0
+    },
+    "metal": {
+      "materials": [
+        "iron",
+        "bronze"
+      ],
+      "roughness": [
+        0.3,
+        0.75
+      ],
+      "metallic": 1
+    },
+    "cloth": {
+      "materials": [
+        "canvas",
+        "rope"
+      ],
+      "roughness": [
+        0.75,
+        1
+      ],
+      "metallic": 0
+    },
+    "vegetation": {
+      "materials": [
+        "leaf",
+        "fern",
+        "pine",
+        "leafgold",
+        "reed"
+      ],
+      "roughness": [
+        0.55,
+        0.9
+      ],
+      "metallic": 0
+    },
+    "water": {
+      "materials": [],
+      "runtime": "res://presentation/water.gdshader",
+      "roughness": [
+        0.08,
+        0.35
+      ],
+      "metallic": 0
+    }
+  },
+  "channels": {
+    "albedo": "sRGB, no baked direct shadows",
+    "normal": "linear tangent-space +Y/OpenGL",
+    "orm": "linear R=AO G=roughness B=metallic",
+    "atlas": "optional offline atlas for UV-baked props only; preserve separate tiled P02 maps until UV remap and visual acceptance"
+  },
+  "lod": {
+    "distances_m": [
+      0,
+      18,
+      34
+    ],
+    "rules": "identical pivots; decreasing triangle count; compare silhouette and bounds; avoid foliage popping; candidate only",
+    "budgets": {
+      "small_prop": [
+        4000,
+        2000,
+        800
+      ],
+      "tree": [
+        32000,
+        16000,
+        9000
+      ],
+      "building_module": [
+        15000,
+        7500,
+        2500
+      ]
+    }
+  },
+  "references": [
+    {
+      "role": "rock",
+      "id": "rock_limestone",
+      "provider": "p02",
+      "version": "0.3",
+      "status": "development_unapproved",
+      "lods": [
+        {
+          "path": "art/p02/rock_limestone_lod0.gltf",
+          "triangles": 1128,
+          "sha256": "277d74cba53320eb18a19411d69441b9c29c6330e06aa19dc97da56f30e64aef"
+        },
+        {
+          "path": "art/p02/rock_limestone_lod1.gltf",
+          "triangles": 696,
+          "sha256": "ea73e4ff746a62689991e25ac45447897005934d293a278d8a1fa0fadfe306b6"
+        },
+        {
+          "path": "art/p02/rock_limestone_lod2.gltf",
+          "triangles": 240,
+          "sha256": "26ccd14e5eb62e4ca6fa963325b418d94fc9800195d9742dc94fbe47f9aec154"
+        }
+      ],
+      "provenance": "Existing P02 candidate manifest; rights and final artistic clearance pending"
+    },
+    {
+      "role": "tree_trunk",
+      "id": "oak_tree",
+      "provider": "p02",
+      "version": "0.3",
+      "status": "development_unapproved",
+      "lods": [
+        {
+          "path": "art/p02/oak_tree_lod0.gltf",
+          "triangles": 19694,
+          "sha256": "7d2de1de950d5197069da2c560125829edcd30430500dad470d3b236cfe8b3a7"
+        },
+        {
+          "path": "art/p02/oak_tree_lod1.gltf",
+          "triangles": 9950,
+          "sha256": "78e6e0bc2d4bc85f64ecf2c2c08a8e5eb42cef8615798b175a93f1c278999924"
+        },
+        {
+          "path": "art/p02/oak_tree_lod2.gltf",
+          "triangles": 5560,
+          "sha256": "7c2bd8b20ce165d97861dceb9daf1a9942327d685aedf396059d8397b0dab190"
+        }
+      ],
+      "provenance": "Existing P02 candidate manifest; rights and final artistic clearance pending"
+    },
+    {
+      "role": "plant",
+      "id": "fern",
+      "provider": "p02",
+      "version": "0.3",
+      "status": "development_unapproved",
+      "lods": [
+        {
+          "path": "art/p02/fern_lod0.gltf",
+          "triangles": 2464,
+          "sha256": "5edc7f9a2796caf85989c2fde78e1ba2c8ae14458daefbb64392dc919faf1ba0"
+        },
+        {
+          "path": "art/p02/fern_lod1.gltf",
+          "triangles": 1232,
+          "sha256": "1a26a6b3a3c28ba434ecdc809a4d18296383352b8b25594329824ac9342f0329"
+        },
+        {
+          "path": "art/p02/fern_lod2.gltf",
+          "triangles": 760,
+          "sha256": "a26db179d8702fd35dfd93ec81e8b4802e25bc9fdf76f9d34ddbc13c289dbfee"
+        }
+      ],
+      "provenance": "Existing P02 candidate manifest; rights and final artistic clearance pending"
+    },
+    {
+      "role": "environment",
+      "id": "ruin_wall",
+      "provider": "p02",
+      "version": "0.3",
+      "status": "development_unapproved",
+      "lods": [
+        {
+          "path": "art/p02/ruin_wall_lod0.gltf",
+          "triangles": 2260,
+          "sha256": "e95be49b483bf83ed83c21be583f622e3fa479b47aa683534bc46d60e67673ab"
+        },
+        {
+          "path": "art/p02/ruin_wall_lod1.gltf",
+          "triangles": 1548,
+          "sha256": "2413e3fcecdce8702346123992ff00bc37b4d1e7b1c437feb47d6ed89366400e"
+        },
+        {
+          "path": "art/p02/ruin_wall_lod2.gltf",
+          "triangles": 384,
+          "sha256": "167845d2e03bd7ad62d2d3ace06c490f3f673690050fc2e6e723d4d91b30575b"
+        }
+      ],
+      "provenance": "Existing P02 candidate manifest; rights and final artistic clearance pending"
+    },
+    {
+      "role": "tool",
+      "id": "field_axe",
+      "provider": "p01_source",
+      "version": "1.0.0",
+      "status": "candidate_unreviewed",
+      "provenance": "Original parametric mesh source authored for WILDHAVEN; no third-party art; private development use; public release requires owner clearance",
+      "parts": [
+        {
+          "id": "field_axe",
+          "part": "handle",
+          "material": "weathered_oak",
+          "lod": 0,
+          "path": "art/p01/meshes/field_axe_handle_lod0.obj",
+          "triangles": 880,
+          "bounds": [
+            [
+              -0.063916,
+              0.025,
+              -0.029891
+            ],
+            [
+              0.048,
+              0.805,
+              0.029891
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "head",
+          "material": "shale",
+          "lod": 0,
+          "path": "art/p01/meshes/field_axe_head_lod0.obj",
+          "triangles": 164,
+          "bounds": [
+            [
+              0.022,
+              0.405,
+              -0.042
+            ],
+            [
+              0.307,
+              0.955,
+              0.042
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "binding",
+          "material": "rope",
+          "lod": 0,
+          "path": "art/p01/meshes/field_axe_binding_lod0.obj",
+          "triangles": 800,
+          "bounds": [
+            [
+              -0.034466,
+              0.53,
+              -0.041218
+            ],
+            [
+              0.0625,
+              0.72,
+              0.041218
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "handle",
+          "material": "weathered_oak",
+          "lod": 1,
+          "path": "art/p01/meshes/field_axe_handle_lod1.obj",
+          "triangles": 288,
+          "bounds": [
+            [
+              -0.063946,
+              0.025,
+              -0.029884
+            ],
+            [
+              0.048,
+              0.805,
+              0.029884
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "head",
+          "material": "shale",
+          "lod": 1,
+          "path": "art/p01/meshes/field_axe_head_lod1.obj",
+          "triangles": 100,
+          "bounds": [
+            [
+              0.022,
+              0.405,
+              -0.042
+            ],
+            [
+              0.307,
+              0.955,
+              0.042
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "binding",
+          "material": "rope",
+          "lod": 1,
+          "path": "art/p01/meshes/field_axe_binding_lod1.obj",
+          "triangles": 240,
+          "bounds": [
+            [
+              -0.034349,
+              0.53,
+              -0.041193
+            ],
+            [
+              0.0625,
+              0.72,
+              0.041193
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "handle",
+          "material": "weathered_oak",
+          "lod": 2,
+          "path": "art/p01/meshes/field_axe_handle_lod2.obj",
+          "triangles": 112,
+          "bounds": [
+            [
+              -0.063281,
+              0.025,
+              -0.029859
+            ],
+            [
+              0.048,
+              0.805,
+              0.029859
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "head",
+          "material": "shale",
+          "lod": 2,
+          "path": "art/p01/meshes/field_axe_head_lod2.obj",
+          "triangles": 68,
+          "bounds": [
+            [
+              0.022,
+              0.405,
+              -0.042
+            ],
+            [
+              0.307,
+              0.955,
+              0.042
+            ]
+          ]
+        },
+        {
+          "id": "field_axe",
+          "part": "binding",
+          "material": "rope",
+          "lod": 2,
+          "path": "art/p01/meshes/field_axe_binding_lod2.obj",
+          "triangles": 96,
+          "bounds": [
+            [
+              -0.0295,
+              0.53,
+              -0.0391
+            ],
+            [
+              0.0625,
+              0.72,
+              0.0391
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "role": "cloth",
+      "id": "folded_canvas",
+      "provider": "p01_source",
+      "version": "1.0.0",
+      "status": "candidate_unreviewed",
+      "provenance": "Original parametric mesh source authored for WILDHAVEN; no third-party art; private development use; public release requires owner clearance",
+      "parts": [
+        {
+          "id": "folded_canvas",
+          "part": "cloth",
+          "material": "canvas",
+          "lod": 0,
+          "path": "art/p01/meshes/folded_canvas_cloth_lod0.obj",
+          "triangles": 2240,
+          "bounds": [
+            [
+              -0.44,
+              0.13,
+              -0.31
+            ],
+            [
+              0.44,
+              0.282342,
+              0.31
+            ]
+          ]
+        },
+        {
+          "id": "folded_canvas",
+          "part": "cloth",
+          "material": "canvas",
+          "lod": 1,
+          "path": "art/p01/meshes/folded_canvas_cloth_lod1.obj",
+          "triangles": 560,
+          "bounds": [
+            [
+              -0.44,
+              0.13,
+              -0.31
+            ],
+            [
+              0.44,
+              0.282251,
+              0.31
+            ]
+          ]
+        },
+        {
+          "id": "folded_canvas",
+          "part": "cloth",
+          "material": "canvas",
+          "lod": 2,
+          "path": "art/p01/meshes/folded_canvas_cloth_lod2.obj",
+          "triangles": 140,
+          "bounds": [
+            [
+              -0.44,
+              0.13,
+              -0.31
+            ],
+            [
+              0.44,
+              0.278662,
+              0.31
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
