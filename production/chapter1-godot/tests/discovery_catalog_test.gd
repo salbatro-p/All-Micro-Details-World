@@ -44,6 +44,12 @@ func run()->void:
 	root.add_child(ui)
 	ui.setup(state)
 	if ui.visible_rows.size()!=20:failures.append("bounded rows")
+	var selected_before:String=str(ui.selected.id)
+	ui.gallery_button.button_pressed=true
+	if not ui.gallery_mode or ui.results.icon_mode!=ItemList.ICON_MODE_TOP or ui.results.max_columns!=2:failures.append("gallery mode")
+	if ui.visible_rows.size()!=20 or str(ui.selected.id)!=selected_before:failures.append("gallery selection preserved")
+	ui.gallery_button.button_pressed=false
+	if ui.gallery_mode or ui.results.icon_mode!=ItemList.ICON_MODE_LEFT or ui.results.max_columns!=1:failures.append("list mode restored")
 	ui.choose_group("minerals")
 	if ui.found.is_empty():failures.append("minerals category")
 	ui.choose_group("all")
