@@ -627,7 +627,7 @@ func render_map(r:Rect2,c:Vector2,scale_value:float,angle:float,labels:bool)->vo
 			var p:=Vector2(int(parts[0]),int(parts[1]))*16.0
 			var rr:=Rect2(world_to_screen(p,r,c,scale_value,0.0),Vector2.ONE*16.0*scale_value).intersection(r)
 			if rr.has_area():draw_rect(rr,Color(.75,.90,.72,.16))
-		var grid_step:float=64.0 if zoom>=.25 else (128.0 if zoom>=.125 else (256.0 if zoom>=.0625 else 512.0))
+		var grid_step:float=64.0 if zoom>=.25 else (128.0 if zoom>=.125 else (256.0 if zoom>=.0625 else (512.0 if zoom>=.03125 else 1024.0)))
 		for x: int in range(floori(lo.x/grid_step),ceili(hi.x/grid_step)):
 			var px:float=world_to_screen(Vector2(x*grid_step,c.y),r,c,scale_value,0.0).x
 			if px>=r.position.x and px<=r.end.x:draw_line(Vector2(px,r.position.y),Vector2(px,r.end.y),Color(.65,.82,.8,.09),1.0)
@@ -750,7 +750,7 @@ func _draw()->void:
 		print_at(side+Vector2(0,151),"F   Toggle resources",13)
 		print_at(side+Vector2(0,174),"L   Toggle landmarks",13)
 		print_at(side+Vector2(0,197),"C   Clear waypoint",13)
-		print_at(side+Vector2(0,220),"O   Island overview",13)
+		print_at(side+Vector2(0,220),"O   Island / P   Ocean",13)
 		print_at(side+Vector2(0,242),"TAB / ESC   Close",13)
 		print_at(side+Vector2(0,265),"Surveyed: %d sectors"%seen.size(),13,MINT)
 		var destination:Variant=waypoint if manual_visible() else objective.get("at")
@@ -809,6 +809,9 @@ func map_input(event:InputEvent)->bool:
 			KEY_L:show_landmarks=not show_landmarks
 			KEY_C:clear_waypoint()
 			KEY_O:fit_island()
+			KEY_P:
+				center=Vector2.ZERO
+				zoom=Overview.MIN_ZOOM
 			KEY_EQUAL,KEY_KP_ADD:change_zoom(1.25,full_map_rect().get_center())
 			KEY_MINUS,KEY_KP_SUBTRACT:change_zoom(1.0/1.25,full_map_rect().get_center())
 			KEY_UP:center.y-=12./zoom

@@ -4,7 +4,7 @@ const SIDE:=129
 const IMAGE_SIDE:=257
 const STRIDE:=259
 const SEA_LEVEL=preload("res://physics/ocean_motion.gd").SURFACE
-const StarterIsland=preload("res://frontier/starter_island.gd")
+const WorldLandforms=preload("res://frontier/world_landforms.gd")
 
 static func bake(job:Dictionary)->Dictionary:
 	var started:=Time.get_ticks_usec()
@@ -15,31 +15,11 @@ static func bake(job:Dictionary)->Dictionary:
 	var columns:Dictionary=job.columns
 	var heights:=PackedFloat32Array()
 	heights.resize(STRIDE*STRIDE)
-	var phase:=float(posmod(seed_value,104729))*.011
-	if world!="overworld":phase+=2.7
-	# Preserve the canonical baseline expression and float32 grid storage.
-	var sx:=PackedFloat64Array()
-	var sz:=PackedFloat64Array()
-	var ax:=PackedFloat64Array()
-	var az:=PackedFloat64Array()
-	var diag:=PackedFloat64Array()
-	for i in range(STRIDE):
-		var wx:int=origin.x+i
-		var wz:int=origin.y+i
-		sx.append(3.2*sin(float(wx)*.044+phase))
-		sz.append(3.1*cos(float(wz)*.048-phase))
-		ax.append(sin(wx*.17))
-		az.append(cos(wz*.13))
-	for i in range(STRIDE*2-1):
-		diag.append(1.25*sin(float(origin.x+origin.y+i)*.081+phase))
 	for z in range(STRIDE):
 		for x in range(STRIDE):
 			var wx:int=origin.x+x
 			var wz:int=origin.y+z
-			var land:float=4.5+sx[x]+sz[z]
-			land+=diag[x+z]
-			var starter:=6.0-Vector2(wx,wz).length()*.16+.55*ax[x]*az[z]
-			var h:=StarterIsland.expand(maxf(land-3.6,starter),wx,wz,world)
+			var h:=WorldLandforms.height(wx,wz,seed_value,world)
 			if not terrain.is_empty():h+=float(terrain.get("%s:%s"%[wx,wz],0))
 			var at:=Vector2i(wx,wz)
 			if columns.has(at):

@@ -2,10 +2,10 @@ extends RefCounted
 ## CPU-only multiscale atlas layer. Not a routing grid.
 const SIDE:=257
 const WIDE_SIDE:=513
-const MIN_ZOOM:=0.03125
+const MIN_ZOOM:=0.015625
 const MAX_ZOOM:=8.0
 const SEA=preload("res://physics/ocean_motion.gd").SURFACE
-const Island=preload("res://frontier/starter_island.gd")
+const WorldLandforms=preload("res://frontier/world_landforms.gd")
 
 static func scale_for(rect: Rect2,zoom: float) -> float:
 	return maxf(.0001,maxf(rect.size.x,rect.size.y)/256.0*clampf(zoom,MIN_ZOOM,MAX_ZOOM))
@@ -15,21 +15,16 @@ static func side_for(step: int) -> int:
 
 static func spacing_for(rect: Rect2,zoom: float) -> int:
 	var needed:=maxf(rect.size.x,rect.size.y)/scale_for(rect,zoom)*1.35
-	for step: int in [2,4,8,16,24,32]:
+	for step: int in [2,4,8,16,24,32,48,64]:
 		if float((side_for(step)-1)*step)>=needed: return step
-	return 32
+	return 64
 
 static func fit_zoom(rect: Rect2) -> float:
 	# Fit the full +/-280 m expansion with breathing room.
 	return clampf(minf(rect.size.x,rect.size.y)/maxf(1.0,maxf(rect.size.x,rect.size.y))*256.0/640.0,MIN_ZOOM,1.0)
 
 static func sample(x: int,z: int,seed_id: int,world: String,terrain: Dictionary,columns: Dictionary) -> float:
-	var phase:=float(posmod(seed_id,104729))*.011
-	if world!="overworld": phase+=2.7
-	var land:=4.5+3.2*sin(float(x)*.044+phase)+3.1*cos(float(z)*.048-phase)
-	land+=1.25*sin(float(x+z)*.081+phase)
-	var starter:=6.0-Vector2(x,z).length()*.16+.55*sin(x*.17)*cos(z*.13)
-	var h:=Island.expand(maxf(land-3.6,starter),x,z,world)
+	var h:=WorldLandforms.height(x,z,seed_id,world)
 	if not terrain.is_empty(): h+=float(terrain.get("%s:%s"%[x,z],0))
 	var at:=Vector2i(x,z)
 	if columns.has(at):

@@ -5,10 +5,10 @@ func _initialize()->void:
 	var failures:Array[String]=[]
 	var rect:=Rect2(34,84,990,565)
 	var s:=Overview.scale_for(rect,Overview.MIN_ZOOM)
-	if absf(rect.size.x/s-8192.0)>.01:failures.append("wide span")
+	if absf(rect.size.x/s-16384.0)>.01:failures.append("wide span")
 	var fit:=Overview.scale_for(rect,Overview.fit_zoom(rect))
 	if minf(rect.size.x,rect.size.y)/fit<639.0:failures.append("island fit")
-	for z:float in [.03125,.0625,.125,.25,.5,1.0,8.0]:
+	for z:float in [.015625,.03125,.0625,.125,.25,.5,1.0,8.0]:
 		var step:int=Overview.spacing_for(rect,z)
 		if step*float(Overview.side_for(step)-1)<maxf(rect.size.x,rect.size.y)/Overview.scale_for(rect,z)*1.35:failures.append("overview coverage")
 		var half_span:float=float(Overview.side_for(step)-1)*step*.5
@@ -20,7 +20,7 @@ func _initialize()->void:
 		if absf(Overview.sample(p.x,p.y,state.seed_value,state.occupied,state.world().terrain,{})-state.height(p.x,p.y,state.occupied))>.0001:failures.append("canonical height")
 	var data:=Overview.bake({"ticket":1,"center":Vector2i.ZERO,"step":8,"seed":8063,"world":"overworld","terrain":{},"columns":{}})
 	if data.side!=513 or data.rgb.size()!=513*513*3:failures.append("regional image bytes")
-	var wide:=Overview.bake({"ticket":2,"center":Vector2i(384,-384),"step":24,"seed":8063,"world":"overworld","terrain":{},"columns":{}})
+	var wide:=Overview.bake({"ticket":2,"center":Vector2i(384,-384),"step":48,"seed":8063,"world":"overworld","terrain":{},"columns":{}})
 	if wide.side!=513 or wide.rgb.size()!=513*513*3:failures.append("maximum zoom image bytes")
 	print("ATLAS_OVERVIEW failures=",failures)
 	quit(0 if failures.is_empty() else 1)
