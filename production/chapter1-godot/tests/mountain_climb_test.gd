@@ -16,6 +16,10 @@ func run()->void:
 	check(not Climb.facing_face(n,Vector2(0,1)),"downhill rejected")
 	var along:=Climb.tangent(n,Vector2(0,-1))
 	check(absf(along.dot(n))<.0001 and along.y>.7,"uphill tangent")
+	check(Climb.motion_kind(along)=="up","uphill class")
+	check(Climb.motion_kind(-along)=="down","downhill class")
+	check(Climb.motion_kind(Vector3.RIGHT)=="traverse","lateral class")
+	check(Climb.attached_probe_aim(n).is_equal_approx(Vector2(0,-1)),"inward probe independent of intent")
 	c.grip=0.0
 	c.exhausted=true
 	c.recover(8.0,false,false)
@@ -57,7 +61,14 @@ func run()->void:
 	var consumed:=c.step(body,Vector2(0,-1),true,true,1.0/60.0)
 	check(consumed and body.position.y>y,"collision-authoritative ascent")
 	check(c.grip<1.0,"grip drain")
+	# An already attached player may descend without facing away from the rock.
+	if c.active:
+		var before_down:=body.position.y
+		var down:=c.step(body,Vector2(0,1),true,true,1.0/60.0)
+		check(down and c.direction=="down" and body.position.y<before_down,"controlled descent")
+	else:check(false,"ascent retained attachment for descent fixture")
 	check(not c.step(body,Vector2(0,-1),false,true,1.0/60.0) and not c.active,"release")
+	check(body.velocity.y<=0.0,"release removes powered ascent")
 	check(not c.step(body,Vector2(0,-1),true,false,1.0/60.0),"restricted context")
 	slope.remove_from_group("wild_mountain_terrain")
 	check(c.probe(body,Vector2(0,-1)).is_empty(),"nonterrain rejected")
