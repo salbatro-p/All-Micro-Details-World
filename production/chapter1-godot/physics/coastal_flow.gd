@@ -147,7 +147,7 @@ func passable(a: Vector3i,b: Vector3i) -> bool:
 
 func edited(p: Vector3) -> bool:
 	var at:=Vector2i(floori(p.x),floori(p.z))
-	return columns.has(at) or excavated_columns.has(at)
+	return columns.has(at) or excavated_columns.has(at) or (state!=null and state.cave_column(at))
 
 func contains(p: Vector3) -> bool:
 	if p.y>=Tide.SURFACE or state==null:

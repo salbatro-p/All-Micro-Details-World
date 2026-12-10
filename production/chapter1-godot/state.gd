@@ -9,6 +9,10 @@ const Build = preload("res://construction/build_ledger.gd")
 const FloraFarm = preload("res://flora/farm.gd")
 const WorldLandforms=preload("res://frontier/world_landforms.gd")
 const Vertical=preload("res://physics/vertical_terrain.gd")
+const Geology=preload("res://geology/strata.gd")
+var cave_cache_key:=""
+var cave_cache:Array[Dictionary]=[]
+var last_excavation:Dictionary={}
 const BUILD := 6
 var flora := FloraFarm.new()
 const MAX_SAFE_TICK := 1000000000
@@ -75,7 +79,7 @@ func pack_items() -> Array:
 	var ids: Array=ITEMS.duplicate()
 	var extra: Array=[]
 	for item: String in bag:
-		if flora.item_valid(item) and count(item)>0:
+		if (flora.item_valid(item) or (item in Geology.RAW and item not in ITEMS)) and count(item)>0:
 			extra.append(item)
 	extra.sort()
 	ids.append_array(extra)
@@ -85,7 +89,7 @@ func count(item: String) -> int:
 	return int(bag.get(item, 0))
 
 func add(item: String, quantity: int) -> void:
-	if item in ITEMS or flora.item_valid(item):
+	if item in ITEMS or item in Geology.RAW or flora.item_valid(item):
 		bag[item] = maxi(0, count(item) + quantity)
 
 func spend(cost: Dictionary) -> bool:
@@ -185,14 +189,39 @@ func edit(x: int, z: int, fill: bool) -> bool:
 func voxel_id(p: Vector3i) -> String:
 	return "%d:%d:%d" % [p.x,p.y,p.z]
 
+func caves()->Array[Dictionary]:
+	var key:="%s:%s"%[seed_value,occupied]
+	if key!=cave_cache_key:
+		cave_cache=Geology.cave_layout(seed_value,occupied)
+		cave_cache_key=key
+	return cave_cache
+
+func cave_bands(start:Vector2i,width:int)->Array[Dictionary]:
+	return Geology.intersecting(caves(),start,width)
+
+func cave_column(at:Vector2i)->bool:
+	for cave:Dictionary in caves():
+		var bounds:Rect2=cave.rect
+		if bounds.has_point(Vector2(at)):return true
+	return false
+
+func geology_at(p:Vector3i)->Dictionary:
+	return Geology.sample(p,baseline(p.x,p.z,occupied),seed_value,occupied)
+
 func volume_value(p: Vector3i, surface: float) -> float:
-	var base := surface - float(p.y)
-	if absf(base) < 0.0001:
-		base = -0.0001
+	var base:=Geology.density(p,surface-float(p.y),caves())
 	return float(world().volume.get(voxel_id(p),base))
 
 func volume_chunks() -> Dictionary:
 	var ids := {}
+	for cave:Dictionary in caves():
+		var bounds:Rect2=cave.rect
+		var lo:=Vector2i((bounds.position/16.0).floor())-Vector2i.ONE
+		var hi:=Vector2i((bounds.end/16.0).floor())+Vector2i.ONE
+		for z:int in range(lo.y,hi.y+1):
+			for x:int in range(lo.x,hi.x+1):
+				var origin:=Vector2i(x,z)*16
+				if bounds.intersects(Rect2(Vector2(origin)-Vector2.ONE,Vector2.ONE*18.0),true):ids[Vector2i(x,z)]=true
 	for key in world().volume:
 		var parts: PackedStringArray = key.split(":")
 		var x := int(parts[0])
@@ -218,8 +247,13 @@ func carve(center: Vector3i,fill: bool,changed_chunks: Variant=null) -> int:
 		return 0
 	if absi(center.x) >= MAX_COORD-3 or absi(center.z) >= MAX_COORD-3:
 		return 0
+	last_excavation={}
 	var edits: Dictionary = world().volume
+	var receipts:Dictionary=world().get("geology_receipts",{})
 	var changes := {}
+	var yields:Dictionary={}
+	var costs:Dictionary={}
+	var needs_hammer:=false
 	for z in range(-2,3):
 		for y in range(-2,3):
 			for x in range(-2,3):
@@ -233,22 +267,40 @@ func carve(center: Vector3i,fill: bool,changed_chunks: Variant=null) -> int:
 				var surface := height(p.x,p.z,occupied)
 				if fill and edits.has(key):
 					changes[key] = true
+					var material:String=str(receipts.get(key,"stone"))
+					costs[material]=int(costs.get(material,0))+1
 				elif not fill and volume_value(p,surface) > 0.0:
-					changes[key] = -maxf(0.18,2.2-delta.length())
+					var ore:String=Geology.sample(p,baseline(p.x,p.z,occupied),seed_value,occupied).ore
+					if not ore.is_empty() and not world().buildings.has("hammer"):
+						needs_hammer=true
+						continue
+					var material:String="stone" if ore.is_empty() else ore
+					changes[key] = {"density":-maxf(0.18,2.2-delta.length()),"material":material}
+					yields[material]=int(yields.get(material,0))+1
 	if changes.is_empty() or (not fill and edits.size()+changes.size()>8192):
+		if needs_hammer:last_excavation={"needs_hammer":true}
 		return 0
-	if fill and not spend({"stone":changes.size()}):
+	if fill and not spend(costs):
+		last_excavation={"costs":costs}
 		return 0
 	for key in changes:
 		if fill:
 			edits.erase(key)
+			receipts.erase(key)
 		else:
-			edits[key] = changes[key]
+			var record:Dictionary=changes[key]
+			edits[key]=record.density
+			if record.material!="stone":receipts[key]=record.material
 		if changed_chunks is Dictionary:
 			var parts: PackedStringArray=key.split(":")
 			mark_voxel_chunks(changed_chunks,int(parts[0]),int(parts[2]))
+	if receipts.is_empty():world().erase("geology_receipts")
+	else:world().geology_receipts=receipts
 	if not fill:
-		add("stone",changes.size())
+		for item:String in yields:
+			add(item,int(yields[item]))
+			if item=="quartz":knowledge.quartz_observed=true
+	last_excavation={"yields":yields,"costs":costs,"needs_hammer":needs_hammer}
 	return changes.size()
 
 func plant() -> bool:
@@ -343,7 +395,7 @@ func restore(d: Variant) -> bool:
 	if not d.get("bag") is Dictionary or not d.get("knowledge") is Dictionary or not d.get("worlds") is Dictionary:
 		return false
 	for item in d.bag:
-		if (item not in ITEMS and not flora.item_valid(item)) or not natural(d.bag[item], 1000000):
+		if (item not in ITEMS and item not in Geology.RAW and not flora.item_valid(item)) or not natural(d.bag[item], 1000000):
 			return false
 	for key in d.knowledge:
 		if key not in ["quartz_observed", "optics_tested"] or d.knowledge[key] != true:
@@ -390,6 +442,10 @@ func restore(d: Variant) -> bool:
 			var density: Variant = volume[key_id]
 			if not (density is float or density is int) or not is_finite(float(density)) or density >= 0.0 or density < -3.0:
 				return false
+		var receipts:Variant=w.get("geology_receipts",{})
+		if not receipts is Dictionary or receipts.size()>volume.size():return false
+		for key_id in receipts:
+			if not volume.has(key_id) or receipts[key_id] not in Geology.RAW:return false
 		for v in w.terrain.values():
 			if not (v is int or v is float) or not is_finite(float(v)) or absf(float(v)) > 4:
 				return false

@@ -143,6 +143,14 @@ var recipe_empty: Label
 var recipe_progress: ProgressBar
 const SUPPLIES := ["berries","water"]
 const ITEM_NOTES := {
+	"iron_ore":"Unrefined iron-bearing mineral. Future beneficiation and smelting.",
+	"copper_ore":"Unrefined copper-bearing material. Requires future processing.",
+	"tin_ore":"Cassiterite-bearing concentrate candidate; not refined tin.",
+	"bauxite":"Aluminium-bearing raw material; not aluminium metal.",
+	"coal":"Carbon-rich sedimentary fuel resource; future processing.",
+	"sulfur":"Native sulfur mineral; raw geological resource.",
+	"limestone":"Carbonate rock resource; future lime and cement processes.",
+	"clay":"Fine-grained raw material for future ceramics.",
 	"wood": "Timber for tools and construction.",
 	"stone": "Stone for tools, structures and terrain work.",
 	"fiber": "Plant fiber for early tool crafting.",
@@ -1445,7 +1453,7 @@ func page(id: String, available_save: bool) -> void:
 			control_column(grid,"KEYBOARD & MOUSE",[
 				["Move / look","WASD / Mouse"],["Jump / scramble","Hold Space uphill"],["Sprint / sneak","Shift / Ctrl"],
 				["Gather","Left click"],["Use / place","Right click or E"],["Pack / build","I / B"],
-				["Notebook","J"],["Dig / fill","X / C"],["Cross gateway","G"],["Pause / save","Esc / F5"]])
+				["Notebook / rock survey","J / F7"],["Dig / fill","X / C"],["Cross gateway","G"],["Pause / save","Esc / F5"]])
 			control_column(grid,"GAMEPAD (XBOX)",[
 				["Move / look","Left / Right stick"],["Jump / scramble","Hold A uphill"],["Sprint / sneak","L3 / RB"],
 				["Gather","RT"],["Use / place","X"],["Pack / build","View / B"],

@@ -648,6 +648,10 @@ func render_map(r:Rect2,c:Vector2,scale_value:float,angle:float,labels:bool)->vo
 			else:
 				if camp:mark(r,c,scale_value,0.,Vector2(2,1),"Camp",MINT,3,labels)
 				if bench:mark(r,c,scale_value,0.,Vector2(3,1),"Workshop",GOLD,4,labels)
+		if show_landmarks:
+			for cave:Dictionary in game.state.caves():
+				var entrance:Vector2=cave.entrance
+				if is_seen(entrance):mark(r,c,scale_value,0.,entrance,"Cave entrance",Color("#c5b394"),0,labels)
 		if show_resources:
 			for i in range(game.STARTER.size()):
 				var e:Array=game.STARTER[i]

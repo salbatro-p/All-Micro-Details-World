@@ -17,10 +17,12 @@ uniform bool lookout_trails = false;
 varying vec3 position_ws;
 varying vec3 position_local;
 varying vec3 normal_ws;
+varying vec4 strata_color;
 void vertex(){
 	position_local=VERTEX;
 	position_ws=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
 	normal_ws=normalize(MODEL_NORMAL_MATRIX*NORMAL);
+	strata_color=COLOR;
 }
 float hash(vec3 p) {
 	p=fract(p*0.3183099+vec3(0.11,0.27,0.37))*19.19;
@@ -94,6 +96,10 @@ void fragment(){
 			float bands=smoothstep(.25,.72,marks);
 			base=mix(base,mix(vec3(.155,.196,.203),vec3(.365,.36,.298),bands),approach*.66);
 		}
+	}
+	// Only volume faces tagged with non-opaque geological vertex colors.
+	if(vertex_palette && strata_color.a<0.95){
+		base=mix(base,strata_color.rgb*(.86+.14*grain),clamp((1.0-strata_color.a)*.94,0.0,.85));
 	}
 	if(first_shore && position_ws.x > -4.0 && position_ws.x < 21.0 && position_ws.z > -3.0 && position_ws.z < 13.0 && normal_ws.y > .45){
 		vec2 r=position_ws.xz;

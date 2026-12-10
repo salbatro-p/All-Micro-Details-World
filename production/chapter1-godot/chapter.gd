@@ -5,6 +5,7 @@ const CoastalFlow = preload("res://physics/coastal_flow.gd")
 const Motion = preload("res://physics/player_motion.gd")
 const ContactMotion=preload("res://traversal/contact_motion.gd")
 const MountainClimb=preload("res://traversal/mountain_climb.gd")
+const Geology=preload("res://geology/strata.gd")
 var mountain:=MountainClimb.new()
 const Film=preload("res://campaign/first_light_cinematic.gd")
 const Trailwork=preload("res://campaign/trailwork.gd")
@@ -2387,6 +2388,20 @@ func handle_key(key: int) -> void:
 		if key==KEY_HOME:
 			recenter_time=.32
 			return
+	if key==KEY_F7 and not inside_shelter and not shell.visible and not asag.visible and not lock_input and not mountain.active:
+		var from:=player.global_position+Vector3.UP*1.05
+		var dir:Vector3=-yaw.global_basis.z
+		var query:=PhysicsRayQueryParameters3D.create(from,from+dir*5.0+Vector3.DOWN*.65,32,[player.get_rid()])
+		var hit:=get_world_3d().direct_space_state.intersect_ray(query)
+		var at:=Vector3i((player.global_position-Vector3.UP*.55).round())
+		if not hit.is_empty():
+			var hit_pos:Vector3=hit.position
+			var hit_normal:Vector3=hit.normal
+			at=Vector3i((hit_pos-hit_normal*.65).round())
+		var sample:Dictionary=state.geology_at(at)
+		var ore:String=str(sample.ore)
+		set_message("Rock survey | %s%s · %d m elevation"%[Geology.label(str(sample.host)),(" / "+Geology.label(ore)) if not ore.is_empty() else "",at.y])
+		return
 	if key == KEY_F1 and not asag.visible and not shell.visible and not lock_input:
 		route_menu("controls")
 		return
@@ -2519,11 +2534,20 @@ func commit_terrain_edit(at: Vector3i,fill: bool) -> bool:
 	var dirty: Dictionary={}
 	var changed:=state.carve(at,fill,dirty)
 	if changed<=0:
-		set_message("Edit denied: tool, materials, height, empty brush or protected approach.")
+		var receipt:Dictionary=state.last_excavation
+		if receipt.get("needs_hammer",false):set_message("Mineralized rock · craft a hammer to extract it.")
+		elif receipt.has("costs"):set_message("Backfill requires the extracted material types.")
+		else:set_message("Edit denied: tool, materials, height, empty brush or protected approach.")
 		return false
 	render_edits(at.x,at.z,dirty)
 	if is_instance_valid(atlas): atlas.invalidate_surface(at)
-	set_message("Changed %d solid samples (game units)." % changed)
+	var report:PackedStringArray=[]
+	var materials:Dictionary=state.last_excavation.get("costs" if fill else "yields",{})
+	for item:String in materials:report.append("%d %s"%[int(materials[item]),Geology.label(item)])
+	var summary:="Changed %d solid samples (game units)."%changed
+	if not report.is_empty():summary=("Backfilled: " if fill else "Extracted: ")+", ".join(report)
+	if state.last_excavation.get("needs_hammer",false):summary+=" · Hammer needed for remaining mineral"
+	set_message(summary)
 	return true
 
 func discard_staged_chunks() -> void:
