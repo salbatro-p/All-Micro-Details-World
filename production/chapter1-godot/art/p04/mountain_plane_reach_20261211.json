@@ -1,0 +1,50 @@
+{
+  "status": "OFFLINE_REST_PLANE_REACH_PASS_NATIVE_PENDING",
+  "source_sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906",
+  "scope": "exact rest GLB hand/sole vertices, ideal planar slope, analytical fixed-length reach; no animation, full body collision, runtime, or visual certification",
+  "baseline": {
+    "rate_rad_m": 5.2,
+    "lean": false,
+    "foot_seed_m": -0.43,
+    "samples": 11088,
+    "reach_failures": 8420,
+    "max_excess_mm": 706.716
+  },
+  "selected": {
+    "rate_rad_m": 10.5,
+    "lean": true,
+    "pelvis_clearance_m": 0.38,
+    "foot_seed_m": -0.24,
+    "samples": 11088,
+    "reach_failures": 0,
+    "max_excess_mm": 0,
+    "max_pelvis_displacement_m": 0.5176,
+    "min_sampled_core_rest_plane_clearance_m": 0.1612
+  },
+  "grid": {
+    "angles_deg": [
+      43,
+      48,
+      53,
+      58,
+      63,
+      68,
+      72
+    ],
+    "root_gap_m": [
+      0,
+      0.03,
+      0.06
+    ],
+    "directions": [
+      "up",
+      "down",
+      "right",
+      "left"
+    ],
+    "limbs": 4,
+    "stance_samples_per_case": 33,
+    "parameter_trials": 27
+  },
+  "native_execution": false
+}

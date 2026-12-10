@@ -2114,7 +2114,7 @@ func _physics_process(delta: float) -> void:
 		if player.is_on_floor() and feet_speed>.2:
 			var normal:=player.get_floor_normal()
 			if normal.y>.2:grade=-normal.dot(Vector3(actual.x,0,actual.z).normalized())/normal.y
-		avatar.p04_context({"vertical":player.velocity.y,"landing_speed":motion.last_landing_speed,"grade":grade,"climbing":mountain.active,"climb_normal":mountain.normal,"climb_phase":mountain.cycle,"climb_direction":mountain.direction,"climb_point":mountain.contact_point,"fatigued":state.health<35 or state.food<20 or state.water<20,"reduced":prefs.values.reduced_motion})
+		avatar.p04_context({"vertical":player.velocity.y,"landing_speed":motion.last_landing_speed,"grade":grade,"climbing":mountain.active,"climb_normal":mountain.normal,"climb_phase":mountain.cycle,"climb_direction":mountain.direction,"climb_point":mountain.contact_point,"climb_travel":mountain.travel,"fatigued":state.health<35 or state.food<20 or state.water<20,"reduced":prefs.values.reduced_motion})
 		avatar.sync_production_review(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet,false,mountain.active or (integrated and (contact.ducked or not contact.path.is_empty())))
 	var acoustic_ground:=player.global_position.y
 	# Use actual player elevation, not a new terrain probe each physics frame.

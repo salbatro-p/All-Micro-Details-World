@@ -24,7 +24,7 @@ def main():
         cfg.write_text(unified.isolated(cfg.read_text(encoding="utf-8"),secrets.token_hex(8)),encoding="utf-8")
         common=[exe,"--path",str(project)]
         jobs=[("import",common+["--headless","--editor","--import","--quit"],240)]
-        for test in ["p04_contact_policy_test","p04_motion_policy_test","camera_feel_test","axe_contact_test","fieldcraft_v16_test"]:
+        for test in ["p04_contact_policy_test","p04_motion_policy_test","p04_mountain_contact_policy_test","mountain_climb_test","camera_feel_test","axe_contact_test","fieldcraft_v16_test"]:
             jobs.append((test,common+["--headless","--script","res://tests/"+test+".gd","--","--qa-fresh","--qa-campaign"],360))
         flags=["--qa-fresh","--qa-campaign","--anfa-review-test",unified.FLAG,"--anfa-review-test-asset="+str(asset)]
         jobs.append(("grip",common+["--headless","--script","res://tests/anfa_p03_grip_gate.gd","--"]+flags,360))

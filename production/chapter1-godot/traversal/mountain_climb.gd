@@ -8,6 +8,8 @@ const REACH:=1.15
 const SPEED:=1.9
 const DESCENT_SPEED:=1.15
 const TRAVERSE_SPEED:=1.35
+# Shorter distance-driven steps retain planted targets inside actual P03 reach.
+const CYCLE_PER_METER:=10.5
 const GRIP_SECONDS:=22.0
 const RECOVERY_SECONDS:=8.0
 var grip:=1.0
@@ -18,6 +20,7 @@ var normal:=Vector3.UP
 var cycle:=0.0
 var direction:="up"
 var contact_point:=Vector3.ZERO
+var travel:=Vector3.ZERO
 
 func reset()->void:
 	grip=1.0
@@ -28,6 +31,7 @@ func reset()->void:
 	cycle=0.0
 	direction="up"
 	contact_point=Vector3.ZERO
+	travel=Vector3.ZERO
 
 static func usable_normal(n:Vector3)->bool:
 	return n.is_finite() and n.y>=MIN_NORMAL_Y and n.y<MAX_NORMAL_Y
@@ -128,7 +132,8 @@ func step(body:CharacterBody3D,aim:Vector2,held:bool,allowed:bool,dt:float)->boo
 		if active:
 			normal=after_normal
 			contact_point=after.point
-			cycle=fposmod(cycle+displacement.length()*5.2,TAU)
+			travel=displacement.slide(normal).normalized()
+			cycle=fposmod(cycle+displacement.length()*CYCLE_PER_METER,TAU)
 	if not active:release_velocity(body,true)
 	return true
 

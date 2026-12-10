@@ -7,6 +7,9 @@ const CONTACT_HIGH:=.012
 const ANCHOR_TOL:=.04
 const DUTY:=.70
 const SWING_CLEARANCE:=.075
+const PELVIS_CLEARANCE:=.38
+const MAX_PELVIS_SHIFT:=.58
+const FOOT_SEED:=-.24
 var anchors:Array[Dictionary]=[{}, {}, {}, {}]
 var hands:Array[Dictionary]=[]
 var last_result:Dictionary={}
@@ -115,7 +118,7 @@ func anchor(review:Node3D,body:CharacterBody3D,slot:int,seed:Vector3,normal:Vect
 	anchors[slot]=result if planted else {}
 	return result
 
-func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3,uphill:Vector3)->Dictionary:
+func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3,uphill:Vector3,travel:Vector3)->Dictionary:
 	var rig:Skeleton3D=review.skeleton
 	var hand:=slot<2
 	var index:=slot%2
@@ -129,7 +132,7 @@ func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3
 	var q:=fposmod(phase+(PI if slot==1 or slot==2 else 0.0),TAU)/TAU
 	var planted:=stance(phase,slot)
 	var stride:=lerpf(-.13,.16,smoothstep(DUTY,1.0,q)) if not planted else .16
-	var seed:=start+uphill*((.13 if hand else -.43)+stride)+right*side_sign*.055
+	var seed:=start+uphill*(.13 if hand else FOOT_SEED)+travel*stride+right*side_sign*.055
 	var hold:=anchor(review,body,slot,seed,normal,planted)
 	if hold.is_empty():return {}
 	var surface:Vector3=hold.point
@@ -169,6 +172,26 @@ func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3
 		if wrist>1.20:return {}
 	return {"slot":slot,"planted":planted,"gap":gap,"anchor_error":lateral,"residual":residual,"point":surface}
 
+# Lean the render pelvis around the visual root; fit it outside the rock plane.
+# The upright authoritative capsule, gameplay velocity and root transform are untouched.
+func fit_pelvis(review:Node3D,normal:Vector3,uphill:Vector3,point:Vector3)->bool:
+	var rig:Skeleton3D=review.skeleton
+	var inverse:=rig.global_basis.inverse()
+	var local_up:Vector3=(inverse*uphill).normalized()
+	if local_up.length_squared()<.99:return false
+	var lean:=Basis(Quaternion(Vector3.UP,local_up))
+	var id:int=review.ids["Pelvis"]
+	var original:Transform3D=review.pose_at(id)
+	var pose:=original
+	pose.origin=lean*original.origin
+	var gap:float=(rig.to_global(pose.origin)-point).dot(normal)
+	pose.origin+=inverse*normal*(PELVIS_CLEARANCE-gap)
+	if pose.origin.distance_to(original.origin)>MAX_PELVIS_SHIFT:return false
+	pose.basis=(lean*original.basis).orthonormalized()
+	rig.set_bone_global_pose(id,pose)
+	rig.force_update_all_bone_transforms()
+	return true
+
 func solve(review:Node3D,avatar:Node3D,context:Dictionary)->bool:
 	last_result={}
 	var body:=avatar.get_parent() as CharacterBody3D
@@ -178,14 +201,21 @@ func solve(review:Node3D,avatar:Node3D,context:Dictionary)->bool:
 	var phase:float=float(context.get("climb_phase",0.0))
 	var uphill:=Vector3.UP.slide(normal).normalized()
 	if uphill.length_squared()<.9:return false
+	var travel:Vector3=context.get("climb_travel",uphill)
+	travel=travel.slide(normal).normalized()
+	if travel.length_squared()<.9:return false
+	var point:Vector3=context.get("climb_point",Vector3.INF)
+	if not point.is_finite() or not fit_pelvis(review,normal,uphill,point):
+		last_result={"reason":"visual pelvis fit rejected"}
+		return false
 	# Preserve anchors only during uninterrupted attachment; a discontinuity
 	# requires explicit acquisition, not a long-distance snap.
-	if last_phase>=0.0 and fposmod(phase-last_phase,TAU)>.40:reset()
+	if last_phase>=0.0 and fposmod(phase-last_phase,TAU)>1.20:reset()
 	last_phase=phase
 	var rows:Array[Dictionary]=[]
 	var supports:=0
 	for slot in range(4):
-		var row:=limb(review,body,slot,phase,normal,uphill)
+		var row:=limb(review,body,slot,phase,normal,uphill,travel)
 		if row.is_empty():
 			last_result={"reason":"limb contact or reach rejected","slot":slot}
 			return false
