@@ -4,12 +4,32 @@ const RAW=preload("res://geology/strata.gd").RAW
 const Garden=preload("res://campaign/camp_garden.gd")
 const FALLBACK="res://presentation/icons/ui_book.svg"
 
+const PORTRAITS={
+	"copper_ore":preload("res://presentation/discovery_art/copper_ore.svg"),
+	"iron_ore":preload("res://presentation/discovery_art/iron_ore.svg"),
+	"tin_ore":preload("res://presentation/discovery_art/tin_ore.svg"),
+	"bauxite":preload("res://presentation/discovery_art/bauxite.svg"),
+	"coal":preload("res://presentation/discovery_art/coal.svg"),
+	"sulfur":preload("res://presentation/discovery_art/sulfur.svg"),
+	"limestone":preload("res://presentation/discovery_art/limestone.svg"),
+	"clay":preload("res://presentation/discovery_art/clay.svg"),
+	"quartz":preload("res://presentation/discovery_art/quartz.svg"),
+	"stone":preload("res://presentation/discovery_art/stone.svg")
+}
+
 static func texture(entry:Dictionary)->Texture2D:
+	var link:Dictionary=entry.get("link",{})
+	var id:String=str(link.get("id",""))
+	if str(entry.status) in ["runtime_link","related_runtime"] and PORTRAITS.has(id):return PORTRAITS[id]
 	var path:String=str(entry.get("guide",{}).get("image",FALLBACK))
 	if not ResourceLoader.exists(path,"Texture2D"):path=FALLBACK
 	return load(path) as Texture2D
 
 static func visual_label(entry:Dictionary)->String:
+	var id:String=str(entry.get("link",{}).get("id",""))
+	if PORTRAITS.has(id):
+		if str(entry.status)=="runtime_link":return "Original stylized specimen portrait"
+		if str(entry.status)=="related_runtime":return "Related specimen portrait · exact entry pending"
 	match str(entry.get("guide",{}).get("visual","category")):
 		"item_asset":return "Existing game item artwork"
 		"related_asset":return "Related game item artwork (not the exact entry)"

@@ -23,3 +23,6 @@ The isolated rotating viewer now displays existing mature botanical game meshes 
 
 ## Interactive specimen studio controls
 Added bounded zoom (wheel and explicit buttons), vertical orbit, reset, conservative orbit-safe geometry bounds, portrait-aware camera framing, and a restrained three-light filmic studio. Existing models remain illustrative, not finished custom AAA art. Added assertions for zoom, pitch, reset and selection-specific framing. Godot runtime, controller and screenshots remain unverified.
+
+## Original geological portrait pack
+Ten individual stylized SVG illustrations (copper, iron, tin, bauxite, coal, sulfur, limestone, clay, quartz, stone), with authored silhouettes, mineral-specific hues, strata, oxidation, nodules and crystal details. Integrated through the actual linked resource IDs for both list and gallery. Exact vs related semantics preserved. These are original vector illustrations, not photographs or completed AAA renders; no bespoke art for the other entries. Native SVG import and appearance must be verified in Godot. Existing 3D studio remains in use. Tests added for texture dimensions and copper binding; not executed here.
