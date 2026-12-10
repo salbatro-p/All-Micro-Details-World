@@ -4,6 +4,8 @@ const Tide = preload("res://physics/ocean_motion.gd")
 const CoastalFlow = preload("res://physics/coastal_flow.gd")
 const Motion = preload("res://physics/player_motion.gd")
 const ContactMotion=preload("res://traversal/contact_motion.gd")
+const MountainClimb=preload("res://traversal/mountain_climb.gd")
+var mountain:=MountainClimb.new()
 const Film=preload("res://campaign/first_light_cinematic.gd")
 const Trailwork=preload("res://campaign/trailwork.gd")
 const Headland=preload("res://campaign/lantern_headland.gd")
@@ -638,6 +640,7 @@ func decorate_chunk(id: Vector2i,surface: MeshInstance3D,draft: RefCounted=null,
 	for child in surface.get_children():
 		if child is StaticBody3D:
 			child.collision_layer |= 32
+			child.add_to_group("wild_mountain_terrain")
 	Grove.visual_for(self,surface,id,CHUNK,draft,edited)
 
 func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
@@ -1355,6 +1358,7 @@ func resume_game() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func reset_contact() -> void:
+	mountain.reset()
 	if is_instance_valid(body_collider):
 		contact.reset(body_collider)
 	pending_mantle=false
@@ -1823,7 +1827,7 @@ func _refresh_ui() -> void:
 			progress_required = int(Gathering.HARD[material][1])
 			progress_hit = fieldcraft.impact_target==aimed and fieldcraft.impact_flash>0.
 	hud.show_harvest_progress(progress_material,progress_count,progress_required,progress_hit)
-	var show_gear:bool=not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active)
+	var show_gear:bool=not mountain.active and not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active)
 	avatar.carry(gear if show_gear else "",shoulder_sign if integrated else 1.0)
 	hud.show_tools(owned,gear if show_gear else "",show_gear and not shell.visible and not asag.visible)
 	var choice:=interaction_choice(aimed)
@@ -1841,6 +1845,7 @@ func _refresh_ui() -> void:
 			local_action=stone_relay.prompt(player.position)
 	if local_action.is_empty() and is_instance_valid(loose_props) and loose_props.packed_state() and not inside_shelter:
 		local_action="Crate kit packed • K: rebuild on clear ground"
+	if not inside_shelter and not mountain.hint(using_pad).is_empty(): local_action=mountain.hint(using_pad)
 	var build_hint := ""
 	var building: bool = is_instance_valid(builder) and builder.active
 	if building:
@@ -1970,6 +1975,9 @@ func _physics_process(delta: float) -> void:
 	if is_instance_valid(builder):
 		builder.tick(delta)
 	if asag.visible or shell.visible or lock_input:
+		if mountain.active:
+			mountain.cancel()
+			player.velocity.y=minf(player.velocity.y,0.0)
 		settle_shoulder(delta)
 		if not lock_input:
 			fieldcraft.clear_input()
@@ -1996,7 +2004,7 @@ func _physics_process(delta: float) -> void:
 	settle_shoulder(delta)
 	P02.update_camera_corridor(player.global_position+Vector3.UP*.9,not inside_shelter)
 	if not CoastReview.enabled: Grove.production_clearance(player.global_position+Vector3.UP*.9,not inside_shelter)
-	if not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
+	if not mountain.active and not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
 		if Input.is_action_just_pressed("wild_gather"):
 			var picked:=aimed_resource()
 			if picked>=0 and fieldcraft.kind(picked)=="":
@@ -2020,7 +2028,9 @@ func _physics_process(delta: float) -> void:
 	var feet_speed := Vector2(actual.x,actual.z).length()
 	if tide.zone != Tide.Zone.SWIM:
 		avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet)
-		if integrated and contact.ducked:
+		if mountain.active:
+			avatar.pose_mountain(mountain.cycle)
+		elif integrated and contact.ducked:
 			avatar.torso.position.y=.449+sin(avatar.stride*2.0)*.014
 			avatar.torso.rotation.x=-.84
 			for i in range(2):
@@ -2030,7 +2040,7 @@ func _physics_process(delta: float) -> void:
 			avatar.torso.rotation.x=-.41
 			avatar.arms[0].rotation.x=1.64
 			avatar.arms[1].rotation.x=1.49
-		avatar.sync_production_review(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet,false,integrated and (contact.ducked or not contact.path.is_empty()))
+		avatar.sync_production_review(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet,false,mountain.active or (integrated and (contact.ducked or not contact.path.is_empty())))
 	var acoustic_ground:=player.global_position.y
 	# Use actual player elevation, not a new terrain probe each physics frame.
 	var acoustic_surface:=Soundscape.dry_surface(inside_shelter,acoustic_ground,SEA)
@@ -2082,6 +2092,7 @@ func recover_exhausted() -> bool:
 	# Both refuges sit inside the protected clearing, away from the hatch, camp and benches.
 	var at := Vector2(1.9,-1.7) if camp else Vector2(-1.9,-2.0)
 	player.position = Vector3(at.x,ground(at.x,at.y)+0.13,at.y)
+	mountain.reset()
 	player.velocity = Vector3.ZERO
 	player.force_update_transform()
 	motion.reset()
@@ -2124,6 +2135,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 			yaw.position.y=minf(yaw.position.y,.87)
 	coastal.age = minf(10.0,coastal.age+delta)
 	if tide.zone == Tide.Zone.SWIM:
+		mountain.cancel()
 		pending_mantle=false
 		contact.path.clear()
 		if before_zone != Tide.Zone.SWIM:
@@ -2144,7 +2156,12 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 			wind = field_survey.wind_force(pos,float(state.tick)+task_elapsed,delta)
 		if is_instance_valid(quartz_lookout) and not shell.visible and not asag.visible:
 			wind+=quartz_lookout.breeze(pos,float(state.tick)+task_elapsed)
-		if integrated and pending_mantle:
+		var climbing_allowed:bool=integrated and not inside_shelter and tide.zone==Tide.Zone.DRY and not quiet and contact.path.is_empty() and (not is_instance_valid(builder) or not builder.active)
+		var climbed:=mountain.step(player,move_aim,ascend,climbing_allowed,delta)
+		if climbed:
+			pending_mantle=false
+			motion.reset()
+		elif integrated and pending_mantle:
 			pending_mantle=false
 			var aim:=Vector3(move_aim.x,0.,move_aim.y)
 			if aim.length_squared()<.055:
@@ -2154,7 +2171,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 				avatar.rotation.y=atan2(-aim.x,-aim.z)
 			elif not quiet and contact.path.is_empty():
 				motion.request_jump()
-		if not integrated or not contact.step(player,delta):
+		if not climbed and (not integrated or not contact.step(player,delta)):
 			motion.simulate(player,move_aim,sprinting and not quiet,ascend,delta,traction*(0.45 if quiet else 1.0),wind)
 	var eye := player.position+Vector3.UP*Tide.EYE_HEIGHT
 	var submerged := not inside_shelter and Tide.wet_eye(player.position.y) and (water_at(eye) if coastal.edited(eye) else tide.zone == Tide.Zone.SWIM)
@@ -2186,7 +2203,7 @@ func store_position() -> void:
 			state.world().physics = loose_props.observe()
 
 func save_pose_clear() -> bool:
-	return not story_playing() and (not integrated or (contact.path.is_empty() and (not contact.ducked or contact.can_stand(player))))
+	return not story_playing() and not mountain.active and (not integrated or (contact.path.is_empty() and (not contact.ducked or contact.can_stand(player))))
 
 func request_save() -> bool:
 	if terrain_job!=null or not save_pose_clear() or (is_instance_valid(loose_props) and not loose_props.push_mode.is_empty()):
@@ -2478,6 +2495,9 @@ func consume_supply(item: String) -> String:
 
 # At most one pending edit; state, material accounting and collision all remain old until commit.
 func request_terrain_edit(at: Vector3i,fill: bool) -> bool:
+	if mountain.active:
+		set_message("Find stable footing before excavation.")
+		return false
 	if terrain_job!=null:
 		set_message("Finishing the previous terrain edit.")
 		return false

@@ -1443,11 +1443,11 @@ func page(id: String, available_save: bool) -> void:
 			grid.add_theme_constant_override("separation",12)
 			body.add_child(grid)
 			control_column(grid,"KEYBOARD & MOUSE",[
-				["Move / look","WASD / Mouse"],["Jump / climb","Space"],["Sprint / sneak","Shift / Ctrl"],
+				["Move / look","WASD / Mouse"],["Jump / scramble","Hold Space uphill"],["Sprint / sneak","Shift / Ctrl"],
 				["Gather","Left click"],["Use / place","Right click or E"],["Pack / build","I / B"],
 				["Notebook","J"],["Dig / fill","X / C"],["Cross gateway","G"],["Pause / save","Esc / F5"]])
 			control_column(grid,"GAMEPAD (XBOX)",[
-				["Move / look","Left / Right stick"],["Jump / climb","A"],["Sprint / sneak","L3 / RB"],
+				["Move / look","Left / Right stick"],["Jump / scramble","Hold A uphill"],["Sprint / sneak","L3 / RB"],
 				["Gather","RT"],["Use / place","X"],["Pack / build","View / B"],
 				["Notebook","Y"],["Dig / fill","D-pad Left / Right"],["Cross gateway","LB"],["Pause / save","Menu / D-pad Up"]])
 			badge.text = "CAMERA  Wheel / PgUp / PgDn: distance · F6: cycle · V / Home: side / center · R3: center | Ctrl / RB: dive"

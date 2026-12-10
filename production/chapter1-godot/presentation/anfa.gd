@@ -338,6 +338,20 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 		face_preview.update_pose(self,delta,pace,careful,false)
 	sync_skin_preview()
 
+# Provisional alternating scramble pose; no claim of contact IK or authored climbing clips.
+func pose_mountain(phase:float)->void:
+	torso.rotation.x=-.30
+	torso.rotation.z=sin(phase)*.10
+	for i:int in range(2):
+		var wave:=sin(phase+float(i)*PI)
+		var side:float=-1.0 if i==0 else 1.0
+		arms[i].rotation.x=-2.05+.38*wave
+		arms[i].rotation.z=side*.24
+		forearms[i].rotation.x=-.58-.24*wave
+		legs[i].rotation.x=-.35-.33*wave
+		knees[i].rotation.x=.68+.32*wave
+		head_art.rotation.x=.12
+
 func animate_swim(delta: float, speed: float, diving: bool) -> void:
 	idle_weight=0.
 	harvest_motion=0.0
