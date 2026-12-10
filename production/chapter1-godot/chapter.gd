@@ -978,7 +978,10 @@ func cancel_deferred_controls() -> void:
 	if is_instance_valid(fieldcraft): fieldcraft.clear_input()
 
 func track_discovery_candidate(at:Vector2)->void:
-	if shell.current!="discovery-index" or inside_shelter or not is_instance_valid(atlas):return
+	if shell.current!="discovery-index":return
+	if inside_shelter or not is_instance_valid(atlas):
+		shell.badge.text="Leave the shelter to track a field candidate."
+		return
 	atlas.set_waypoint(at)
 	shell.badge.text="Survey candidate pinned on the expedition map."
 

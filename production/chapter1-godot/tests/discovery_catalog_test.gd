@@ -45,6 +45,11 @@ func run()->void:
 	if ui.selected.is_empty() or not ui.scan_button.visible:failures.append("copper locator")
 	if ui.target!=null:failures.append("invented copper waypoint")
 	if ui.map_preview.terrain==null:failures.append("local survey texture")
+	if not ui.model.visible or ui.model.current_id!="copper_ore":failures.append("copper specimen")
+	if ui.model.specimen.mesh==null:failures.append("specimen mesh")
+	var rotation:Vector3=ui.model.pivot.rotation
+	ui.model.rotate_by(25.0)
+	if ui.model.pivot.rotation.is_equal_approx(rotation):failures.append("specimen rotation")
 	ui.query.text="P2-404"
 	ui.refresh(true)
 	if ui.visible_rows.size()!=1 or ui.visible_rows[0].id!="P2-404":failures.append("last reference reachable")

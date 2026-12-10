@@ -3,6 +3,7 @@ const Catalog=preload("res://discovery/catalog.gd")
 const Guide=preload("res://discovery/field_guide.gd")
 const Look=preload("res://presentation/palette.gd")
 const MapPreview=preload("res://presentation/discovery_map_preview.gd")
+const Specimen=preload("res://presentation/discovery_specimen.gd")
 const State=preload("res://state.gd")
 const PAGE_SIZE:=20
 const GOLD:=Color("#dfbf81")
@@ -18,6 +19,8 @@ var mode_picker:OptionButton
 var starter:Array=[]
 var here:=Vector3.ZERO
 var preview:TextureRect
+var model:SubViewportContainer
+var rotate_row:HBoxContainer
 var visual_note:Label
 var locator:Label
 var scan_button:Button
@@ -150,7 +153,19 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	preview.custom_minimum_size.y=188
 	preview.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
 	preview.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	showcase.add_child(preview)
+	var display:=VBoxContainer.new()
+	showcase.add_child(display)
+	display.add_child(preview)
+	model=Specimen.new()
+	model.hide()
+	display.add_child(model)
+	rotate_row=HBoxContainer.new()
+	display.add_child(rotate_row)
+	var rotate_left:=action(rotate_row,"‹ Rotate")
+	var rotate_right:=action(rotate_row,"Rotate ›")
+	rotate_left.pressed.connect(func()->void:model.rotate_by(-25.0))
+	rotate_right.pressed.connect(func()->void:model.rotate_by(25.0))
+	rotate_row.hide()
 	visual_note=label(middle,"",12,Look.MUTED)
 	heading(middle,"التقدم  /  PROGRESSION")
 	progression=label(middle,"",15)
@@ -180,6 +195,7 @@ func adapt()->void:
 	if not is_instance_valid(layout):return
 	layout.vertical=size.x<920.0
 	preview.custom_minimum_size.y=150 if get_viewport_rect().size.y<800 else 230
+	model.custom_minimum_size.y=preview.custom_minimum_size.y
 
 func choose_group(key:String)->void:
 	category=key
@@ -207,6 +223,9 @@ func refresh(reset:bool)->void:
 		detail.text="No matching entries."
 		selected={}
 		preview.texture=null
+		preview.show()
+		model.hide()
+		rotate_row.hide()
 		visual_note.text=""
 		locator.text=""
 		progression.text=""
@@ -244,7 +263,13 @@ func inspect(index:int)->void:
 	var link:Dictionary=item.get("link",{})
 	selected=item
 	preview.texture=Guide.texture(item)
+	var linked_id:String=str(link.get("id",""))
+	var show_model:=Specimen.supports(linked_id)
+	preview.visible=not show_model
+	rotate_row.visible=show_model
+	model.show_item(linked_id)
 	visual_note.text=Guide.visual_label(item)
+	if show_model:visual_note.text="Interactive procedural specimen • illustrative, not a geological assay" if item.status=="runtime_link" else "Related procedural specimen • exact entry pending"
 	detail.text=str(item.title)
 	status_text.text="%s\n%s"%[item.era_label,catalog.status(item,state)]
 	if not link.is_empty():status_text.text+=" · %s"%link.label
