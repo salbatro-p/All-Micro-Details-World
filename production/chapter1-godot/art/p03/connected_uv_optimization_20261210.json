@@ -1,0 +1,77 @@
+{
+  "status": "OFFLINE_CONNECTED_UV_OPTIMIZATION_REVIEW_ONLY",
+  "runtime_allowed": false,
+  "source_sha256": "33401b273f325ac5f1ce2556026f59e84bce109c24251d0ac7b97a1c2cf60f2a",
+  "candidate": {
+    "file": "anfa_optimized_review.glb",
+    "sha256": "9e5893a81991b6a33926d143cdb9ff8e04a1abfa216e905c7abd4c16b2ec59f1",
+    "bytes": 16753220,
+    "vertices": 45313,
+    "triangles": 79818
+  },
+  "lods": [
+    {
+      "file": "anfa_optimized_lod1.glb",
+      "sha256": "4fb26d230ff3c03403b099a638ab08953169afd340d81bcb438a20c8032c9598",
+      "vertices": 41750,
+      "triangles": 72692,
+      "bytes": 16428728
+    },
+    {
+      "file": "anfa_optimized_lod2.glb",
+      "sha256": "55bd0f6638665f6d07c1fcc6327fcbcdc5be469b9bbbf37c4c9a9d2cf4e2fea8",
+      "vertices": 39668,
+      "triangles": 68528,
+      "bytes": 16238700
+    }
+  ],
+  "bundle": {
+    "url": "https://drive.google.com/file/d/1KZ_nn36SMvLhfOMHRnfN9s-Q396UChTI/view?usp=drivesdk",
+    "sha256": "4d6d10d8571fd5263b3931643bf76a50356eae9e4c09b430f413d5fddcd7fb9d",
+    "bytes": 44942320,
+    "entries": 29,
+    "owner_only": true
+  },
+  "hair": {
+    "locks": 11,
+    "primitives": 22,
+    "triangles": 4928,
+    "charts_before": 4928,
+    "charts_after": 376,
+    "vertices_before": 14784,
+    "vertices_after": 4731,
+    "positive_area_uv_overlaps": 0,
+    "atlas_size": 2048,
+    "chart_padding_px": 7,
+    "supersampling_per_axis": 4,
+    "triangles_without_sample": 0,
+    "min_projected_area_ratio": 0.47009287136507466
+  },
+  "optimization": {
+    "original_bytes": 21563824,
+    "original_vertices": 55366,
+    "removed_unused_accessors": 917,
+    "removed_unused_buffer_views": 920,
+    "removed_unused_materials": 7,
+    "removed_unused_images": 3,
+    "removed_unused_textures": 3,
+    "mesh_nodes_preserved": 65
+  },
+  "verification": {
+    "all_hair_triangle_corners_and_non_uv_attributes_equal": true,
+    "nonhair_geometry_materials_unchanged": true,
+    "rig_binds_and_animation_data_equal": true,
+    "garment_samples": 230,
+    "severe_compression_instances": 4,
+    "severe_stretch_instances": 0,
+    "launcher_unit_tests_passed": 4,
+    "native_execution": false
+  },
+  "remaining": [
+    "new artist-quality face/hair sculpt and tailored outfit",
+    "high-to-low bake",
+    "residual right sleeve deformation",
+    "grip, foot and equipment native validation",
+    "native performance and game/inventory integration"
+  ]
+}
