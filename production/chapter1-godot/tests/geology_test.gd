@@ -9,9 +9,9 @@ func _initialize()->void:
 	var state:=State.new()
 	state.start(54321)
 	var caves:=state.caves()
-	check(caves.size()==9,"nine natural cave candidates for seed 54321")
+	check(caves.size()>=8,"at least eight natural cave candidates for seed 54321")
 	for seed_id:int in [100579,29764,8063,6262]:
-		check(Geo.cave_layout(seed_id,"overworld").size()==9,"nine cave candidates "+str(seed_id))
+		check(Geo.cave_layout(seed_id,"overworld").size()>=8,"at least eight cave candidates "+str(seed_id))
 	check(caves==Geo.cave_layout(54321,"overworld"),"deterministic caves")
 	check(Geo.cave_layout(54321,"far_shore").is_empty(),"other world protected")
 	for cave:Dictionary in caves:

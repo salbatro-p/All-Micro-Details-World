@@ -485,6 +485,15 @@ func load_world() -> void:
 		scene_world.add_child(stone_relay)
 		stone_relay.setup(self)
 		where=stone_relay.safe_resume(where)
+		# Relief redesign changes old surface heights. Keep the saved X/Z and
+		# reconcile only gross vertical mismatches outside the protected opening,
+		# excluding any cave or excavated chunk (a legitimate underground save).
+		var horizontal:=Vector2(where.x,where.z)
+		var cell:=Vector2i(floori(where.x/CHUNK),floori(where.z/CHUNK))
+		if horizontal.length()>64.0 and horizontal.length()<300.0 and not volume_window.has(cell):
+			var surface_y:=ground(where.x,where.z)
+			if surface_y>SEA+.25 and absf(where.y-surface_y)>4.0:
+				where.y=surface_y+.20
 	player.position = where
 	player.velocity = Vector3.ZERO
 	ocean = MeshInstance3D.new()
@@ -671,6 +680,7 @@ func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
 				install_surface(id,Volume.mesh_from_arrays(prepared_surfaces[id]))
 			else:
 				create_chunk(id)
+	if is_instance_valid(flora_field):flora_field.invalidate_chunks(dirty)
 	if x >= -4 and x <= 22 and z >= -4 and z <= 14:
 		refresh_shore()
 	build_gateway()

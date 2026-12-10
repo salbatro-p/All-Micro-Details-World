@@ -1,4 +1,5 @@
 extends RefCounted
+const TerrainSuitability=preload("res://flora/terrain_suitability.gd")
 ## Deterministic coastal flora. Only trunk geometry blocks movement; ground cover is decorative.
 const Solid = preload("res://physics/world_solids.gd")
 const P02=preload("res://art/p02/kit.gd")
@@ -254,6 +255,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 			continue
 		var height := random.randf_range(0.82,2.0)
 		var tilt := random.randf_range(-0.20,0.20)
+		if not TerrainSuitability.at_site(game.state,x,z,y,true):continue
 		var base := Vector3(x,y,z)
 		var relay_clear: bool=is_instance_valid(game.stone_relay) and game.stone_relay.clearance(p)
 		var path_clear:=coast_path and p.x>15.5 and p.x<29.0 and absf(p.y-(2.8+maxf(0.0,p.x-19.0)*.147))<1.55
@@ -324,6 +326,7 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 			continue
 		var size := random.randf_range(0.55,1.27)
 		var angle := random.randf_range(0.0,TAU)
+		if not TerrainSuitability.at_site(game.state,x,z,height,false):continue
 		entries.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3.ONE*size),Vector3(x,height-0.014,z)))
 		var shore := clampf(1.0-(height-0.65)*0.48,0,1)
 		var shade := (0.25+shore*0.37)*random.randf_range(0.35,1.35)
@@ -358,7 +361,7 @@ static func coastal_details(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 		if game.state.occupied=="overworld" and p.x>-.22 and p.x<5.12 and p.y>2.90 and p.y<4.40: continue
 		if not detail_clear(p,game.STARTER): continue
 		var y:float=game.ground(p.x,p.y)
-		if y<.72: continue
+		if y<.72 or not TerrainSuitability.at_site(game.state,p.x,p.y,y,false): continue
 		var slope:float=maxf(absf(game.ground(p.x+.30,p.y)-y),absf(game.ground(p.x,p.y+.30)-y))
 		if slope>.18: continue
 		var angle:float=rng.randf_range(0,TAU)
@@ -390,7 +393,7 @@ static func meadow_clusters(game:Node3D,chunk:Node3D,id:Vector2i,width:int,seed_
 		if game.lookout_available and p.x>41.5 and p.x<71.1 and p.y>6.0 and p.y<15.5: continue
 		if game.headland_available and p.x>9.0 and p.x<29.0 and p.y>1.0 and p.y<6.5: continue
 		var y:float=game.ground(p.x,p.y)
-		if y<.68 or maxf(absf(game.ground(p.x+.3,p.y)-y),absf(game.ground(p.x,p.y+.3)-y))>.16: continue
+		if y<.68 or not TerrainSuitability.at_site(game.state,p.x,p.y,y,false) or maxf(absf(game.ground(p.x+.3,p.y)-y),absf(game.ground(p.x,p.y+.3)-y))>.16: continue
 		var patch:float=sin(p.x*.41+cos(p.y*.28))*cos(p.y*.34)
 		var angle:float=rng.randf_range(0.0,TAU)
 		var size:float=rng.randf_range(.8,1.45)

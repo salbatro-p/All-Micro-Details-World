@@ -2,6 +2,7 @@ extends Node3D
 ## Bounded botanical field specimens, in the same playable world.
 ## Catalog timing and climate are design metadata, not verified wild distributions.
 const Ledger=preload("res://flora/ledger.gd")
+const TerrainSuitability=preload("res://flora/terrain_suitability.gd")
 const Specimen=preload("res://flora/specimen.gd")
 const Solid=preload("res://physics/world_solids.gd")
 const CELL:=16
@@ -38,13 +39,13 @@ func label_for(id: String) -> String:
 	return "%s | %s · %s"%[d.name.en,d.name.ar,d.category]
 func _is_tree(d: Dictionary) -> bool:
 	return str(d.form) in ["broadleaf","birch","conifer","palm"]
-func _site(at: Vector2, allow_near: bool=false) -> Dictionary:
+func _site(at: Vector2,id:String,allow_near: bool=false) -> Dictionary:
 	if not is_instance_valid(host) or not is_instance_valid(host.player): return {}
 	if not allow_near and at.length()<PROTECTED_RADIUS: return {}
 	var cell:=Vector2i(floori(at.x/CELL),floori(at.y/CELL))
 	if not host.chunks.has(cell): return {}
 	var ground_y: float=host.ground(at.x,at.y)
-	if not is_finite(ground_y) or ground_y<=host.SEA+.30: return {}
+	if not is_finite(ground_y) or ground_y<=host.SEA+.30 or not TerrainSuitability.at_site(host.state,at.x,at.y,ground_y,_is_tree(catalog.definitions[id])): return {}
 	var point:=Vector3(at.x,ground_y,at.y)
 	if point.distance_to(host.player.global_position)<3.0: return {}
 	# Reject steep or obstructed patches rather than placing inside existing trees or rocks.
@@ -112,7 +113,7 @@ func observe(game: Node3D,id: String) -> bool:
 			var a:=float(i)*TAU/12.0
 			var at:=here+Vector2(cos(a),sin(a))*(5.0+float(ring)*3.5)
 			# Explicit study may be near the player, but still outside the protected camp.
-			var site:=_site(at)
+			var site:=_site(at,id)
 			if site.is_empty(): continue
 			clear_study()
 			study=_make(id,site.point,true)
@@ -142,7 +143,7 @@ func tick(dt: float,game: Node3D) -> void:
 		if patches.has(key) or failed.has(key) or not game.chunks.has(key): continue
 		var id:=ids[index_for(key,int(game.state.seed_value))]
 		var at:=Vector2(key*CELL)+Vector2(8,8)
-		var site:=_site(at)
+		var site:=_site(at,id)
 		if site.is_empty():
 			failed[key]=true
 			continue
@@ -162,3 +163,11 @@ func nearest_description(player: Vector3) -> String:
 	if id.is_empty(): return ""
 	var d: Dictionary=catalog.definitions[id]
 	return "%s · %s | %s. Provisional botanical specimen; cultivate at the camp nursery."%[d.name.en,d.name.ar,d.taxon]
+
+func invalidate_chunks(dirty:Dictionary)->void:
+	for key:Vector2i in patches.keys():
+		if dirty.has(key):_remove(key)
+	for key:Vector2i in dirty:failed.erase(key)
+	if is_instance_valid(study):
+		var p:=study.global_position
+		if dirty.has(Vector2i(floori(p.x/CELL),floori(p.z/CELL))):clear_study()

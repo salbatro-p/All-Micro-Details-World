@@ -1,54 +1,71 @@
 extends SceneTree
-const Island=preload("res://frontier/starter_island.gd")
+const Land=preload("res://frontier/world_landforms.gd")
 const State=preload("res://state.gd")
-const SEA=preload("res://physics/ocean_motion.gd").SURFACE
-
-func prior(x: int,z: int,seed_id: int) -> float:
-	var phase:=float(posmod(seed_id,104729))*.011
-	var land:=4.5+3.2*sin(float(x)*.044+phase)+3.1*cos(float(z)*.048-phase)
-	land+=1.25*sin(float(x+z)*.081+phase)
-	var original:=maxf(land-3.6,Island.starter(float(x),float(z)))
-	var r:=Vector2(x,z).length()
-	var blend:=smoothstep(64.0,100.0,r)*(1.0-smoothstep(240.0,280.0,r))
-	return maxf(original,lerpf(original,Island.expanded_starter(float(x),float(z)),blend))
+const Habitat=preload("res://flora/terrain_suitability.gd")
 
 func _initialize()->void:
 	var failures:Array[String]=[]
-	for seed_id: int in [54321,100579,29764,8063,6262]:
+	for seed_id:int in [54321,100579,29764,8063,6262]:
 		var state:=State.new()
 		state.start(seed_id)
-		var raised_wet:=0
-		var interior_wet:=0
-		var old_wet:=0
-		var new_wet:=0
-		var highland:=0
 		var peak:=0.0
-		var max_step:=0.0
-		var lowered:=false
-		var protected_changed:=false
-		for z: int in range(-240,241):
-			for x: int in range(-240,241):
-				var radius:=Vector2(x,z).length()
-				if radius>280.0:continue
-				var before:=prior(x,z,seed_id)
-				var after:=state.baseline(x,z,"overworld")
-				if radius<=165.0 and after<before-.0001:lowered=true
-				if radius<=64.0 and after!=before:protected_changed=true
-				if radius>=64.0 and radius<=180.0:
-					if before<=SEA:old_wet+=1
-					if after<=SEA:new_wet+=1
-					if before<=SEA and after>SEA:raised_wet+=1
-					if after>=10.0:highland+=1
-				if radius>=82.0 and radius<=170.0 and after<=SEA:interior_wet+=1
-				if radius>64.0:
-					peak=maxf(peak,after)
-					max_step=maxf(max_step,maxf(absf(after-state.baseline(x+1,z,"overworld")),absf(after-state.baseline(x,z+1,"overworld"))))
-		if lowered:failures.append("lowered terrain "+str(seed_id))
-		if protected_changed:failures.append("protected core "+str(seed_id))
-		if interior_wet!=0:failures.append("wet interior belt "+str(seed_id))
-		if raised_wet<1500:failures.append("insufficient infill "+str(seed_id))
-		if highland<10000 or peak<65.0 or peak>180.0:failures.append("ridge height or area "+str(seed_id))
-		if max_step>8.0:failures.append("abrupt height step "+str(seed_id))
-		print("MOUNTAIN_PASS ",JSON.stringify({"seed":seed_id,"old_wet_m2":old_wet,"new_wet_m2":new_wet,"infill_m2":raised_wet,"interior_wet_m2":interior_wet,"highland_m2":highland,"peak_m":peak,"max_axis_step_m":max_step}))
-	print("MOUNTAIN_TEST failures=",failures)
+		var highland:=0
+		var core_ok:=true
+		var interior_wet:=0
+		for z:int in range(-260,261,2):
+			for x:int in range(-260,261,2):
+				var r:=Vector2(x,z).length()
+				var h:=state.baseline(x,z,"overworld")
+				peak=maxf(peak,h)
+				if h>=10.0:highland+=4
+				if r<=64.0 and h!=Land.legacy(x,z,seed_id,"overworld"):core_ok=false
+				if r>=82.0 and r<=170.0 and h<=Land.SEA:interior_wet+=1
+		if not core_ok or interior_wet!=0 or peak<85.0 or peak>150.0 or highland<25000:failures.append("starter landform "+str(seed_id))
+		# Trace the valley axis at metre spacing, independent of graph reachability.
+		for sign:int in [-1,1]:
+			var max_grade:=0.0
+			var highest:=0.0
+			for k:int in range(66,191):
+				var z:=k*sign
+				var x:=roundi(Land.valley_axis(z))
+				var pz:=(k-1)*sign
+				var px:=roundi(Land.valley_axis(pz))
+				var h:=state.baseline(x,z,"overworld")
+				max_grade=maxf(max_grade,absf(h-state.baseline(px,pz,"overworld"))/Vector2(x-px,z-pz).length())
+				highest=maxf(highest,h)
+				if k>=82 and h<=Land.SEA:failures.append("wet valley axis "+str(seed_id));break
+			if max_grade>.62 or highest>16.0:failures.append("blocked valley "+str(seed_id))
+		# Bounded 2 m flood from the spawn: both distant exits must be reachable
+		# without a jump or climbing. This is a slope proxy, not navmesh/physics proof.
+		var side:=201
+		var samples:=PackedFloat32Array()
+		samples.resize(side*side)
+		var visited:=PackedByteArray()
+		visited.resize(side*side)
+		for z:int in range(side):
+			for x:int in range(side):samples[z*side+x]=state.baseline((x-100)*2,(z-100)*2,"overworld")
+		var queue:=PackedInt32Array([100*side+100])
+		visited[queue[0]]=1
+		var head:=0
+		var north:=false
+		var south:=false
+		while head<queue.size():
+			var i:=queue[head]
+			head+=1
+			var x:=i%side
+			var z:=floori(float(i)/side)
+			if z<=15:north=true
+			if z>=185:south=true
+			for d:Vector2i in [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]:
+				var nx:=x+d.x
+				var nz:=z+d.y
+				if nx<0 or nx>=side or nz<0 or nz>=side:continue
+				var j:=nz*side+nx
+				if visited[j]!=0 or samples[j]<.4 or absf(samples[j]-samples[i])>1.30:continue
+				visited[j]=1
+				queue.append(j)
+		if not north or not south:failures.append("spawn surrounded "+str(seed_id))
+		print("STARTER_VALLEY ",JSON.stringify({"seed":seed_id,"peak":peak,"north":north,"south":south,"walkable_sample_m2":queue.size()*4,"wet_interior":interior_wet}))
+	if Habitat.allowed(15.0,1.1,true,true) or Habitat.allowed(90.0,.2,true,true) or not Habitat.allowed(15.0,.2,true,true):failures.append("vegetation rules")
+	print("STARTER_MOUNTAIN failures=",failures)
 	quit(0 if failures.is_empty() else 1)

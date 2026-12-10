@@ -54,9 +54,8 @@ static func island_height(x: int,z: int,seed_id: int,id: int)->float:
 	# Preserve the established lowland profile, then add broad orographic relief.
 	if h>12.0:h=12.0+1.5*(1.0-exp(-(h-12.0)/1.5))
 	var upland:=pow(maxf(0.0,shore),1.12)
-	if id==0:
-		var radius:=Vector2(x,z).length()
-		return h+.75*rz*upland*(.85+.15*ridge)*smoothstep(64.0,118.0,radius)
+	# The starter relief is applied separately, never as a radial uplift ring.
+	if id==0:return h
 	return h+minf(440.0,rz*.91)*upland*(.82+.18*ridge)
 
 static func legacy(x: int,z: int,seed_id: int,world: String)->float:
@@ -74,10 +73,26 @@ static func height(x: int,z: int,seed_id: int,world: String)->float:
 	var h:=DEEP
 	for id: int in range(SHAPES.size()):
 		h=maxf(h,island_height(x,z,seed_id,id))
-	if r2<48400.0:
-		var r:=sqrt(r2)
-		h=maxf(h,lerpf(DEEP,2.0,1.0-smoothstep(175.0,215.0,r)))
-		var prior:=Starter.expand(legacy(x,z,seed_id,world),x,z,world)
-		var merged:=maxf(prior,lerpf(prior,h,smoothstep(64.0,90.0,r)))
-		h=lerpf(merged,h,smoothstep(165.0,220.0,r))
+	if r2<90000.0:return starter_relief(x,z,seed_id,h)
 	return h
+
+static func valley_axis(z:float)->float:
+	return .13*z+7.0*sin(z*.019)
+
+static func starter_relief(x:int,z:int,seed_id:int,base:float)->float:
+	var r:=Vector2(x,z).length()
+	var landmask:=smoothstep(.15,3.5,base)
+	var lowland:=maxf(base,lerpf(2.0,DEEP,smoothstep(175.0,215.0,r)))
+	if r<105.0:
+		var original:=legacy(x,z,seed_id,"overworld")
+		lowland=lerpf(original,lowland,smoothstep(64.0,105.0,r))
+		# A continuous dry transition beyond the protected opening, not a high wall.
+		lowland=maxf(lowland,lerpf(original,.65,smoothstep(64.0,82.0,r)))
+	# Two separate asymmetric mountain complexes flank a broad, winding
+	# north-south lowland. The valley is >=46 m wide before the foothill blend.
+	var valley:=smoothstep(23.0,58.0,absf(float(x)-valley_axis(float(z))))
+	var west:=101.0*Starter.ridge(x,z,-143.0,-35.0,.34,.940425,74.0,49.0)
+	var east:=113.0*Starter.ridge(x,z,145.0,28.0,-.25,.968246,78.0,52.0)
+	var detail:=.88+.22*noise(x,z,seed_id+440,53.0)+.12*noise(x,z,seed_id+441,19.0)
+	var relief:=maxf(west,east)*detail*smoothstep(64.0,110.0,r)*valley*landmask
+	return lowland+relief
