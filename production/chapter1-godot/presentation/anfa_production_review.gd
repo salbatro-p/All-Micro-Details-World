@@ -1,5 +1,6 @@
 extends Node3D
-## Private, opt-in integration candidate; never owns physics, damage, input or saves.
+## Private owner preview; never owns physics, damage, input or saves.
+const LocalAsset=preload("res://presentation/anfa_p03_local_asset.gd")
 const EXPECTED_SHA="cc04807b8f5510e12af8b61355804a315a98d8aa02eef3f10cc965dcc721e985"
 const EXPECTED_BYTES=7026076
 const P03_SHA="19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
@@ -34,7 +35,13 @@ var grip_weight:Array[float]=[0.0,0.0]
 var wrist_angle:=0.0
 
 static func p03_requested() -> bool:
-	return P03_FLAG in OS.get_cmdline_user_args()
+	if P03_FLAG in OS.get_cmdline_user_args(): return true
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--anfa-review-asset=") or arg.begins_with("--anfa-review-test-asset="):return false
+	return not LocalAsset.resolve().is_empty()
+
+static func direct_preview() -> bool:
+	return p03_requested() and P03_FLAG not in OS.get_cmdline_user_args()
 
 static func authorized() -> bool:
 	if p03_requested(): return true
@@ -46,7 +53,7 @@ static func asset_argument() -> String:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--anfa-review-asset="):
 			return arg.trim_prefix("--anfa-review-asset=")
-	return ""
+	return LocalAsset.resolve() if direct_preview() else ""
 
 func build(avatar:Node3D,path:String) -> bool:
 	if not authorized(): return reject("private isolated review required")
@@ -189,6 +196,8 @@ func show_candidate(active:bool) -> void:
 
 func suspend(why:String) -> void:
 	valid_frames=0
+	if displayed or reason!=why:
+		print("ANFA VISUAL fallback: ",why)
 	reason=why
 	show_candidate(false)
 
@@ -293,7 +302,7 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		return
 	var dt:=clampf(delta,0.0,.1)
 	var active_tool:String=avatar.swinging_tool if avatar.harvest_motion>0.0 else avatar.carried_tool
-	if p03_requested() and P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args() and not active_tool.is_empty():
+	if p03_requested() and (direct_preview() or P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args()) and not active_tool.is_empty():
 		grip_weight=[0.0,0.0]
 		suspend("P03 locomotion-only: equipped tool uses shipped avatar")
 		return
@@ -374,7 +383,11 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 			var probe:=boot.global_position
 			var ray:=PhysicsRayQueryParameters3D.create(probe+Vector3.UP*.45,probe-Vector3.UP*.55,1)
 			var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
-			if hit.is_empty() or hit.normal.y<.45: continue
+			if hit.is_empty() or hit.normal.y<.45:
+				if p03_requested() and planted_rest:
+					suspend("planted foot has no verified supporting floor")
+					return
+				continue
 			if planted_rest:
 				# At a triangle seam, the ankle's tangent plane can sit 22mm
 				# above the actual shoe footprint. Sample under the sole once,
@@ -450,5 +463,6 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		return
 	valid_frames+=1
 	if valid_frames>=6:
+		if not displayed: print("ANFA VISUAL: P03 visible" if p03_requested() else "ANFA VISUAL: v0.7 visible")
 		reason="private preview; pose checks within tolerance"
 		show_candidate(true)

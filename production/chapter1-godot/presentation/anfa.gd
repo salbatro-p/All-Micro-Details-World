@@ -8,7 +8,7 @@ var idle_clock:=0.0
 var idle_weight:=0.0
 const SkinPreview=preload("res://presentation/anfa_skin_preview.gd")
 var skin_preview:SkinPreview
-# UI portraits use only the standard shipped geometry, never opt-in private review assets.
+# UI portrait explicitly selects the same owner asset after constructing its private stage.
 var preview_only := false
 const FacePreview=preload("res://presentation/anfa_face_preview.gd")
 var face_preview:FacePreview

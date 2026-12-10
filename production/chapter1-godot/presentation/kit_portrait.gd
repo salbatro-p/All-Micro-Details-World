@@ -1,6 +1,6 @@
 extends VBoxContainer
-## A small isolated, on-demand 3D portrait of the shipped fallback Anfa.
-## No gameplay body, shared world, physics, private asset loading or new save state.
+## A small isolated, on-demand 3D portrait using the same verified owner asset as gameplay.
+## No gameplay body, shared world, physics or new save state.
 const Avatar = preload("res://presentation/anfa.gd")
 const Look = preload("res://presentation/palette.gd")
 const Review = preload("res://presentation/anfa_production_review.gd")
@@ -109,11 +109,13 @@ func setup(owned: Dictionary, active: String) -> void:
 		var step: float = pair[1]
 		turn.pressed.connect(func() -> void: rotate_portrait(step))
 	note = Look.label(self,"ANFA  /  STANDARD FIELD MODEL",11,Look.MUTED)
-	# Private P03 neutral portrait only. Equipped previews keep the safe original.
+	# Show the latest model even when a tool is selected, in a neutral portrait.
+	# Until native grip calibration passes, omit tools rather than showing a different face.
 	if Review.p03_requested() and not Review.asset_argument().is_empty():
 		if avatar.enable_production_review(Review.asset_argument()):
-			avatar.production_review.show_candidate(tool.is_empty())
-			if tool.is_empty(): note.text="ANFA  /  P03 PRIVATE PREVIEW"
+			avatar.carry("")
+			avatar.production_review.show_candidate(true)
+			note.text="ANFA  /  P03 PRIVATE PREVIEW (NEUTRAL)"
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	visibility_changed.connect(request_frame)
 	request_frame()
@@ -126,10 +128,13 @@ func preview_tool(id: String) -> void:
 	if not is_instance_valid(model) or id not in ["axe","hammer"] or not owned_tools.has(id):
 		return
 	tool=id
-	model.carry(tool)
-	model.animate(.016,0.,true)
 	if is_instance_valid(model.production_review):
-		model.production_review.show_candidate(false)
+		model.carry("")
+		model.production_review.show_candidate(true)
+		note.text="ANFA  /  P03 PRIVATE PREVIEW (NEUTRAL)"
+	else:
+		model.carry(tool)
+		model.animate(.016,0.,true)
 		note.text="ANFA  /  STANDARD FIELD MODEL"
 	request_frame()
 

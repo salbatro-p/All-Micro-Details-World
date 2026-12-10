@@ -115,7 +115,7 @@ def main():
     if args.baseline:coastal=anfa=None
     with tempfile.TemporaryDirectory(prefix="wildhaven-unified-") as temp:
         work=Path(temp)
-        flags=[]
+        flags=["--anfa-baseline"] if args.baseline else []
         if coastal:
             try:
                 folder=work/"coastal";folder.mkdir()
@@ -136,8 +136,11 @@ def main():
                         flags.append(LOCOMOTION_FLAG)
                         print("P03 locomotion gate passed; tool use retains shipped avatar.",flush=True)
                     else: print("P03 contact and strict grip fixtures passed; enabling private conditional preview.",flush=True)
-                else: print("P03 rejected; retaining shipped character.",flush=True)
+                else:
+                    flags.append("--anfa-baseline")
+                    print("P03 rejected; retaining shipped character.",flush=True)
             except (OSError,ValueError,zipfile.BadZipFile) as e:
+                flags.append("--anfa-baseline")
                 print("P03 fallback:",e,flush=True)
         elif not args.baseline:
             print("Optional private P03 package:",URL,flush=True)

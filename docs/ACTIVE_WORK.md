@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P03 direct launch fix — 2026-12-11
+[Activation and limitations](P03_CONDITIONAL_ACTIVATION_20261210.md): ordinary Godot launch auto-discovers exact private asset and caches locally; neutral inventory keeps identity; native direct smoke gate pending. Direct equipped preview still requires native grip proof. No release promotion.
+
 ## P03 owner-requested conditional activation — 2026-12-10
 [Single launcher and gates](P03_CONDITIONAL_ACTIVATION_20261210.md): latest cumulative exact private asset, isolated native preflight, independently gated unequipped locomotion fallback when tool tests fail, normal saves preserved. No native result yet; no release clearance.
 
