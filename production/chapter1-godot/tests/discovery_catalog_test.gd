@@ -31,8 +31,8 @@ func run()->void:
 	state.world().removed["starter-0"]=state.tick+100
 	if not Guide.nearest_starter(state,sites,Vector3.ZERO,"berries").is_empty():failures.append("depleted site advertised")
 	state.world().removed.erase("starter-0")
-	if Guide.visual_label(c.by_id["P3-186"])!="Existing game item artwork":failures.append("crop image")
-	if Guide.PORTRAITS.size()!=10:failures.append("geology portrait coverage")
+	if Guide.visual_label(c.by_id["P3-186"])!="Original stylized specimen portrait":failures.append("crop image")
+	if Guide.PORTRAITS.size()!=27:failures.append("specimen portrait coverage")
 	for id:String in Guide.PORTRAITS:
 		var art:Texture2D=Guide.PORTRAITS[id]
 		if art==null or art.get_width()!=320 or art.get_height()!=240:failures.append("portrait dimensions "+id)

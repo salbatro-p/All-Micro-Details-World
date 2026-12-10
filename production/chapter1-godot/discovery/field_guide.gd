@@ -14,7 +14,24 @@ const PORTRAITS={
 	"limestone":preload("res://presentation/discovery_art/limestone.svg"),
 	"clay":preload("res://presentation/discovery_art/clay.svg"),
 	"quartz":preload("res://presentation/discovery_art/quartz.svg"),
-	"stone":preload("res://presentation/discovery_art/stone.svg")
+	"stone":preload("res://presentation/discovery_art/stone.svg"),
+	"wheat_produce":preload("res://presentation/discovery_art/wheat_produce.svg"),
+	"flax_produce":preload("res://presentation/discovery_art/flax_produce.svg"),
+	"nettle_produce":preload("res://presentation/discovery_art/nettle_produce.svg"),
+	"garlic_produce":preload("res://presentation/discovery_art/garlic_produce.svg"),
+	"sage_produce":preload("res://presentation/discovery_art/sage_produce.svg"),
+	"willow_produce":preload("res://presentation/discovery_art/willow_produce.svg"),
+	"cork_oak_produce":preload("res://presentation/discovery_art/cork_oak_produce.svg"),
+	"barley_produce":preload("res://presentation/discovery_art/barley_produce.svg"),
+	"lentil_produce":preload("res://presentation/discovery_art/lentil_produce.svg"),
+	"potato_produce":preload("res://presentation/discovery_art/potato_produce.svg"),
+	"thyme_produce":preload("res://presentation/discovery_art/thyme_produce.svg"),
+	"peppermint_produce":preload("res://presentation/discovery_art/peppermint_produce.svg"),
+	"rosemary_produce":preload("res://presentation/discovery_art/rosemary_produce.svg"),
+	"lavender_produce":preload("res://presentation/discovery_art/lavender_produce.svg"),
+	"bamboo_produce":preload("res://presentation/discovery_art/bamboo_produce.svg"),
+	"reed_produce":preload("res://presentation/discovery_art/reed_produce.svg"),
+	"cotton_produce":preload("res://presentation/discovery_art/cotton_produce.svg")
 }
 
 static func texture(entry:Dictionary)->Texture2D:

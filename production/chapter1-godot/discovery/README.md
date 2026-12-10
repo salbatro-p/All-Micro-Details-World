@@ -26,3 +26,6 @@ Added bounded zoom (wheel and explicit buttons), vertical orbit, reset, conserva
 
 ## Original geological portrait pack
 Ten individual stylized SVG illustrations (copper, iron, tin, bauxite, coal, sulfur, limestone, clay, quartz, stone), with authored silhouettes, mineral-specific hues, strata, oxidation, nodules and crystal details. Integrated through the actual linked resource IDs for both list and gallery. Exact vs related semantics preserved. These are original vector illustrations, not photographs or completed AAA renders; no bespoke art for the other entries. Native SVG import and appearance must be verified in Godot. Existing 3D studio remains in use. Tests added for texture dimensions and copper binding; not executed here.
+
+## Botanical illustration set
+Seventeen species-specific stylized SVG plates for all distinct linked nursery produce IDs: wheat, flax, nettle, garlic, sage, willow, cork oak, barley, lentil, potato, thyme, peppermint, rosemary, lavender, bamboo, reed and cotton. Species-specific forms and identifying details; deliberately illustrative, not taxonomic plates or final AAA painting. 27 total portrait asset IDs (including geology), linked to exact/related data without unlocking any entries. Native import, visual review and tests pending.
