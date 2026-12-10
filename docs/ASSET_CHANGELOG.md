@@ -1,5 +1,8 @@
 # Asset transaction log
 
+## 2026-12-10 — P03 conditional owner preview
+- Registered `ANFA_P03_FACIAL_GEOMETRY_REVIEW@v0.10`, existing private Drive archive `18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-`, 57,309,436 bytes, SHA-256 `21df102045d8ac7a546fddf3171b1f9999ceb51312331d6c8f6ad2885b6974fa`. Exact local ZIP and LOD0 hashes verified; ZIP CRC test passed. No binary overwrite, upload, or permission change. Release runtime_allowed remains false. See [activation policy](P03_CONDITIONAL_ACTIVATION_20261210.md).
+
 ## 2026-12-10 — P01 source references
 Original Git text OBJ source: field_axe and folded_canvas v1.0.0, three LODs; reuse P02 candidate shared PBR. Metadata in art/p01/standard.json, development-only and unreviewed; GLB/atlas output requires private staging and immutable Drive transaction before approved distribution. No new binary or Drive registry change. [Scope](P01_ART_PRODUCTION_STANDARD_20261210.md).
 

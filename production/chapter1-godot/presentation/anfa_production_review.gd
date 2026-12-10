@@ -5,6 +5,7 @@ const EXPECTED_BYTES=7026076
 const P03_SHA="19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
 const P03_BYTES=20501572
 const P03_FLAG="--anfa-p03-owner-preview"
+const P03_LOCOMOTION_FLAG="--anfa-p03-locomotion-only"
 const CLIPS:Array[String]=["Idle","Walk","Run","Sneak","WalkToRun","JumpLand","Swim","Axe_NegX","Axe_PosX","Hammer"]
 const LOOPS:Array[String]=["Idle","Walk","Run","Sneak","Swim"]
 const TOLERANCE:=0.010
@@ -292,6 +293,10 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		return
 	var dt:=clampf(delta,0.0,.1)
 	var active_tool:String=avatar.swinging_tool if avatar.harvest_motion>0.0 else avatar.carried_tool
+	if p03_requested() and P03_LOCOMOTION_FLAG in OS.get_cmdline_user_args() and not active_tool.is_empty():
+		grip_weight=[0.0,0.0]
+		suspend("P03 locomotion-only: equipped tool uses shipped avatar")
+		return
 	var next:=choose_state(pace,grounded,careful,swimming,active_tool,avatar.harvest_motion>0.0,avatar.axe_hand,avatar.landing>.035,current)
 	if next=="Run" and current=="Walk":
 		transition_left=2.0

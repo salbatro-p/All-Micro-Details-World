@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P03 owner-requested conditional activation — 2026-12-10
+[Single launcher and gates](P03_CONDITIONAL_ACTIVATION_20261210.md): latest cumulative exact private asset, isolated native preflight, independently gated unequipped locomotion fallback when tool tests fail, normal saves preserved. No native result yet; no release clearance.
+
 ## P01 art production standard — 2026-12-10
 [Scope and gate](P01_ART_PRODUCTION_STANDARD_20261210.md). Six reference families, original source tool and cloth meshes, shared PBR, Blender bridge, preview atlas generator and native test. P00 remains pending; P01 not visually accepted. Drive unchanged.
 

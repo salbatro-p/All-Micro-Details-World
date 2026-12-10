@@ -790,6 +790,40 @@
       },
       "visual_spec": "docs/ART_DIRECTION.md",
       "private_development_runtime_allowed": true
+    },
+    {
+      "asset_id": "ANFA_P03_FACIAL_GEOMETRY_REVIEW",
+      "version": "v0.10",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P03",
+        "review"
+      ],
+      "drive_file_id": "18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-",
+      "drive_url": "https://drive.google.com/file/d/18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-/view",
+      "remote_path": "01 - Character Assets/Anfa/P03-facial-geometry-review-20261210/Anfa_P03_Facial_Geometry_Review.zip",
+      "local_path": "01 - Character Assets/Anfa/P03-facial-geometry-review-20261210/Anfa_P03_Facial_Geometry_Review.zip",
+      "size_bytes": 57309436,
+      "sha256": "21df102045d8ac7a546fddf3171b1f9999ceb51312331d6c8f6ad2885b6974fa",
+      "source": "Cumulative P03 private facial geometry, hair, UV, surface and garment correction review; exact archive and LOD0 bytes independently verified in this activation task.",
+      "rights": "Private owner preview only, conditional on native preflight; no public likeness, branding, runtime distribution or final art approval.",
+      "runtime_allowed": false,
+      "status": "owner_preview_conditional_native_gates_not_executed",
+      "dependencies": [
+        "ANFA_CONSOLIDATED_CORRECTION_REVIEW@v0.9"
+      ],
+      "mesh": {
+        "nodes": 65,
+        "vertices": 48379,
+        "triangles": 87882,
+        "joints": 61,
+        "clips": 10,
+        "glb_bytes": 20501572,
+        "glb_sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
+      },
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
     }
   ]
 }

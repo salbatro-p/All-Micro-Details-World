@@ -26,6 +26,7 @@ MODEL_SIZE = 20501572
 MODEL_SHA = "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
 URL = "https://drive.google.com/file/d/18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-/view"
 FLAG = "--anfa-p03-owner-preview"
+LOCOMOTION_FLAG = "--anfa-p03-locomotion-only"
 ERROR = re.compile(r"(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL(?:\s|:)|Parse Error:)")
 SUMMARY = re.compile(r"(?m)^ANFA PRODUCTION REVIEW: (\d+) checks, (\d+) failures\s*$")
 
@@ -68,11 +69,7 @@ def preflight(exe, asset, work, report):
     config.write_text(isolated(config.read_text(encoding="utf-8"),secrets.token_hex(8)),encoding="utf-8")
     common=[exe,"--headless","--path",str(project)]
     flags=["--qa-fresh","--anfa-review-test",FLAG,"--anfa-review-test-asset="+str(asset)]
-    for name,args,minimum in [
-        ("import",common+["--editor","--import","--quit"],None),
-        ("contacts",common+["--script","res://tests/anfa_production_review_test.gd","--"]+flags,70),
-        ("strict-grip",common+["--script","res://tests/anfa_p03_grip_gate.gd","--"]+flags,73),
-    ]:
+    def job(name,args,minimum=None):
         print("P03 native gate:",name,flush=True)
         try:
             p=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding="utf-8",errors="replace",timeout=360)
@@ -81,10 +78,19 @@ def preflight(exe, asset, work, report):
             code,log=124,e.stdout or ""
             if isinstance(log,bytes):log=log.decode("utf-8","replace")
         (report/(name+".log")).write_text(log,encoding="utf-8")
-        if not passed(code,log,minimum):
-            print("P03 gate failed:",name,"See",report,flush=True)
-            return False
-    return True
+        ok=passed(code,log,minimum)
+        if not ok: print("P03 gate failed:",name,"See",report,flush=True)
+        return ok
+    if not job("import",common+["--editor","--import","--quit"]):
+        return None
+    if job("contacts",common+["--script","res://tests/anfa_production_review_test.gd","--"]+flags,70):
+        if job("strict-grip",common+["--script","res://tests/anfa_p03_grip_gate.gd","--"]+flags,73):
+            return "full-preview"
+    # Do not waive failed grip checks. Independently prove the restricted mode,
+    # including explicit fallback when tools are equipped.
+    if job("locomotion-only",common+["--script","res://tests/anfa_p03_locomotion_gate.gd","--"]+flags+[LOCOMOTION_FLAG],45):
+        return "locomotion-only"
+    return None
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -123,10 +129,14 @@ def main():
                 asset=unpack(anfa,work/MODEL)
                 report=PROJECT/".godot"/"qa-reports"/("p03-activation-"+secrets.token_hex(8))
                 report.mkdir(parents=True,exist_ok=False)
-                if preflight(exe,asset,work,report):
+                mode=preflight(exe,asset,work,report)
+                if mode:
                     flags.extend([FLAG,"--anfa-review-asset="+str(asset)])
-                    print("P03 native fixture passed; enabling private conditional visual preview.",flush=True)
-                else:print("P03 rejected; retaining shipped character.",flush=True)
+                    if mode=="locomotion-only":
+                        flags.append(LOCOMOTION_FLAG)
+                        print("P03 locomotion gate passed; tool use retains shipped avatar.",flush=True)
+                    else: print("P03 contact and strict grip fixtures passed; enabling private conditional preview.",flush=True)
+                else: print("P03 rejected; retaining shipped character.",flush=True)
             except (OSError,ValueError,zipfile.BadZipFile) as e:
                 print("P03 fallback:",e,flush=True)
         elif not args.baseline:
