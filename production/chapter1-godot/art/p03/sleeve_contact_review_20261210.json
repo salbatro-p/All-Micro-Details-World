@@ -1,0 +1,80 @@
+{
+  "status": "OFFLINE_SLEEVE_CORRECTION_REVIEW_ONLY",
+  "runtime_allowed": false,
+  "source_glb_sha256": "6bdb3a2b9636b61019288e97f26bcc68ca2493432e6404c34bb478e1d144e3b7",
+  "candidate_glb": {
+    "sha256": "b4296706054d6a04ebb80a02b434b6fe3cb33bcc55b925338b02e2541ef0d7bb",
+    "bytes": 12270384,
+    "triangles": 79818
+  },
+  "lods": [
+    {
+      "level": 1,
+      "triangles": 72692,
+      "sha256": "520a79b6c374afd8ffc19c8c1547e9086e52bac071c93bee92a58ed6c85a4479"
+    },
+    {
+      "level": 2,
+      "triangles": 68520,
+      "sha256": "dd7d361f0d44910b03c3a6951428608c8025e08d1c39427d05f2cc1831575edb"
+    }
+  ],
+  "bundle": {
+    "url": "https://drive.google.com/file/d/1xBwG4iCTRG9r1JsqQz4PUYmv8rgx5uf_/view?usp=drivesdk",
+    "sha256": "9752f5b4cd29cc0cd6c3428cd10755595d4350a8d5d35ab619bf5ef91ba9108e",
+    "bytes": 24768719,
+    "entries": 28,
+    "owner_only": true
+  },
+  "final_audit": {
+    "poses": 1010,
+    "clips": 10,
+    "compression_threshold": 0.1,
+    "stretch_threshold": 2,
+    "garments": [
+      {
+        "id": "Sleeve-1",
+        "before": 175,
+        "after": 2,
+        "min_area_before": 0.0027194249,
+        "min_area_after": 0.0978426188,
+        "max_displacement_m": 0.00500004
+      },
+      {
+        "id": "Sleeve1",
+        "before": 110,
+        "after": 34,
+        "min_area_before": 0.0112008555,
+        "min_area_after": 0.0470757708,
+        "max_displacement_m": 0.003200028
+      },
+      {
+        "id": "Trouser-1",
+        "before": 0,
+        "after": 0
+      },
+      {
+        "id": "Trouser1",
+        "before": 2,
+        "after": 2
+      }
+    ],
+    "total_compression_before": 287,
+    "total_compression_after": 38,
+    "total_stretch_before": 0,
+    "total_stretch_after": 0,
+    "scope": "sampled offline LBS garment face instances; no self-intersection guarantee"
+  },
+  "native": {
+    "launcher_unit_tests_passed": 4,
+    "grip_sweep_authored": true,
+    "engine_execution": false
+  },
+  "remaining": [
+    "residual sleeve and trouser deformations",
+    "true grip and foot contact",
+    "artistic anatomy hair and tailored outfit",
+    "bake and retopology",
+    "native acceptance and gameplay integration"
+  ]
+}
