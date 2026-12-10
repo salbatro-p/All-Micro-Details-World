@@ -523,14 +523,16 @@ func overview_covers(at: Vector2,step: int)->bool:
 	var rect:=full_map_rect()
 	var half_view:=rect.size/(2.0*full_scale())
 	var displacement:Vector2=(at-overview_center).abs()
-	return displacement.x+half_view.x<=128.0*step and displacement.y+half_view.y<=128.0*step
+	var radius: float=float(Overview.side_for(step)-1)*step*.5
+	return displacement.x+half_view.x<=radius and displacement.y+half_view.y<=radius
 
 func update_overview()->void:
 	if overview_thread.is_started() and not overview_thread.is_alive():
 		var result:Variant=overview_thread.wait_to_finish()
 		overview_requested.clear()
 		if result is Dictionary and int(result.ticket)==overview_ticket:
-			var img:=Image.create_from_data(Overview.SIDE,Overview.SIDE,false,Image.FORMAT_RGB8,result.rgb)
+			var side:int=Overview.side_for(int(result.step))
+			var img:=Image.create_from_data(side,side,false,Image.FORMAT_RGB8,result.rgb)
 			retire_texture(overview_tex)
 			overview_tex=ImageTexture.create_from_image(img)
 			overview_center=Vector2(result.center)
@@ -601,7 +603,7 @@ func render_map(r:Rect2,c:Vector2,scale_value:float,angle:float,labels:bool)->vo
 	if labels:panel(r,INK)
 	else:draw_rect(r,INK)
 	if labels and overview_tex!=null:
-		draw_tile(overview_tex,overview_center,float(overview_step),Overview.SIDE,r,c,scale_value)
+		draw_tile(overview_tex,overview_center,float(overview_step),Overview.side_for(overview_step),r,c,scale_value)
 	# A newer preview must cover an older overlapping tile; a completed exact
 	# tile covers its own preview. Both keep live RIDs until publication.
 	if not labels or zoom>=.75 or overview_tex==null:
@@ -625,7 +627,7 @@ func render_map(r:Rect2,c:Vector2,scale_value:float,angle:float,labels:bool)->vo
 			var p:=Vector2(int(parts[0]),int(parts[1]))*16.0
 			var rr:=Rect2(world_to_screen(p,r,c,scale_value,0.0),Vector2.ONE*16.0*scale_value).intersection(r)
 			if rr.has_area():draw_rect(rr,Color(.75,.90,.72,.16))
-		var grid_step:float=64.0 if zoom>=.25 else 128.0
+		var grid_step:float=64.0 if zoom>=.25 else (128.0 if zoom>=.125 else (256.0 if zoom>=.0625 else 512.0))
 		for x: int in range(floori(lo.x/grid_step),ceili(hi.x/grid_step)):
 			var px:float=world_to_screen(Vector2(x*grid_step,c.y),r,c,scale_value,0.0).x
 			if px>=r.position.x and px<=r.end.x:draw_line(Vector2(px,r.position.y),Vector2(px,r.end.y),Color(.65,.82,.8,.09),1.0)

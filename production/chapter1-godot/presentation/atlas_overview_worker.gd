@@ -1,7 +1,8 @@
 extends RefCounted
 ## CPU-only multiscale atlas layer. Not a routing grid.
 const SIDE:=257
-const MIN_ZOOM:=0.125
+const WIDE_SIDE:=513
+const MIN_ZOOM:=0.03125
 const MAX_ZOOM:=8.0
 const SEA=preload("res://physics/ocean_motion.gd").SURFACE
 const Island=preload("res://frontier/starter_island.gd")
@@ -9,11 +10,14 @@ const Island=preload("res://frontier/starter_island.gd")
 static func scale_for(rect: Rect2,zoom: float) -> float:
 	return maxf(.0001,maxf(rect.size.x,rect.size.y)/256.0*clampf(zoom,MIN_ZOOM,MAX_ZOOM))
 
+static func side_for(step: int) -> int:
+	return WIDE_SIDE if step>=8 else SIDE
+
 static func spacing_for(rect: Rect2,zoom: float) -> int:
 	var needed:=maxf(rect.size.x,rect.size.y)/scale_for(rect,zoom)*1.35
-	for step: int in [2,4,8,16]:
-		if float((SIDE-1)*step)>=needed: return step
-	return 16
+	for step: int in [2,4,8,16,24,32]:
+		if float((side_for(step)-1)*step)>=needed: return step
+	return 32
 
 static func fit_zoom(rect: Rect2) -> float:
 	# Fit the full +/-280 m expansion with breathing room.
@@ -49,21 +53,22 @@ static func bake(job: Dictionary) -> Dictionary:
 	var world:String=job.world
 	var terrain:Dictionary=job.terrain
 	var columns:Dictionary=job.columns
-	var origin:=center-Vector2i.ONE*(128*step)
-	var stride:=SIDE+1
+	var side:=side_for(step)
+	var origin:=center-Vector2i.ONE*(int((side-1)/2)*step)
+	var stride:=side+1
 	var heights:=PackedFloat32Array()
 	heights.resize(stride*stride)
 	for z: int in range(stride):
 		for x: int in range(stride):
 			heights[z*stride+x]=sample(origin.x+x*step,origin.y+z*step,seed_id,world,terrain,columns)
-	var image:=Image.create(SIDE,SIDE,false,Image.FORMAT_RGB8)
+	var image:=Image.create(side,side,false,Image.FORMAT_RGB8)
 	var deep:=Color("#112f40")
 	var shallow:=Color("#427d84")
 	var low:=Color("#47705d")
 	var high:=Color("#b4b395")
 	var sand:=Color("#c9b28b")
-	for z: int in range(SIDE):
-		for x: int in range(SIDE):
+	for z: int in range(side):
+		for x: int in range(side):
 			var i:=z*stride+x
 			var h:float=heights[i]
 			var grade:=clampf((h-heights[i+1]+h-heights[i+stride])*.17/float(step),-.22,.22)
@@ -74,4 +79,4 @@ static func bake(job: Dictionary) -> Dictionary:
 				elif step<=4 and fposmod(h,2.0)<.18: col=col.darkened(.19)
 				col=col.lightened(grade) if grade>0.0 else col.darkened(-grade)
 			image.set_pixel(x,z,col)
-	return {"ticket":job.ticket,"center":center,"step":step,"rgb":image.get_data()}
+	return {"ticket":job.ticket,"center":center,"step":step,"side":side,"rgb":image.get_data()}
