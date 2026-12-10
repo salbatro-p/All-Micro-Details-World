@@ -1,0 +1,68 @@
+{
+  "status": "OFFLINE_FACIAL_GEOMETRY_REVIEW_ONLY",
+  "runtime_allowed": false,
+  "source_sha256": "c30bb4b0fce91070eb7f2a1102ced47df4f0853bc8f4c931a714bcf97541da13",
+  "bundle": {
+    "url": "https://drive.google.com/file/d/18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-/view?usp=drivesdk",
+    "sha256": "21df102045d8ac7a546fddf3171b1f9999ceb51312331d6c8f6ad2885b6974fa",
+    "bytes": 57309436,
+    "entries": 29,
+    "owner_only": true
+  },
+  "lods": [
+    {
+      "file": "anfa_face_review.glb",
+      "sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906",
+      "bytes": 20501572,
+      "vertices": 48379,
+      "triangles": 87882
+    },
+    {
+      "file": "anfa_face_lod1.glb",
+      "sha256": "e8e5259592bac3a4014a504ef5fd2d5de397175fc35a781e9c8980b539363717",
+      "bytes": 19948964,
+      "vertices": 42368,
+      "triangles": 76436
+    },
+    {
+      "file": "anfa_face_lod2.glb",
+      "sha256": "4cc25c59a31dccb09f0569f0efb7a737639bc27c95c51d7ea48c04891b4e80ba",
+      "bytes": 19609456,
+      "vertices": 38666,
+      "triangles": 69536
+    }
+  ],
+  "face": {
+    "changed_mesh_parts": 16,
+    "unchanged_primitives_per_lod": 49,
+    "new_surface_patches": 11,
+    "head_max_displacement_mm": 13.4314,
+    "head_min_rest_area_ratio": 0.447144,
+    "head_rest_orientation_flips": 0,
+    "head_topology_weights_uv_preserved": true,
+    "original_jaw_head_ids_preserved": true,
+    "mouth_weights_interpolated": true,
+    "ear_replacement_rejected": true,
+    "maps": [
+      "2048 face albedo",
+      "2048 face ORM",
+      "512 iris albedo"
+    ]
+  },
+  "verification": {
+    "rig_binds_and_animation_data_equal": true,
+    "pose_samples": 230,
+    "modified_face_severe_compression_instances": 0,
+    "modified_face_severe_stretch_instances": 0,
+    "right_sleeve_compressions_before_after": 11,
+    "launcher_unit_tests_passed": 4,
+    "native_execution": false
+  },
+  "remaining": [
+    "manual artistic facial and hair reconstruction, final outfit and hands",
+    "high-to-low bake",
+    "native facial expression and blink/jaw tests",
+    "grip/sole/attachment calibration",
+    "native performance and gameplay/inventory acceptance"
+  ]
+}
