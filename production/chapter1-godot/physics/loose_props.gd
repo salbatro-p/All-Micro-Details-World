@@ -272,6 +272,28 @@ func push_candidate(player: CharacterBody3D,forward: Vector3) -> RigidBody3D:
 		return null
 	return crate
 
+# Prefer a straight push. If a static body blocks it, inspect short
+# diagonal alternatives with the crate's actual shape before applying force.
+# A sweep is advisory, not a position correction or a collision bypass.
+func push_direction(crate: RigidBody3D,away: Vector3) -> Vector3:
+	var best:=away
+	var best_score:=-INF
+	var test_distance:=.48
+	for degrees: float in [0.,45.,-45.,70.,-70.]:
+		var direction:=away.rotated(Vector3.UP,deg_to_rad(degrees))
+		var result:=PhysicsTestMotionResult3D.new()
+		var blocked:=motion_test(crate,crate.global_transform,direction*test_distance,result)
+		var travel:=clampf(result.get_travel().dot(direction),0.,test_distance) if blocked else test_distance
+		if degrees==0. and travel>=.35:
+			return direction
+		if travel<.14:
+			continue
+		var score:=travel-absf(degrees)*.0015
+		if score>best_score:
+			best_score=score
+			best=direction
+	return best
+
 func push_crate(player: CharacterBody3D,forward: Vector3) -> bool:
 	var crate:=push_candidate(player,forward)
 	if crate==null or not push_mode.is_empty():
@@ -281,8 +303,8 @@ func push_crate(player: CharacterBody3D,forward: Vector3) -> bool:
 	jammed=false
 	var direction:=crate.global_position-player.global_position
 	direction.y=0.
-	direction=direction.normalized()
-	# Limit repeat pushes along the direction; never teleport or erase collisions.
+	direction=push_direction(crate,direction.normalized())
+	# Limit repeat pushes along the selected direction; never teleport or erase collisions.
 	var speed:=crate.linear_velocity.dot(direction)
 	if speed>=1.35:
 		return false

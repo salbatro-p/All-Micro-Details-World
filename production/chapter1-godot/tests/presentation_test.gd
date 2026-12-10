@@ -32,6 +32,13 @@ func run() -> void:
 	check(story.craft("lens") and Hud.next_step(story,false,false,false)[0]=="Run the optics experiment","lens enables evidence step")
 	check(story.experiment_optics() and Hud.next_step(story,false,false,false)[0]=="Power the gateway","experiment advances objective")
 	check(story.craft("beacon") and Hud.next_step(story,false,false,false)[0]=="Connect the field circuit","beacon reveals the actual unconnected foundation circuit objective")
+	# The same ledger used by the station must advance the HUD after installation.
+	var WorksRules=preload("res://settlement/works_ledger.gd")
+	var circuit: Dictionary=WorksRules.record(story)
+	circuit.built={"rotor":true,"pump":true,"bed":true}
+	check(Hud.next_step(story,false,false,false)[0]=="Commission the field circuit","connected circuit advances guidance to commissioning")
+	circuit.enabled=true
+	check(Hud.next_step(story,false,false,false)[0]=="Refill the intake","commissioned dry circuit advances to actual water requirement")
 	var game: Node3D = preload("res://main.tscn").instantiate()
 	root.add_child(game)
 	game.lock_input = true

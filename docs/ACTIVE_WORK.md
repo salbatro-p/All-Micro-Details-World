@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P00 release blockers — 2026-12-10
+[Historical evidence and exact current scope](P00_RELEASE_BLOCKERS_20261210.md). Precise crate ray and shape-checked impulse, remaining-cycle guidance, current HUD transition tests and official legacy route fixture. Native gate not executed here; P00 remains unaccepted until physical route and all official checks pass. Drive unchanged.
+
 ## Chapter I production pass — 2026-12-07
 [Evidence and new scope](CHAPTER_I_PRODUCTION_PASS_20261207.md): verified prior 39/39 1605 checks; targeted pinch-point rock, movable crate interaction, production goals/guidance and crop art. Native movement and graphics gate pending. Drive unchanged.
 

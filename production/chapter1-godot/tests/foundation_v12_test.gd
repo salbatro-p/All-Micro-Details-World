@@ -165,6 +165,17 @@ func run() -> void:
 	var dry: Dictionary=early.duplicate(true)
 	dry.source=0
 	check(Rules.objective(dry)[0]=="Refill the intake" and Rules.objective(dry)[1].contains("2 pump cycles"),"early harvest with dry intake requests only required water")
+	var fed: Dictionary=dry.duplicate(true)
+	fed.intake=true
+	check(Rules.objective(fed)[0]=="Complete the pump cycles","connected cistern avoids unnecessary packed water request")
+	Rules.advance(fed,16,{"returned":true,"next_water":16})
+	check(fed.flow==7 and fed.seeds==0,"earned cistern feed supplies a remaining cycle without second seed")
+	var extra: Dictionary=early.duplicate(true)
+	extra.produce=3
+	check(Rules.objective(extra)[0]=="Complete the pump cycles","optional extra harvest cannot override remaining required pump cycles")
+	var full: Dictionary=early.duplicate(true)
+	full.irrigation=Rules.NUMERIC.irrigation
+	check(Rules.objective(full)[0]=="Free irrigation capacity","full irrigation explains why another planting is actually necessary")
 	Rules.advance(early,16,{})
 	check(early.flow==7 and early.seeds==0 and Rules.objective(early)[1].contains("1 pump cycle"),"one remaining pump cycle uses singular guidance and no second seed")
 	Rules.advance(early,17,{})

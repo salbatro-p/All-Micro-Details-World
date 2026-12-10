@@ -33,6 +33,7 @@ EXTENDED_SUITES = {
     'shore_replay_test': True, 'calibration_v15_test': False,
     'contact_v17_test': False, 'first_light_v14_test': False,
     'foundation_v12_test': False, 'modular_v13_test': False,
+    'p00_legacy_crate_test': False,
 }
 SUMMARY = re.compile(r'\b(\d+)\s+checks,\s*(\d+)\s+failures\b', re.I)
 ERROR = re.compile(r'(?im)^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR:|FAIL(?:\s|:)|Parse Error:)')

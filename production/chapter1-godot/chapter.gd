@@ -1677,14 +1677,15 @@ func set_message(value: String) -> void:
 func aimed_push_crate() -> bool:
 	if not is_instance_valid(loose_props) or shell.visible or asag.visible or tide.zone!=Tide.Zone.DRY:
 		return false
+	# Physical range and player-side visibility remain authoritative.
 	var crate: RigidBody3D=loose_props.push_candidate(player,-yaw.global_basis.z)
-	if crate==null or camera.is_position_behind(crate.global_position):
+	if crate==null:
 		return false
+	# Resolve the surface actually under the reticle, not a broad screen-space
+	# circle around the crate center. A foreground rock or wall wins the ray.
 	var center:=get_viewport().get_visible_rect().size*.5
-	var distance: float=(camera.unproject_position(crate.global_position)-center).length()/maxf(center.y*2.0,1.0)
-	if distance>.128:
-		return false
-	var ray:=PhysicsRayQueryParameters3D.create(camera.global_position,crate.global_position,37,[player.get_rid()])
+	var from:=camera.project_ray_origin(center)
+	var ray:=PhysicsRayQueryParameters3D.create(from,from+camera.project_ray_normal(center)*12.,37,[player.get_rid()])
 	var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
 	return not hit.is_empty() and hit.collider==crate
 
@@ -1697,6 +1698,10 @@ func interaction_choice(aimed:int) -> Dictionary:
 		if here.distance_to(Prologue.DOOR)<1.8:
 			return {"kind":"intro","text":"Open the bulkhead" if read_shelf else "Read the books first"}
 		return {}
+	# Exact collision hit takes precedence over the resource proximity cone
+	# and the nearby garden. Off-reticle crates never steal other actions.
+	if aimed_push_crate():
+		return {"kind":"push-crate","text":loose_props.action_text()}
 	if aimed>=0 and resource_reachable(aimed):
 		return {"kind":"resource","index":aimed,"text":fieldcraft.prompt(aimed,using_pad,true)}
 	if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):
@@ -1707,8 +1712,6 @@ func interaction_choice(aimed:int) -> Dictionary:
 		return {"kind":"bridge","text":shore_span.prompt(using_pad)}
 	if is_instance_valid(stone_relay) and stone_relay.visible and not stone_relay.taken() and stone_relay.at_cache(player.position):
 		return {"kind":"relay","text":"Recover field supplies"}
-	if aimed_push_crate():
-		return {"kind":"push-crate","text":loose_props.action_text()}
 	if is_instance_valid(works_view) and works_view.near(player.position):
 		return {"kind":"works","text":"Open Foundation Works"}
 	if is_instance_valid(garden) and garden.near(player.position):
@@ -1725,8 +1728,6 @@ func interaction_choice(aimed:int) -> Dictionary:
 	var nearby:=near_resource()
 	if nearby>=0:
 		return {"kind":"resource","index":nearby,"text":fieldcraft.prompt(nearby,using_pad,false)}
-	if is_instance_valid(loose_props) and not shell.visible and not asag.visible and tide.zone==Tide.Zone.DRY and loose_props.push_candidate(player,-yaw.global_basis.z)!=null:
-		return {"kind":"push-crate","text":loose_props.action_text()}
 	if state.world().farm.harvest>0 and Vector2(player.position.x-2,player.position.z-1).length()<3.0:
 		return {"kind":"harvest","text":"Collect harvest"}
 	if is_instance_valid(flora_field) and not flora_field.nearest_description(player.global_position).is_empty():
