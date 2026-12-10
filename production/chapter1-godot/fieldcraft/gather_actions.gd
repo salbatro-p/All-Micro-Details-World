@@ -109,6 +109,7 @@ func prompt(i: int,pad: bool,aimed: bool = true) -> String:
 func gather(i: int) -> void:
 	var entry: Array=game.STARTER[i]
 	if game.state.collect("starter-%d" % i,entry[2],entry[3]):
+		if kind(i)=="":game.avatar.p04_event("Pickup")
 		if kind(i)=="wood":
 			fall_tree(i)
 		marks.erase(i)

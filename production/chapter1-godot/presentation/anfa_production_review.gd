@@ -2,6 +2,9 @@ extends Node3D
 ## Private owner preview; never owns physics, damage, input or saves.
 const LocalAsset=preload("res://presentation/anfa_p03_local_asset.gd")
 const GripFit=preload("res://presentation/anfa_p03_grip_fit.gd")
+const P04=preload("res://presentation/anfa_p04_motion.gd")
+var p04:=P04.new()
+var p04_states:Array[String]=[]
 const EXPECTED_SHA="cc04807b8f5510e12af8b61355804a315a98d8aa02eef3f10cc965dcc721e985"
 const EXPECTED_BYTES=7026076
 const P03_SHA="19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
@@ -149,8 +152,12 @@ func build(avatar:Node3D,path:String) -> bool:
 		var node:=AnimationNodeAnimation.new()
 		node.animation=CLIPS[i]
 		graph.add_node(CLIPS[i],node,Vector2(float(i%5)*170.0,float(i/5)*100.0))
-	for source in CLIPS:
-		for destination in CLIPS:
+	var graph_states:Array[String]=CLIPS.duplicate()
+	if p03_requested():
+		p04_states=P04.install(player,graph)
+		graph_states.append_array(p04_states)
+	for source in graph_states:
+		for destination in graph_states:
 			if source==destination: continue
 			var edge:=AnimationNodeStateMachineTransition.new()
 			edge.advance_mode=AnimationNodeStateMachineTransition.ADVANCE_MODE_ENABLED
@@ -308,16 +315,21 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 		suspend("P03 locomotion-only: equipped tool uses shipped avatar")
 		return
 	var next:=choose_state(pace,grounded,careful,swimming,active_tool,avatar.harvest_motion>0.0,avatar.axe_hand,avatar.landing>.035,current)
-	if next=="Run" and current=="Walk":
-		transition_left=2.0
-	if next=="Run" and transition_left>0.0:
-		next="WalkToRun"
-		transition_left=maxf(0.0,transition_left-dt)
-	elif next!="Run":
-		transition_left=0.0
+	if p04.active and not p04_states.is_empty():
+		var state_value:=p04.select(dt,pace,grounded,careful,swimming,avatar.harvest_motion>0.0,avatar.rotation.y)
+		if not state_value.is_empty() and (state_value in p04_states or state_value in CLIPS):next=state_value
+		if next=="P04Locomotion":tree.set("parameters/P04Locomotion/blend_position",clampf(pace,0.0,1.0))
+	else:
+		if next=="Run" and current=="Walk":
+			transition_left=2.0
+		if next=="Run" and transition_left>0.0:
+			next="WalkToRun"
+			transition_left=maxf(0.0,transition_left-dt)
+		elif next!="Run":
+			transition_left=0.0
 	var action:=next.begins_with("Axe_") or next=="Hammer"
 	if next!=current:
-		if action or next=="JumpLand":
+		if action or next=="JumpLand" or (next.begins_with("P04_") and not next in ["P04_IdleBreath","P04_IdleLook","P04_Fatigue","P04_Uphill","P04_Downhill","P04_Dive","P04_Fall"]):
 			playback.start(next,true)
 			tree.advance(0.0)
 		else: playback.travel(next)
@@ -325,6 +337,7 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	# Manual evaluation first; contact correction afterwards. Root motion never drives the player.
 	skeleton.reset_bone_poses()
 	var advance_time:=dt
+	if next=="P04Locomotion":advance_time=dt*lerpf(.75,1.15,clampf(pace,0.0,1.0))
 	if action:
 		var elapsed:float=avatar.SWING_LENGTH-avatar.harvest_motion
 		var duration:float=player.get_animation(next).length
@@ -341,7 +354,7 @@ func step(avatar:Node3D,delta:float,pace:float,grounded:bool,careful:bool,swimmi
 	if not swimming and grounded:
 		# Standing on a slope can leave the source ankle above its local floor.
 		# Permit a small visual-only downward fit at rest, never during the gait.
-		var planted_rest:=next=="Idle" or (action and pace<.045)
+		var planted_rest:=pace<.045 and grounded
 		var plant_lower:=-.03 if planted_rest else 0.0
 		# Match the existing solver's ankle-plus-sole proxy, not a new terrain query.
 		var pelvis_id:int=ids["Pelvis"]

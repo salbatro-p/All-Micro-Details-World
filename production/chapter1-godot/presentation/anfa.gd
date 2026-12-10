@@ -132,6 +132,12 @@ func enable_production_review(path:String) -> bool:
 	print("ANFA REVIEW: verified private asset loaded")
 	return true
 
+func p04_context(data:Dictionary) -> void:
+	if is_instance_valid(production_review):production_review.p04.update_context(data)
+
+func p04_event(kind:String) -> void:
+	if is_instance_valid(production_review):production_review.p04.event(kind)
+
 func sync_production_review(delta:float,pace:float,grounded:bool,careful:bool,swimming:bool,unsupported:bool=false) -> void:
 	if is_instance_valid(production_review):
 		production_review.step(self,delta,pace,grounded,careful,swimming,unsupported)
@@ -173,6 +179,7 @@ func tool_mesh(parent: Node3D,stone: bool) -> Node3D:
 	return model
 
 func carry(tool: String, camera_side: float = 1.0) -> void:
+	if carried_tool!=tool and not tool.is_empty():p04_event("Equip")
 	carried_tool=tool
 	axe_shoulder=camera_side
 	if harvest_motion<=0.0 and tool=="axe":

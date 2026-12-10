@@ -1637,6 +1637,7 @@ func route_menu(action: String) -> void:
 					soundscape.menu_denied()
 
 func craft_feedback(id:String) -> String:
+	avatar.p04_event("Craft")
 	var earned:String="Field axe ready · Aim at standing timber" if id=="axe" else ("Stone hammer ready · Aim at a rock seam or quartz" if id=="hammer" else "%s built." % id.capitalize())
 	if id in ["axe","hammer"]: avatar.carry(id)
 	hud.craft_receipt(id)
@@ -1757,12 +1758,15 @@ func execute_interaction(choice:Dictionary) -> void:
 				var was_installed:bool=shore_span.installed()
 				var result:String=shore_span.repair(player.position)
 				if not result.is_empty(): set_message(result)
-				if not was_installed and shore_span.installed(): soundscape.reward(true)
+				if not was_installed and shore_span.installed():
+					avatar.p04_event("Build")
+					soundscape.reward(true)
 		"relay":
 			var recovered:String=stone_relay.interact(player.position)
 			if not recovered.is_empty(): set_message(recovered)
 		"push-crate":
 			if is_instance_valid(loose_props) and loose_props.push_crate(player,-yaw.global_basis.z):
+				avatar.p04_event("Push")
 				if loose_props.push_mode=="salvage":
 					avatar.place_gesture()
 				else: set_message("Pushing crate. Checking movement...")
@@ -2078,6 +2082,11 @@ func _physics_process(delta: float) -> void:
 			avatar.torso.rotation.x=-.41
 			avatar.arms[0].rotation.x=1.64
 			avatar.arms[1].rotation.x=1.49
+		var grade:=0.0
+		if player.is_on_floor() and feet_speed>.2:
+			var normal:=player.get_floor_normal()
+			if normal.y>.2:grade=-normal.dot(Vector3(actual.x,0,actual.z).normalized())/normal.y
+		avatar.p04_context({"vertical":player.velocity.y,"landing_speed":motion.last_landing_speed,"grade":grade,"fatigued":state.health<35 or state.food<20 or state.water<20,"reduced":prefs.values.reduced_motion})
 		avatar.sync_production_review(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet,false,mountain.active or (integrated and (contact.ducked or not contact.path.is_empty())))
 	var acoustic_ground:=player.global_position.y
 	# Use actual player elevation, not a new terrain probe each physics frame.
@@ -2088,6 +2097,7 @@ func _physics_process(delta: float) -> void:
 		soundscape.land(motion.last_landing_speed)
 		avatar.absorb_impact(motion.last_landing_speed)
 		if harm > 0:
+			avatar.p04_event("Hurt")
 			state.health = maxi(0,state.health-harm)
 			hud.impact_feedback("Hard landing  −%d health" % harm)
 	if inside_shelter:
@@ -2140,6 +2150,7 @@ func recover_exhausted() -> bool:
 		if state.count(supply)>0:
 			state.add(supply,-1)
 			consumed.append(supply)
+	avatar.p04_event("Recover")
 	state.health = 48 if camp else 32
 	state.food = maxi(state.food,28)
 	state.water = maxi(state.water,33)
@@ -2186,6 +2197,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		player.move_and_slide()
 		player.velocity = Motion.remove_clipped_drift(player.velocity,intent,drift)
 		avatar.animate_swim(delta,Vector2(player.velocity.x,player.velocity.z).length(),dive)
+		avatar.p04_context({"diving":dive,"vertical":player.velocity.y,"reduced":prefs.values.reduced_motion})
 		avatar.sync_production_review(delta,Vector2(player.velocity.x,player.velocity.z).length()/2.75,false,false,true)
 	else:
 		var traction := Tide.walk_multiplier(feet) if tide.zone == Tide.Zone.WADE else 1.0
@@ -2531,6 +2543,7 @@ func consume_supply(item: String) -> String:
 	if item == "water":
 		var before: int = state.water
 		if CampGarden.drink(state):
+			avatar.p04_event("Drink")
 			hud.supply_receipt("water",state.water-before,state.count("water"))
 			return "Drank one water."
 		return "Hydration already full." if state.water >= 100 else "No water in the pack."
@@ -2540,6 +2553,7 @@ func consume_supply(item: String) -> String:
 		if state.spend({"berries": 1}):
 			var before: int = state.food
 			state.food = mini(100,state.food + 20)
+			avatar.p04_event("Eat")
 			hud.supply_receipt("berries",state.food-before,state.count("berries"))
 			return "Ate berries · nourishment restored."
 		return "No berries in the pack. Look for low berry shrubs."
