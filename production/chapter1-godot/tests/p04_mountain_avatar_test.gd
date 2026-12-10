@@ -15,6 +15,10 @@ var rejected:Dictionary={}
 var max_plant_drift:=0.0
 var max_step:=0.0
 var prior:Array[Dictionary]=[{}, {}, {}, {}]
+var garment_samples:=0
+var compressed_faces:=0
+var stretched_edges:=0
+var min_garment_gap:=INF
 func check(ok:bool,label:String)->void:
 	checks+=1
 	if not ok:
@@ -22,6 +26,59 @@ func check(ok:bool,label:String)->void:
 		printerr("FAIL: ",label)
 func _initialize()->void:
 	call_deferred("run")
+# Native readback of actual weighted garment geometry, not only limb proxies.
+func garment_audit()->bool:
+	var review=avatar.production_review
+	var rig:Skeleton3D=review.skeleton
+	var ok:=true
+	garment_samples+=1
+	for mesh_name in ["Sleeve-1","Sleeve1","Cuff-1","Cuff1","Trouser-1","Trouser1"]:
+		var mesh:=review.imported.find_child(mesh_name,true,false) as MeshInstance3D
+		if mesh==null or mesh.mesh==null or mesh.skin==null:return false
+		var palette:Array[Transform3D]=[]
+		for j in range(mesh.skin.get_bind_count()):
+			var bone:=mesh.skin.get_bind_bone(j)
+			if bone<0:bone=rig.find_bone(mesh.skin.get_bind_name(j))
+			if bone<0:return false
+			palette.append(rig.get_bone_global_pose(bone)*mesh.skin.get_bind_pose(j))
+		for surface in range(mesh.mesh.get_surface_count()):
+			var data:=mesh.mesh.surface_get_arrays(surface)
+			var v:PackedVector3Array=data[Mesh.ARRAY_VERTEX]
+			var indices:PackedInt32Array=data[Mesh.ARRAY_INDEX]
+			var bones:PackedInt32Array=data[Mesh.ARRAY_BONES]
+			var weights:PackedFloat32Array=data[Mesh.ARRAY_WEIGHTS]
+			if v.is_empty() or indices.is_empty() or indices.size()%3!=0 or weights.size()!=v.size()*4 or bones.size()!=weights.size():return false
+			var moved:=PackedVector3Array()
+			moved.resize(v.size())
+			for i in range(v.size()):
+				var p:=Vector3.ZERO
+				for j in range(4):
+					var k:=i*4+j
+					if bones[k]<0 or bones[k]>=palette.size():return false
+					p+=(palette[bones[k]]*v[i])*weights[k]
+				p=rig.to_global(p)
+				if not p.is_finite():return false
+				moved[i]=p
+				var gap:float=(p-climb.contact_point).dot(climb.normal)
+				min_garment_gap=minf(min_garment_gap,gap)
+				if gap<-.003:ok=false
+			for k in range(0,indices.size(),3):
+				var a:=indices[k]
+				var b:=indices[k+1]
+				var c:=indices[k+2]
+				if mini(a,mini(b,c))<0 or maxi(a,maxi(b,c))>=v.size():return false
+				var area0:float=(v[b]-v[a]).cross(v[c]-v[a]).length()
+				var area:float=(moved[b]-moved[a]).cross(moved[c]-moved[a]).length()
+				if area0>1e-12 and area/area0<.10:
+					compressed_faces+=1
+					ok=false
+				for edge:Vector2i in [Vector2i(a,b),Vector2i(b,c),Vector2i(c,a)]:
+					var length:float=v[edge.x].distance_to(v[edge.y])
+					if length>1e-8 and moved[edge.x].distance_to(moved[edge.y])/length>2.0:
+						stretched_edges+=1
+						ok=false
+	return ok
+
 func phase(label:String,aim:Vector2,frames:int)->void:
 	var active_frames:=0
 	var shown:=0
@@ -50,6 +107,7 @@ func phase(label:String,aim:Vector2,frames:int)->void:
 			if review.displayed:
 				shown+=1
 				visible_samples+=1
+				if i%6==0:check(garment_audit(),"actual garment strain and plane clearance "+label)
 				var result:Dictionary=review.climb_ik.last_result
 				check(int(result.get("supports",0))>=2,"two measured planted contacts "+label)
 				for row:Dictionary in result.get("limbs",[]):
@@ -72,7 +130,7 @@ func phase(label:String,aim:Vector2,frames:int)->void:
 	elif label=="down":check(displacement.y<-.10,"descended")
 	else:check(absf(displacement.x)>.15,"traversed")
 func run()->void:
-	if not "--qa-fresh" in OS.get_cmdline_user_args() or not "--qa-campaign" in OS.get_cmdline_user_args():
+	if not "--qa-fresh" in OS.get_cmdline_user_args() or not "--qa-campaign" in OS.get_cmdline_user_args() or not "--p04-climb-review" in OS.get_cmdline_user_args():
 		printerr("isolated QA campaign required")
 		quit(2)
 		return
@@ -127,5 +185,6 @@ func run()->void:
 	climb.step(body,Vector2(0,-1),false,true,DT)
 	check(not climb.active and body.velocity.y<=0.0,"release")
 	check(max_step<.08,"bounded physical movement")
-	print("P04 MOUNTAIN AVATAR ",JSON.stringify({"checks":checks,"failures":failures,"visible_samples":visible_samples,"samples":samples,"max_plant_drift_m":max_plant_drift,"max_step_m":max_step,"fallbacks":rejected}))
+	check(garment_samples>0 and compressed_faces==0 and stretched_edges==0,"garment acceptance must not be waived")
+	print("P04 MOUNTAIN AVATAR ",JSON.stringify({"checks":checks,"failures":failures,"visible_samples":visible_samples,"samples":samples,"max_plant_drift_m":max_plant_drift,"max_step_m":max_step,"fallbacks":rejected,"garment_samples":garment_samples,"compressed_faces":compressed_faces,"stretched_edges":stretched_edges,"min_garment_gap_m":min_garment_gap if is_finite(min_garment_gap) else null}))
 	quit(1 if failures else 0)

@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P04 climbing visual gate — 2026-12-11
+[Moving mesh audit](P04_MOUNTAIN_MOVING_MESH_20261211.md): exact P03 mesh, 192 ideal-plane LBS poses; contact patch correction succeeds, severe trouser deformation persists. Physical climbing remains available; P03 climbing visuals are explicit native review only until garment gate passes. Native test now includes actual garment area, edge and clearance readback. Not executed. Do not claim final motion.
+
 ## P04 mountain traversal / animation — 2026-12-11
 [Movement](P04_MOUNTAIN_MOVEMENT_20261211.md), [keyed clips and contact](P04_MOUNTAIN_ANIMATION_20261211.md), [rest-plane reach](P04_MOUNTAIN_REACH_20261211.md), [joint calibration](P04_MOUNTAIN_JOINT_20261211.md). Native four-limb avatar fixture added; not executed. Source and offline numerical evidence only; no final approval.
 
