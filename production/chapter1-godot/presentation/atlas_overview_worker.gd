@@ -1,4 +1,5 @@
 extends RefCounted
+const Vertical=preload("res://physics/vertical_terrain.gd")
 ## CPU-only multiscale atlas layer. Not a routing grid.
 const SIDE:=257
 const WIDE_SIDE:=513
@@ -29,16 +30,7 @@ static func sample(x: int,z: int,seed_id: int,world: String,terrain: Dictionary,
 	var at:=Vector2i(x,z)
 	if columns.has(at):
 		var column:Dictionary=columns[at]
-		var base:=h
-		h=-7.0
-		for y in range(16,-8,-1):
-			var a:float=column.get(y,base-float(y))
-			var bb:float=column.get(y+1,base-float(y+1))
-			if absf(a)<.0001: a=-.0001
-			if absf(bb)<.0001: bb=-.0001
-			if a>0.0 and bb<=0.0:
-				h=float(y)+a/(a-bb)
-				break
+		h=Vertical.surface(h,column)
 	return h
 
 static func bake(job: Dictionary) -> Dictionary:
@@ -69,7 +61,7 @@ static func bake(job: Dictionary) -> Dictionary:
 			var grade:=clampf((h-heights[i+1]+h-heights[i+stride])*.17/float(step),-.22,.22)
 			var col:=deep.lerp(shallow,clampf((h-SEA+4.0)/4.0,0.0,1.0))
 			if h>=SEA:
-				col=low.lerp(high,clampf((h-SEA)/12.0,0.0,1.0))
+				col=low.lerp(high,clampf((h-SEA)/12.0,0.0,1.0)) if h<=13.5 else Vertical.relief_color(h)
 				if h<SEA+.5: col=sand
 				elif step<=4 and fposmod(h,2.0)<.18: col=col.darkened(.19)
 				col=col.lightened(grade) if grade>0.0 else col.darkened(-grade)

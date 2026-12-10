@@ -3,6 +3,7 @@ extends SceneTree
 const State=preload("res://state.gd")
 const Worker=preload("res://presentation/atlas_tile_worker.gd")
 const SEA=preload("res://physics/ocean_motion.gd").SURFACE
+const Vertical=preload("res://physics/vertical_terrain.gd")
 
 func _initialize()->void:
 	call_deferred("run")
@@ -34,7 +35,7 @@ func run()->void:
 					if columns.has(Vector2i(wx,wz)):
 						var base:=h
 						h=-7.
-						for y in range(16,-8,-1):
+						for y in range(maxi(16,ceili(base)),-8,-1):
 							var a:float=state.volume_value(Vector3i(wx,y,wz),base)
 							var b:float=state.volume_value(Vector3i(wx,y+1,wz),base)
 							if absf(a)<.0001:a=-.0001
@@ -55,7 +56,7 @@ func run()->void:
 					var grade:=clampf((h-expected[idx+1]+h-expected[idx+259])*.17,-.22,.22)
 					var col:=Color("#112f40").lerp(Color("#427d84"),clampf((h-SEA+4.)/4.,0.,1.))
 					if h>=SEA:
-						col=Color("#47705d").lerp(Color("#b4b395"),clampf((h-SEA)/12.,0.,1.))
+						col=Color("#47705d").lerp(Color("#b4b395"),clampf((h-SEA)/12.,0.,1.)) if h<=13.5 else Vertical.relief_color(h)
 						if h<SEA+.50:col=Color("#c9b28b")
 						elif fposmod(h,2.0)<.18:col=col.darkened(.19)
 						col=col.lightened(grade) if grade>0. else col.darkened(-grade)

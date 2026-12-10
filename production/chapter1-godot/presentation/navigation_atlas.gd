@@ -1,4 +1,5 @@
 extends Control
+const Vertical=preload("res://physics/vertical_terrain.gd")
 ## Seed-derived topographic navigation. No second 3D camera, no fake roads.
 const SEA_LEVEL=preload("res://physics/ocean_motion.gd").SURFACE
 const SIDE:=129
@@ -231,13 +232,7 @@ func surface_height(x:int,z:int)->float:
 	var at:=Vector2i(x,z)
 	if not edited_columns.has(at):return base
 	var column:Dictionary=edited_columns[at]
-	for y in range(16,-8,-1):
-		var a:float=column.get(y,base-float(y))
-		var b:float=column.get(y+1,base-float(y+1))
-		if absf(a)<.0001:a=-.0001
-		if absf(b)<.0001:b=-.0001
-		if a>0. and b<=0.:return float(y)+a/(a-b)
-	return -7.
+	return Vertical.surface(base,column)
 
 func request_tile(at:Vector2)->void:
 	var request_started:=Time.get_ticks_usec()
@@ -317,7 +312,7 @@ func paint_cell(x:int,z:int)->void:
 	var grade:=clampf((h-hx+h-hz)*.17,-.22,.22)
 	var col:=Color("#112f40").lerp(Color("#427d84"),clampf((h-SEA_LEVEL+4.)/4.,0.,1.))
 	if h>=SEA_LEVEL:
-		col=Color("#47705d").lerp(Color("#b4b395"),clampf((h-SEA_LEVEL)/12.,0.,1.))
+		col=Color("#47705d").lerp(Color("#b4b395"),clampf((h-SEA_LEVEL)/12.,0.,1.)) if h<=13.5 else Vertical.relief_color(h)
 		if h<SEA_LEVEL+.50:col=Color("#c9b28b")
 		elif fposmod(h,2.0)<.18:col=col.darkened(.19)
 		col=col.lightened(grade) if grade>0. else col.darkened(-grade)
@@ -338,7 +333,7 @@ func sample_preview(started:int,budget:int)->void:
 		var h:=surface_height(roundi(p.x),roundi(p.y))
 		var col:=Color("#112f40").lerp(Color("#427d84"),clampf((h-SEA_LEVEL+4.)/4.,0.,1.))
 		if h>=SEA_LEVEL:
-			col=Color("#47705d").lerp(Color("#b4b395"),clampf((h-SEA_LEVEL)/12.,0.,1.))
+			col=Color("#47705d").lerp(Color("#b4b395"),clampf((h-SEA_LEVEL)/12.,0.,1.)) if h<=13.5 else Vertical.relief_color(h)
 			if h<SEA_LEVEL+.5:col=Color("#c9b28b")
 		preview_img.set_pixel(x,z,col)
 		preview_cursor+=1

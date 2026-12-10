@@ -1,4 +1,5 @@
 extends RefCounted
+const Vertical=preload("res://physics/vertical_terrain.gd")
 ## CPU-only full tile. All inputs are immutable copies; no scene/state/RenderingServer access.
 const SIDE:=129
 const IMAGE_SIDE:=257
@@ -24,16 +25,7 @@ static func bake(job:Dictionary)->Dictionary:
 			var at:=Vector2i(wx,wz)
 			if columns.has(at):
 				var column:Dictionary=columns[at]
-				var base:=h
-				h=-7.
-				for y in range(16,-8,-1):
-					var a:float=column.get(y,base-float(y))
-					var b:float=column.get(y+1,base-float(y+1))
-					if absf(a)<.0001:a=-.0001
-					if absf(b)<.0001:b=-.0001
-					if a>0. and b<=0.:
-						h=float(y)+a/(a-b)
-						break
+				h=Vertical.surface(h,column)
 			heights[z*STRIDE+x]=h
 	# Image is a private CPU resource; only its bytes leave the worker.
 	var image:=Image.create(IMAGE_SIDE,IMAGE_SIDE,false,Image.FORMAT_RGB8)
@@ -51,7 +43,7 @@ static func bake(job:Dictionary)->Dictionary:
 			var grade:=clampf((h-heights[idx+1]+h-heights[idx+STRIDE])*.17,-.22,.22)
 			var col:=sea_deep.lerp(sea_shallow,clampf((h-SEA_LEVEL+4.)/4.,0.,1.))
 			if h>=SEA_LEVEL:
-				col=land_low.lerp(land_high,clampf((h-SEA_LEVEL)/12.,0.,1.))
+				col=land_low.lerp(land_high,clampf((h-SEA_LEVEL)/12.,0.,1.)) if h<=13.5 else Vertical.relief_color(h)
 				if h<SEA_LEVEL+.50:col=sand
 				elif fposmod(h,2.0)<.18:col=col.darkened(.19)
 				col=col.lightened(grade) if grade>0. else col.darkened(-grade)

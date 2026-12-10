@@ -73,6 +73,11 @@ void fragment(){
 		base=mix(base,vec3(0.28,0.31,0.28)*grit,pebble*(1.0-coast)*0.60);
 		float moss=smoothstep(0.44,0.74,n(position_ws*vec3(3.9,2.8,3.9)));
 		base=mix(base,vec3(0.27,0.34,0.16),moss*coast*0.28);
+		// Elevation-dependent exposed rock and pale alpine summit material.
+		float alpine=smoothstep(25.0,180.0,position_ws.y);
+		float summit=smoothstep(180.0,400.0,position_ws.y);
+		base=mix(base,strata,alpine*(.52+.35*crag));
+		base=mix(base,vec3(.74,.76,.72)*(.85+.15*grain),summit*.72);
 		// Coastal material hierarchy: wet mineral shore, warm dry soil, moss and teal slate.
 		// Reuse existing noise samples; no additional texture or noise evaluation.
 		if (first_shore) {

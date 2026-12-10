@@ -297,7 +297,7 @@ func create_player() -> void:
 	pitch.add_child(boom)
 	camera = Camera3D.new()
 	camera.fov = 59
-	camera.far = 250.0
+	camera.far = 650.0
 	camera_mount=Node3D.new()
 	boom.add_child(camera_mount)
 	pitch.add_child(camera)

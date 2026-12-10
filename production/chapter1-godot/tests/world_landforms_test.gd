@@ -22,7 +22,7 @@ func _initialize()->void:
 				if r>=82.0 and r<=170.0 and h<=Land.SEA:inner_wet+=1
 				if r<=64.0 and h!=Land.legacy(x,z,seed_id,"overworld"):core_ok=false
 		if not core_ok or inner_wet!=0:failures.append("protected start or interior "+str(seed_id))
-		if dry<150000 or dry>220000 or mountain<12000 or peak>13.51:failures.append("starter geography "+str(seed_id))
+		if dry<150000 or dry>220000 or mountain<12000 or peak<65.0 or peak>180.0:failures.append("starter geography "+str(seed_id))
 		var sea_cells:=0
 		var total:=0
 		for z: int in range(-8192,8193,32):

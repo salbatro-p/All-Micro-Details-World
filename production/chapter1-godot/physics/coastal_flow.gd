@@ -10,6 +10,7 @@ var domain: Dictionary = {}
 var flooded: Dictionary = {}
 var surge: Dictionary = {}
 var columns: Dictionary = {}
+var excavated_columns:Dictionary={}
 var age := 10.0
 # Transaction-local lattice cache. Runtime probes always sample live density.
 var vertex_cache: Dictionary = {}
@@ -75,10 +76,14 @@ func rebuild(source: RefCounted, animate: bool) -> void:
 	flooded = {}
 	surge.clear()
 	columns.clear()
+	excavated_columns.clear()
 	age = 0.0 if animate else 10.0
 	for key: String in state.world().volume:
 		var p := key.split(":")
-		add_vertex(Vector3i(int(p[0]),int(p[1]),int(p[2])))
+		var at:=Vector3i(int(p[0]),int(p[1]),int(p[2]))
+		for dx:int in [-1,0]:
+			for dz:int in [-1,0]:excavated_columns[Vector2i(at.x+dx,at.z+dz)]=true
+		add_vertex(at)
 	for key: String in state.world().terrain:
 		var p := key.split(":")
 		for y in range(BOTTOM,2):
@@ -141,7 +146,8 @@ func passable(a: Vector3i,b: Vector3i) -> bool:
 	return true
 
 func edited(p: Vector3) -> bool:
-	return columns.has(Vector2i(floori(p.x),floori(p.z)))
+	var at:=Vector2i(floori(p.x),floori(p.z))
+	return columns.has(at) or excavated_columns.has(at)
 
 func contains(p: Vector3) -> bool:
 	if p.y>=Tide.SURFACE or state==null:

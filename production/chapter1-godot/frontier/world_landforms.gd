@@ -51,9 +51,13 @@ static func island_height(x: int,z: int,seed_id: int,id: int)->float:
 	var ridge:=1.0-absf(noise(dx,dz,sk+103,rx*.34))
 	var valley:=smoothstep(.1,.65,absf(noise(dx,dz,sk+137,rx*.18)))
 	var h:=SEA+5.2*shore+inland*(3.0+6.5*ridge*ridge-1.8*valley+.7*noise(dx,dz,sk+181,rx*.09))
-	# Fixed vertical voxel ceiling; avoid generating clipped peaks.
+	# Preserve the established lowland profile, then add broad orographic relief.
 	if h>12.0:h=12.0+1.5*(1.0-exp(-(h-12.0)/1.5))
-	return h
+	var upland:=pow(maxf(0.0,shore),1.12)
+	if id==0:
+		var radius:=Vector2(x,z).length()
+		return h+.75*rz*upland*(.85+.15*ridge)*smoothstep(64.0,118.0,radius)
+	return h+minf(440.0,rz*.91)*upland*(.82+.18*ridge)
 
 static func legacy(x: int,z: int,seed_id: int,world: String)->float:
 	var phase:=float(posmod(seed_id,104729))*.011

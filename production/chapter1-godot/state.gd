@@ -8,6 +8,7 @@ const Works = preload("res://settlement/works_ledger.gd")
 const Build = preload("res://construction/build_ledger.gd")
 const FloraFarm = preload("res://flora/farm.gd")
 const WorldLandforms=preload("res://frontier/world_landforms.gd")
+const Vertical=preload("res://physics/vertical_terrain.gd")
 const BUILD := 6
 var flora := FloraFarm.new()
 const MAX_SAFE_TICK := 1000000000
@@ -213,7 +214,7 @@ func terrain_build_protected(at: Vector2) -> bool:
 func carve(center: Vector3i,fill: bool,changed_chunks: Variant=null) -> int:
 	if changed_chunks is Dictionary:
 		changed_chunks.clear()
-	if not world().buildings.has("axe") or center.y < 0 or center.y > 12:
+	if not world().buildings.has("axe") or center.y < 0 or center.y > Vertical.MAX_BRUSH_CENTER:
 		return 0
 	if absi(center.x) >= MAX_COORD-3 or absi(center.z) >= MAX_COORD-3:
 		return 0
@@ -384,7 +385,7 @@ func restore(d: Variant) -> bool:
 			var parts: PackedStringArray = key_id.split(":")
 			if parts.size() != 3 or not parts[0].is_valid_int() or not parts[1].is_valid_int() or not parts[2].is_valid_int():
 				return false
-			if voxel_id(Vector3i(int(parts[0]),int(parts[1]),int(parts[2]))) != key_id or absi(int(parts[0])) > MAX_COORD or absi(int(parts[2])) > MAX_COORD or int(parts[1]) < -2 or int(parts[1]) > 14:
+			if voxel_id(Vector3i(int(parts[0]),int(parts[1]),int(parts[2]))) != key_id or absi(int(parts[0])) > MAX_COORD or absi(int(parts[2])) > MAX_COORD or int(parts[1]) < -2 or int(parts[1]) > Vertical.MAX_BRUSH_CENTER+2:
 				return false
 			var density: Variant = volume[key_id]
 			if not (density is float or density is int) or not is_finite(float(density)) or density >= 0.0 or density < -3.0:
