@@ -27,6 +27,14 @@ func owned(entry:Dictionary,state:RefCounted)->int:
 		"building","related_building":return 1 if state.world().buildings.has(id) else 0
 	return 0
 
+func acquired(entry:Dictionary,state:RefCounted)->bool:
+	if str(entry.status)!="runtime_link":return false
+	var link:Dictionary=entry.get("link",{})
+	match str(link.get("kind","")):
+		"stock":return state.has_acquired(str(link.id))
+		"building":return state.has_built_recipe(str(link.id))
+	return false
+
 func matching(query:String,era:int,filter:String,state:RefCounted,volume:int=-1)->Array[Dictionary]:
 	var result:Array[Dictionary]=[]
 	var q:=query.strip_edges().to_lower()
@@ -43,6 +51,10 @@ func matching(query:String,era:int,filter:String,state:RefCounted,volume:int=-1)
 				if link.is_empty():continue
 			"owned":
 				if item.status!="runtime_link" or owned(item,state)<=0:continue
+			"acquired":
+				if not acquired(item,state):continue
+			"pending":
+				if item.status=="runtime_link":continue
 		var searchable:="%s %s %s %s %s %s"%[item.id,item.title,item.kind,item.era_label,link.get("label",""),link.get("id","")]
 		if by_id.has(q.to_upper()):
 			if str(item.id).to_lower()!=q:continue
@@ -58,4 +70,6 @@ func status(entry:Dictionary,state:RefCounted)->String:
 	var link:Dictionary=entry.get("link",{})
 	if link.is_empty():return "REFERENCE · Not implemented"
 	if entry.status=="related_runtime":return "RELATED · Exact entry pending"
-	return "OWNED · %d"%owned(entry,state) if owned(entry,state)>0 else "AVAILABLE · Not owned"
+	if owned(entry,state)>0:return "OWNED · %d"%owned(entry,state)
+	if acquired(entry,state):return "ACQUIRED · Not currently held"
+	return "AVAILABLE · Not yet acquired"

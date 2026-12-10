@@ -679,8 +679,10 @@ func discovery_summary(state:RefCounted,sites:Array=[],position:Vector3=Vector3.
 	body.add_child(index)
 	index.setup(state,sites,position)
 	index.track_requested.connect(func(at:Vector2)->void:discovery_track_requested.emit(at))
-	button("back-kit","Back to Field Kit","↩",true)
-	button("kit-asag","Science atlas / ASAG","◇")
+	var controls:=HBoxContainer.new()
+	body.add_child(controls)
+	button("back-kit","↩  Field Kit","",true,controls)
+	button("kit-asag","Science atlas / ASAG","◇",false,controls)
 	reflow()
 	index.query.grab_focus.call_deferred()
 

@@ -37,6 +37,15 @@ var map_preview:MapPreview
 var layout:BoxContainer
 var category:="all"
 var category_buttons:Dictionary={}
+var category_meters:Dictionary={}
+var owned_meter:ProgressBar
+var summary_label:Label
+var category_rail:VBoxContainer
+var left_column:VBoxContainer
+var category_grid:GridContainer
+var progression_cards:HBoxContainer
+var habitat_text:Label
+var route_caption:Label
 var target:Variant=null
 var page:=0
 var found:Array[Dictionary]=[]
@@ -75,11 +84,47 @@ func heading(parent:Control,value:String)->void:
 
 func group_of(e:Dictionary)->String:
 	var mode:String=str(e.get("guide",{}).get("mode","pending"))
-	if mode in ["deposit","quartz"]:return "minerals"
+	var title:String=str(e.title)
+	if mode in ["deposit","quartz"] or str(e.get("link",{}).get("id",""))=="stone":return "minerals"
 	if mode=="nursery":return "plants"
 	if mode=="craft":return "tools"
-	if str(e.kind).contains("اختراع"):return "inventions"
+	if str(e.kind).contains("اختراع"):
+		if title.begins_with("الفأس") or title.begins_with("المطرقة") or title.begins_with("الإزميل") or title.begins_with("المنشار"):return "tools"
+		return "inventions"
+	# Pending source titles are navigational categories, not a spawn claim.
+	for token:String in ["خام ","حجر ","رمل الحديد","طين ","البازلت","الغرانيت","الفلوريت","الذهب","الفضة","الكوبالت","الميكا","الكوروندوم"]:
+		if title.begins_with(token):return "minerals"
+	for token:String in ["نبات ","لحاء ","خشب ","فطر ","راتنج ","الثوم","القمح","الشعير"]:
+		if title.begins_with(token):return "plants"
+	for token:String in ["اكتشاف موقع","تماثيل","أطلال","موقع "]:
+		if title.begins_with(token):return "sites"
 	return "nature"
+
+func meter(parent:Control,value:int,total:int)->ProgressBar:
+	var bar:=ProgressBar.new()
+	bar.max_value=maxi(1,total)
+	bar.value=value
+	bar.show_percentage=false
+	bar.custom_minimum_size.y=5
+	bar.add_theme_stylebox_override("background",Look.panel(Color("#223333"),Color("#3c4d48"),2,0))
+	bar.add_theme_stylebox_override("fill",Look.panel(Color("#78b88c"),Color("#a8d4a4"),2,0))
+	parent.add_child(bar)
+	return bar
+
+func icon_for(parent:Control,path:String,side:int=40)->TextureRect:
+	var texture:=TextureRect.new()
+	texture.custom_minimum_size=Vector2(side,side)
+	texture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	texture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	if ResourceLoader.exists(path,"Texture2D"):texture.texture=load(path)
+	parent.add_child(texture)
+	return texture
+
+func set_category_style(btn:Button,active:bool)->void:
+	Look.button_style(btn,active)
+	if active:
+		btn.add_theme_stylebox_override("normal",Look.panel(Color("#493d29"),GOLD,5,8))
+		btn.add_theme_color_override("font_color",Color("#ffedbd"))
 
 func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void:
 	state=source
@@ -90,12 +135,22 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	var summary:=HBoxContainer.new()
 	banner.add_child(summary)
 	label(summary,"الموسوعة العلمية  /  FIELD ENCYCLOPEDIA",20,GOLD)
-	var owned_count:=catalog.matching("",-1,"owned",state).size()
-	label(summary,"%d records  •  %d owned now  •  17 eras"%[catalog.entries.size(),owned_count],14,Look.MUTED)
+	var earned:=catalog.matching("",-1,"acquired",state).size()
+	var total:=catalog.matching("",-1,"linked",state).size()
+	var exact:=0
+	for entry:Dictionary in catalog.entries:
+		if entry.status=="runtime_link":exact+=1
+	var progress_stack:=VBoxContainer.new()
+	progress_stack.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	summary.add_child(progress_stack)
+	summary_label=label(progress_stack,"%d / %d implemented entries acquired  •  %d catalog records"%[earned,exact,catalog.entries.size()],13,Look.MUTED)
+	owned_meter=meter(progress_stack,earned,exact)
+	summary_label.tooltip_text="%d linked or related records; acquisition progress only counts exact implemented entries."%total
 	layout=BoxContainer.new()
 	layout.add_theme_constant_override("separation",10)
 	add_child(layout)
-	var left:=panel(layout,248,.88)
+	var left:=panel(layout,290,1.12)
+	left_column=left
 	heading(left,"اكتشافات  /  DISCOVERIES")
 	query=LineEdit.new()
 	query.placeholder_text="Search / ابحث…"
@@ -103,20 +158,33 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	query.custom_minimum_size.y=36
 	left.add_child(query)
 	var counts:Dictionary={"all":catalog.entries.size()}
+	var completed:Dictionary={"all":earned}
 	for entry:Dictionary in catalog.entries:
 		var group:=group_of(entry)
 		counts[group]=int(counts.get(group,0))+1
-	var categories:=GridContainer.new()
-	categories.columns=2
-	categories.add_theme_constant_override("h_separation",4)
-	categories.add_theme_constant_override("v_separation",4)
-	left.add_child(categories)
-	for item:Array in [["all","All"],["minerals","Minerals"],["plants","Plants"],["tools","Tools"],["nature","Nature"],["inventions","Inventions"]]:
+		if catalog.acquired(entry,state):completed[group]=int(completed.get(group,0))+1
+	category_grid=GridContainer.new()
+	category_grid.columns=2
+	category_grid.add_theme_constant_override("h_separation",5)
+	category_grid.add_theme_constant_override("v_separation",5)
+	left.add_child(category_grid)
+	for item:Array in [["all","الكل / All","ui_book"],["minerals","معادن / Minerals","stone"],["plants","نباتات / Plants","fiber"],["tools","أدوات / Tools","axe"],["nature","طبيعة / Nature","ui_wildlife"],["inventions","اختراعات / Inventions","ui_craft"],["sites","مواقع / Sites","ui_compass"]]:
 		var key:String=item[0]
-		var button:=action(categories,"%s · %d"%[item[1],int(counts.get(key,0))],key=="all")
+		var cell:=VBoxContainer.new()
+		cell.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		cell.add_theme_constant_override("separation",2)
+		category_grid.add_child(cell)
+		var button:=action(cell,"%s · %d"%[item[1],int(counts.get(key,0))],key=="all")
+		button.clip_text=true
 		button.add_theme_font_size_override("font_size",12)
+		button.custom_minimum_size.y=30
+		var path:="res://presentation/icons/%s.svg"%item[2]
+		if ResourceLoader.exists(path,"Texture2D"):button.icon=load(path)
+		button.add_theme_constant_override("icon_max_width",18)
 		button.pressed.connect(choose_group.bind(key))
+		set_category_style(button,key=="all")
 		category_buttons[key]=button
+		category_meters[key]=meter(cell,int(completed.get(key,0)),int(counts.get(key,0)))
 	era_picker=OptionButton.new()
 	era_picker.add_item("All eras")
 	era_picker.set_item_metadata(0,-1)
@@ -126,7 +194,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	era_picker.clip_text=true
 	left.add_child(era_picker)
 	mode_picker=OptionButton.new()
-	for option:Array in [["All entries","all"],["Natural","natural"],["Inventions","invention"],["Linked to game","linked"],["Owned exact links","owned"]]:
+	for option:Array in [["All entries","all"],["Natural","natural"],["Inventions","invention"],["Linked to game","linked"],["Acquired","acquired"],["In pack now","owned"],["Pending exact","pending"]]:
 		mode_picker.add_item(option[0])
 		mode_picker.set_item_metadata(mode_picker.item_count-1,option[1])
 	left.add_child(mode_picker)
@@ -142,7 +210,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	left.add_child(nav)
 	previous=action(nav,"‹ Previous")
 	following=action(nav,"Next ›")
-	var middle:=panel(layout,270,1.65)
+	var middle:=panel(layout,290,1.85)
 	heading(middle,"العينة  /  SPECIMEN")
 	detail=label(middle,"",25,GOLD)
 	status_text=label(middle,"",15,Look.MINT)
@@ -167,17 +235,24 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	rotate_right.pressed.connect(func()->void:model.rotate_by(25.0))
 	rotate_row.hide()
 	visual_note=label(middle,"",12,Look.MUTED)
+	heading(middle,"الموطن  /  HABITAT")
+	habitat_text=label(middle,"",14,Look.MUTED)
 	heading(middle,"التقدم  /  PROGRESSION")
-	progression=label(middle,"",15)
+	progression_cards=HBoxContainer.new()
+	progression_cards.add_theme_constant_override("separation",5)
+	middle.add_child(progression_cards)
+	progression=label(middle,"",14)
 	var right:=panel(layout,258,1.0)
 	heading(right,"الموقع  /  FIELD GUIDANCE")
 	map_preview=MapPreview.new()
 	right.add_child(map_preview)
 	map_preview.configure(state,here)
 	label(right,"Local height survey • teal: your position • gold: candidate",12,Look.MUTED)
-	locator=label(right,"",15)
-	scan_button=action(right,"Find nearby deposit",true)
-	track_button=action(right,"Track candidate on map",true)
+	heading(right,"الحصول  /  ACQUISITION")
+	locator=label(right,"",14)
+	route_caption=label(right,"",12,GOLD)
+	scan_button=action(right,"اعثر على مكمن / Find deposit",true)
+	track_button=action(right,"تتبع / Track on map",true)
 	scan_button.pressed.connect(scan_deposit)
 	track_button.pressed.connect(track)
 	label(right,"A candidate is not a guaranteed safe route. Unimplemented entries have no live location.",12,Look.MUTED)
@@ -199,7 +274,7 @@ func adapt()->void:
 
 func choose_group(key:String)->void:
 	category=key
-	for k:String in category_buttons:Look.button_style(category_buttons[k],k==key)
+	for k:String in category_buttons:set_category_style(category_buttons[k],k==key)
 	refresh(true)
 
 func refresh(reset:bool)->void:
@@ -220,8 +295,9 @@ func refresh(reset:bool)->void:
 	for i:int in range(page*PAGE_SIZE,mini(found.size(),(page+1)*PAGE_SIZE)):
 		var item:Dictionary=found[i]
 		visible_rows.append(item)
-		var mark:="◈" if item.status=="runtime_link" else ("◇" if item.status=="related_runtime" else "·")
+		var mark:="✓" if catalog.acquired(item,state) else ("◈" if item.status=="runtime_link" else ("◇" if item.status=="related_runtime" else "·"))
 		results.add_item("%s  %s"%[mark,item.title],Guide.texture(item))
+		results.set_item_custom_fg_color(results.item_count-1,Look.PAPER if item.status=="runtime_link" else Look.MUTED)
 	if visible_rows.is_empty():
 		detail.text="No matching entries."
 		selected={}
@@ -232,6 +308,8 @@ func refresh(reset:bool)->void:
 		visual_note.text=""
 		locator.text=""
 		progression.text=""
+		habitat_text.text=""
+		clear_progression()
 		status_text.text=""
 		scan_button.hide()
 		set_target(null)
@@ -255,10 +333,56 @@ func recipe_copy(item:Dictionary)->String:
 	if not uses.is_empty():return "Used by existing game blueprints\n"+", ".join(uses)
 	return "No linked downstream blueprint yet."
 
+func clear_progression()->void:
+	for child:Node in progression_cards.get_children():
+		progression_cards.remove_child(child)
+		child.queue_free()
+
+func recipe_icon(parent:Control,id:String,amount:int)->void:
+	var card:=VBoxContainer.new()
+	card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	parent.add_child(card)
+	var path:="res://presentation/icons/%s.svg"%id
+	if not ResourceLoader.exists(path,"Texture2D"):path=Guide.FALLBACK
+	icon_for(card,path,36)
+	var text:=label(card,("%s ×%d"%[id.capitalize(),amount]) if amount>0 else id.capitalize(),11,Look.PAPER)
+	text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+
+func show_progression(item:Dictionary)->void:
+	clear_progression()
+	var id:String=str(item.get("link",{}).get("id",""))
+	if item.status!="runtime_link":return
+	if State.RECIPES.has(id):
+		for material:String in State.RECIPES[id]:
+			recipe_icon(progression_cards,material,int(State.RECIPES[id][material]))
+		label(progression_cards,"→",20,GOLD)
+		recipe_icon(progression_cards,id,0)
+	else:
+		var uses:Array[String]=[]
+		for recipe:String in State.RECIPES:
+			if State.RECIPES[recipe].has(id):uses.append(recipe)
+		if not uses.is_empty():
+			recipe_icon(progression_cards,id,0)
+			label(progression_cards,"→",20,GOLD)
+			for recipe:String in uses.slice(0,3):recipe_icon(progression_cards,recipe,0)
+
+func habitat_copy(item:Dictionary)->String:
+	var mode:String=str(item.guide.mode)
+	match mode:
+		"deposit","quartz":return "Rocky overworld • mineralized solid samples. Survey depth and exact location vary with world seed."
+		"nursery":return "Managed camp nursery. Wild collection is not implied."
+		"craft","processing":return "Crafting and existing expedition facilities."
+		"gather":return "Starter gathering sites; current depletion is checked."
+	var zones:Array=item.guide.get("planned_zones",[])
+	return "Planned habitat only: "+", ".join(PackedStringArray(zones)) if not zones.is_empty() else "No confirmed world habitat."
+
 func set_target(at:Variant)->void:
 	target=at
 	map_preview.set_target(at)
 	track_button.visible=at is Vector2
+	route_caption.text="No live candidate selected"
+	if at is Vector2:
+		route_caption.text="X %.0f · Z %.0f · %.0f m away"%[at.x,at.y,at.distance_to(Vector2(here.x,here.z))]
 
 func inspect(index:int)->void:
 	if index<0 or index>=visible_rows.size():return
@@ -278,6 +402,9 @@ func inspect(index:int)->void:
 	if not link.is_empty():status_text.text+=" · %s"%link.label
 	locator.text=Guide.describe(item,state,starter,here)
 	progression.text=recipe_copy(item)
+	show_progression(item)
+	habitat_text.text=habitat_copy(item)
+	status_text.add_theme_color_override("font_color",Look.MINT if catalog.acquired(item,state) else (GOLD if item.status=="runtime_link" else Look.MUTED))
 	scan_button.visible=Guide.can_scan(item,state)
 	set_target(null)
 	if item.status=="runtime_link" and state.occupied=="overworld":

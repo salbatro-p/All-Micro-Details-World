@@ -32,6 +32,13 @@ func run()->void:
 	if not Guide.nearest_starter(state,sites,Vector3.ZERO,"berries").is_empty():failures.append("depleted site advertised")
 	state.world().removed.erase("starter-0")
 	if Guide.visual_label(c.by_id["P3-186"])!="Existing game item artwork":failures.append("crop image")
+	state.spend({"sulfur":3})
+	if not c.acquired(c.by_id["P1-18"],state) or c.owned(c.by_id["P1-18"],state)!=0:failures.append("persistent acquisition")
+	var restored:=State.new()
+	if not restored.restore(JSON.parse_string(JSON.stringify(state.snapshot()))) or not restored.has_acquired("sulfur"):failures.append("acquisition save roundtrip")
+	var malformed:=state.snapshot()
+	malformed.worlds.overworld.discovery_acquired["fake_item"]=true
+	if restored.restore(malformed):failures.append("invalid acquisition id accepted")
 	var before:=state.snapshot()
 	var ui:=UI.new()
 	root.add_child(ui)

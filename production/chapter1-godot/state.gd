@@ -90,7 +90,26 @@ func count(item: String) -> int:
 
 func add(item: String, quantity: int) -> void:
 	if item in ITEMS or item in Geology.RAW or flora.item_valid(item):
-		bag[item] = maxi(0, count(item) + quantity)
+		var previous:=count(item)
+		bag[item] = maxi(0, previous + quantity)
+		# Record real acquisition only. Remember existing stock when first spent
+		# after upgrading an older save; never infer historical mastery.
+		if (quantity>0 or previous>0) and worlds.has(occupied):
+			var seen:Dictionary=world().get("discovery_acquired",{})
+			if not seen.has(item):
+				seen[item]=true
+				world().discovery_acquired=seen
+
+func has_acquired(item:String)->bool:
+	if count(item)>0:return true
+	for record:Dictionary in worlds.values():
+		if record.get("discovery_acquired",{}).get(item,false):return true
+	return false
+
+func has_built_recipe(id:String)->bool:
+	for record:Dictionary in worlds.values():
+		if record.get("buildings",{}).get(id,false):return true
+	return false
 
 func spend(cost: Dictionary) -> bool:
 	for item in cost:
@@ -471,6 +490,10 @@ func restore(d: Variant) -> bool:
 				return false
 		if w.has("crate_packed") and (key!="overworld" or not w.crate_packed is bool):
 			return false
+		var acquired:Variant=w.get("discovery_acquired",{})
+		if not acquired is Dictionary or acquired.size()>128:return false
+		for item in acquired:
+			if not item is String or (item not in ITEMS and item not in Geology.RAW and not flora.item_valid(item)) or acquired[item]!=true:return false
 		var saved_waypoint:Variant=w.get("atlas_waypoint",[])
 		if not saved_waypoint is Array or saved_waypoint.size() not in [0,2]:return false
 		for coordinate in saved_waypoint:
