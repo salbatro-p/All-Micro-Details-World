@@ -1,0 +1,87 @@
+{
+  "status": "OFFLINE_ART_SURFACE_REVIEW_ONLY",
+  "runtime_allowed": false,
+  "source_glb_sha256": "b4296706054d6a04ebb80a02b434b6fe3cb33bcc55b925338b02e2541ef0d7bb",
+  "candidate": {
+    "file": "anfa_art_face_review.glb",
+    "sha256": "33401b273f325ac5f1ce2556026f59e84bce109c24251d0ac7b97a1c2cf60f2a",
+    "bytes": 21563824,
+    "triangles": 79818,
+    "vertices": 55366
+  },
+  "lods": [
+    {
+      "file": "anfa_lod1_review.glb",
+      "triangles": 72692,
+      "sha256": "e7089c454db4a4a483599a05a3ba3772e34cbed9650299cb2d453c2deb7d934b"
+    },
+    {
+      "file": "anfa_lod2_review.glb",
+      "triangles": 68528,
+      "sha256": "39e5cf3312100feb1fcc524e3df35a3c6a220dc9d6f077832d5464171e5ac57e"
+    }
+  ],
+  "bundle": {
+    "url": "https://drive.google.com/file/d/17GjF7OafjpIQHlWPZDa1o6Iiz40ogqNY/view?usp=drivesdk",
+    "bytes": 58642129,
+    "sha256": "335e6ed7c8d4e8d9a42308b5ff705969cb8b11e3ba0bffb18223909bad7fcd89",
+    "entries": 28,
+    "owner_only": true
+  },
+  "hair": {
+    "locks": 11,
+    "primitives": 22,
+    "previous_uv_unique_per_primitive": 1,
+    "charts": 4928,
+    "verified_corners": 14784,
+    "added_vertices": 11660,
+    "atlas_size": 2048,
+    "padding_px": 3,
+    "method": "nonoverlapping per-triangle charts with exact source geometry, normals, weights and joints; interim UV topology, mip and memory risks"
+  },
+  "new_maps": [
+    "hair_albedo_2048",
+    "hair_orm_2048",
+    "pack_canvas_albedo_multiplier_2048",
+    "pack_canvas_orm_2048",
+    "pack_canvas_normal_2048"
+  ],
+  "pack": {
+    "max_displacement_mm": 10.5351,
+    "min_rest_face_area_ratio": 0.6244257,
+    "rest_orientation_flips": 0
+  },
+  "face": {
+    "brow_max_front_ray_gap_mm": {
+      "before": 25.5272,
+      "after": 14.1918
+    },
+    "brow_median_gap_mm": {
+      "before": 15.49,
+      "after": 8.98
+    },
+    "mouth_median_gap_mm": {
+      "before": 5.7,
+      "after": 4.19
+    },
+    "rest_orientation_flips": 0,
+    "scope": "neutral front ray fit, not collision or facial animation"
+  },
+  "verification": {
+    "unchanged_rig_joints": 61,
+    "unchanged_clips": 10,
+    "garment_geometry_weights_indices_unchanged": true,
+    "new_sampled_poses": 170,
+    "severe_compression_instances": 9,
+    "severe_stretch_instances": 0,
+    "launcher_unit_tests_passed": 4,
+    "native_execution": false
+  },
+  "remaining": [
+    "artist-led anatomy and hairstyle, tailored clothing and backpack replacement",
+    "efficient hair UV layout, final high-to-low bake and textures",
+    "residual garment deformation",
+    "grip, feet, equipment and facial animation",
+    "native performance and gameplay/inventory integration"
+  ]
+}
