@@ -27,6 +27,8 @@ var scan_button:Button
 var track_button:Button
 var selected:Dictionary={}
 var results:ItemList
+var gallery_button:Button
+var gallery_mode:=false
 var counter:Label
 var detail:Label
 var status_text:Label
@@ -80,7 +82,7 @@ func action(parent:Control,value:String,primary:bool=false)->Button:
 
 func heading(parent:Control,value:String)->void:
 	label(parent,value,14,GOLD)
-	parent.add_child(HSeparator.new())
+	Look.rule(parent)
 
 func group_of(e:Dictionary)->String:
 	var mode:String=str(e.get("guide",{}).get("mode","pending"))
@@ -198,13 +200,24 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 		mode_picker.add_item(option[0])
 		mode_picker.set_item_metadata(mode_picker.item_count-1,option[1])
 	left.add_child(mode_picker)
-	counter=label(left,"",12,Look.MUTED)
+	var browse_bar:=HBoxContainer.new()
+	left.add_child(browse_bar)
+	counter=label(browse_bar,"",12,Look.MUTED)
+	gallery_button=action(browse_bar,"▦ Gallery")
+	gallery_button.size_flags_horizontal=Control.SIZE_SHRINK_END
+	gallery_button.custom_minimum_size.y=30
+	gallery_button.add_theme_font_size_override("font_size",12)
+	gallery_button.tooltip_text="Switch between readable list and larger visual tiles. Placeholder symbols do not represent finished assets."
+	gallery_button.toggle_mode=true
+	gallery_button.toggled.connect(set_gallery)
 	results=ItemList.new()
 	results.custom_minimum_size.y=228
 	results.size_flags_vertical=Control.SIZE_EXPAND_FILL
 	results.fixed_icon_size=Vector2i(34,34)
 	results.add_theme_font_size_override("font_size",15)
-	results.add_theme_constant_override("v_separation",5)
+	results.add_theme_constant_override("v_separation",7)
+	results.add_theme_constant_override("h_separation",6)
+	results.add_theme_constant_override("icon_margin",6)
 	left.add_child(results)
 	var nav:=HBoxContainer.new()
 	left.add_child(nav)
@@ -215,7 +228,9 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	detail=label(middle,"",25,GOLD)
 	status_text=label(middle,"",15,Look.MINT)
 	var showcase:=PanelContainer.new()
-	showcase.add_theme_stylebox_override("panel",Look.panel(PANEL,BORDER,4,10))
+	var stage_skin:=Look.panel(Color("#101d23"),GOLD,9,8)
+	stage_skin.shadow_size=5
+	showcase.add_theme_stylebox_override("panel",stage_skin)
 	middle.add_child(showcase)
 	preview=TextureRect.new()
 	preview.custom_minimum_size.y=188
@@ -270,11 +285,22 @@ func adapt()->void:
 	if not is_instance_valid(layout):return
 	layout.vertical=size.x<920.0
 	var compact:=get_viewport_rect().size.y<800
-	preview.custom_minimum_size.y=138 if compact else 230
+	preview.custom_minimum_size.y=160 if compact else 268
 	model.custom_minimum_size.y=preview.custom_minimum_size.y
 	results.custom_minimum_size.y=176 if compact else 265
 	map_preview.custom_minimum_size.y=115 if compact else 170
 	layout.add_theme_constant_override("separation",6 if compact else 10)
+
+func set_gallery(enabled:bool)->void:
+	gallery_mode=enabled
+	gallery_button.text="☰ List" if enabled else "▦ Gallery"
+	results.max_columns=2 if enabled else 1
+	results.fixed_column_width=112 if enabled else 0
+	results.same_column_width=enabled
+	results.icon_mode=ItemList.ICON_MODE_TOP if enabled else ItemList.ICON_MODE_LEFT
+	results.fixed_icon_size=Vector2i(70,70) if enabled else Vector2i(34,34)
+	results.max_text_lines=2 if enabled else 1
+	if not selected.is_empty():results.ensure_current_is_visible()
 
 func choose_group(key:String)->void:
 	category=key
@@ -301,7 +327,8 @@ func refresh(reset:bool)->void:
 		visible_rows.append(item)
 		var mark:="✓" if catalog.acquired(item,state) else ("◈" if item.status=="runtime_link" else ("◇" if item.status=="related_runtime" else "·"))
 		results.add_item("%s  %s"%[mark,item.title],Guide.texture(item))
-		results.set_item_custom_fg_color(results.item_count-1,Look.PAPER if item.status=="runtime_link" else Look.MUTED)
+		results.set_item_custom_fg_color(results.item_count-1,Look.MINT if catalog.acquired(item,state) else (Look.PAPER if item.status=="runtime_link" else Look.MUTED))
+		results.set_item_tooltip(results.item_count-1,"%s\n%s\n%s"%[item.title,item.id,catalog.status(item,state)])
 	if visible_rows.is_empty():
 		detail.text="No matching entries."
 		selected={}
@@ -343,14 +370,23 @@ func clear_progression()->void:
 		child.queue_free()
 
 func recipe_icon(parent:Control,id:String,amount:int)->void:
+	var frame:=PanelContainer.new()
+	frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+	var enough:=amount<=0 or state.count(id)>=amount
+	var edge:Color=Color("#587c6d") if enough else Color("#967352")
+	frame.add_theme_stylebox_override("panel",Look.panel(Color("#17282b"),edge,6,4))
+	parent.add_child(frame)
 	var card:=VBoxContainer.new()
-	card.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	parent.add_child(card)
+	card.add_theme_constant_override("separation",3)
+	frame.add_child(card)
 	var path:="res://presentation/icons/%s.svg"%id
 	if not ResourceLoader.exists(path,"Texture2D"):path=Guide.FALLBACK
 	icon_for(card,path,36)
 	var text:=label(card,("%s ×%d"%[id.capitalize(),amount]) if amount>0 else id.capitalize(),11,Look.PAPER)
 	text.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	if amount>0:
+		var stock:=label(card,"%d / %d"%[state.count(id),amount],11,Look.MINT if enough else Look.WARM)
+		stock.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 
 func show_progression(item:Dictionary)->void:
 	clear_progression()
