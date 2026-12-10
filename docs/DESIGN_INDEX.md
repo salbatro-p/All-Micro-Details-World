@@ -28,3 +28,6 @@ The v0.3 browser testbed and historical discussion archive do not override the a
 
 ## Current implementation entry point (owner direction 2026-12-04)
 [Active work](ACTIVE_WORK.md) · [Canonical Godot project](../production/chapter1-godot/README.md) · [native acceptance](GODOT_CHAPTER_I_ACCEPTANCE.md). Main only; past implementations are frozen evidence.
+
+## Discovery and invention — owner-supplied reference (2026-12-10)
+[808-entry integration register (Arabic)](discovery_invention/README.md) · [Part 1](discovery_invention/PART_01_DESIGN_AR.md) · [Part 2](discovery_invention/PART_02_EXPANSION_AR.md). Source drafts preserved verbatim for future integration; documentation registration only, not a runtime or canon replacement.
