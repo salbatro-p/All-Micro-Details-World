@@ -143,6 +143,11 @@ func show_plant(definition:Dictionary)->void:
 	current_id=id
 	pivot.rotation_degrees=Vector3(0,28,0)
 	specimen.hide()
+	# Release old rock surface references before loading the botanical pair.
+	specimen.material_override=null
+	for child:Node in accents.get_children():
+		accents.remove_child(child)
+		child.queue_free()
 	accents.hide()
 	plinth.hide()
 	rim_band.hide()
@@ -175,6 +180,11 @@ func show_item(id:String)->void:
 	current_id=id
 	pivot.rotation_degrees=Vector3(-8,28,0)
 	botanical.hide()
+	# Remove per-instance surface overrides from the hidden plant, not its cached mesh.
+	if is_instance_valid(botanical.geometry):
+		for child:Node in botanical.geometry.get_children():
+			if child is MeshInstance3D and child.mesh!=null:
+				for surface:int in range(child.mesh.get_surface_count()):child.set_surface_override_material(surface,null)
 	specimen.show()
 	accents.show()
 	plinth.show()

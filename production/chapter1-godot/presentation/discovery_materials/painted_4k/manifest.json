@@ -1,0 +1,47 @@
+{
+  "resolution": [
+    4096,
+    4096
+  ],
+  "source": "original algorithmically authored SVG vector artwork",
+  "maps": {
+    "albedo": "color",
+    "hrm": {
+      "r": "height",
+      "g": "roughness",
+      "b": "metallic mask"
+    }
+  },
+  "mineral_ids": [
+    "copper_ore",
+    "iron_ore",
+    "tin_ore",
+    "bauxite",
+    "coal",
+    "sulfur",
+    "limestone",
+    "clay",
+    "quartz",
+    "stone"
+  ],
+  "botanical_ids": [
+    "wheat",
+    "flax",
+    "nettle",
+    "garlic",
+    "sage",
+    "willow",
+    "cork_oak",
+    "barley",
+    "lentil",
+    "potato",
+    "thyme",
+    "peppermint",
+    "rosemary",
+    "lavender",
+    "bamboo",
+    "reed",
+    "cotton"
+  ],
+  "validation": "Godot native import and visual validation pending; leaf UV maps, nonleaf 2K detail"
+}

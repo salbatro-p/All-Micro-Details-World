@@ -69,6 +69,12 @@ func run()->void:
 	if StudioMaterials.MINERALS.size()!=10 or StudioMaterials.BOTANICAL.size()!=17:failures.append("studio material coverage")
 	if StudioMaterials.GRAIN.width!=2048 or StudioMaterials.GRAIN.height!=2048 or StudioMaterials.STRUCTURE.width!=2048 or StudioMaterials.STRUCTURE.height!=2048:failures.append("studio 2k dimensions")
 	var copper_material:ShaderMaterial=ui.model.specimen.material_override
+	if not copper_material.get_shader_parameter("has_painted"):failures.append("copper painted texture binding")
+	var copper_paint:Texture2D=copper_material.get_shader_parameter("paint_color")
+	if copper_paint==null or copper_paint.get_width()!=4096 or copper_paint.get_height()!=4096:failures.append("copper 4k dimensions")
+	for id:String in StudioMaterials.MINERALS.keys()+StudioMaterials.BOTANICAL.keys():
+		for path:String in StudioMaterials.paint_paths(id):
+			if not ResourceLoader.exists(path,"Texture2D"):failures.append("missing painted map "+path)
 	if copper_material.get_shader_parameter("grain_map")!=StudioMaterials.GRAIN:failures.append("mineral texture binding")
 	if not is_equal_approx(float(copper_material.get_shader_parameter("mineral_metal")),.35):failures.append("copper material profile")
 	var rotation:Vector3=ui.model.pivot.rotation
@@ -100,6 +106,7 @@ func run()->void:
 			var override_material:Material=plant_model.get_surface_override_material(surf)
 			if not override_material is ShaderMaterial or override_material.shader!=StudioMaterials.Plant:failures.append("botanical studio material")
 			if plant_model.mesh.surface_get_material(surf)==override_material:failures.append("shared botanical mesh mutated")
+			if override_material is ShaderMaterial and not override_material.get_shader_parameter("has_painted"):failures.append("barley painted material")
 	ui.query.text="P3-421"
 	ui.refresh(true)
 	if ui.model.botanical.visible or not ui.model.specimen.visible:failures.append("mineral switch restores stage")
