@@ -14,3 +14,6 @@ Optional per-world discovery_acquired dictionary records valid item IDs through 
 
 ## Specimen studio refinement
 Ten supported mineral/rock IDs now have per-ID geometry proportions, relief and layering, recalculated mesh normals, object-space procedural microtexture, a lit plinth, and differentiated accents (quartz/sulfur/tin crystals, bauxite nodules). These are original procedural illustrative specimens, not authored photoreal assets. Preview map uses 65×65 sampled actual terrain, shaded relief, contour hints, survey bearing and 32 m scale. All new tests are unexecuted in Godot here; no final visual approval.
+
+## Navigation correction
+Fixed previously inert ASAG action when launched from Discovery. Added fixed Field Kit/Craft/Discovery/Technology/Science/Map navigation with authoritative routes, map requires outdoor state, no fake links. Compact sizing for 720p, still scrollable for long detail text; actual 720p/1080p controller and visual validation not performed. All original catalog IDs unchanged.

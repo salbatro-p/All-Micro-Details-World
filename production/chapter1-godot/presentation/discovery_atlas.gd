@@ -149,7 +149,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	layout=BoxContainer.new()
 	layout.add_theme_constant_override("separation",10)
 	add_child(layout)
-	var left:=panel(layout,290,1.12)
+	var left:=panel(layout,270,1.12)
 	left_column=left
 	heading(left,"اكتشافات  /  DISCOVERIES")
 	query=LineEdit.new()
@@ -210,7 +210,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	left.add_child(nav)
 	previous=action(nav,"‹ Previous")
 	following=action(nav,"Next ›")
-	var middle:=panel(layout,290,1.85)
+	var middle:=panel(layout,270,1.85)
 	heading(middle,"العينة  /  SPECIMEN")
 	detail=label(middle,"",25,GOLD)
 	status_text=label(middle,"",15,Look.MINT)
@@ -242,7 +242,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	progression_cards.add_theme_constant_override("separation",5)
 	middle.add_child(progression_cards)
 	progression=label(middle,"",14)
-	var right:=panel(layout,258,1.0)
+	var right:=panel(layout,245,1.0)
 	heading(right,"الموقع  /  FIELD GUIDANCE")
 	map_preview=MapPreview.new()
 	right.add_child(map_preview)
@@ -269,8 +269,12 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 func adapt()->void:
 	if not is_instance_valid(layout):return
 	layout.vertical=size.x<920.0
-	preview.custom_minimum_size.y=150 if get_viewport_rect().size.y<800 else 230
+	var compact:=get_viewport_rect().size.y<800
+	preview.custom_minimum_size.y=138 if compact else 230
 	model.custom_minimum_size.y=preview.custom_minimum_size.y
+	results.custom_minimum_size.y=176 if compact else 265
+	map_preview.custom_minimum_size.y=115 if compact else 170
+	layout.add_theme_constant_override("separation",6 if compact else 10)
 
 func choose_group(key:String)->void:
 	category=key

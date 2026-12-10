@@ -319,7 +319,7 @@ func _ready() -> void:
 	hide()
 
 func reflow() -> void:
-	var left:=26. if size.x<920. else 63.
+	var left:=18. if current=="discovery-index" else (26. if size.x<920. else 63.)
 	var top:=18. if size.y<750. else 36.
 	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","discovery-index","opening-routes","wildlife","works","works-ops","foundation-finale"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
@@ -330,10 +330,10 @@ func reflow() -> void:
 	headline.add_theme_font_size_override("font_size",(28 if current=="kit" else 36) if compact_header else (36 if current=="kit" else (48 if size.y<750. else 62)))
 	brand_row.visible = not compact_header
 	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
-	standfirst.visible = current!="kit" or size.y>=750.
+	standfirst.visible = current not in ["kit","discovery-index"] or size.y>=750.
 	page_illustration.visible=current!="discovery-index" and PAGE_ART.has(current) and size.x>=980. and size.y>=690. and (current!="kit" or size.y>=820.)
 	page_illustration.custom_minimum_size=Vector2(116,58) if compact_header else (Vector2(174,87) if current in ["kit","technology"] else Vector2(116,58))
-	kit_fixed_nav.visible = (current=="kit" and is_instance_valid(kit_nav)) or (current in ["works","works-ops","foundation-finale"] and is_instance_valid(works_return))
+	kit_fixed_nav.visible = (current=="kit" and is_instance_valid(kit_nav)) or (current=="discovery-index" and kit_fixed_nav.get_child_count()>0) or (current in ["works","works-ops","foundation-finale"] and is_instance_valid(works_return))
 	if is_instance_valid(works_layout):
 		works_layout.vertical=width<870.
 	if is_instance_valid(works_action_grid):
@@ -680,9 +680,17 @@ func discovery_summary(state:RefCounted,sites:Array=[],position:Vector3=Vector3.
 	index.setup(state,sites,position)
 	index.track_requested.connect(func(at:Vector2)->void:discovery_track_requested.emit(at))
 	var controls:=HBoxContainer.new()
-	body.add_child(controls)
-	button("back-kit","↩  Field Kit","",true,controls)
-	button("kit-asag","Science atlas / ASAG","◇",false,controls)
+	controls.add_theme_constant_override("separation",6)
+	kit_fixed_nav.add_child(controls)
+	for tab:Array in [["back-kit","Pack","ui_pack"],["discovery-craft","Craft","ui_craft"],["discovery-index","Discovery","ui_book"],["technology","Technology","ui_book"],["kit-asag","Science","ui_compass"],["discovery-map","Map","ui_compass"]]:
+		var id:String=tab[0]
+		var nav:=button(id,tab[1],"",id=="discovery-index",controls)
+		nav.custom_minimum_size=Vector2(72,34)
+		nav.add_theme_font_size_override("font_size",14)
+		nav.icon=load("res://presentation/icons/%s.svg"%tab[2])
+		nav.add_theme_constant_override("icon_max_width",18)
+		nav.alignment=HORIZONTAL_ALIGNMENT_CENTER
+		nav.clip_text=true
 	reflow()
 	index.query.grab_focus.call_deferred()
 
@@ -1417,7 +1425,7 @@ func page(id: String, available_save: bool) -> void:
 	clear_rows()
 	reset_feedback()
 	badge.text = ""
-	shade.modulate.a=.72 if id=="shore-view" else (.84 if id=="pause" else 1.0)
+	shade.modulate.a=.40 if id=="discovery-index" else (.72 if id=="shore-view" else (.84 if id=="pause" else 1.0))
 	kicker.text = "W I L D H A V E N"
 	hint.text = "↑  ↓  Navigate    ·    Enter / A  Select    ·    Esc / B  Back"
 	match id:

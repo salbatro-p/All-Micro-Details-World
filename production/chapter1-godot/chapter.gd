@@ -1474,7 +1474,19 @@ func route_menu(action: String) -> void:
 				begin_opening()
 			else:
 				resume_game()
-		"discovery-index": show_shell("discovery-index")
+		"discovery-index":
+			if shell.current!="discovery-index":show_shell("discovery-index")
+		"discovery-craft":
+			if shell.current=="discovery-index":
+				show_shell("kit")
+				shell.focus_kit_section.call_deferred("craft")
+		"discovery-map":
+			if shell.current=="discovery-index":
+				if inside_shelter or not is_instance_valid(atlas):
+					shell.badge.text="Leave the shelter to open the expedition map."
+				else:
+					resume_game()
+					atlas.open_map()
 		"flora-field": show_shell("flora-field")
 		"flora-field-observe":
 			if shell.current=="flora-field" and not inside_shelter and is_instance_valid(flora_field):
@@ -1537,10 +1549,10 @@ func route_menu(action: String) -> void:
 			resume_game()
 		"back-kit": show_shell("kit")
 		"technology":
-			if shell.visible and shell.current=="kit":
+			if shell.visible and shell.current in ["kit","discovery-index"]:
 				show_shell("technology")
 		"kit-asag":
-			if shell.current=="kit" and shell.visible:
+			if shell.current in ["kit","discovery-index"] and shell.visible:
 				asag_from_kit = true
 				shell.hide()
 				handle_key(KEY_J)
