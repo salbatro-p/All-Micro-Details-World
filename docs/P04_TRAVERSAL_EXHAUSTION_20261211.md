@@ -1,0 +1,3 @@
+# P04 traversal and exhaustion motion expansion — 2026-12-11
+
+Adds ten keyed clip definitions to the existing P04 library (37 total), with explicit crouch entry/idle/walk/exit, mantle reach/lift/over, collapse/unconscious/recover-rise. State selection follows actual ducked capsule, active mantle path and explicit recovery phase, not raw input. Mantle collision plan and movement remain unchanged; successful plans additionally sample two actual ledge-top hand points against the same collider. Missing hand support does not change the original physics contract, but the new visual candidate must reject it. Policy tests expanded; not run in Godot here. This commit adds definitions and contact metadata, not final skinned animation clearance.

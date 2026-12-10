@@ -12,6 +12,9 @@ var wanted:=false
 var blocked_stand:=false
 var path: Array[Vector3]=[]
 var destination:=Vector3.ZERO
+var mantle_start:=Vector3.ZERO
+var mantle_lift:=Vector3.ZERO
+var mantle_holds:Array[Dictionary]=[]
 var completed:=0
 var aborted:=0
 var height_shape: CapsuleShape3D
@@ -26,6 +29,7 @@ func _init() -> void:
 
 func reset(collider: CollisionShape3D) -> void:
 	path.clear()
+	mantle_holds.clear()
 	wanted=false
 	ducked=false
 	blocked_stand=false
@@ -109,9 +113,30 @@ func begin(body: CharacterBody3D,forward: Vector3) -> bool:
 	if result.is_empty():
 		return false
 	path=result
+	mantle_start=body.global_position
+	mantle_lift=result[0]
 	destination=result.back()
+	mantle_holds.clear()
+	var dir:=Vector3(forward.x,0.,forward.z).normalized()
+	var front:=ray(body,mantle_start+Vector3.UP*.49,mantle_start+Vector3.UP*.49+dir*MAX_REACH)
+	if not front.is_empty():
+		var across:=dir.cross(Vector3.UP).normalized()
+		for side:float in [-1.0,1.0]:
+			var edge:Vector3=front.position+dir*.11+across*side*.19
+			var top_y:=mantle_lift.y-.073
+			var probe:=Vector3(edge.x,top_y,edge.z)
+			var top:=ray(body,probe+Vector3.UP*.20,probe-Vector3.UP*.15)
+			if not top.is_empty() and top.collider==front.collider and top.normal.y>=.88:
+				mantle_holds.append({"point":top.position,"normal":top.normal,"collider":top.collider})
+	if mantle_holds.size()!=2:mantle_holds.clear()
 	body.velocity=Vector3.ZERO
 	return true
+
+func visual_phase(body:CharacterBody3D)->String:
+	if path.size()==2:
+		return "MantleReach" if body.global_position.y-mantle_start.y<.13 else "MantleLift"
+	if path.size()==1:return "MantleOver"
+	return ""
 
 func step(body: CharacterBody3D,delta: float) -> bool:
 	if path.is_empty():
@@ -120,12 +145,14 @@ func step(body: CharacterBody3D,delta: float) -> bool:
 	var motion:=diff.limit_length(minf(delta,.05)*(2.75 if path.size()==2 else 3.05))
 	if body.move_and_collide(motion,false,.001)!=null:
 		path.clear()
+		mantle_holds.clear()
 		aborted+=1
 		body.velocity=Vector3.ZERO
 		return true
 	if body.global_position.distance_to(path[0])<.009:
 		path.pop_front()
 		if path.is_empty():
+			mantle_holds.clear()
 			completed+=1
 			body.velocity=Vector3.DOWN*.36
 	return true
