@@ -40,21 +40,31 @@ def material(name):
     return mat
 def source_part(part):
     # Explicit coordinate conversion Godot (x,y,z) -> Blender (x,-z,y).
-    v=[]; uv=[]; faces=[]
+    v=[]; uv=[]; normals=[]; faces=[]; face_uv=[]; face_normals=[]
     for line in (ROOT/part['path']).read_text().splitlines():
         a=line.split()
         if not a: continue
         if a[0]=='v':
             x,y,z=map(float,a[1:]); v.append((x,-z,y))
         elif a[0]=='vt': uv.append(tuple(map(float,a[1:])))
-        elif a[0]=='f': faces.append(tuple(int(x.split('/')[0])-1 for x in a[1:]))
+        elif a[0]=='vn':
+            x,y,z=map(float,a[1:]); normals.append((x,-z,y))
+        elif a[0]=='f':
+            corners=[tuple(int(i)-1 for i in x.split('/')) for x in a[1:]]
+            faces.append(tuple(c[0] for c in corners))
+            face_uv.append(tuple(c[1] for c in corners))
+            face_normals.append(tuple(c[2] for c in corners))
     mesh=bpy.data.meshes.new(part['part']); mesh.from_pydata(v,[],faces); mesh.update()
     if len(mesh.polygons)!=part['triangles']: raise ValueError('triangle mismatch')
     obj=bpy.data.objects.new(part['part'],mesh); bpy.context.collection.objects.link(obj)
     layer=mesh.uv_layers.new(name='UVMap')
+    loop_normals=[(0,0,1)]*len(mesh.loops)
     for polygon in mesh.polygons:
-        polygon.use_smooth=part['part'] not in ('head',)
-        for loop in polygon.loop_indices: layer.data[loop].uv=uv[mesh.loops[loop].vertex_index]
+        polygon.use_smooth=True
+        for corner,loop in enumerate(polygon.loop_indices):
+            layer.data[loop].uv=uv[face_uv[polygon.index][corner]]
+            loop_normals[loop]=normals[face_normals[polygon.index][corner]]
+    mesh.normals_split_custom_set(loop_normals)
     mesh.materials.append(material(part['material']))
 def main():
     parser=argparse.ArgumentParser()

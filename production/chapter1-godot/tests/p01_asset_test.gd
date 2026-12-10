@@ -50,6 +50,10 @@ func run()->void:
 	root.add_child(review)
 	await process_frame
 	check(review.get_node_or_null("P01_field_axe/LOD0")!=null and review.get_node_or_null("P01_folded_canvas/LOD0")!=null,"actual 3D reference gallery")
+	if "--p01-capture" in OS.get_cmdline_user_args() and DisplayServer.get_name()!="headless":
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://build"))
+		await RenderingServer.frame_post_draw
+		check(root.get_texture().get_image().save_png("res://build/p01-studio.png")==OK,"real studio capture")
 	review.free()
 	var game:Node3D=preload("res://main.tscn").instantiate()
 	root.add_child(game)
