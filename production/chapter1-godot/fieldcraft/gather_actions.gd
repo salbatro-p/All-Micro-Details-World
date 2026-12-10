@@ -4,6 +4,9 @@ const Art = preload("res://presentation/art.gd")
 const Sound = preload("res://presentation/soundscape.gd")
 const HARD := {"wood":["axe",3,"Standing timber","Chop"],"stone":["hammer",3,"Rock seam","Quarry"],"quartz":["hammer",2,"Quartz vein","Extract"]}
 const IMPACT_AT := .15
+const CONTACT_TOLERANCE := .035
+var last_contact:Dictionary={}
+var contact_serial:=0
 const AXE_BARK_REACH := 1.36
 const RECOVERY := .29
 const TOOL_NAMES := {"axe":"Field axe","hammer":"Stone hammer"}
@@ -55,6 +58,8 @@ func clear_effects() -> void:
 	impact_variant=0
 
 func reset() -> void:
+	last_contact.clear()
+	contact_serial=0
 	clear_effects()
 	marks.clear()
 	bark_scars.clear()
@@ -96,6 +101,8 @@ func prompt(i: int,pad: bool,aimed: bool = true) -> String:
 		return "%s  |  %s once or aim to repeat" % [rule[2],"X" if pad else "E"]
 	if type=="wood" and not axe_in_reach(i):
 		return "Standing timber  |  Step closer"
+	if type in ["stone","quartz"] and not hammer_in_reach(i):
+		return "%s  |  Step closer"%rule[2]
 	var count:=int(marks.get(i,0))
 	return "%s  %d/%d  ·  %s %s / %s once" % [rule[3],count,rule[1],"Tap" if game.prefs.values.toggle_gather else "Hold","RT" if pad else "LMB","X" if pad else "E"]
 
@@ -151,6 +158,45 @@ func axe_in_reach(i: int) -> bool:
 	var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
 	return hit.is_empty() or str(hit.collider.name)=="ResourceTrunk_%d" % i
 
+# Raycast to the first real rock collider from the lowered mining shoulder.
+# A generic point at the resource origin is not evidence of contact.
+func hammer_target(i:int) -> Vector3:
+	var shoulder:Vector3=game.player.global_position+Vector3.UP*1.12
+	var target:Vector3=game.resource_contact(i)
+	var ray:=PhysicsRayQueryParameters3D.create(shoulder,target,1)
+	var hit:=game.get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or str(hit.collider.name)!="ResourceRock_%d"%i:return Vector3.INF
+	return hit.position
+
+func hammer_in_reach(i:int) -> bool:
+	var target:=hammer_target(i)
+	if not target.is_finite():return false
+	# Actual fixed arm reach plus the tool face, not the 2.25m interaction cone.
+	var shoulder:Vector3=game.player.global_position+Vector3.UP*1.12
+	return shoulder.distance_to(target)<=1.12
+
+static func contact_matches(actual:Vector3,target:Vector3,expected:String,collider_name:String) -> bool:
+	return actual.is_finite() and target.is_finite() and actual.distance_to(target)<=CONTACT_TOLERANCE and expected==collider_name
+
+func validate_contact(i:int,tool:String,target:Vector3) -> bool:
+	last_contact.clear()
+	if not target.is_finite():return false
+	var tip:Vector3=game.avatar.strike_contact_pose(tool,target)
+	if not tip.is_finite() or tip.distance_to(target)>CONTACT_TOLERANCE:return false
+	var model:Node3D=game.avatar.axe_model if tool=="axe" else game.avatar.hammer_model
+	var direction:Vector3=(tip-model.global_position).normalized()
+	if direction.length_squared()<.99:return false
+	# The first solid along the visible tool cannot be a wall or another resource.
+	var ray:=PhysicsRayQueryParameters3D.create(model.global_position,tip+direction*.04,1)
+	var hit:=game.get_world_3d().direct_space_state.intersect_ray(ray)
+	var expected:=("ResourceTrunk_%d" if tool=="axe" else "ResourceRock_%d")%i
+	var name_value:=str(hit.collider.name) if not hit.is_empty() else ""
+	if not contact_matches(tip,target,expected,name_value):return false
+	if hit.position.distance_to(tip)>.075:return false
+	contact_serial+=1
+	last_contact={"serial":contact_serial,"index":i,"tool":tool,"tip":tip,"point":hit.position,"gap":tip.distance_to(target)}
+	return true
+
 func face_bark(at: Vector3) -> void:
 	var offset: Vector3=at-game.player.global_position
 	if Vector2(offset.x,offset.z).length_squared()>.01:
@@ -162,6 +208,9 @@ func start(i: int,strict_aim: bool) -> void:
 	if kind(i)=="wood" and not axe_in_reach(i):
 		if not strict_aim:
 			game.set_message("Step closer so the axe can reach the bark.")
+		return
+	if kind(i) in ["stone","quartz"] and not hammer_in_reach(i):
+		if not strict_aim:game.set_message("Step closer so the hammer can reach the rock.")
 		return
 	pending=i
 	aim_only=strict_aim
@@ -175,13 +224,16 @@ func start(i: int,strict_aim: bool) -> void:
 	if kind(i)=="wood":
 		game.avatar.axe_contact=bark_contact(i)
 		face_bark(game.avatar.axe_contact)
+	else:
+		game.avatar.hammer_contact=hammer_target(i)
+		face_bark(game.avatar.hammer_contact)
 
 func tick(dt: float,held: bool) -> void:
 	recovery=maxf(0.0,recovery-dt)
 	impact_flash=maxf(0.0,impact_flash-dt)
 	if pending>=0:
 		var wood:=kind(pending)=="wood"
-		if not can_reach(pending,aim_only) or (wood and not axe_in_reach(pending)):
+		if not can_reach(pending,aim_only) or (wood and not axe_in_reach(pending)) or (not wood and not hammer_in_reach(pending)):
 			game.avatar.cancel_harvest()
 			pending=-1
 			recovery=0.10
@@ -190,20 +242,30 @@ func tick(dt: float,held: bool) -> void:
 		if wood:
 			game.avatar.axe_contact=bark_contact(pending)
 			face_bark(game.avatar.axe_contact)
+		else:
+			game.avatar.hammer_contact=hammer_target(pending)
+			face_bark(game.avatar.hammer_contact)
 		elapsed+=dt
 		if elapsed+0.001>=IMPACT_AT:
 			var index:=pending
+			var type:=kind(index)
+			var target:Vector3=game.avatar.axe_contact if wood else game.avatar.hammer_contact
+			# Timing is only a request to evaluate contact, never authority to grant resources.
+			if not validate_contact(index,str(HARD[type][0]),target):
+				game.avatar.cancel_harvest()
+				pending=-1
+				queued=-1
+				recovery=.10
+				game.set_message("Strike missed or blocked. Move closer and aim at the surface.")
+				return
 			pending=-1
 			recovery=RECOVERY
-			var type:=kind(index)
 			var count:=int(marks.get(index,0))+1
 			impact_target=index
 			impact_flash=.20
-			var hit: Vector3=game.avatar.axe_contact if wood else game.resource_contact(index)
-			if wood:
-				# Align the authored contact pose with the exact gameplay frame, even
-				# when the strike starts in an input callback before the physics tick.
-				game.avatar.harvest_motion=game.avatar.SWING_LENGTH-IMPACT_AT+dt
+			var hit:Vector3=last_contact.point
+			# Hold the measured contact pose through the following animation pass.
+			game.avatar.harvest_motion=game.avatar.SWING_LENGTH-IMPACT_AT+dt
 			var outward:=Vector3.ZERO
 			if wood:
 				outward=game.player.global_position-hit

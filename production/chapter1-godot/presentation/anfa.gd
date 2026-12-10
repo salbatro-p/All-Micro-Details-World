@@ -23,6 +23,8 @@ const LOWER_ARM := .345
 # Center of the cutting edge's outer face, in rigid axe-mesh coordinates.
 const AXE_EDGE := Vector3(.022,-.428,-.2675)
 var axe_contact := Vector3.INF
+var hammer_contact := Vector3.INF
+const HAMMER_FACE := Vector3(0,-.51,0)
 var axe_hand := 1
 var axe_shoulder := 1.0
 var legs: Array[Node3D] = []
@@ -188,6 +190,7 @@ func refresh_tool() -> void:
 	hammer_model.visible=active=="hammer"
 
 func harvest_gesture(tool: String) -> void:
+	hammer_contact=Vector3.INF
 	if tool=="axe":
 		select_axe_hand()
 	harvest_motion=SWING_LENGTH
@@ -196,6 +199,7 @@ func harvest_gesture(tool: String) -> void:
 	refresh_tool()
 
 func cancel_harvest() -> void:
+	hammer_contact=Vector3.INF
 	harvest_motion=0.
 	axe_contact=Vector3.INF
 	refresh_tool()
@@ -255,6 +259,67 @@ func pose_axe(target: Vector3, beat: float) -> void:
 	forearms[axe_hand].global_basis=limb_basis(hand-elbow)
 	axe_model.global_basis=blade
 
+# Aim the visible hammer face with fixed-length authoritative arm segments.
+func hammer_face_world() -> Vector3:
+	return hammer_model.to_global(HAMMER_FACE)
+
+func pose_hammer(target:Vector3,beat:float) -> void:
+	if not target.is_finite():return
+	var shoulder:Vector3=arms[1].global_position
+	var direction:Vector3=(target-shoulder).normalized()
+	if direction.length_squared()<.99:return
+	var ready:=hammer_model.global_transform
+	var hit_basis:=Basis(Quaternion(Vector3.DOWN,direction))
+	var hit_grip:=target-hit_basis*HAMMER_FACE
+	var raised:=shoulder+global_basis*Vector3(.28,.34,.13)
+	var raised_basis:=global_basis*Basis(Vector3.RIGHT,-1.6)
+	var recovery:=shoulder+global_basis*Vector3(.24,-.26,-.15)
+	var grip:Vector3
+	var basis_value:Basis
+	if beat<.082:
+		var t:=smoothstep(0.,.082,beat)
+		grip=ready.origin.lerp(raised,t)
+		basis_value=ready.basis.slerp(raised_basis,t)
+	elif beat<.15:
+		var t:=smoothstep(.082,.15,beat)
+		grip=raised.lerp(hit_grip,t)
+		basis_value=raised_basis.slerp(hit_basis,t)
+	elif beat<=.18:
+		grip=hit_grip
+		basis_value=hit_basis
+	else:
+		var t:=smoothstep(.18,SWING_LENGTH,beat)
+		grip=hit_grip.lerp(recovery,t)
+		basis_value=hit_basis.slerp(ready.basis,t)
+	var reach:=grip-shoulder
+	if reach.length_squared()<.000001:return
+	var distance:=clampf(reach.length(),absf(UPPER_ARM-LOWER_ARM)+.004,UPPER_ARM+LOWER_ARM-.004)
+	var along:=(UPPER_ARM*UPPER_ARM-LOWER_ARM*LOWER_ARM+distance*distance)/(2.*distance)
+	var axis:=reach.normalized()
+	var pole:=global_basis.x-Vector3.UP*.5
+	var bend:=pole.slide(axis).normalized()
+	if bend.length_squared()<.001:bend=global_basis.z.slide(axis).normalized()
+	if bend.length_squared()<.001:return
+	var elbow:=shoulder+axis*along+bend*sqrt(maxf(0.,UPPER_ARM*UPPER_ARM-along*along))
+	var wrist:=shoulder+axis*distance
+	arms[1].global_basis=limb_basis(elbow-shoulder)
+	forearms[1].global_basis=limb_basis(wrist-elbow)
+	hammer_model.global_basis=basis_value
+
+# Evaluate the authoritative visible impact pose before a resource transaction.
+# The usual animation pass repeats this exact contact phase after physics.
+func strike_contact_pose(tool:String,target:Vector3) -> Vector3:
+	if tool=="axe":
+		axe_contact=target
+		pose_axe(target,.15)
+		return axe_edge_world()
+	if tool=="hammer":
+		hammer_contact=target
+		torso.position.y=minf(torso.position.y,.70)
+		pose_hammer(target,.15)
+		return hammer_face_world()
+	return Vector3.INF
+
 static func limb_basis(toward_hand: Vector3) -> Basis:
 	return Basis(Quaternion(Vector3.DOWN,toward_hand.normalized()))
 
@@ -282,14 +347,15 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 	axe_model.rotation=Vector3(-.18 if harvest_motion==0.0 else -.58,0,0)
 	hammer_model.rotation=Vector3(-.29 if harvest_motion==0.0 else -.28,0,0)
 	var swing_time:=SWING_LENGTH-harvest_motion
-	var chopping:=harvest_motion>0.0 and axe_contact.is_finite()
+	var chopping:=harvest_motion>0.0 and swinging_tool=="axe" and axe_contact.is_finite()
+	var mining:=harvest_motion>0.0 and swinging_tool=="hammer" and hammer_contact.is_finite()
 	var tool_side:=1.0 if axe_hand==1 else -1.0
 	var plant:=smoothstep(.07,.15,swing_time)*(1.-smoothstep(.18,.34,swing_time)) if chopping else 0.0
 	var coil:=sin(PI*smoothstep(0.,.15,swing_time)) if chopping and swing_time<.15 else 0.0
 	# Counterweight away from the swing, without moving the player collider or feet.
 	torso.position.x=-tool_side*.21*plant
 	torso.position.z=-.25*plant+.07*coil
-	torso.position.y = lerpf(torso.position.y,(0.80 if careful else 0.91)-landing*0.78+absf(sin(stride))*locomotion*0.034,minf(1.0,delta*12.0))
+	torso.position.y = lerpf(torso.position.y,(0.70 if mining else (0.80 if careful else 0.91))-landing*0.78+absf(sin(stride))*locomotion*0.034,minf(1.0,delta*12.0))
 	torso.rotation.x = lerpf(torso.rotation.x,0.245 if careful else 0.0,minf(delta*9.0,1.0))
 	torso.rotation.z = sin(stride)*locomotion*.035+tool_side*(.08*coil-.08*plant)
 	if chopping:
@@ -325,6 +391,9 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 		feet.solve(self,legs[i],knees[i],boots[i],i,stride,pace,grounded)
 	if chopping:
 		pose_axe(axe_contact,swing_time)
+	elif mining:
+		if swing_time>=.149 and swing_time<=.181:torso.position.y=minf(torso.position.y,.70)
+		pose_hammer(hammer_contact,swing_time)
 	# Head-only idle attention. No torso, foot, shoulder or axe-contact change.
 	# Fade out immediately when movement or a tool action needs the authored pose.
 	var idle:=grounded and pace<.06 and not careful and harvest_motion<=0. and placement<=0. and landing<=0.
@@ -353,6 +422,7 @@ func pose_mountain(phase:float)->void:
 		head_art.rotation.x=.12
 
 func animate_swim(delta: float, speed: float, diving: bool) -> void:
+	hammer_contact=Vector3.INF
 	idle_weight=0.
 	harvest_motion=0.0
 	axe_contact=Vector3.INF
