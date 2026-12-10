@@ -26,7 +26,7 @@ const PROFILES={
 	"stone":[Vector3(1.0,.70,.94),.21,.18]
 }
 const Botany=preload("res://flora/specimen.gd")
-const SURFACE=preload("res://presentation/discovery_specimen_surface.gdshader")
+const StudioMaterials=preload("res://presentation/discovery_studio_materials.gd")
 var accents:Node3D
 var view:SubViewport
 var stage:Node3D
@@ -149,6 +149,7 @@ func show_plant(definition:Dictionary)->void:
 	botanical.show()
 	botanical.position=Vector3(0,-.65,0)
 	botanical.show_species(definition,4)
+	StudioMaterials.dress_botanical(botanical.geometry,str(definition.id))
 	var bounds:=AABB()
 	var have_bounds:=false
 	for child:Node in botanical.geometry.get_children():
@@ -189,8 +190,8 @@ func show_item(id:String)->void:
 	var sphere:=SphereMesh.new()
 	sphere.radius=1.0
 	sphere.height=2.0
-	sphere.radial_segments=64
-	sphere.rings=32
+	sphere.radial_segments=96
+	sphere.rings=48
 	var arrays:Array=sphere.get_mesh_arrays()
 	var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
 	var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
@@ -225,12 +226,7 @@ func show_item(id:String)->void:
 	builder.create_from_arrays(arrays,Mesh.PRIMITIVE_TRIANGLES)
 	builder.generate_normals()
 	specimen.mesh=builder.commit()
-	var material:=ShaderMaterial.new()
-	material.shader=SURFACE
-	material.set_shader_parameter("material_roughness",.88 if id in ["clay","limestone","bauxite"] else (.46 if id=="coal" else .68))
-	material.set_shader_parameter("mineral_metal",.16 if id=="copper_ore" else (.09 if id in ["iron_ore","tin_ore"] else 0.0))
-	material.set_shader_parameter("layer_strength",strata)
-	specimen.material_override=material
+	specimen.material_override=StudioMaterials.mineral(id,strata)
 	add_detail(id)
 	# Include crystal tips and the display base in a conservative orbit-safe frame.
 	var bounds:=mesh_bounds(pivot,Transform3D.IDENTITY)
@@ -286,10 +282,7 @@ func crystal(at:Vector3,height:float,width:float,tilt:Vector3,tone:Color,roughne
 	root.position=at
 	root.rotation_degrees=tilt
 	accents.add_child(root)
-	var material:=StandardMaterial3D.new()
-	material.albedo_color=tone
-	material.roughness=roughness
-	material.metallic=.03
+	var material:=StudioMaterials.accent(current_id,tone,roughness,true)
 	var body:=CylinderMesh.new()
 	body.top_radius=width
 	body.bottom_radius=width*.94
@@ -321,10 +314,7 @@ func nodule(at:Vector3,scale_value:Vector3,tone:Color)->void:
 	instance.mesh=shape
 	instance.position=at
 	instance.scale=scale_value
-	var material:=StandardMaterial3D.new()
-	material.albedo_color=tone
-	material.roughness=.91
-	instance.material_override=material
+	instance.material_override=StudioMaterials.accent(current_id,tone,.91,false)
 	accents.add_child(instance)
 
 func add_detail(id:String)->void:

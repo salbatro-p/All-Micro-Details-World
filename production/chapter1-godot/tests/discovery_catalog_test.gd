@@ -3,6 +3,7 @@ const Catalog=preload("res://discovery/catalog.gd")
 const State=preload("res://state.gd")
 const UI=preload("res://presentation/discovery_atlas.gd")
 const Guide=preload("res://discovery/field_guide.gd")
+const StudioMaterials=preload("res://presentation/discovery_studio_materials.gd")
 func _initialize()->void:
 	call_deferred("run")
 func run()->void:
@@ -65,6 +66,11 @@ func run()->void:
 	if ui.map_preview.terrain==null:failures.append("local survey texture")
 	if not ui.model.visible or ui.model.current_id!="copper_ore":failures.append("copper specimen")
 	if ui.model.specimen.mesh==null:failures.append("specimen mesh")
+	if StudioMaterials.MINERALS.size()!=10 or StudioMaterials.BOTANICAL.size()!=17:failures.append("studio material coverage")
+	if StudioMaterials.GRAIN.width!=2048 or StudioMaterials.GRAIN.height!=2048 or StudioMaterials.STRUCTURE.width!=2048 or StudioMaterials.STRUCTURE.height!=2048:failures.append("studio 2k dimensions")
+	var copper_material:ShaderMaterial=ui.model.specimen.material_override
+	if copper_material.get_shader_parameter("grain_map")!=StudioMaterials.GRAIN:failures.append("mineral texture binding")
+	if not is_equal_approx(float(copper_material.get_shader_parameter("mineral_metal")),.35):failures.append("copper material profile")
 	var rotation:Vector3=ui.model.pivot.rotation
 	ui.model.rotate_by(25.0)
 	if ui.model.pivot.rotation.is_equal_approx(rotation):failures.append("specimen rotation")
@@ -88,6 +94,12 @@ func run()->void:
 	if not ui.model.visible or ui.model.current_id!="barley_produce":failures.append("botanical barley viewer")
 	if not ui.model.botanical.visible or ui.model.specimen.visible:failures.append("botanical isolation")
 	if ui.model.botanical.geometry.get_child_count()==0:failures.append("botanical geometry")
+	else:
+		var plant_model:MeshInstance3D=ui.model.botanical.geometry.get_child(0)
+		for surf:int in range(plant_model.mesh.get_surface_count()):
+			var override_material:Material=plant_model.get_surface_override_material(surf)
+			if not override_material is ShaderMaterial or override_material.shader!=StudioMaterials.Plant:failures.append("botanical studio material")
+			if plant_model.mesh.surface_get_material(surf)==override_material:failures.append("shared botanical mesh mutated")
 	ui.query.text="P3-421"
 	ui.refresh(true)
 	if ui.model.botanical.visible or not ui.model.specimen.visible:failures.append("mineral switch restores stage")
