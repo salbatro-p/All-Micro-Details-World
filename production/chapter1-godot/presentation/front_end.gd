@@ -12,7 +12,7 @@ const MENU_ICONS := {
 	"continue":"play","resume":"play","new":"new","saves":"save","save":"save",
 	"settings":"settings","controls":"controls","quit":"exit","title":"exit",
 	"toggle-guidance":"compass","opening-routes":"compass","relay-chart":"compass",
-	"kit-asag":"book","wildlife":"book","build-mode":"craft","technology":"book"
+	"kit-asag":"book","wildlife":"book","build-mode":"craft","technology":"book","discovery-index":"book"
 }
 var headline: Label
 var standfirst: Label
@@ -321,12 +321,12 @@ func _ready() -> void:
 func reflow() -> void:
 	var left:=26. if size.x<920. else 63.
 	var top:=18. if size.y<750. else 36.
-	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","opening-routes","wildlife","works","works-ops","foundation-finale"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
+	var width:=maxf(220.,size.x-left*2.) if current in ["kit","technology","discovery-index","opening-routes","wildlife","works","works-ops","foundation-finale"] else minf(size.x-left-20.,660. if current=="controls" else 550.)
 	region.offset_left=left
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
 	region.offset_bottom=-22.
-	var compact_header := current in ["kit","technology","wildlife","works","works-ops","foundation-finale"] and size.y<800.
+	var compact_header := current in ["kit","technology","discovery-index","wildlife","works","works-ops","foundation-finale"] and size.y<800.
 	headline.add_theme_font_size_override("font_size",(28 if current=="kit" else 36) if compact_header else (36 if current=="kit" else (48 if size.y<750. else 62)))
 	brand_row.visible = not compact_header
 	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
@@ -353,7 +353,7 @@ func reflow() -> void:
 	title_detail.visible = current=="title" and size.x>=1080.0 and size.y>=620.0
 	pause_detail.visible = current=="pause" and size.x>=1080.0 and size.y>=600.0
 	chart_caption.visible = title_detail.visible
-	atlas_surface.visible=current in ["kit","technology","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","botany","works","works-ops","foundation-finale"]
+	atlas_surface.visible=current in ["kit","technology","discovery-index","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","botany","works","works-ops","foundation-finale"]
 	chart.visible = current in ["kit","technology"] and size.y>=800.
 	if is_instance_valid(route_grid):
 		route_grid.columns=2 if width>=700. else 1
@@ -483,6 +483,12 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 		var section: String = tab[0]
 		kit_nav_buttons[section] = jump
 		jump.pressed.connect(func() -> void: focus_kit_section(section))
+	var discovery_button:=Button.new()
+	discovery_button.text="808 Index"
+	discovery_button.custom_minimum_size=Vector2(98,34)
+	Look.button_style(discovery_button)
+	kit_nav.add_child(discovery_button)
+	discovery_button.pressed.connect(func()->void:command.emit("discovery-index"))
 	var return_button := Button.new()
 	return_button.text = "↩ Return"
 	return_button.custom_minimum_size = Vector2(90,34)
@@ -665,6 +671,15 @@ func pin_supply_action(item: Button) -> void:
 	item.add_theme_constant_override("h_separation",7)
 	item.autowrap_mode=TextServer.AUTOWRAP_OFF
 	item.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+
+func discovery_summary(state:RefCounted)->void:
+	var index:=preload("res://presentation/discovery_atlas.gd").new()
+	body.add_child(index)
+	index.setup(state)
+	button("back-kit","Back to Field Kit","↩",true)
+	button("kit-asag","Science atlas / ASAG","◇")
+	reflow()
+	index.query.grab_focus.call_deferred()
 
 func technology_summary(state: RefCounted, shelter: bool) -> void:
 	tech_atlas=preload("res://presentation/technology_atlas.gd").new()
@@ -1490,6 +1505,10 @@ func page(id: String, available_save: bool) -> void:
 		"wildlife":
 			headline.text = "Wildlife notes"
 			standfirst.text = "Observations from this island, kept with your expedition."
+		"discovery-index":
+			kicker.text="W I L D H A V E N    /    DISCOVERY"
+			headline.text="Discovery & Invention"
+			standfirst.text="Field reference · 808 entries · real stock links"
 		"technology":
 			kicker.text = "W I L D H A V E N    /    EXPEDITION"
 			headline.text = "Technology Atlas"

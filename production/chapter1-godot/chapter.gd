@@ -1003,6 +1003,8 @@ func show_shell(page: String) -> void:
 		shell.pin_works_return(shell.actions["resume"])
 		shell.trial_summary(Works.read(state),state.world().buildings.has("beacon"),state.knowledge)
 		shell.focus_action.call_deferred("resume")
+	if page=="discovery-index":
+		shell.discovery_summary(state)
 	if page=="technology":
 		shell.technology_summary(state,inside_shelter)
 		shell.restore_focus.call_deferred()
@@ -1056,6 +1058,7 @@ func show_shell(page: String) -> void:
 			shell.button("build-mode","Field construction","▧")
 		shell.button("wildlife","Wildlife notes","•")
 		if not inside_shelter: shell.button("flora-field","Botanical field atlas · 92 varieties","")
+		shell.button("discovery-index","Discovery & Invention · 808 entries","")
 		shell.button("technology","Technology Atlas","")
 		shell.button("kit-asag","Science atlas / ASAG","◇")
 		shell.button("resume","Back to expedition","↩")
@@ -1461,6 +1464,7 @@ func route_menu(action: String) -> void:
 				begin_opening()
 			else:
 				resume_game()
+		"discovery-index": show_shell("discovery-index")
 		"flora-field": show_shell("flora-field")
 		"flora-field-observe":
 			if shell.current=="flora-field" and not inside_shelter and is_instance_valid(flora_field):
@@ -1632,7 +1636,7 @@ func back_or_pause() -> void:
 	if shell.visible:
 		match shell.current:
 			"pause","kit","shore-view": resume_game()
-			"wildlife","flora-field","opening-routes","relay-chart","technology": show_shell("kit")
+			"wildlife","flora-field","opening-routes","relay-chart","technology","discovery-index": show_shell("kit")
 			"camp-garden": resume_game()
 			"botany": show_shell("camp-garden")
 			"works","foundation-finale": resume_game()
