@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P03/P04 registry reconciliation — 2026-12-11
+[Registry and integration scope](P03_P04_RECONCILIATION_20261211.md). Eight previously unregistered archives now indexed; exact private folder paths retained. Latest P03 facial candidate remains the sole selected model. Native and garment gates remain open.
+
 ## P04 deep crouch, mantle and exhaustion — 2026-12-11
 [Motion library](P04_TRAVERSAL_EXHAUSTION_20261211.md), [exhaustion flow](P04_EXHAUSTION_FLOW_20261211.md), [skeletal traversal review](P04_TRAVERSAL_IK_20261211.md). Real controller context and grounded recovery stages wired, 37 keyed definitions. Private skeletal review only for special states because garment strain remains unresolved. No native run or final AAA approval.
 

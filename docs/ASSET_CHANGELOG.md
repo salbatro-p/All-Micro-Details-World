@@ -1,5 +1,8 @@
 # Asset transaction log
 
+## 2026-12-11 — P03/P04 registry reconciliation
+- Added eight existing private ZIP archives (199529800 bytes, 179 entries); checked all nine including existing v0.10 against Drive metadata and local CRC. No reupload or permission change. Registry 24 → 32. Exact dated-folder validation and cache launcher lookup corrected. [Scope](P03_P04_RECONCILIATION_20261211.md).
+
 ## 2026-12-10 — P03 conditional owner preview
 - Registered `ANFA_P03_FACIAL_GEOMETRY_REVIEW@v0.10`, existing private Drive archive `18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-`, 57,309,436 bytes, SHA-256 `21df102045d8ac7a546fddf3171b1f9999ceb51312331d6c8f6ad2885b6974fa`. Exact local ZIP and LOD0 hashes verified; ZIP CRC test passed. No binary overwrite, upload, or permission change. Release runtime_allowed remains false. See [activation policy](P03_CONDITIONAL_ACTIVATION_20261210.md).
 

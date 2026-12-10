@@ -812,7 +812,7 @@
       "runtime_allowed": false,
       "status": "owner_preview_conditional_native_gates_not_executed",
       "dependencies": [
-        "ANFA_CONSOLIDATED_CORRECTION_REVIEW@v0.9"
+        "ANFA_P03_SWEPT_HAIR_REVIEW@v0.9.5"
       ],
       "mesh": {
         "nodes": 65,
@@ -823,7 +823,219 @@
         "glb_bytes": 20501572,
         "glb_sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
       },
-      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md"
+      "visual_spec": "docs/design/PROTAGONIST_VISUAL.md",
+      "immutable_review_folder": "P03-facial-geometry-review-20261210"
+    },
+    {
+      "asset_id": "ANFA_P03_GEOMETRY_LOD_REVIEW",
+      "version": "v0.9.1",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P03",
+        "review"
+      ],
+      "drive_file_id": "1Oq3ZlvJsCbUfcVGtrFvPRbl9BHinho-j",
+      "drive_url": "https://drive.google.com/file/d/1Oq3ZlvJsCbUfcVGtrFvPRbl9BHinho-j/view",
+      "remote_path": "01 - Character Assets/Anfa/P03-geometry-lod-review-20261210/Anfa_P03_Geometry_LOD_Review.zip",
+      "local_path": "01 - Character Assets/Anfa/P03-geometry-lod-review-20261210/Anfa_P03_Geometry_LOD_Review.zip",
+      "immutable_review_folder": "P03-geometry-lod-review-20261210",
+      "size_bytes": 24992008,
+      "sha256": "50842ec216e90a6f827465321cc71df6fffa3e0d5f9c4c151a6e00ff7e4ade25",
+      "source": "Historical cumulative Anfa asset review archive; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_CONSOLIDATED_CORRECTION_REVIEW@v0.9"
+      ],
+      "archive_entries": 26
+    },
+    {
+      "asset_id": "ANFA_P03_SLEEVE_CONTACT_REVIEW",
+      "version": "v0.9.2",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P03",
+        "review"
+      ],
+      "drive_file_id": "1xBwG4iCTRG9r1JsqQz4PUYmv8rgx5uf_",
+      "drive_url": "https://drive.google.com/file/d/1xBwG4iCTRG9r1JsqQz4PUYmv8rgx5uf_/view",
+      "remote_path": "01 - Character Assets/Anfa/P03-sleeve-contact-review-20261210/Anfa_P03_Sleeve_Contact_Review.zip",
+      "local_path": "01 - Character Assets/Anfa/P03-sleeve-contact-review-20261210/Anfa_P03_Sleeve_Contact_Review.zip",
+      "immutable_review_folder": "P03-sleeve-contact-review-20261210",
+      "size_bytes": 24768719,
+      "sha256": "9752f5b4cd29cc0cd6c3428cd10755595d4350a8d5d35ab619bf5ef91ba9108e",
+      "source": "Historical cumulative Anfa asset review archive; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_P03_GEOMETRY_LOD_REVIEW@v0.9.1"
+      ],
+      "archive_entries": 28
+    },
+    {
+      "asset_id": "ANFA_P03_ART_SURFACE_REVIEW",
+      "version": "v0.9.3",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P03",
+        "review"
+      ],
+      "drive_file_id": "17GjF7OafjpIQHlWPZDa1o6Iiz40ogqNY",
+      "drive_url": "https://drive.google.com/file/d/17GjF7OafjpIQHlWPZDa1o6Iiz40ogqNY/view",
+      "remote_path": "01 - Character Assets/Anfa/P03-art-surface-review-20261210/Anfa_P03_Art_Surface_Review.zip",
+      "local_path": "01 - Character Assets/Anfa/P03-art-surface-review-20261210/Anfa_P03_Art_Surface_Review.zip",
+      "immutable_review_folder": "P03-art-surface-review-20261210",
+      "size_bytes": 58642129,
+      "sha256": "335e6ed7c8d4e8d9a42308b5ff705969cb8b11e3ba0bffb18223909bad7fcd89",
+      "source": "Historical cumulative Anfa asset review archive; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_P03_SLEEVE_CONTACT_REVIEW@v0.9.2"
+      ],
+      "archive_entries": 28
+    },
+    {
+      "asset_id": "ANFA_P03_CONNECTED_UV_REVIEW",
+      "version": "v0.9.4",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P03",
+        "review"
+      ],
+      "drive_file_id": "1KZ_nn36SMvLhfOMHRnfN9s-Q396UChTI",
+      "drive_url": "https://drive.google.com/file/d/1KZ_nn36SMvLhfOMHRnfN9s-Q396UChTI/view",
+      "remote_path": "01 - Character Assets/Anfa/P03-connected-uv-optimization-20261210/Anfa_P03_Connected_UV_Optimization.zip",
+      "local_path": "01 - Character Assets/Anfa/P03-connected-uv-optimization-20261210/Anfa_P03_Connected_UV_Optimization.zip",
+      "immutable_review_folder": "P03-connected-uv-optimization-20261210",
+      "size_bytes": 44942320,
+      "sha256": "4d6d10d8571fd5263b3931643bf76a50356eae9e4c09b430f413d5fddcd7fb9d",
+      "source": "Historical cumulative Anfa asset review archive; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_P03_ART_SURFACE_REVIEW@v0.9.3"
+      ],
+      "archive_entries": 29
+    },
+    {
+      "asset_id": "ANFA_P03_SWEPT_HAIR_REVIEW",
+      "version": "v0.9.5",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P03",
+        "review"
+      ],
+      "drive_file_id": "1W0QXcHtwvyIw_8U02bI7CHP2LGRDFKE8",
+      "drive_url": "https://drive.google.com/file/d/1W0QXcHtwvyIw_8U02bI7CHP2LGRDFKE8/view",
+      "remote_path": "01 - Character Assets/Anfa/P03-swept-hair-review-20261210/Anfa_P03_Swept_Hair_Review.zip",
+      "local_path": "01 - Character Assets/Anfa/P03-swept-hair-review-20261210/Anfa_P03_Swept_Hair_Review.zip",
+      "immutable_review_folder": "P03-swept-hair-review-20261210",
+      "size_bytes": 46065266,
+      "sha256": "537d4c9f7a221c815ed07699d264fcf0cb7e3a2f31a97d0bac70866233638a7a",
+      "source": "Historical cumulative Anfa asset review archive; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_P03_CONNECTED_UV_REVIEW@v0.9.4"
+      ],
+      "archive_entries": 30
+    },
+    {
+      "asset_id": "ANFA_P03_GRIP_CALIBRATION",
+      "version": "v0.10.1",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P03",
+        "review",
+        "evidence"
+      ],
+      "drive_file_id": "1vPV3p_cFybJeS8CxTabvtEqrG8pMKniA",
+      "drive_url": "https://drive.google.com/file/d/1vPV3p_cFybJeS8CxTabvtEqrG8pMKniA/view",
+      "remote_path": "01 - Character Assets/Anfa/P03-grip-calibration-20261211/Anfa_P03_Grip_Calibration.zip",
+      "local_path": "01 - Character Assets/Anfa/P03-grip-calibration-20261211/Anfa_P03_Grip_Calibration.zip",
+      "immutable_review_folder": "P03-grip-calibration-20261211",
+      "size_bytes": 20120,
+      "sha256": "c99d41782acf02eb7194c4dbef2f57d1462d1c112397dea233e60079ebeecc0f",
+      "source": "Private offline calibration and audit sources; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_P03_FACIAL_GEOMETRY_REVIEW@v0.10"
+      ],
+      "archive_entries": 12
+    },
+    {
+      "asset_id": "ANFA_P04_MOUNTAIN_AUDIT",
+      "version": "v0.1",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P04",
+        "review",
+        "evidence"
+      ],
+      "drive_file_id": "1DwCcR1pxujHfDSVDVa09oq7s0Fdra1s9",
+      "drive_url": "https://drive.google.com/file/d/1DwCcR1pxujHfDSVDVa09oq7s0Fdra1s9/view",
+      "remote_path": "01 - Character Assets/Anfa/P04-mountain-audit-20261211/WILDHAVEN_P04_Mountain_Audit.zip",
+      "local_path": "01 - Character Assets/Anfa/P04-mountain-audit-20261211/WILDHAVEN_P04_Mountain_Audit.zip",
+      "immutable_review_folder": "P04-mountain-audit-20261211",
+      "size_bytes": 38067,
+      "sha256": "9405a07ce6aaf31dd5855b7688ccce9dc0a6882dc101ea7479d33d3f4d18abd5",
+      "source": "Private offline calibration and audit sources; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_P03_FACIAL_GEOMETRY_REVIEW@v0.10"
+      ],
+      "archive_entries": 15
+    },
+    {
+      "asset_id": "ANFA_P04_TRAVERSAL_EXHAUSTION_AUDIT",
+      "version": "v0.1",
+      "category": "character",
+      "tags": [
+        "characters",
+        "protagonist",
+        "P04",
+        "review",
+        "evidence"
+      ],
+      "drive_file_id": "10RXnkvr_6vKn75lJ4QO-meYuGOYv-LPF",
+      "drive_url": "https://drive.google.com/file/d/10RXnkvr_6vKn75lJ4QO-meYuGOYv-LPF/view",
+      "remote_path": "01 - Character Assets/Anfa/P04-traversal-exhaustion-20261211/WILDHAVEN_P04_Traversal_Exhaustion_Audit.zip",
+      "local_path": "01 - Character Assets/Anfa/P04-traversal-exhaustion-20261211/WILDHAVEN_P04_Traversal_Exhaustion_Audit.zip",
+      "immutable_review_folder": "P04-traversal-exhaustion-20261211",
+      "size_bytes": 61171,
+      "sha256": "ef434c4ab16bdea44ddd791dbe5573fcc6eec8e0d89b1dea814b4f8cc351891c",
+      "source": "Private offline calibration and audit sources; no native acceptance.",
+      "rights": "Private owner review only; no public distribution or runtime release.",
+      "runtime_allowed": false,
+      "status": "local_zip_crc_and_sha_match_private_drive_metadata_native_pending",
+      "dependencies": [
+        "ANFA_P03_FACIAL_GEOMETRY_REVIEW@v0.10"
+      ],
+      "archive_entries": 11
     }
   ]
 }

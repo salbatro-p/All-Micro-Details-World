@@ -34,7 +34,14 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 def find(name):
-    return next((p for p in [Path.home()/"Downloads"/name, REPO/name] if p.is_file()), None)
+    candidates = [Path.home()/"Downloads"/name, REPO/name, PROJECT/name]
+    if name == ZIP:
+        candidates.insert(0, REPO/"assets"/"external"/"01 - Character Assets"/"Anfa"/"P03-facial-geometry-review-20261210"/name)
+        # Prefer exact bytes over a corrupt or stale duplicate in Downloads.
+        for path in candidates:
+            if path.is_file() and path.stat().st_size == ZIP_SIZE and sha(path.read_bytes()) == ZIP_SHA:
+                return path
+    return next((p for p in candidates if p.is_file()), None)
 
 def unpack(path, target):
     raw = path.read_bytes()

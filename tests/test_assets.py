@@ -46,6 +46,27 @@ class AssetTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.registry(self.doc)
 
+    def test_private_dated_review_folder(self):
+        self.a["asset_id"] = "ANFA_P03_TEST"
+        self.a["immutable_review_folder"] = "P03-test-20261211"
+        self.a["remote_path"] = "01 - Character Assets/Anfa/P03-test-20261211/file.bin"
+        self.a["local_path"] = self.a["remote_path"]
+        self.assertEqual(self.registry(self.doc)["assets"], [self.a])
+        self.a["runtime_allowed"] = True
+        with self.assertRaises(ValueError):
+            self.registry(self.doc)
+        self.a["runtime_allowed"] = False
+        self.a["local_path"] = "01 - Character Assets/Anfa/P03-other-20261211/file.bin"
+        with self.assertRaises(ValueError):
+            self.registry(self.doc)
+
+    def test_private_folder_does_not_override_unrelated_asset(self):
+        self.a["immutable_review_folder"] = "P03-test-20261211"
+        self.a["remote_path"] = "01 - Character Assets/Anfa/P03-test-20261211/file.bin"
+        self.a["local_path"] = self.a["remote_path"]
+        with self.assertRaises(ValueError):
+            self.registry(self.doc)
+
     def test_registry_and_select(self):
         self.assertEqual(assets.choose(self.registry(self.doc), "characters"), [self.a])
         with self.assertRaises(ValueError):

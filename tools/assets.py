@@ -52,8 +52,21 @@ def load_registry(path=REGISTRY):
         safe_rel(a["local_path"])
         # Registered descriptive folders (e.g. v0.8-blender-review) retain an exact version token.
         version_folder = re.compile(re.escape(a["version"]) + r"(?:-[A-Za-z0-9][A-Za-z0-9._-]*)?")
+        # Already-staged private P03/P04 reviews have immutable dated folders.
+        # Explicitly pin the exact folder in both paths, never infer it by prefix.
+        alias = a.get("immutable_review_folder")
+        if alias is not None:
+            if (not isinstance(alias, str)
+                    or not re.fullmatch(r"P0[34]-[a-z0-9]+(?:-[a-z0-9]+)*-20[0-9]{6}", alias)
+                    or not a["asset_id"].startswith("ANFA_" + alias[:3] + "_")
+                    or a["runtime_allowed"] is not False):
+                raise ValueError("invalid private review folder: " + key)
         for field in ("remote_path", "local_path"):
-            if not any(version_folder.fullmatch(folder) for folder in PurePosixPath(a[field]).parts[:-1]):
+            folders = PurePosixPath(a[field]).parts[:-1]
+            if alias is not None:
+                if folders != ("01 - Character Assets", "Anfa", alias):
+                    raise ValueError("private review folder mismatch: " + key)
+            elif not any(version_folder.fullmatch(folder) for folder in folders):
                 raise ValueError("version missing from immutable path: " + key)
         if type(a["size_bytes"]) is not int or a["size_bytes"] <= 0 or not re.fullmatch(r"[0-9a-f]{64}", a["sha256"]):
             raise ValueError("invalid size or digest: " + key)
