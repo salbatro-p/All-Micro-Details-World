@@ -62,6 +62,14 @@ func run()->void:
 	ui.model.show_item("coal")
 	if ui.model.accents.get_child_count()!=0:failures.append("specimen accents leaked")
 	if ui.model.specimen.mesh==null or ui.model.specimen.mesh.get_surface_count()!=1:failures.append("coal mesh")
+	ui.query.text="P3-186"
+	ui.refresh(true)
+	if not ui.model.visible or ui.model.current_id!="barley_produce":failures.append("botanical barley viewer")
+	if not ui.model.botanical.visible or ui.model.specimen.visible:failures.append("botanical isolation")
+	if ui.model.botanical.geometry.get_child_count()==0:failures.append("botanical geometry")
+	ui.query.text="P3-421"
+	ui.refresh(true)
+	if ui.model.botanical.visible or not ui.model.specimen.visible:failures.append("mineral switch restores stage")
 	ui.query.text="P2-404"
 	ui.refresh(true)
 	if ui.visible_rows.size()!=1 or ui.visible_rows[0].id!="P2-404":failures.append("last reference reachable")

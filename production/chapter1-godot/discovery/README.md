@@ -17,3 +17,6 @@ Ten supported mineral/rock IDs now have per-ID geometry proportions, relief and 
 
 ## Navigation correction
 Fixed previously inert ASAG action when launched from Discovery. Added fixed Field Kit/Craft/Discovery/Technology/Science/Map navigation with authoritative routes, map requires outdoor state, no fake links. Compact sizing for 720p, still scrollable for long detail text; actual 720p/1080p controller and visual validation not performed. All original catalog IDs unchanged.
+
+## Botanical studio integration
+The isolated rotating viewer now displays existing mature botanical game meshes for the 18 linked nursery records (17 distinct species). Species are selected from the authoritative flora catalog; bounds-based camera framing, botanical identity and taxon, no mutation of the real nursery, and clean mineral/plant switching. Related entries remain labelled and do not imply an implemented exact acquisition. Current flora art is reused, not new individual final AAA sculptures. Test assertions added for barley, model geometry and switching back to copper. Native execution still pending.

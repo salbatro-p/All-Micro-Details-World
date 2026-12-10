@@ -395,12 +395,17 @@ func inspect(index:int)->void:
 	selected=item
 	preview.texture=Guide.texture(item)
 	var linked_id:String=str(link.get("id",""))
-	var show_model:=Specimen.supports(linked_id)
+	var plant:Dictionary={}
+	if linked_id.ends_with("_produce"):plant=state.flora.catalog.definitions.get(linked_id.trim_suffix("_produce"),{})
+	var show_model:=Specimen.supports(linked_id) or not plant.is_empty()
 	preview.visible=not show_model
 	rotate_row.visible=show_model
-	model.show_item(linked_id)
+	if plant.is_empty():model.show_item(linked_id)
+	else:model.show_plant(plant)
 	visual_note.text=Guide.visual_label(item)
-	if show_model:visual_note.text="Interactive procedural specimen • illustrative, not a geological assay" if item.status=="runtime_link" else "Related procedural specimen • exact entry pending"
+	if show_model:
+		visual_note.text=("Mature botanical game model • drag to rotate" if not plant.is_empty() else "Interactive mineral illustration • drag to rotate") if item.status=="runtime_link" else "Related game model • exact entry pending"
+	if not plant.is_empty():visual_note.text+="\n"+str(plant.name.en)+" · "+str(plant.taxon)
 	detail.text=str(item.title)
 	status_text.text="%s\n%s"%[item.era_label,catalog.status(item,state)]
 	if not link.is_empty():status_text.text+=" · %s"%link.label

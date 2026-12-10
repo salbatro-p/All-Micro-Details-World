@@ -25,6 +25,7 @@ const PROFILES={
 	"quartz":[Vector3(.98,.40,.86),.18,.06],
 	"stone":[Vector3(1.0,.70,.94),.21,.18]
 }
+const Botany=preload("res://flora/specimen.gd")
 const SURFACE=preload("res://presentation/discovery_specimen_surface.gdshader")
 var accents:Node3D
 var view:SubViewport
@@ -32,6 +33,10 @@ var stage:Node3D
 var pivot:Node3D
 var specimen:MeshInstance3D
 var current_id:=""
+var botanical:Botany
+var camera:Camera3D
+var plinth:MeshInstance3D
+var rim_band:MeshInstance3D
 var dragging:=false
 
 func build()->void:
@@ -73,7 +78,7 @@ func build()->void:
 	pivot.add_child(specimen)
 	accents=Node3D.new()
 	pivot.add_child(accents)
-	var plinth:=MeshInstance3D.new()
+	plinth=MeshInstance3D.new()
 	var pedestal:=CylinderMesh.new()
 	pedestal.top_radius=1.46
 	pedestal.bottom_radius=1.53
@@ -86,7 +91,7 @@ func build()->void:
 	pedestal_material.roughness=.91
 	plinth.material_override=pedestal_material
 	stage.add_child(plinth)
-	var rim_band:=MeshInstance3D.new()
+	rim_band=MeshInstance3D.new()
 	var band:=CylinderMesh.new()
 	band.top_radius=1.52
 	band.bottom_radius=1.52
@@ -100,16 +105,47 @@ func build()->void:
 	bronze.roughness=.48
 	rim_band.material_override=bronze
 	stage.add_child(rim_band)
-	var camera:=Camera3D.new()
+	camera=Camera3D.new()
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
 	camera.size=3.45
 	stage.add_child(camera)
 	camera.position=Vector3(3.8,2.1,4.2)
 	camera.look_at(Vector3(0,.05,0))
 	camera.current=true
+	botanical=Botany.new()
+	pivot.add_child(botanical)
+	botanical.hide()
 
 static func supports(id:String)->bool:
 	return COLORS.has(id)
+
+func show_plant(definition:Dictionary)->void:
+	build()
+	show()
+	var id:String=str(definition.id)+"_produce"
+	if current_id==id:return
+	current_id=id
+	pivot.rotation_degrees=Vector3(0,28,0)
+	specimen.hide()
+	accents.hide()
+	plinth.hide()
+	rim_band.hide()
+	botanical.show()
+	botanical.position=Vector3(0,-.65,0)
+	botanical.show_species(definition,4)
+	var bounds:=AABB()
+	var have_bounds:=false
+	for child:Node in botanical.geometry.get_children():
+		if child is MeshInstance3D and child.mesh!=null:
+			var local:AABB=child.transform*child.get_aabb()
+			bounds=bounds.merge(local) if have_bounds else local
+			have_bounds=true
+	if have_bounds:
+		botanical.position=-bounds.get_center()
+		camera.size=maxf(1.7,maxf(bounds.size.y,maxf(bounds.size.x,bounds.size.z))*1.55)
+	else:
+		camera.size=3.45
+	camera.look_at(Vector3.ZERO)
 
 func show_item(id:String)->void:
 	if not supports(id):
@@ -120,6 +156,13 @@ func show_item(id:String)->void:
 	if current_id==id:return
 	current_id=id
 	pivot.rotation_degrees=Vector3(-8,28,0)
+	botanical.hide()
+	specimen.show()
+	accents.show()
+	plinth.show()
+	rim_band.show()
+	camera.size=3.45
+	camera.look_at(Vector3(0,.05,0))
 	for child:Node in accents.get_children():
 		accents.remove_child(child)
 		child.queue_free()
