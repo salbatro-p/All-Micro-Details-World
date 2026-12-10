@@ -977,6 +977,11 @@ func cancel_deferred_controls() -> void:
 	motion.queue=0.0
 	if is_instance_valid(fieldcraft): fieldcraft.clear_input()
 
+func track_discovery_candidate(at:Vector2)->void:
+	if shell.current!="discovery-index" or inside_shelter or not is_instance_valid(atlas):return
+	atlas.set_waypoint(at)
+	shell.badge.text="Survey candidate pinned on the expedition map."
+
 func show_shell(page: String) -> void:
 	if page!="botany": flora_clear_pending=""
 	cancel_deferred_controls()
@@ -1004,6 +1009,8 @@ func show_shell(page: String) -> void:
 		shell.trial_summary(Works.read(state),state.world().buildings.has("beacon"),state.knowledge)
 		shell.focus_action.call_deferred("resume")
 	if page=="discovery-index":
+		if not shell.discovery_track_requested.is_connected(track_discovery_candidate):
+			shell.discovery_track_requested.connect(track_discovery_candidate)
 		shell.discovery_summary(state,STARTER,player.global_position)
 	if page=="technology":
 		shell.technology_summary(state,inside_shelter)

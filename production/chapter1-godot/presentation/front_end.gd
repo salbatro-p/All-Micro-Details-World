@@ -326,12 +326,12 @@ func reflow() -> void:
 	region.offset_right=left+maxf(220.,width)-size.x
 	region.offset_top=top
 	region.offset_bottom=-22.
-	var compact_header := current in ["kit","technology","discovery-index","wildlife","works","works-ops","foundation-finale"] and size.y<800.
+	var compact_header := current=="discovery-index" or (current in ["kit","technology","wildlife","works","works-ops","foundation-finale"] and size.y<800.)
 	headline.add_theme_font_size_override("font_size",(28 if current=="kit" else 36) if compact_header else (36 if current=="kit" else (48 if size.y<750. else 62)))
 	brand_row.visible = not compact_header
 	brand_crest.custom_minimum_size = Vector2(64,64) if current=="title" else Vector2(38,38)
 	standfirst.visible = current!="kit" or size.y>=750.
-	page_illustration.visible=PAGE_ART.has(current) and size.x>=980. and size.y>=690. and (current!="kit" or size.y>=820.)
+	page_illustration.visible=current!="discovery-index" and PAGE_ART.has(current) and size.x>=980. and size.y>=690. and (current!="kit" or size.y>=820.)
 	page_illustration.custom_minimum_size=Vector2(116,58) if compact_header else (Vector2(174,87) if current in ["kit","technology"] else Vector2(116,58))
 	kit_fixed_nav.visible = (current=="kit" and is_instance_valid(kit_nav)) or (current in ["works","works-ops","foundation-finale"] and is_instance_valid(works_return))
 	if is_instance_valid(works_layout):
@@ -348,12 +348,12 @@ func reflow() -> void:
 	scroller.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED if current=="kit" else ScrollContainer.SCROLL_MODE_AUTO
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL if current=="kit" else Control.SIZE_SHRINK_BEGIN
 	title_art.visible = current=="title"
-	scene_veil.visible = current=="title"
-	scene_veil.color.a = .40 if size.x<960.0 else .05
+	scene_veil.visible = current in ["title","discovery-index"]
+	scene_veil.color.a = .32 if current=="discovery-index" else (.40 if size.x<960.0 else .05)
 	title_detail.visible = current=="title" and size.x>=1080.0 and size.y>=620.0
 	pause_detail.visible = current=="pause" and size.x>=1080.0 and size.y>=600.0
 	chart_caption.visible = title_detail.visible
-	atlas_surface.visible=current in ["kit","technology","discovery-index","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","botany","works","works-ops","foundation-finale"]
+	atlas_surface.visible=current in ["kit","technology","settings","controls","saves","wildlife","relay-chart","opening-routes","camp-garden","botany","works","works-ops","foundation-finale"]
 	chart.visible = current in ["kit","technology"] and size.y>=800.
 	if is_instance_valid(route_grid):
 		route_grid.columns=2 if width>=700. else 1
@@ -672,10 +672,13 @@ func pin_supply_action(item: Button) -> void:
 	item.autowrap_mode=TextServer.AUTOWRAP_OFF
 	item.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 
+signal discovery_track_requested(at:Vector2)
+
 func discovery_summary(state:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void:
 	var index:=preload("res://presentation/discovery_atlas.gd").new()
 	body.add_child(index)
 	index.setup(state,sites,position)
+	index.track_requested.connect(func(at:Vector2)->void:discovery_track_requested.emit(at))
 	button("back-kit","Back to Field Kit","↩",true)
 	button("kit-asag","Science atlas / ASAG","◇")
 	reflow()

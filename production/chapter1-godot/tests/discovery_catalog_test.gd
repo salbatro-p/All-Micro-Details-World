@@ -37,6 +37,14 @@ func run()->void:
 	root.add_child(ui)
 	ui.setup(state)
 	if ui.visible_rows.size()!=20:failures.append("bounded rows")
+	ui.choose_group("minerals")
+	if ui.found.is_empty():failures.append("minerals category")
+	ui.choose_group("all")
+	ui.query.text="P3-421"
+	ui.refresh(true)
+	if ui.selected.is_empty() or not ui.scan_button.visible:failures.append("copper locator")
+	if ui.target!=null:failures.append("invented copper waypoint")
+	if ui.map_preview.terrain==null:failures.append("local survey texture")
 	ui.query.text="P2-404"
 	ui.refresh(true)
 	if ui.visible_rows.size()!=1 or ui.visible_rows[0].id!="P2-404":failures.append("last reference reachable")
