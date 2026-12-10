@@ -484,7 +484,7 @@ func begin_kit(state: RefCounted, allow_consumption: bool = true) -> void:
 		kit_nav_buttons[section] = jump
 		jump.pressed.connect(func() -> void: focus_kit_section(section))
 	var discovery_button:=Button.new()
-	discovery_button.text="808 Index"
+	discovery_button.text="1578 Index"
 	discovery_button.custom_minimum_size=Vector2(98,34)
 	Look.button_style(discovery_button)
 	kit_nav.add_child(discovery_button)
@@ -1508,7 +1508,7 @@ func page(id: String, available_save: bool) -> void:
 		"discovery-index":
 			kicker.text="W I L D H A V E N    /    DISCOVERY"
 			headline.text="Discovery & Invention"
-			standfirst.text="Field reference · 808 entries · real stock links"
+			standfirst.text="Field reference · 1578 entries · real stock links"
 		"technology":
 			kicker.text = "W I L D H A V E N    /    EXPEDITION"
 			headline.text = "Technology Atlas"

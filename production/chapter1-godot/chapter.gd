@@ -1058,7 +1058,7 @@ func show_shell(page: String) -> void:
 			shell.button("build-mode","Field construction","▧")
 		shell.button("wildlife","Wildlife notes","•")
 		if not inside_shelter: shell.button("flora-field","Botanical field atlas · 92 varieties","")
-		shell.button("discovery-index","Discovery & Invention · 808 entries","")
+		shell.button("discovery-index","Discovery & Invention · 1578 entries","")
 		shell.button("technology","Technology Atlas","")
 		shell.button("kit-asag","Science atlas / ASAG","◇")
 		shell.button("resume","Back to expedition","↩")

@@ -31,3 +31,7 @@ The v0.3 browser testbed and historical discussion archive do not override the a
 
 ## Discovery and invention — owner-supplied reference (2026-12-10)
 [808-entry integration register (Arabic)](discovery_invention/README.md) · [Part 1](discovery_invention/PART_01_DESIGN_AR.md) · [Part 2](discovery_invention/PART_02_EXPANSION_AR.md). Source drafts preserved verbatim for future integration; documentation registration only, not a runtime or canon replacement.
+
+
+## Discovery and invention — volume 3
+[Part 3 — 770 entries](discovery_invention/PART_03_EXPANSION_AR.md). Cumulative 1,578 source IDs; searchable runtime index under Field Kit (I). Reference coverage is not gameplay implementation.
