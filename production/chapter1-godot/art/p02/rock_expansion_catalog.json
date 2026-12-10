@@ -1,0 +1,1087 @@
+{
+  "status": "UNAPPROVED_STAGING",
+  "baseline": "8db58909f7d3018a708b2a9115d489840d37f609",
+  "source": "Original geometric profiles; shared existing P02 PBR maps; not hand sculpted, not artist approved",
+  "assets": [
+    {
+      "id": "p02r_river_cobble",
+      "family": "rock",
+      "description": "small, water-rounded",
+      "profile": [
+        "limestone",
+        [
+          0.36,
+          0.23,
+          0.27
+        ],
+        [
+          [
+            0,
+            0.62
+          ],
+          [
+            0.12,
+            0.92
+          ],
+          [
+            0.42,
+            1
+          ],
+          [
+            0.77,
+            0.83
+          ],
+          [
+            0.95,
+            0.45
+          ],
+          [
+            1,
+            0.2
+          ]
+        ],
+        0.08,
+        0.05,
+        1
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_river_cobble_lod0.gltf",
+          "triangles": 288,
+          "bounds": [
+            [
+              -0.317661,
+              -0.0069,
+              -0.274636
+            ],
+            [
+              0.398862,
+              0.2346,
+              0.267982
+            ]
+          ]
+        },
+        {
+          "path": "p02r_river_cobble_lod1.gltf",
+          "triangles": 144,
+          "bounds": [
+            [
+              -0.317661,
+              -0.0069,
+              -0.274636
+            ],
+            [
+              0.398862,
+              0.2346,
+              0.267982
+            ]
+          ]
+        },
+        {
+          "path": "p02r_river_cobble_lod2.gltf",
+          "triangles": 72,
+          "bounds": [
+            [
+              -0.317661,
+              -0.0069,
+              -0.274636
+            ],
+            [
+              0.398862,
+              0.2346,
+              0.267982
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_flint_shard",
+      "family": "rock",
+      "description": "small, sharp fracture",
+      "profile": [
+        "shale",
+        [
+          0.38,
+          0.4,
+          0.17
+        ],
+        [
+          [
+            0,
+            0.72
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.48,
+            0.83
+          ],
+          [
+            0.84,
+            0.45
+          ],
+          [
+            1,
+            0.1
+          ]
+        ],
+        0.28,
+        0.13,
+        2
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_flint_shard_lod0.gltf",
+          "triangles": 240,
+          "bounds": [
+            [
+              -0.372732,
+              -0.012,
+              -0.168011
+            ],
+            [
+              0.387893,
+              0.408,
+              0.214637
+            ]
+          ]
+        },
+        {
+          "path": "p02r_flint_shard_lod1.gltf",
+          "triangles": 120,
+          "bounds": [
+            [
+              -0.372732,
+              -0.012,
+              -0.168011
+            ],
+            [
+              0.387893,
+              0.408,
+              0.214637
+            ]
+          ]
+        },
+        {
+          "path": "p02r_flint_shard_lod2.gltf",
+          "triangles": 60,
+          "bounds": [
+            [
+              -0.372732,
+              -0.012,
+              -0.168011
+            ],
+            [
+              0.387893,
+              0.408,
+              0.214637
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_frost_split",
+      "family": "rock",
+      "description": "medium, recessed fracture seam",
+      "profile": [
+        "limestone",
+        [
+          0.82,
+          0.92,
+          0.53
+        ],
+        [
+          [
+            0,
+            0.82
+          ],
+          [
+            0.18,
+            1
+          ],
+          [
+            0.48,
+            0.88
+          ],
+          [
+            0.53,
+            0.65
+          ],
+          [
+            0.59,
+            0.92
+          ],
+          [
+            0.84,
+            0.75
+          ],
+          [
+            1,
+            0.32
+          ]
+        ],
+        0.21,
+        0.08,
+        3
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_frost_split_lod0.gltf",
+          "triangles": 336,
+          "bounds": [
+            [
+              -0.997863,
+              -0.0276,
+              -0.559055
+            ],
+            [
+              0.743772,
+              0.9384,
+              0.56677
+            ]
+          ]
+        },
+        {
+          "path": "p02r_frost_split_lod1.gltf",
+          "triangles": 168,
+          "bounds": [
+            [
+              -0.997863,
+              -0.0276,
+              -0.559055
+            ],
+            [
+              0.743772,
+              0.9384,
+              0.56677
+            ]
+          ]
+        },
+        {
+          "path": "p02r_frost_split_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -0.997863,
+              -0.0276,
+              -0.559055
+            ],
+            [
+              0.743772,
+              0.9384,
+              0.56677
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_moss_boulder",
+      "family": "rock",
+      "description": "medium, sheltered weathering",
+      "profile": [
+        "limestone",
+        [
+          1.15,
+          1.18,
+          0.9
+        ],
+        [
+          [
+            0,
+            0.68
+          ],
+          [
+            0.16,
+            0.92
+          ],
+          [
+            0.4,
+            1
+          ],
+          [
+            0.66,
+            0.93
+          ],
+          [
+            0.86,
+            0.72
+          ],
+          [
+            1,
+            0.38
+          ]
+        ],
+        0.13,
+        0.06,
+        4
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_moss_boulder_lod0.gltf",
+          "triangles": 288,
+          "bounds": [
+            [
+              -1.287092,
+              -0.0354,
+              -0.959932
+            ],
+            [
+              1.059492,
+              1.2036,
+              0.854839
+            ]
+          ]
+        },
+        {
+          "path": "p02r_moss_boulder_lod1.gltf",
+          "triangles": 144,
+          "bounds": [
+            [
+              -1.287092,
+              -0.0354,
+              -0.959932
+            ],
+            [
+              1.059492,
+              1.2036,
+              0.854839
+            ]
+          ]
+        },
+        {
+          "path": "p02r_moss_boulder_lod2.gltf",
+          "triangles": 72,
+          "bounds": [
+            [
+              -1.287092,
+              -0.0354,
+              -0.959932
+            ],
+            [
+              1.059492,
+              1.2036,
+              0.854839
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_tilted_strata",
+      "family": "rock",
+      "description": "layered slab",
+      "profile": [
+        "shale",
+        [
+          1.45,
+          0.69,
+          0.78
+        ],
+        [
+          [
+            0,
+            0.85
+          ],
+          [
+            0.14,
+            1
+          ],
+          [
+            0.31,
+            0.84
+          ],
+          [
+            0.39,
+            0.96
+          ],
+          [
+            0.65,
+            0.71
+          ],
+          [
+            0.73,
+            0.88
+          ],
+          [
+            1,
+            0.52
+          ]
+        ],
+        0.23,
+        0.2,
+        5
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_tilted_strata_lod0.gltf",
+          "triangles": 336,
+          "bounds": [
+            [
+              -1.386573,
+              -0.05056,
+              -0.88749
+            ],
+            [
+              1.602569,
+              0.7038,
+              0.856122
+            ]
+          ]
+        },
+        {
+          "path": "p02r_tilted_strata_lod1.gltf",
+          "triangles": 168,
+          "bounds": [
+            [
+              -1.386573,
+              -0.05056,
+              -0.88749
+            ],
+            [
+              1.602569,
+              0.7038,
+              0.856122
+            ]
+          ]
+        },
+        {
+          "path": "p02r_tilted_strata_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -1.386573,
+              -0.05056,
+              -0.88749
+            ],
+            [
+              1.602569,
+              0.7038,
+              0.856122
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_fault_pillar",
+      "family": "rock",
+      "description": "upright fractured pillar",
+      "profile": [
+        "shale",
+        [
+          0.76,
+          2.45,
+          0.63
+        ],
+        [
+          [
+            0,
+            0.91
+          ],
+          [
+            0.18,
+            1
+          ],
+          [
+            0.43,
+            0.84
+          ],
+          [
+            0.63,
+            0.93
+          ],
+          [
+            0.82,
+            0.7
+          ],
+          [
+            1,
+            0.49
+          ]
+        ],
+        0.22,
+        0.08,
+        6
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_fault_pillar_lod0.gltf",
+          "triangles": 288,
+          "bounds": [
+            [
+              -0.816534,
+              -0.0735,
+              -0.566211
+            ],
+            [
+              0.908626,
+              2.499,
+              0.675379
+            ]
+          ]
+        },
+        {
+          "path": "p02r_fault_pillar_lod1.gltf",
+          "triangles": 144,
+          "bounds": [
+            [
+              -0.816534,
+              -0.0735,
+              -0.566211
+            ],
+            [
+              0.908626,
+              2.499,
+              0.675379
+            ]
+          ]
+        },
+        {
+          "path": "p02r_fault_pillar_lod2.gltf",
+          "triangles": 72,
+          "bounds": [
+            [
+              -0.816534,
+              -0.0735,
+              -0.566211
+            ],
+            [
+              0.908626,
+              2.499,
+              0.675379
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_cliff_buttress",
+      "family": "rock",
+      "description": "large slope buttress",
+      "profile": [
+        "limestone",
+        [
+          2.4,
+          3.2,
+          1.3
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0.18,
+            0.96
+          ],
+          [
+            0.42,
+            0.83
+          ],
+          [
+            0.53,
+            0.89
+          ],
+          [
+            0.72,
+            0.62
+          ],
+          [
+            0.88,
+            0.54
+          ],
+          [
+            1,
+            0.38
+          ]
+        ],
+        0.2,
+        0.13,
+        7
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_cliff_buttress_lod0.gltf",
+          "triangles": 336,
+          "bounds": [
+            [
+              -2.578671,
+              -0.096,
+              -1.347561
+            ],
+            [
+              2.366033,
+              3.264,
+              1.495123
+            ]
+          ]
+        },
+        {
+          "path": "p02r_cliff_buttress_lod1.gltf",
+          "triangles": 168,
+          "bounds": [
+            [
+              -2.578671,
+              -0.096,
+              -1.347561
+            ],
+            [
+              2.366033,
+              3.264,
+              1.495123
+            ]
+          ]
+        },
+        {
+          "path": "p02r_cliff_buttress_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -2.578671,
+              -0.096,
+              -1.347561
+            ],
+            [
+              2.366033,
+              3.264,
+              1.495123
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_coast_wavecut",
+      "family": "rock",
+      "description": "coastal wave-cut undercut",
+      "profile": [
+        "shale",
+        [
+          1.75,
+          0.91,
+          1.05
+        ],
+        [
+          [
+            0,
+            0.88
+          ],
+          [
+            0.16,
+            1
+          ],
+          [
+            0.3,
+            0.61
+          ],
+          [
+            0.43,
+            0.91
+          ],
+          [
+            0.67,
+            1
+          ],
+          [
+            0.86,
+            0.79
+          ],
+          [
+            1,
+            0.55
+          ]
+        ],
+        0.17,
+        0.07,
+        8
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_coast_wavecut_lod0.gltf",
+          "triangles": 336,
+          "bounds": [
+            [
+              -2.010401,
+              -0.0273,
+              -1.164637
+            ],
+            [
+              1.86025,
+              0.9282,
+              0.991325
+            ]
+          ]
+        },
+        {
+          "path": "p02r_coast_wavecut_lod1.gltf",
+          "triangles": 168,
+          "bounds": [
+            [
+              -2.010401,
+              -0.0273,
+              -1.164637
+            ],
+            [
+              1.86025,
+              0.9282,
+              0.991325
+            ]
+          ]
+        },
+        {
+          "path": "p02r_coast_wavecut_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -2.010401,
+              -0.0273,
+              -1.164637
+            ],
+            [
+              1.86025,
+              0.9282,
+              0.991325
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_coast_stack",
+      "family": "rock",
+      "description": "coastal stack",
+      "profile": [
+        "limestone",
+        [
+          0.93,
+          2.08,
+          0.79
+        ],
+        [
+          [
+            0,
+            0.98
+          ],
+          [
+            0.18,
+            0.84
+          ],
+          [
+            0.38,
+            0.65
+          ],
+          [
+            0.56,
+            0.84
+          ],
+          [
+            0.75,
+            0.75
+          ],
+          [
+            0.91,
+            0.46
+          ],
+          [
+            1,
+            0.31
+          ]
+        ],
+        0.19,
+        0.13,
+        9
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_coast_stack_lod0.gltf",
+          "triangles": 336,
+          "bounds": [
+            [
+              -0.950396,
+              -0.0624,
+              -0.818692
+            ],
+            [
+              1.01761,
+              2.1216,
+              0.793352
+            ]
+          ]
+        },
+        {
+          "path": "p02r_coast_stack_lod1.gltf",
+          "triangles": 168,
+          "bounds": [
+            [
+              -0.950396,
+              -0.0624,
+              -0.818692
+            ],
+            [
+              1.01761,
+              2.1216,
+              0.793352
+            ]
+          ]
+        },
+        {
+          "path": "p02r_coast_stack_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -0.950396,
+              -0.0624,
+              -0.818692
+            ],
+            [
+              1.01761,
+              2.1216,
+              0.793352
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_quartz_vein",
+      "family": "rock",
+      "description": "exposed sloping quartz vein",
+      "profile": [
+        "shale",
+        [
+          1.06,
+          0.83,
+          0.66
+        ],
+        [
+          [
+            0,
+            0.8
+          ],
+          [
+            0.16,
+            1
+          ],
+          [
+            0.42,
+            0.9
+          ],
+          [
+            0.47,
+            0.92
+          ],
+          [
+            0.53,
+            0.91
+          ],
+          [
+            0.76,
+            0.78
+          ],
+          [
+            1,
+            0.37
+          ]
+        ],
+        0.19,
+        0.17,
+        10
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_quartz_vein_lod0.gltf",
+          "triangles": 336,
+          "bounds": [
+            [
+              -1.077037,
+              -0.0249,
+              -0.679929
+            ],
+            [
+              1.027366,
+              0.8466,
+              0.773801
+            ]
+          ]
+        },
+        {
+          "path": "p02r_quartz_vein_lod1.gltf",
+          "triangles": 168,
+          "bounds": [
+            [
+              -1.077037,
+              -0.0249,
+              -0.679929
+            ],
+            [
+              1.027366,
+              0.8466,
+              0.773801
+            ]
+          ]
+        },
+        {
+          "path": "p02r_quartz_vein_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -1.077037,
+              -0.0249,
+              -0.679929
+            ],
+            [
+              1.027366,
+              0.8466,
+              0.773801
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p02r_quartz_ridge",
+      "family": "rock",
+      "description": "quartz-rich fractured ridge",
+      "profile": [
+        "shale",
+        [
+          0.64,
+          1.36,
+          0.48
+        ],
+        [
+          [
+            0,
+            0.86
+          ],
+          [
+            0.2,
+            1
+          ],
+          [
+            0.43,
+            0.81
+          ],
+          [
+            0.56,
+            0.92
+          ],
+          [
+            0.7,
+            0.75
+          ],
+          [
+            0.88,
+            0.46
+          ],
+          [
+            1,
+            0.12
+          ]
+        ],
+        0.25,
+        0.22,
+        11
+      ],
+      "collision": {
+        "type": "convex_from_lod2",
+        "runtime": "review_only"
+      },
+      "lods": [
+        {
+          "path": "p02r_quartz_ridge_lod0.gltf",
+          "triangles": 336,
+          "bounds": [
+            [
+              -0.774955,
+              -0.0408,
+              -0.458229
+            ],
+            [
+              0.617501,
+              1.3872,
+              0.518573
+            ]
+          ]
+        },
+        {
+          "path": "p02r_quartz_ridge_lod1.gltf",
+          "triangles": 168,
+          "bounds": [
+            [
+              -0.774955,
+              -0.0408,
+              -0.458229
+            ],
+            [
+              0.617501,
+              1.3872,
+              0.518573
+            ]
+          ]
+        },
+        {
+          "path": "p02r_quartz_ridge_lod2.gltf",
+          "triangles": 84,
+          "bounds": [
+            [
+              -0.774955,
+              -0.0408,
+              -0.458229
+            ],
+            [
+              0.617501,
+              1.3872,
+              0.518573
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
