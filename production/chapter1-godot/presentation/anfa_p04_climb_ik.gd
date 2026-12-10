@@ -10,6 +10,8 @@ const SWING_CLEARANCE:=.075
 const PELVIS_CLEARANCE:=.38
 const MAX_PELVIS_SHIFT:=.58
 const FOOT_SEED:=-.24
+const MAX_WRIST:=1.20
+const MAX_ANKLE:=1.30
 var anchors:Array[Dictionary]=[{}, {}, {}, {}]
 var hands:Array[Dictionary]=[]
 var last_result:Dictionary={}
@@ -118,6 +120,44 @@ func anchor(review:Node3D,body:CharacterBody3D,slot:int,seed:Vector3,normal:Vect
 	anchors[slot]=result if planted else {}
 	return result
 
+# Solve the fixed-length joint circle while selecting a physically plausible
+# elbow/knee plane and the minimum twist compatible with the contact basis.
+func solve_chain(review:Node3D,a:int,b:int,c:int,target:Vector3,outward:Vector3,end_basis:Basis,surface:Vector3,normal:Vector3,hand:bool)->float:
+	var rig:Skeleton3D=review.skeleton
+	var l1:=rig.get_bone_rest(b).origin.length()
+	var l2:=rig.get_bone_rest(c).origin.length()
+	var rest_dir:=rig.get_bone_rest(c).origin.normalized()
+	var start:Vector3=review.point_at(a)
+	var preferred:=target-end_basis*rest_dir*l2
+	var best:Dictionary={}
+	var best_cost:=INF
+	for mix_value:float in [0.0,.25,.5,.75,1.0]:
+		var pole:=preferred.lerp(outward,mix_value)
+		var sol:Dictionary=review.endpoint_solution(start,target,pole,l1,l2)
+		if sol.is_empty() or float(sol.residual)>.010:continue
+		var middle:Vector3=sol.middle
+		var end:Vector3=sol.end
+		var direction:Vector3=(end-middle).normalized()
+		var basis_value:Basis=(Basis(Quaternion((end_basis*rest_dir).normalized(),direction))*end_basis).orthonormalized()
+		var angle:=basis_value.get_rotation_quaternion().angle_to(end_basis.get_rotation_quaternion())
+		var joint_clearance:float=(rig.to_global(middle)-surface).dot(normal)
+		if joint_clearance<(.070 if hand else .065) or angle>(MAX_WRIST if hand else MAX_ANKLE):continue
+		var cost:=angle*.4+middle.distance_to(outward)*.2
+		if cost<best_cost:
+			best_cost=cost
+			best={"middle":middle,"basis":basis_value}
+	if best.is_empty():return INF
+	if not review.turn_toward(a,b,best.middle):return INF
+	var joint_position:Vector3=review.point_at(b)
+	if joint_position.distance_to(best.middle)>.001:return INF
+	rig.set_bone_global_pose(b,Transform3D(best.basis,joint_position))
+	rig.force_update_all_bone_transforms()
+	var end_pose:Transform3D=review.pose_at(c)
+	end_pose.basis=end_basis
+	rig.set_bone_global_pose(c,end_pose)
+	rig.force_update_all_bone_transforms()
+	return review.point_at(c).distance_to(target)
+
 func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3,uphill:Vector3,travel:Vector3)->Dictionary:
 	var rig:Skeleton3D=review.skeleton
 	var hand:=slot<2
@@ -151,7 +191,7 @@ func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3
 	var low:=Vector3.INF
 	var residual:=INF
 	for i in range(4):
-		residual=review.solve_limb(a,b,c,target,pole,basis_value)
+		residual=solve_chain(review,a,b,c,target,pole,basis_value,surface,n,hand)
 		if not is_finite(residual):return {}
 		low=lowest_hand(review,index,surface,n) if hand else review.lowest_sole(index,surface,n)
 		if not low.is_finite():return {}
@@ -167,10 +207,9 @@ func limb(review:Node3D,body:CharacterBody3D,slot:int,phase:float,normal:Vector3
 	if actual.is_empty() or (low-Vector3(actual.position)).dot(Vector3(actual.normal))<CONTACT_LOW:return {}
 	# This compares actual bone bases; reject gross wrist bending, not the stricter
 	# 12-degree tool-grip limit (open hand climbing is a distinct pose).
-	if hand:
-		var wrist:float=review.pose_at(b).basis.get_rotation_quaternion().angle_to(review.pose_at(c).basis.get_rotation_quaternion())
-		if wrist>1.20:return {}
-	return {"slot":slot,"planted":planted,"gap":gap,"anchor_error":lateral,"residual":residual,"point":surface}
+	var bend:float=review.pose_at(b).basis.get_rotation_quaternion().angle_to(review.pose_at(c).basis.get_rotation_quaternion())
+	if bend>(MAX_WRIST if hand else MAX_ANKLE):return {}
+	return {"slot":slot,"planted":planted,"gap":gap,"anchor_error":lateral,"residual":residual,"bend_rad":bend,"point":surface}
 
 # Lean the render pelvis around the visual root; fit it outside the rock plane.
 # The upright authoritative capsule, gameplay velocity and root transform are untouched.

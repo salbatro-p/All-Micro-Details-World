@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P04 mountain traversal / animation — 2026-12-11
+[Movement](P04_MOUNTAIN_MOVEMENT_20261211.md), [keyed clips and contact](P04_MOUNTAIN_ANIMATION_20261211.md), [rest-plane reach](P04_MOUNTAIN_REACH_20261211.md), [joint calibration](P04_MOUNTAIN_JOINT_20261211.md). Native four-limb avatar fixture added; not executed. Source and offline numerical evidence only; no final approval.
+
 ## P04 — animation, contact and camera — 2026-12-11
 [Physical contact](P04_PHYSICAL_CONTACT_20261211.md), [keyed animation](P04_ANIMATION_20261211.md), [camera/footfall and native recording](P04_NATIVE_CAPTURE_20261211.md). Source implemented, native validation pending. No final art clearance.
 

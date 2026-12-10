@@ -28,6 +28,8 @@ def main():
             jobs.append((test,common+["--headless","--script","res://tests/"+test+".gd","--","--qa-fresh","--qa-campaign"],360))
         flags=["--qa-fresh","--qa-campaign","--anfa-review-test",unified.FLAG,"--anfa-review-test-asset="+str(asset)]
         jobs.append(("grip",common+["--headless","--script","res://tests/anfa_p03_grip_gate.gd","--"]+flags,360))
+        mountain_flags=["--qa-fresh","--qa-campaign",unified.FLAG,"--anfa-review-asset="+str(asset)]
+        jobs.append(("mountain-avatar",common+["--headless","--script","res://tests/p04_mountain_avatar_test.gd","--"]+mountain_flags,360))
         results={}
         for name,cmd,timeout in jobs:
             print("P04",name,flush=True)

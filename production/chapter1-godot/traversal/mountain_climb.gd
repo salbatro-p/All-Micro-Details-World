@@ -9,7 +9,7 @@ const SPEED:=1.9
 const DESCENT_SPEED:=1.15
 const TRAVERSE_SPEED:=1.35
 # Shorter distance-driven steps retain planted targets inside actual P03 reach.
-const CYCLE_PER_METER:=10.5
+const CYCLE_PER_METER:=12.5
 const GRIP_SECONDS:=22.0
 const RECOVERY_SECONDS:=8.0
 var grip:=1.0

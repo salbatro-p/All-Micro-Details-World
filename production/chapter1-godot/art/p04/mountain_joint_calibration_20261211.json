@@ -1,0 +1,33 @@
+{
+  "status": "OFFLINE_REST_PLANE_JOINT_PASS_NATIVE_PENDING",
+  "input_sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906",
+  "scope": "rest GLB geometry on ideal planes, fixed-length joint circle and angular constraints, no actual animated-skin or collision simulation",
+  "previous": {
+    "rate_rad_m": 10.5,
+    "pelvis_clearance_m": 0.38,
+    "hand_invalid": 63,
+    "foot_invalid": 0
+  },
+  "selected": {
+    "rate_rad_m": 12.5,
+    "pelvis_clearance_m": 0.38,
+    "foot_seed_m": -0.24,
+    "hand": {
+      "samples": 5544,
+      "invalid": 0,
+      "max_wrist_deg": 61.97324427742056,
+      "min_joint_clearance_m": 0.07108075748581638
+    },
+    "foot": {
+      "samples": 5544,
+      "invalid": 0,
+      "max_ankle_deg": 56.39147949965253,
+      "min_joint_clearance_m": 0.3284569304369702
+    }
+  },
+  "angle_limits_rad": {
+    "hand": 1.2,
+    "foot": 1.3
+  },
+  "native_execution": false
+}
