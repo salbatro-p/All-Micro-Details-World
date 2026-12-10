@@ -415,6 +415,22 @@ func animate(delta: float, effort: float, grounded: bool, careful: bool = false)
 	sync_skin_preview()
 
 # Provisional alternating scramble pose; no claim of contact IK or authored climbing clips.
+# Grounded kneeling collapse / recovery for the shipped render rig.
+# The physical capsule stays upright; no ragdoll impulses or root translation.
+func pose_exhaustion(fraction:float)->void:
+	var t:=smoothstep(0.0,1.0,clampf(fraction,0.0,1.0))
+	torso.position=Vector3(0,lerpf(.91,.44,t),0)
+	torso.rotation=Vector3(-.92*t,0,.10*t)
+	head_art.rotation=Vector3(.24*t,0,-.08*t)
+	for i in range(2):
+		var sign_side:float=-1.0 if i==0 else 1.0
+		legs[i].position.y=lerpf(.893,.448,t)
+		feet.solve(self,legs[i],knees[i],boots[i],i,0.0,0.0,true)
+		arms[i].rotation=Vector3(-.26*t,0,sign_side*(.13+.13*t))
+		forearms[i].rotation=Vector3(-.35*t,0,0)
+	axe_model.hide()
+	hammer_model.hide()
+
 func pose_mountain(phase:float)->void:
 	torso.rotation.x=-.30
 	torso.rotation.z=sin(phase)*.10

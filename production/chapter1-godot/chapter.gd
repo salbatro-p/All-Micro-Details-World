@@ -163,6 +163,8 @@ var body_collider: CollisionShape3D
 var shoulder_sign:=1.0
 var recenter_time:=0.0
 var pending_mantle:=false
+var exhaustion_phase:=""
+var exhaustion_elapsed:=0.0
 
 func _ready() -> void:
 	if CoastReview.load_requested():
@@ -1404,6 +1406,8 @@ func resume_game() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func reset_contact() -> void:
+	exhaustion_phase=""
+	exhaustion_elapsed=0.0
 	mountain.reset()
 	if is_instance_valid(body_collider):
 		contact.reset(body_collider)
@@ -1762,6 +1766,7 @@ func interaction_choice(aimed:int) -> Dictionary:
 	return {}
 
 func execute_interaction(choice:Dictionary) -> void:
+	if not exhaustion_phase.is_empty():return
 	match str(choice.get("kind","")):
 		"intro": intro_interact()
 		"flora-study":
@@ -2038,6 +2043,11 @@ func _physics_process(delta: float) -> void:
 			if stream_us>8000: print("WH_STREAM ",JSON.stringify({"chunk":str(stream_id),"us":stream_us,"frame":Engine.get_process_frames()}))
 	if is_instance_valid(builder):
 		builder.tick(delta)
+	if not exhaustion_phase.is_empty():
+		advance_exhaustion(delta)
+		settle_shoulder(delta)
+		_refresh_ui()
+		return
 	if asag.visible or shell.visible or lock_input:
 		if mountain.active:
 			mountain.cancel()
@@ -2068,7 +2078,7 @@ func _physics_process(delta: float) -> void:
 	settle_shoulder(delta)
 	P02.update_camera_corridor(player.global_position+Vector3.UP*.9,not inside_shelter)
 	if not CoastReview.enabled: Grove.production_clearance(player.global_position+Vector3.UP*.9,not inside_shelter)
-	if not mountain.active and not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
+	if not mountain.active and not contact.ducked and contact.path.is_empty() and not inside_shelter and tide.zone!=Tide.Zone.SWIM and (not is_instance_valid(builder) or not builder.active):
 		if Input.is_action_just_pressed("wild_gather"):
 			var picked:=aimed_resource()
 			if picked>=0 and fieldcraft.kind(picked)=="":
@@ -2114,7 +2124,10 @@ func _physics_process(delta: float) -> void:
 		if player.is_on_floor() and feet_speed>.2:
 			var normal:=player.get_floor_normal()
 			if normal.y>.2:grade=-normal.dot(Vector3(actual.x,0,actual.z).normalized())/normal.y
-		avatar.p04_context({"vertical":player.velocity.y,"landing_speed":motion.last_landing_speed,"grade":grade,"climbing":mountain.active,"climb_normal":mountain.normal,"climb_phase":mountain.cycle,"climb_direction":mountain.direction,"climb_point":mountain.contact_point,"climb_travel":mountain.travel,"fatigued":state.health<35 or state.food<20 or state.water<20,"reduced":prefs.values.reduced_motion})
+		if integrated and (contact.ducked or not contact.path.is_empty()):
+			avatar.axe_model.hide()
+			avatar.hammer_model.hide()
+		avatar.p04_context({"ducked":integrated and contact.ducked,"mantle":contact.visual_phase(player) if integrated else "","mantle_holds":contact.mantle_holds.duplicate(),"vertical":player.velocity.y,"landing_speed":motion.last_landing_speed,"grade":grade,"climbing":mountain.active,"climb_normal":mountain.normal,"climb_phase":mountain.cycle,"climb_direction":mountain.direction,"climb_point":mountain.contact_point,"climb_travel":mountain.travel,"fatigued":state.health<35 or state.food<20 or state.water<20,"reduced":prefs.values.reduced_motion})
 		avatar.sync_production_review(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet,false,mountain.active or (integrated and (contact.ducked or not contact.path.is_empty())))
 	var acoustic_ground:=player.global_position.y
 	# Use actual player elevation, not a new terrain probe each physics frame.
@@ -2138,21 +2151,21 @@ func _physics_process(delta: float) -> void:
 		reset_contact()
 		set_message("Returned to safe ground from outside the playable depth.")
 	refresh_window()
-	if recover_exhausted():
+	if begin_exhaustion():
 		return
 	task_elapsed += delta
 	for animal in fauna:
 		animal.advance(delta,player,quiet,sprinting,feet_speed)
 	if is_instance_valid(fauna_encounter): fauna_encounter.tick(delta,player)
 	if is_instance_valid(flora_field): flora_field.tick(delta,self)
-	if recover_exhausted():
+	if begin_exhaustion():
 		return
 	if task_elapsed >= 1.0:
 		task_elapsed -= 1.0
 		state.advance(1)
 		if is_instance_valid(garden):
 			garden.refresh()
-		if recover_exhausted():
+		if begin_exhaustion():
 			return
 		if state.tick >= 160:
 			for expiry in state.world().removed.values():
@@ -2161,6 +2174,56 @@ func _physics_process(delta: float) -> void:
 					break
 	_refresh_ui()
 
+# Visual collapse is bounded and only staged on stable dry ground. Unsafe
+# exhaustion (water, falling, steep traversal) uses the existing refuge transaction immediately.
+func begin_exhaustion()->bool:
+	if inside_shelter or state.health>0:return false
+	if not exhaustion_phase.is_empty():return true
+	cancel_deferred_controls()
+	avatar.cancel_harvest()
+	if tide.zone!=Tide.Zone.DRY or not player.is_on_floor() or mountain.active or not contact.path.is_empty() or contact.ducked:
+		return recover_exhausted()
+	exhaustion_phase="Collapse"
+	exhaustion_elapsed=0.0
+	motion.reset()
+	player.velocity=Vector3.ZERO
+	return true
+
+func advance_exhaustion(delta:float)->void:
+	if exhaustion_phase.is_empty():return
+	var dt:=clampf(delta,0.0,.05)
+	var reduced:bool=prefs.values.reduced_motion
+	var collapse_time:=.25 if reduced else .68
+	var hold_time:=.12 if reduced else .34
+	var rise_time:=.35 if reduced else .80
+	exhaustion_elapsed+=dt
+	# No root motion; the same capsule remains authoritative.
+	motion.simulate(player,Vector2.ZERO,false,false,dt)
+	if exhaustion_phase!="RecoverRise" and not player.is_on_floor():
+		exhaustion_elapsed=collapse_time+hold_time
+	if exhaustion_phase=="Collapse" and exhaustion_elapsed>=collapse_time:
+		exhaustion_phase="Unconscious"
+	if exhaustion_phase=="Unconscious" and exhaustion_elapsed>=collapse_time+hold_time:
+		if not recover_exhausted():
+			exhaustion_phase=""
+			exhaustion_elapsed=0.0
+			return
+		exhaustion_phase="RecoverRise"
+		exhaustion_elapsed=0.0
+	if exhaustion_phase=="RecoverRise" and exhaustion_elapsed>=rise_time:
+		exhaustion_phase=""
+		exhaustion_elapsed=0.0
+		avatar.animate(dt,0.0,player.is_on_floor(),false)
+		avatar.p04_context({"vertical":player.velocity.y,"reduced":reduced})
+		avatar.sync_production_review(dt,0.0,player.is_on_floor(),false,false)
+		return
+	var fraction:float=clampf(exhaustion_elapsed/collapse_time,0.0,1.0) if exhaustion_phase=="Collapse" else (1.0 if exhaustion_phase=="Unconscious" else 1.0-clampf(exhaustion_elapsed/rise_time,0.0,1.0))
+	avatar.animate(dt,0.0,player.is_on_floor(),false)
+	avatar.pose_exhaustion(fraction)
+	var clip_phase:=fraction if exhaustion_phase=="Collapse" else (1.0-fraction if exhaustion_phase=="RecoverRise" else 0.0)
+	avatar.p04_context({"exhaustion":exhaustion_phase,"exhaustion_fraction":fraction,"exhaustion_clip_phase":clip_phase,"reduced":reduced})
+	avatar.sync_production_review(dt,0.0,player.is_on_floor(),false,false,true)
+
 func recover_exhausted() -> bool:
 	if inside_shelter or state.health>0:
 		return false
@@ -2168,7 +2231,7 @@ func recover_exhausted() -> bool:
 	# Both refuges sit inside the protected clearing, away from the hatch, camp and benches.
 	var at := Vector2(1.9,-1.7) if camp else Vector2(-1.9,-2.0)
 	player.position = Vector3(at.x,ground(at.x,at.y)+0.13,at.y)
-	mountain.reset()
+	reset_contact()
 	player.velocity = Vector3.ZERO
 	player.force_update_transform()
 	motion.reset()
@@ -2215,6 +2278,7 @@ func step_traversal(move_aim: Vector2,sprinting: bool,ascend: bool,dive: bool,de
 		mountain.cancel()
 		pending_mantle=false
 		contact.path.clear()
+		contact.mantle_holds.clear()
 		if before_zone != Tide.Zone.SWIM:
 			motion.reset()
 		var bank_y := ground(player.position.x+move_aim.x*0.56,player.position.z+move_aim.y*0.56)
@@ -2281,7 +2345,7 @@ func store_position() -> void:
 			state.world().physics = loose_props.observe()
 
 func save_pose_clear() -> bool:
-	return not story_playing() and not mountain.active and (not integrated or (contact.path.is_empty() and (not contact.ducked or contact.can_stand(player))))
+	return exhaustion_phase.is_empty() and not story_playing() and not mountain.active and (not integrated or (contact.path.is_empty() and (not contact.ducked or contact.can_stand(player))))
 
 func request_save() -> bool:
 	if terrain_job!=null or not save_pose_clear() or (is_instance_valid(loose_props) and not loose_props.push_mode.is_empty()):
@@ -2342,6 +2406,9 @@ func _notification(what: int) -> void:
 		get_tree().quit()
 
 func _input(event: InputEvent) -> void:
+	if not exhaustion_phase.is_empty():
+		get_viewport().set_input_as_handled()
+		return
 	if not is_instance_valid(shell):
 		return
 	if is_instance_valid(atlas) and atlas.full:
@@ -2436,6 +2503,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	handle_key(key)
 
 func handle_key(key: int) -> void:
+	if not exhaustion_phase.is_empty():return
 	if key in [KEY_PAGEUP,KEY_PAGEDOWN,KEY_F6] and not shell.visible and not asag.visible and not lock_input and not inside_shelter and (not is_instance_valid(atlas) or (not atlas.full and not atlas.cursor_held)) and (not is_instance_valid(builder) or not builder.active):
 		if key==KEY_F6: exploration_zoom.cycle()
 		else: exploration_zoom.shift(1 if key==KEY_PAGEDOWN else -1)
