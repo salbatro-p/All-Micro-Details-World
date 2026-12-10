@@ -188,7 +188,7 @@ func update_breath(air:float,submerged:bool) -> void:
 	breath_player.volume_db=bed.volume_db-2.0
 	breath_player.play()
 
-func movement(delta:float,zone:int,quiet:bool,grounded:bool,driven:bool,speed:float,dry_kind: String="earth") -> void:
+func movement(delta:float,zone:int,quiet:bool,grounded:bool,driven:bool,speed:float,dry_kind: String="earth",contact_event:Variant=null) -> void:
 	var profile:=movement_profile(zone,quiet,grounded,driven,speed)
 	if profile.is_empty():
 		step_accum=0.0
@@ -205,8 +205,10 @@ func movement(delta:float,zone:int,quiet:bool,grounded:bool,driven:bool,speed:fl
 	if not is_instance_valid(step) or muted or not is_instance_valid(bed) or bed.volume_db<-60.0: return
 	step_accum+=delta
 	var period:float=profile.period
-	if step_accum>=period:
-		step_accum=fmod(step_accum,period)
+	# Dry gait uses real stance transitions. Wading/swimming retain their own cadence.
+	var contact_driven:=contact_event is bool and kind in ["walk","quiet"]
+	if (contact_driven and bool(contact_event)) or (not contact_driven and step_accum>=period):
+		step_accum=0.0 if contact_driven else fmod(step_accum,period)
 		match kind:
 			"swim": step.stream=swim_sound
 			"wade": step.stream=splash_sound

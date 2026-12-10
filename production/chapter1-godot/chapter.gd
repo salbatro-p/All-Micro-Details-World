@@ -120,6 +120,7 @@ var camera_shoulder: Node3D
 var shoulder_return := preload("res://presentation/boom_recovery.gd").new()
 const CameraRecovery=preload("res://presentation/boom_recovery.gd")
 var camera_return := CameraRecovery.new()
+var camera_physics_cap:=INF
 const ExplorationZoom=preload("res://presentation/exploration_zoom.gd")
 var exploration_zoom:=ExplorationZoom.new()
 const ContactArt = preload("res://fieldcraft/contact_art.gd")
@@ -310,7 +311,7 @@ func settle_shoulder(delta: float) -> void:
 	if integrated:
 		var crouching:=contact.ducked and not inside_shelter
 		var target:=.87 if crouching else 1.46
-		yaw.position.y=minf(yaw.position.y,target) if crouching else lerpf(yaw.position.y,target,1.0-exp(-12.0*delta))
+		yaw.position.y=target if prefs.values.reduced_motion else (minf(yaw.position.y,target) if crouching else lerpf(yaw.position.y,target,1.0-exp(-12.0*delta)))
 		boom.spring_length=exploration_zoom.advance(boom.spring_length,delta,inside_shelter,crouching,prefs.values.reduced_motion)
 		var width_live: float=(.26 if inside_shelter else (.45 if crouching else exploration_zoom.shoulder_width()))*shoulder_sign
 		if "--adaptive-workshop-camera" in OS.get_cmdline_user_args():
@@ -322,6 +323,7 @@ func settle_shoulder(delta: float) -> void:
 		if absf(current)>.006:
 			current*=contact.shoulder_limit(player,yaw.global_position,yaw.global_basis.x*current)
 		camera_shoulder.position.x=CameraRecovery.shoulder_step(current,allowed,delta,prefs.values.reduced_motion)
+		update_camera_physics_cap()
 		return
 	boom.spring_length=exploration_zoom.advance(boom.spring_length,delta,inside_shelter,false,prefs.values.reduced_motion)
 	var width:=.26 if inside_shelter else exploration_zoom.shoulder_width()
@@ -332,6 +334,24 @@ func settle_shoulder(delta: float) -> void:
 	var hit:=get_world_3d().direct_space_state.intersect_ray(q)
 	var safe:=width if hit.is_empty() else maxf(0.0,from.distance_to(hit.position)-.18)
 	camera_shoulder.position.x=shoulder_return.step(safe,delta,prefs.values.reduced_motion)
+	update_camera_physics_cap()
+
+# Same-frame sweep supplements the native SpringArm, which may still hold the
+# preceding physics pose after a fast shoulder turn. Never extend beyond either cap.
+func update_camera_physics_cap() -> void:
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.shape=boom.shape
+	query.transform=Transform3D(Basis.IDENTITY,pitch.global_position)
+	query.collision_mask=boom.collision_mask
+	query.exclude=[player.get_rid()]
+	query.margin=.001
+	var space:=get_world_3d().direct_space_state
+	if not space.intersect_shape(query,1).is_empty():
+		camera_physics_cap=0.0
+		return
+	query.motion=pitch.global_basis.z.normalized()*boom.spring_length
+	var cast:=space.cast_motion(query)
+	camera_physics_cap=0.0 if cast.size()<2 else (boom.spring_length if cast[0]>=.9999 else maxf(0.0,boom.spring_length*cast[0]-boom.margin))
 
 func _process(delta: float) -> void:
 	prepare_next_chunk()
@@ -340,7 +360,7 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(camera_mount):
 		return
 	# SpringArm places its mount from the native sweep. The render camera only moves toward the pivot.
-	var safe:=clampf(camera_mount.position.z,0.0,boom.spring_length)
+	var safe:=minf(camera_physics_cap,clampf(camera_mount.position.z,0.0,boom.spring_length))
 	camera.position.z=camera_return.step(safe,delta,prefs.values.reduced_motion)
 
 func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
@@ -367,6 +387,7 @@ func start_intro() -> void:
 	terrain_residency.invalidate()
 	reset_contact()
 	camera_return.reset()
+	camera_physics_cap=INF
 	shoulder_return.reset()
 	builder=null
 	works_view=null
@@ -436,6 +457,7 @@ func load_world() -> void:
 	terrain_residency.invalidate()
 	reset_contact()
 	camera_return.reset()
+	camera_physics_cap=INF
 	shoulder_return.reset()
 	fieldcraft.reset()
 	builder=null
@@ -2068,6 +2090,7 @@ func _physics_process(delta: float) -> void:
 		works_view.update_world(delta)
 	var actual := player.get_real_velocity()
 	var feet_speed := Vector2(actual.x,actual.z).length()
+	var prior_foot_serial:int=avatar.feet.contact_serial
 	if tide.zone != Tide.Zone.SWIM:
 		avatar.animate(delta,feet_speed/Motion.RUN,player.is_on_floor(),quiet)
 		if mountain.active:
@@ -2091,7 +2114,7 @@ func _physics_process(delta: float) -> void:
 	var acoustic_ground:=player.global_position.y
 	# Use actual player elevation, not a new terrain probe each physics frame.
 	var acoustic_surface:=Soundscape.dry_surface(inside_shelter,acoustic_ground,SEA)
-	soundscape.movement(delta,tide.zone,quiet,player.is_on_floor(),move_aim.length_squared()>.04,feet_speed,acoustic_surface)
+	soundscape.movement(delta,tide.zone,quiet,player.is_on_floor(),move_aim.length_squared()>.04,feet_speed,acoustic_surface,avatar.feet.contact_serial!=prior_foot_serial)
 	if tide.zone == Tide.Zone.DRY and motion.last_landing_speed > 2.6:
 		var harm := Motion.impact_damage(motion.last_landing_speed)
 		soundscape.land(motion.last_landing_speed)
@@ -2376,7 +2399,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if exploration_zoom.shift(1 if event.button_index==MOUSE_BUTTON_WHEEL_DOWN else -1): set_message("Camera: "+exploration_zoom.description())
 			get_viewport().set_input_as_handled()
 			return
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not asag.visible:
+	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and not asag.visible and not lock_input:
 		using_pad = false
 		if event.relative.length_squared()>1.0:
 			recenter_time=0.0

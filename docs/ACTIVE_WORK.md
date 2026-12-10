@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P04 — animation, contact and camera — 2026-12-11
+[Physical contact](P04_PHYSICAL_CONTACT_20261211.md), [keyed animation](P04_ANIMATION_20261211.md), [camera/footfall and native recording](P04_NATIVE_CAPTURE_20261211.md). Source implemented, native validation pending. No final art clearance.
+
 ## P03 direct launch fix — 2026-12-11
 [Activation and limitations](P03_CONDITIONAL_ACTIVATION_20261210.md): ordinary Godot launch auto-discovers exact private asset and caches locally; neutral inventory keeps identity; native direct smoke gate pending. Direct equipped preview still requires native grip proof. No release promotion.
 

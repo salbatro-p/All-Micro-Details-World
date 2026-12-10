@@ -5,6 +5,8 @@ const L := 0.414
 var supported: Array[bool]=[false,false]
 var anchors: Array[Vector3]=[Vector3.ZERO,Vector3.ZERO]
 var had_ground := false
+var contact_serial:=0
+var contact_point:=Vector3.ZERO
 
 func reset() -> void:
 	supported=[false,false]
@@ -25,6 +27,10 @@ func solve(root: Node3D,hip: Node3D,knee: Node3D,boot: Node3D,i: int,phase: floa
 		var ray:=PhysicsRayQueryParameters3D.create(probe_target+Vector3.UP*0.50,probe_target-Vector3.UP*0.60,1)
 		var hit:=root.get_world_3d().direct_space_state.intersect_ray(ray)
 		anchors[i]=hit.position if hit.has("position") else probe_target
+		# A sound event requires a new stance and a real walkable surface.
+		if (not supported[i] or not had_ground) and speed>.06 and not hit.is_empty() and hit.normal.y>.64:
+			contact_serial+=1
+			contact_point=hit.position
 	if planted:
 		probe_target=anchors[i]
 	elif supported[i]:
