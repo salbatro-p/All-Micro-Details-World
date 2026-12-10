@@ -1,0 +1,112 @@
+{
+  "status": "OFFLINE_GEOMETRY_REVIEW_ONLY",
+  "runtime_allowed": false,
+  "source_v09_sha256": "4e5f50b3d448a167489646b0c91dd426728ae8863e291cbc1c1e563f6087e0e8",
+  "bundle": {
+    "url": "https://drive.google.com/file/d/1Oq3ZlvJsCbUfcVGtrFvPRbl9BHinho-j/view?usp=drivesdk",
+    "bytes": 24992008,
+    "sha256": "50842ec216e90a6f827465321cc71df6fffa3e0d5f9c4c151a6e00ff7e4ade25",
+    "private": true,
+    "entries": 26
+  },
+  "lods": [
+    {
+      "file": "anfa_geometry_final_review.glb",
+      "triangles": 79818,
+      "sha256": "6bdb3a2b9636b61019288e97f26bcc68ca2493432e6404c34bb478e1d144e3b7"
+    },
+    {
+      "file": "anfa_geometry_lod1_review.glb",
+      "triangles": 72692,
+      "sha256": "aabba37f2d68a5bfba85d8168b0e2bcd3b8aa5a9e2def3ba92f63467298395b7"
+    },
+    {
+      "file": "anfa_geometry_lod2_review.glb",
+      "triangles": 68520,
+      "sha256": "1b2ffdb1708e30e0ee8611eccd096147fef5cca16c569ea301fff9b0e88cc323"
+    }
+  ],
+  "independent_offline_audit": {
+    "poses": 230,
+    "compression_area_ratio_lt": 0.1,
+    "stretch_edge_ratio_gt": 2,
+    "garments": {
+      "Sleeve-1": {
+        "before": [
+          42,
+          0
+        ],
+        "after": [
+          42,
+          0
+        ],
+        "max_move_mm": 0
+      },
+      "Trouser-1": {
+        "before": [
+          24,
+          58
+        ],
+        "after": [
+          0,
+          0
+        ],
+        "max_move_mm": 4.3808795
+      },
+      "Sleeve1": {
+        "before": [
+          78,
+          0
+        ],
+        "after": [
+          22,
+          0
+        ],
+        "max_move_mm": 2.5000258
+      },
+      "Trouser1": {
+        "before": [
+          0,
+          0
+        ],
+        "after": [
+          0,
+          0
+        ],
+        "max_move_mm": 0
+      }
+    },
+    "total_before": [
+      144,
+      58
+    ],
+    "total_after": [
+      64,
+      0
+    ],
+    "order": "compression instances, stretch instances; repeated samples, not unique faces"
+  },
+  "native_status": "NOT_RUN",
+  "launcher_unit_tests": {
+    "passed": 4
+  },
+  "unchanged": [
+    "topology indices",
+    "UVs",
+    "skin weights",
+    "bone hierarchy",
+    "animation clips",
+    "material and image payloads",
+    "default avatar",
+    "controller",
+    "saves"
+  ],
+  "remaining": [
+    "left sleeve deformation",
+    "residual right sleeve compression",
+    "artistic anatomy, hair, clothing and accessories",
+    "high-poly/retopology/bake",
+    "calibrated grip and foot contacts",
+    "native gameplay/inventory/LOD performance and artistic review"
+  ]
+}
