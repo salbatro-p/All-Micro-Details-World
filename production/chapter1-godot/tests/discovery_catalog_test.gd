@@ -57,6 +57,11 @@ func run()->void:
 	var rotation:Vector3=ui.model.pivot.rotation
 	ui.model.rotate_by(25.0)
 	if ui.model.pivot.rotation.is_equal_approx(rotation):failures.append("specimen rotation")
+	ui.model.show_item("quartz")
+	if ui.model.accents.get_child_count()!=5:failures.append("quartz crystal silhouette")
+	ui.model.show_item("coal")
+	if ui.model.accents.get_child_count()!=0:failures.append("specimen accents leaked")
+	if ui.model.specimen.mesh==null or ui.model.specimen.mesh.get_surface_count()!=1:failures.append("coal mesh")
 	ui.query.text="P2-404"
 	ui.refresh(true)
 	if ui.visible_rows.size()!=1 or ui.visible_rows[0].id!="P2-404":failures.append("last reference reachable")

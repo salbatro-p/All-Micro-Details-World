@@ -1,6 +1,6 @@
 extends Control
 ## Local survey preview from the same seeded height function as the world.
-const N:=49
+const N:=65
 const RANGE:=64.0
 var terrain:Texture2D
 var center:=Vector2.ZERO
@@ -25,8 +25,13 @@ func configure(state:RefCounted,here:Vector3)->void:
 				col=col.lerp(Color("#a4a39a"),smoothstep(20.0,160.0,y))
 				var dx:float=heights[z*N+mini(x+1,N-1)]-heights[z*N+maxi(x-1,0)]
 				var dz:float=heights[mini(z+1,N-1)*N+x]-heights[maxi(z-1,0)*N+x]
-				col=col.lightened(clampf((dx-dz)*.045,-.25,.25))
-				if absf(fposmod(y,10.0))<.8 and y>10.0:col=col.darkened(.16)
+				var normal:=Vector3(-dx/(4.0*RANGE/float(N-1)),1.0,-dz/(4.0*RANGE/float(N-1))).normalized()
+				var sun:=Vector3(-.60,.66,-.45).normalized()
+				var shade:=clampf((normal.dot(sun)-sun.y)*.66,-.36,.22)
+				col=col.lightened(shade) if shade>=0.0 else col.darkened(-shade)
+				var next_h:float=heights[z*N+mini(x+1,N-1)]
+				var south_h:float=heights[mini(z+1,N-1)*N+x]
+				if y>8.0 and (floori(y/10.0)!=floori(next_h/10.0) or floori(y/10.0)!=floori(south_h/10.0)):col=col.darkened(.18)
 			image.set_pixel(x,z,col)
 	terrain=ImageTexture.create_from_image(image)
 	queue_redraw()
@@ -49,10 +54,17 @@ func _draw()->void:
 		var delta:Vector2=(target-center)/RANGE
 		if absf(delta.x)<=1.0 and absf(delta.y)<=1.0:
 			var pin:=p+delta*size*.5
+			draw_line(p,pin,Color(.93,.76,.45,.66),1.0,true)
+			draw_circle(pin,15,Color(.93,.65,.27,.16))
 			draw_circle(pin,10,Color("#c9974e"),false,2.0,true)
 			draw_circle(pin,3,Color("#f3d297"))
 		else:
 			var pin:=p+delta.normalized()*minf(size.x,size.y)*.43
 			draw_circle(pin,5,Color("#c9974e"))
 	draw_string(ThemeDB.fallback_font,Vector2(size.x-20,19),"N",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color("#fff3d1"))
-	draw_string(ThemeDB.fallback_font,Vector2(8,size.y-8),"128 m survey",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#fff3d1"))
+	var start:=Vector2(9,size.y-21)
+	var finish:=start+Vector2(size.x*.25,0)
+	draw_line(start,finish,Color("#fff3d1"),2.0)
+	draw_line(start-Vector2(0,3),start+Vector2(0,3),Color("#fff3d1"))
+	draw_line(finish-Vector2(0,3),finish+Vector2(0,3),Color("#fff3d1"))
+	draw_string(ThemeDB.fallback_font,start+Vector2(0,13),"32 m",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color("#fff3d1"))

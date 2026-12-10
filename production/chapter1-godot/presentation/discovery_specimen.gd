@@ -12,6 +12,21 @@ const COLORS={
 	"quartz":[Color("#777b7f"),Color("#d2dedc"),Color("#f5f0dc")],
 	"stone":[Color("#636967"),Color("#92918a"),Color("#b1aba0")]
 }
+# Specimen-specific proportions and surface behavior: x/y/z, relief, layering.
+const PROFILES={
+	"copper_ore":[Vector3(1.10,.73,.88),.27,.12],
+	"iron_ore":[Vector3(.94,.79,1.04),.20,.08],
+	"tin_ore":[Vector3(1.06,.68,.92),.19,.15],
+	"bauxite":[Vector3(1.08,.68,.98),.17,.06],
+	"coal":[Vector3(1.12,.58,.93),.24,.76],
+	"sulfur":[Vector3(.95,.68,1.05),.23,.05],
+	"limestone":[Vector3(1.16,.60,.98),.13,.88],
+	"clay":[Vector3(1.08,.52,1.0),.09,.52],
+	"quartz":[Vector3(.98,.40,.86),.18,.06],
+	"stone":[Vector3(1.0,.70,.94),.21,.18]
+}
+const SURFACE=preload("res://presentation/discovery_specimen_surface.gdshader")
+var accents:Node3D
 var view:SubViewport
 var stage:Node3D
 var pivot:Node3D
@@ -25,7 +40,7 @@ func build()->void:
 	custom_minimum_size.y=210
 	view=SubViewport.new()
 	view.own_world_3d=true
-	view.transparent_bg=true
+	view.transparent_bg=false
 	view.size=Vector2i(640,360)
 	view.render_target_update_mode=SubViewport.UPDATE_WHEN_VISIBLE
 	add_child(view)
@@ -34,7 +49,7 @@ func build()->void:
 	var env:=WorldEnvironment.new()
 	var lighting:=Environment.new()
 	lighting.background_mode=Environment.BG_COLOR
-	lighting.background_color=Color("#162426")
+	lighting.background_color=Color("#101d20")
 	lighting.ambient_light_source=Environment.AMBIENT_SOURCE_COLOR
 	lighting.ambient_light_color=Color("#c0d5cb")
 	lighting.ambient_light_energy=.55
@@ -44,6 +59,7 @@ func build()->void:
 	key.light_color=Color("#ffe0b0")
 	key.light_energy=1.7
 	key.rotation_degrees=Vector3(-43,-38,0)
+	key.shadow_enabled=true
 	stage.add_child(key)
 	var rim:=DirectionalLight3D.new()
 	rim.light_color=Color("#a5d8dc")
@@ -55,9 +71,38 @@ func build()->void:
 	pivot.rotation_degrees=Vector3(-8,28,0)
 	specimen=MeshInstance3D.new()
 	pivot.add_child(specimen)
+	accents=Node3D.new()
+	pivot.add_child(accents)
+	var plinth:=MeshInstance3D.new()
+	var pedestal:=CylinderMesh.new()
+	pedestal.top_radius=1.46
+	pedestal.bottom_radius=1.53
+	pedestal.height=.16
+	pedestal.radial_segments=64
+	plinth.mesh=pedestal
+	plinth.position.y=-.97
+	var pedestal_material:=StandardMaterial3D.new()
+	pedestal_material.albedo_color=Color("#293638")
+	pedestal_material.roughness=.91
+	plinth.material_override=pedestal_material
+	stage.add_child(plinth)
+	var rim_band:=MeshInstance3D.new()
+	var band:=CylinderMesh.new()
+	band.top_radius=1.52
+	band.bottom_radius=1.52
+	band.height=.025
+	band.radial_segments=64
+	rim_band.mesh=band
+	rim_band.position.y=-1.015
+	var bronze:=StandardMaterial3D.new()
+	bronze.albedo_color=Color("#a28b59")
+	bronze.metallic=.5
+	bronze.roughness=.48
+	rim_band.material_override=bronze
+	stage.add_child(rim_band)
 	var camera:=Camera3D.new()
 	camera.projection=Camera3D.PROJECTION_ORTHOGONAL
-	camera.size=2.9
+	camera.size=3.45
 	stage.add_child(camera)
 	camera.position=Vector3(3.8,2.1,4.2)
 	camera.look_at(Vector3(0,.05,0))
@@ -75,11 +120,18 @@ func show_item(id:String)->void:
 	if current_id==id:return
 	current_id=id
 	pivot.rotation_degrees=Vector3(-8,28,0)
+	for child:Node in accents.get_children():
+		accents.remove_child(child)
+		child.queue_free()
+	var profile:Array=PROFILES[id]
+	var proportions:Vector3=profile[0]
+	var relief:float=profile[1]
+	var strata:float=profile[2]
 	var sphere:=SphereMesh.new()
 	sphere.radius=1.0
 	sphere.height=2.0
-	sphere.radial_segments=48
-	sphere.rings=24
+	sphere.radial_segments=64
+	sphere.rings=32
 	var arrays:Array=sphere.get_mesh_arrays()
 	var points:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
 	var normals:PackedVector3Array=arrays[Mesh.ARRAY_NORMAL]
@@ -95,23 +147,100 @@ func show_item(id:String)->void:
 		var low:=noise.get_noise_3dv(p*1.6)
 		var grain:=noise.get_noise_3dv(p*8.0)
 		var vein:=sin(p.x*12.0+p.y*5.4+sin(p.z*6.0+seed_phase)*2.0)
-		var radius:=1.0+low*.25+grain*.08
-		points[i]=p*radius*Vector3(1.10,.73,.90)
-		normals[i]=(normals[i]/Vector3(1.10,.73,.90)).normalized()
+		var facets:=maxf(absf(p.dot(Vector3(.86,.31,.40).normalized())),maxf(absf(p.dot(Vector3(-.23,.88,.42).normalized())),absf(p.dot(Vector3(.45,-.26,.85).normalized()))))
+		var radius:=1.0+low*relief+grain*.055
+		radius*=lerpf(1.0,minf(1.24,.94/maxf(.65,facets)),.45 if id!="clay" else .15)
+		var shaped:=p*radius*proportions
+		shaped.y+=sin(p.x*13.0+p.z*6.0)*strata*.065
+		points[i]=shaped
+		normals[i]=(normals[i]/proportions).normalized()
 		var tint:Color=palette[0].lerp(palette[1],smoothstep(-.15,.48,low))
 		tint=tint.lerp(palette[2],smoothstep(.80,.99,vein)*.65)
-		colors[i]=tint.lightened(clampf(grain*.18,-.18,.18))
+		var tone:=clampf(grain*.18,-.18,.18)
+		colors[i]=tint.lightened(tone) if tone>=0.0 else tint.darkened(-tone)
 	arrays[Mesh.ARRAY_VERTEX]=points
 	arrays[Mesh.ARRAY_NORMAL]=normals
 	arrays[Mesh.ARRAY_COLOR]=colors
-	var mesh:=ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	var material:=StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo=true
-	material.roughness=.74
-	material.metallic=.06 if id in ["copper_ore","iron_ore","tin_ore"] else 0.0
-	specimen.mesh=mesh
+	# Recompute normals after displacement, instead of lighting an old sphere.
+	var builder:=SurfaceTool.new()
+	builder.create_from_arrays(arrays,Mesh.PRIMITIVE_TRIANGLES)
+	builder.generate_normals()
+	specimen.mesh=builder.commit()
+	var material:=ShaderMaterial.new()
+	material.shader=SURFACE
+	material.set_shader_parameter("material_roughness",.88 if id in ["clay","limestone","bauxite"] else (.46 if id=="coal" else .68))
+	material.set_shader_parameter("mineral_metal",.16 if id=="copper_ore" else (.09 if id in ["iron_ore","tin_ore"] else 0.0))
+	material.set_shader_parameter("layer_strength",strata)
 	specimen.material_override=material
+	add_detail(id)
+
+func crystal(at:Vector3,height:float,width:float,tilt:Vector3,tone:Color,roughness:float)->void:
+	var root:=Node3D.new()
+	root.position=at
+	root.rotation_degrees=tilt
+	accents.add_child(root)
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=tone
+	material.roughness=roughness
+	material.metallic=.03
+	var body:=CylinderMesh.new()
+	body.top_radius=width
+	body.bottom_radius=width*.94
+	body.height=height*.72
+	body.radial_segments=6
+	var prism:=MeshInstance3D.new()
+	prism.mesh=body
+	prism.position.y=height*.36
+	prism.material_override=material
+	root.add_child(prism)
+	var tip:=CylinderMesh.new()
+	tip.bottom_radius=width
+	tip.top_radius=0.0
+	tip.height=height*.28
+	tip.radial_segments=6
+	var point:=MeshInstance3D.new()
+	point.mesh=tip
+	point.position.y=height*.86
+	point.material_override=material
+	root.add_child(point)
+
+func nodule(at:Vector3,scale_value:Vector3,tone:Color)->void:
+	var instance:=MeshInstance3D.new()
+	var shape:=SphereMesh.new()
+	shape.radius=1.0
+	shape.height=2.0
+	shape.radial_segments=12
+	shape.rings=8
+	instance.mesh=shape
+	instance.position=at
+	instance.scale=scale_value
+	var material:=StandardMaterial3D.new()
+	material.albedo_color=tone
+	material.roughness=.91
+	instance.material_override=material
+	accents.add_child(instance)
+
+func add_detail(id:String)->void:
+	if id=="quartz":
+		crystal(Vector3(-.28,.23,.12),.96,.18,Vector3(8,18,20),Color("#e0e5dd"),.24)
+		crystal(Vector3(.12,.30,-.10),1.24,.22,Vector3(-9,42,-12),Color("#cad9d7"),.28)
+		crystal(Vector3(.52,.18,.12),.65,.14,Vector3(16,10,-28),Color("#e4e5d9"),.30)
+		crystal(Vector3(-.53,.12,-.14),.48,.13,Vector3(-19,33,31),Color("#bbcfcf"),.33)
+		crystal(Vector3(.01,.26,.43),.46,.12,Vector3(23,11,8),Color("#f0e7d4"),.28)
+	elif id=="sulfur":
+		for i:int in range(7):
+			var a:=float(i)*2.399963
+			crystal(Vector3(cos(a)*.44,.42,sin(a)*.43),.23+.09*float(i%3),.10,Vector3(18*cos(a),float(i)*29.0,22*sin(a)),Color("#d9bd40").lightened(float(i%3)*.10),.43)
+	elif id=="bauxite":
+		for i:int in range(18):
+			var a:=float(i)*2.399963
+			var radius:=.69*sqrt(float(i)/18.0)
+			var size_value:=.075+.025*float(i%3)
+			nodule(Vector3(cos(a)*radius,.48-.23*radius,sin(a)*radius),Vector3(size_value,size_value*.80,size_value),Color("#a45f42").lightened(float(i%4)*.08))
+	elif id=="tin_ore":
+		for i:int in range(4):
+			var a:=float(i)*1.85
+			crystal(Vector3(cos(a)*.38,.42,sin(a)*.34),.22+.04*float(i),.095,Vector3(24*cos(a),45*float(i),24*sin(a)),Color("#594841").lightened(.10*float(i)),.36)
 
 func rotate_by(degrees:float)->void:
 	if is_instance_valid(pivot):pivot.rotate_y(deg_to_rad(degrees))
