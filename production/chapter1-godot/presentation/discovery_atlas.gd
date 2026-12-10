@@ -19,7 +19,7 @@ var mode_picker:OptionButton
 var starter:Array=[]
 var here:=Vector3.ZERO
 var preview:TextureRect
-var model:SubViewportContainer
+var model:Specimen
 var rotate_row:HBoxContainer
 var visual_note:Label
 var locator:Label
@@ -33,8 +33,8 @@ var status_text:Label
 var progression:Label
 var previous:Button
 var following:Button
-var map_preview:Control
-var layout:HBoxContainer
+var map_preview:MapPreview
+var layout:BoxContainer
 var category:="all"
 var category_buttons:Dictionary={}
 var target:Variant=null
@@ -92,7 +92,7 @@ func setup(source:RefCounted,sites:Array=[],position:Vector3=Vector3.ZERO)->void
 	label(summary,"الموسوعة العلمية  /  FIELD ENCYCLOPEDIA",20,GOLD)
 	var owned_count:=catalog.matching("",-1,"owned",state).size()
 	label(summary,"%d records  •  %d owned now  •  17 eras"%[catalog.entries.size(),owned_count],14,Look.MUTED)
-	layout=HBoxContainer.new()
+	layout=BoxContainer.new()
 	layout.add_theme_constant_override("separation",10)
 	add_child(layout)
 	var left:=panel(layout,248,.88)
@@ -206,7 +206,10 @@ func refresh(reset:bool)->void:
 	if reset:page=0
 	found=catalog.matching(query.text,int(era_picker.get_item_metadata(era_picker.selected)),str(mode_picker.get_item_metadata(mode_picker.selected)),state)
 	if category!="all":
-		found=found.filter(func(e:Dictionary)->bool:return group_of(e)==category)
+		var filtered:Array[Dictionary]=[]
+		for entry:Dictionary in found:
+			if group_of(entry)==category:filtered.append(entry)
+		found=filtered
 	var pages:=maxi(1,ceili(float(found.size())/PAGE_SIZE))
 	page=clampi(page,0,pages-1)
 	previous.disabled=page==0
