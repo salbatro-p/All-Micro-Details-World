@@ -241,13 +241,13 @@ func terrain_build_protected(at: Vector2) -> bool:
 	return survey_protected(at) or Build.protected_ground(world().get("construction",{}),at)
 
 func carve(center: Vector3i,fill: bool,changed_chunks: Variant=null) -> int:
+	last_excavation={}
 	if changed_chunks is Dictionary:
 		changed_chunks.clear()
 	if not world().buildings.has("axe") or center.y < 0 or center.y > Vertical.MAX_BRUSH_CENTER:
 		return 0
 	if absi(center.x) >= MAX_COORD-3 or absi(center.z) >= MAX_COORD-3:
 		return 0
-	last_excavation={}
 	var edits: Dictionary = world().volume
 	var receipts:Dictionary=world().get("geology_receipts",{})
 	var changes := {}

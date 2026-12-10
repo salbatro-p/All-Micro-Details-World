@@ -1,5 +1,6 @@
 extends RefCounted
 const Vertical=preload("res://physics/vertical_terrain.gd")
+const Geology=preload("res://geology/strata.gd")
 ## CPU-only full tile. All inputs are immutable copies; no scene/state/RenderingServer access.
 const SIDE:=129
 const IMAGE_SIDE:=257
@@ -14,6 +15,7 @@ static func bake(job:Dictionary)->Dictionary:
 	var world:String=job.world
 	var terrain:Dictionary=job.terrain
 	var columns:Dictionary=job.columns
+	var caves:=Geology.intersecting(Geology.cave_layout(seed_value,world),origin,STRIDE)
 	var heights:=PackedFloat32Array()
 	heights.resize(STRIDE*STRIDE)
 	for z in range(STRIDE):
@@ -23,9 +25,7 @@ static func bake(job:Dictionary)->Dictionary:
 			var h:=WorldLandforms.height(wx,wz,seed_value,world)
 			if not terrain.is_empty():h+=float(terrain.get("%s:%s"%[wx,wz],0))
 			var at:=Vector2i(wx,wz)
-			if columns.has(at):
-				var column:Dictionary=columns[at]
-				h=Vertical.surface(h,column)
+			h=Geology.column_surface(at,h,columns.get(at,{}),caves)
 			heights[z*STRIDE+x]=h
 	# Image is a private CPU resource; only its bytes leave the worker.
 	var image:=Image.create(IMAGE_SIDE,IMAGE_SIDE,false,Image.FORMAT_RGB8)

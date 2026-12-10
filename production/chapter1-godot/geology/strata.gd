@@ -1,6 +1,7 @@
 extends RefCounted
 ## Seed-derived lithology, localized mineralization and finite natural cave passages.
 const Land=preload("res://frontier/world_landforms.gd")
+const Vertical=preload("res://physics/vertical_terrain.gd")
 const RAW: Array[String]=["iron_ore","copper_ore","tin_ore","bauxite","coal","sulfur","limestone","clay","quartz"]
 const LABELS={"iron_ore":"Iron ore (hematite-rich)","copper_ore":"Copper ore","tin_ore":"Tin ore (cassiterite-bearing)","bauxite":"Bauxite","coal":"Coal","sulfur":"Native sulfur","limestone":"Limestone","clay":"Clay","quartz":"Quartz","stone":"Host rock","granite":"Granite","basalt":"Basalt","sandstone":"Sandstone","shale":"Shale","soil":"Regolith"}
 const COLORS={"iron_ore":"#a75b45","copper_ore":"#68a28a","tin_ore":"#9997a2","bauxite":"#be8055","coal":"#36343a","sulfur":"#cfb854","limestone":"#c2bca5","clay":"#a97159","quartz":"#d5d7d6","granite":"#a99a92","basalt":"#525d68","sandstone":"#ad9875","shale":"#6e727b","soil":"#88735c"}
@@ -112,3 +113,28 @@ static func density(p:Vector3i,base:float,caves:Array[Dictionary])->float:
 		void_distance=minf(void_distance,v.distance_to(cc)-CHAMBER_RADIUS)
 		value=minf(value,void_distance)
 	return -.0001 if absf(value)<.0001 else value
+
+# The map represents the top solid-air intersection, not the underground floor
+# hidden by an intact roof. Only reconstruct columns close to a natural opening
+# or with edits; ordinary ocean and mountain samples take the fast path.
+static func affects_surface(at:Vector2i,base:float,caves:Array[Dictionary])->bool:
+	for cave:Dictionary in caves:
+		var bounds:Rect2=cave.rect
+		if bounds.has_point(Vector2(at)) and base>=float(cave.low)-1.0 and base<=float(cave.high)+1.0:return true
+	return false
+
+static func column_surface(at:Vector2i,base:float,column:Dictionary,caves:Array[Dictionary])->float:
+	if column.is_empty() and not affects_surface(at,base,caves):return base
+	var local:Array[Dictionary]=[]
+	for cave:Dictionary in caves:
+		var bounds:Rect2=cave.rect
+		if bounds.has_point(Vector2(at)):local.append(cave)
+	if local.is_empty():return Vertical.surface(base,column)
+	var start:=mini(Vertical.MAX_Y-1,maxi(Vertical.LEGACY_TOP-1,ceili(base)))
+	for y:int in range(start,Vertical.MIN_Y-1,-1):
+		var a:float=column.get(y,density(Vector3i(at.x,y,at.y),base-float(y),local))
+		var bb:float=column.get(y+1,density(Vector3i(at.x,y+1,at.y),base-float(y+1),local))
+		if absf(a)<.0001:a=-.0001
+		if absf(bb)<.0001:bb=-.0001
+		if a>0.0 and bb<=0.0:return float(y)+a/(a-bb)
+	return float(Vertical.MIN_Y)

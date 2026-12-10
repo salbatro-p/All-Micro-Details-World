@@ -9,7 +9,9 @@ func _initialize()->void:
 	var state:=State.new()
 	state.start(54321)
 	var caves:=state.caves()
-	check(not caves.is_empty(),"natural cave candidates")
+	check(caves.size()==9,"nine natural cave candidates for seed 54321")
+	for seed_id:int in [100579,29764,8063,6262]:
+		check(Geo.cave_layout(seed_id,"overworld").size()==9,"nine cave candidates "+str(seed_id))
 	check(caves==Geo.cave_layout(54321,"overworld"),"deterministic caves")
 	check(Geo.cave_layout(54321,"far_shore").is_empty(),"other world protected")
 	for cave:Dictionary in caves:
@@ -24,6 +26,7 @@ func _initialize()->void:
 		for band:Vector2i in bands:
 			if center.y>=band.x and center.y<band.y:covered=true
 		check(covered,"chamber slab")
+		check(absf(Geo.column_surface(Vector2i(center.x,center.z),surface,{},caves)-surface)<.001,"intact roof remains visible")
 	# Find mineralized stone deterministically, away from story and natural caves.
 	var found:=Vector3i.ZERO
 	var material:=""

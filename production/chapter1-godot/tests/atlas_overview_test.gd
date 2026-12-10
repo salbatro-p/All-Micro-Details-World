@@ -1,5 +1,6 @@
 extends SceneTree
 const Overview=preload("res://presentation/atlas_overview_worker.gd")
+const Geology=preload("res://geology/strata.gd")
 const State=preload("res://state.gd")
 func _initialize()->void:
 	var failures:Array[String]=[]
@@ -17,7 +18,7 @@ func _initialize()->void:
 	state.start(8063)
 	state.world().terrain["120:80"]=1.0
 	for p:Vector2i in [Vector2i.ZERO,Vector2i(120,80),Vector2i(-180,20),Vector2i(300,300)]:
-		if absf(Overview.sample(p.x,p.y,state.seed_value,state.occupied,state.world().terrain,{})-state.height(p.x,p.y,state.occupied))>.0001:failures.append("canonical height")
+		if absf(Overview.sample(p.x,p.y,state.seed_value,state.occupied,state.world().terrain,{})-Geology.column_surface(p,state.height(p.x,p.y,state.occupied),{},state.caves()))>.0001:failures.append("canonical height")
 	var data:=Overview.bake({"ticket":1,"center":Vector2i.ZERO,"step":8,"seed":8063,"world":"overworld","terrain":{},"columns":{}})
 	if data.side!=513 or data.rgb.size()!=513*513*3:failures.append("regional image bytes")
 	var wide:=Overview.bake({"ticket":2,"center":Vector2i(384,-384),"step":48,"seed":8063,"world":"overworld","terrain":{},"columns":{}})

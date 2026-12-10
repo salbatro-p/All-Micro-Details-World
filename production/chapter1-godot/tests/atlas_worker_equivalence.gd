@@ -4,6 +4,7 @@ const State=preload("res://state.gd")
 const Worker=preload("res://presentation/atlas_tile_worker.gd")
 const SEA=preload("res://physics/ocean_motion.gd").SURFACE
 const Vertical=preload("res://physics/vertical_terrain.gd")
+const Geology=preload("res://geology/strata.gd")
 
 func _initialize()->void:
 	call_deferred("run")
@@ -32,7 +33,7 @@ func run()->void:
 					var wx:=origin.x+x
 					var wz:=origin.y+z
 					var h:float=state.height(wx,wz,state.occupied)
-					if columns.has(Vector2i(wx,wz)):
+					if columns.has(Vector2i(wx,wz)) or Geology.affects_surface(Vector2i(wx,wz),h,state.caves()):
 						var base:=h
 						h=-7.
 						for y in range(maxi(16,ceili(base)),-8,-1):

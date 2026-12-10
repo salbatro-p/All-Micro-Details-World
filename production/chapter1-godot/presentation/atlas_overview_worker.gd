@@ -1,5 +1,6 @@
 extends RefCounted
 const Vertical=preload("res://physics/vertical_terrain.gd")
+const Geology=preload("res://geology/strata.gd")
 ## CPU-only multiscale atlas layer. Not a routing grid.
 const SIDE:=257
 const WIDE_SIDE:=513
@@ -24,14 +25,12 @@ static func fit_zoom(rect: Rect2) -> float:
 	# Fit the full +/-280 m expansion with breathing room.
 	return clampf(minf(rect.size.x,rect.size.y)/maxf(1.0,maxf(rect.size.x,rect.size.y))*256.0/640.0,MIN_ZOOM,1.0)
 
-static func sample(x: int,z: int,seed_id: int,world: String,terrain: Dictionary,columns: Dictionary) -> float:
+static func sample(x: int,z: int,seed_id: int,world: String,terrain: Dictionary,columns: Dictionary,cave_data:Variant=null) -> float:
 	var h:=WorldLandforms.height(x,z,seed_id,world)
 	if not terrain.is_empty(): h+=float(terrain.get("%s:%s"%[x,z],0))
 	var at:=Vector2i(x,z)
-	if columns.has(at):
-		var column:Dictionary=columns[at]
-		h=Vertical.surface(h,column)
-	return h
+	var caves:Array[Dictionary]=Geology.cave_layout(seed_id,world) if cave_data==null else cave_data
+	return Geology.column_surface(at,h,columns.get(at,{}),caves)
 
 static func bake(job: Dictionary) -> Dictionary:
 	var center:Vector2i=job.center
@@ -43,11 +42,12 @@ static func bake(job: Dictionary) -> Dictionary:
 	var side:=side_for(step)
 	var origin:=center-Vector2i.ONE*(int((side-1)/2)*step)
 	var stride:=side+1
+	var caves:=Geology.intersecting(Geology.cave_layout(seed_id,world),origin,(side+1)*step)
 	var heights:=PackedFloat32Array()
 	heights.resize(stride*stride)
 	for z: int in range(stride):
 		for x: int in range(stride):
-			heights[z*stride+x]=sample(origin.x+x*step,origin.y+z*step,seed_id,world,terrain,columns)
+			heights[z*stride+x]=sample(origin.x+x*step,origin.y+z*step,seed_id,world,terrain,columns,caves)
 	var image:=Image.create(side,side,false,Image.FORMAT_RGB8)
 	var deep:=Color("#112f40")
 	var shallow:=Color("#427d84")

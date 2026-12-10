@@ -1,5 +1,6 @@
 extends Control
 const Vertical=preload("res://physics/vertical_terrain.gd")
+const Geology=preload("res://geology/strata.gd")
 ## Seed-derived topographic navigation. No second 3D camera, no fake roads.
 const SEA_LEVEL=preload("res://physics/ocean_motion.gd").SURFACE
 const SIDE:=129
@@ -230,9 +231,8 @@ func rebuild_column_index()->void:
 func surface_height(x:int,z:int)->float:
 	var base:float=game.state.height(x,z,pending_world)
 	var at:=Vector2i(x,z)
-	if not edited_columns.has(at):return base
-	var column:Dictionary=edited_columns[at]
-	return Vertical.surface(base,column)
+	var caves:Array[Dictionary]=game.state.caves() if pending_world==game.state.occupied else Geology.cave_layout(game.state.seed_value,pending_world)
+	return Geology.column_surface(at,base,edited_columns.get(at,{}),caves)
 
 func request_tile(at:Vector2)->void:
 	var request_started:=Time.get_ticks_usec()

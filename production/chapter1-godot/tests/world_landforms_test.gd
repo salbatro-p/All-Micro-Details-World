@@ -2,6 +2,7 @@ extends SceneTree
 const Land=preload("res://frontier/world_landforms.gd")
 const State=preload("res://state.gd")
 const Overview=preload("res://presentation/atlas_overview_worker.gd")
+const Geology=preload("res://geology/strata.gd")
 func _initialize()->void:
 	var failures:Array[String]=[]
 	for seed_id: int in [54321,100579,29764,8063,6262]:
@@ -36,7 +37,7 @@ func _initialize()->void:
 		for p: Vector2i in [Vector2i(6000,0),Vector2i(0,-6000),Vector2i(8192,8192)]:
 			if state.baseline(p.x,p.y,"overworld")!=Land.DEEP:failures.append("open ocean")
 		for p: Vector2i in [Vector2i(130,70),Vector2i(1120,-1320),Vector2i(4000,4000)]:
-			if Overview.sample(p.x,p.y,seed_id,"overworld",{}, {})!=state.baseline(p.x,p.y,"overworld"):failures.append("overview mismatch")
+			if Overview.sample(p.x,p.y,seed_id,"overworld",{}, {})!=Geology.column_surface(p,state.baseline(p.x,p.y,"overworld"),{},state.caves()):failures.append("overview mismatch")
 		print("WORLD_GEOGRAPHY ",JSON.stringify({"seed":seed_id,"starter_dry_m2":dry,"highland_m2":mountain,"peak_m":peak,"inner_wet_samples":inner_wet,"ocean_fraction":fraction}))
 	print("WORLD_GEOGRAPHY failures=",failures)
 	quit(0 if failures.is_empty() else 1)
