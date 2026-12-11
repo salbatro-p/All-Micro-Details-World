@@ -9301,9 +9301,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "albertosaurus_sarcophagus"
+        "profile": "albertosaurus_sarcophagus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus.glb"
       }
     },
     {
@@ -9376,9 +9377,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "utahraptor_ostrommaysi"
+        "profile": "utahraptor_ostrommaysi",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi.glb"
       }
     },
     {
@@ -9415,9 +9417,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "velociraptor_mongoliensis"
+        "profile": "velociraptor_mongoliensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis.glb"
       }
     },
     {

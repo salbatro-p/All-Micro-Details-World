@@ -1,0 +1,304 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "albertosaurus_sarcophagus",
+      "path": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus.glb",
+          "triangles": 16112
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus_lod1.glb",
+          "triangles": 6960
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus_lod2.glb",
+          "triangles": 3840
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "utahraptor_ostrommaysi",
+      "path": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi.glb",
+          "triangles": 17536
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi_lod1.glb",
+          "triangles": 7736
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi_lod2.glb",
+          "triangles": 4292
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "velociraptor_mongoliensis",
+      "path": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis.glb",
+          "triangles": 17464
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis_lod1.glb",
+          "triangles": 7700
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis_lod2.glb",
+          "triangles": 4256
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "albertosaurus_sarcophagus",
+      "levels": [
+        {
+          "filename": "albertosaurus_sarcophagus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus.glb",
+          "vertices": 9788,
+          "triangles": 16112,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1087756,
+          "sha": "0228610377bb73fad971893fd27a627a849a6ed5"
+        },
+        {
+          "filename": "albertosaurus_sarcophagus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus_lod1.glb",
+          "vertices": 4776,
+          "triangles": 6960,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 617048,
+          "sha": "52c256db2863f1a26af8da631f6d89672cf25cfd"
+        },
+        {
+          "filename": "albertosaurus_sarcophagus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus_lod2.glb",
+          "vertices": 2978,
+          "triangles": 3840,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 450164,
+          "sha": "f4ed61dbd89595b1b713ee82afe0edf91941f655"
+        }
+      ]
+    },
+    {
+      "id": "utahraptor_ostrommaysi",
+      "levels": [
+        {
+          "filename": "utahraptor_ostrommaysi.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi.glb",
+          "vertices": 11156,
+          "triangles": 17536,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1203856,
+          "sha": "01596155b0d96cf9cfba4dd1f05c6f3a2d59f3a9"
+        },
+        {
+          "filename": "utahraptor_ostrommaysi_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi_lod1.glb",
+          "vertices": 5514,
+          "triangles": 7736,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 679576,
+          "sha": "d9c04c924b539ef242189e096f1eaeacc25ecc6a"
+        },
+        {
+          "filename": "utahraptor_ostrommaysi_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi_lod2.glb",
+          "vertices": 3401,
+          "triangles": 4292,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 486124,
+          "sha": "63b42734f1445327079ba518de2103fc96bf1422"
+        }
+      ]
+    },
+    {
+      "id": "velociraptor_mongoliensis",
+      "levels": [
+        {
+          "filename": "velociraptor_mongoliensis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis.glb",
+          "vertices": 11086,
+          "triangles": 17464,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1197880,
+          "sha": "7187d85b05e6446498a578cc930e0bf9a1d648dc"
+        },
+        {
+          "filename": "velociraptor_mongoliensis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis_lod1.glb",
+          "vertices": 5479,
+          "triangles": 7700,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 676564,
+          "sha": "e41830f0df4344a74a971de131102f7e1ba62986"
+        },
+        {
+          "filename": "velociraptor_mongoliensis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis_lod2.glb",
+          "vertices": 3366,
+          "triangles": 4256,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 483096,
+          "sha": "c979f19d032bb3966cf8cf6ef04a69c8695771c7"
+        }
+      ]
+    }
+  ]
+}
