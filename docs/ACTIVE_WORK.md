@@ -1,5 +1,8 @@
 # Active work — player experience first
 
+## P03/P04 bundled owner asset — 2026-12-11
+The actual latest character bytes are now delivered in the canonical private main checkout, not just registered. Normal Godot startup reconstructs and verifies them automatically, including inventory. [Scope and limitations](P03_P04_BUNDLED_OWNER_ASSET_20261211.md). Native visual gates and garment blockers remain; no new native proof.
+
 ## P03/P04 registry reconciliation — 2026-12-11
 [Registry and integration scope](P03_P04_RECONCILIATION_20261211.md). Eight previously unregistered archives now indexed; exact private folder paths retained. Latest P03 facial candidate remains the sole selected model. Native and garment gates remain open.
 

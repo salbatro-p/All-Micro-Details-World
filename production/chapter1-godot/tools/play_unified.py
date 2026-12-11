@@ -43,6 +43,18 @@ def find(name):
                 return path
     return next((p for p in candidates if p.is_file()), None)
 
+def bundled_model():
+    folder = PROJECT/"art"/"p03"/"owner_payload"
+    parts = [folder/f"anfa-{i:02d}.bin" for i in range(11)]
+    try:
+        if any(p.stat().st_size != (2000000 if i < 10 else 501572) for i,p in enumerate(parts)):
+            return None
+        raw = b"".join(p.read_bytes() for p in parts)
+        return raw if len(raw) == MODEL_SIZE and sha(raw) == MODEL_SHA else None
+    except OSError:
+        return None
+
+
 def unpack(path, target):
     raw = path.read_bytes()
     if len(raw) != ZIP_SIZE or sha(raw) != ZIP_SHA:
@@ -119,6 +131,10 @@ def main():
     if args.input and args.input.suffix.lower()==".zip":
         if args.input.name==ZIP:anfa=args.input.resolve()
         else:coastal=args.input.resolve()
+    # Normal play uses the self-contained private main checkout; an explicit
+    # ZIP argument still invokes the existing isolated native preflight.
+    bundled = not args.baseline and not (args.input and args.input.name == ZIP) and bundled_model() is not None
+    if bundled:anfa=None
     if args.baseline:coastal=anfa=None
     with tempfile.TemporaryDirectory(prefix="wildhaven-unified-") as temp:
         work=Path(temp)
@@ -149,6 +165,8 @@ def main():
             except (OSError,ValueError,zipfile.BadZipFile) as e:
                 flags.append("--anfa-baseline")
                 print("P03 fallback:",e,flush=True)
+        elif bundled:
+            print("Exact P03 bundled in official game. Godot will load it automatically.",flush=True)
         elif not args.baseline:
             print("Optional private P03 package:",URL,flush=True)
             print("Place exact ZIP in Downloads or beside PLAY-WILDHAVEN.cmd.",flush=True)

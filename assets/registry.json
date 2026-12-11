@@ -824,7 +824,14 @@
         "glb_sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906"
       },
       "visual_spec": "docs/design/PROTAGONIST_VISUAL.md",
-      "immutable_review_folder": "P03-facial-geometry-review-20261210"
+      "immutable_review_folder": "P03-facial-geometry-review-20261210",
+      "owner_checkout_payload": {
+        "manifest": "production/chapter1-godot/art/p03/owner_payload/manifest.json",
+        "bytes": 20501572,
+        "sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906",
+        "raw_drive_file_id": "1xVW3r73zp1Z3h58WG9rvcYJgKS_n4aM2",
+        "status": "BUNDLED_PRIVATE_OWNER_PREVIEW_NATIVE_PENDING"
+      }
     },
     {
       "asset_id": "ANFA_P03_GEOMETRY_LOD_REVIEW",

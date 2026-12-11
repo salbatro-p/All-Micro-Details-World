@@ -1,0 +1,66 @@
+{
+  "status": "BUNDLED_PRIVATE_OWNER_PREVIEW_NATIVE_PENDING",
+  "model_sha256": "19c2533c6a3578f5e4a63ca588951a5241e54cbb5ab9c8f15125dd27982ab906",
+  "bytes": 20501572,
+  "raw_drive_file_id": "1xVW3r73zp1Z3h58WG9rvcYJgKS_n4aM2",
+  "source_archive": "18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-",
+  "parts": [
+    {
+      "path": "anfa-00.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "f7dd2d7290ff53305a07daa083979e04ecf3e2a9"
+    },
+    {
+      "path": "anfa-01.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "f28714b9457d891f379dab05ad284728e9461422"
+    },
+    {
+      "path": "anfa-02.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "909226f5b2a255e8b4fc3d876144f9086a6c31da"
+    },
+    {
+      "path": "anfa-03.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "e68638014afbdd91af569176681835a003cd2321"
+    },
+    {
+      "path": "anfa-04.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "8b409546fe3630c4205dc74e62bbe7fc739db8b9"
+    },
+    {
+      "path": "anfa-05.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "c503a893d51ec9d3ce538e16f4403865bf018cc7"
+    },
+    {
+      "path": "anfa-06.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "95862ea872cf08fc97068fd9099e37b5193290ea"
+    },
+    {
+      "path": "anfa-07.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "9514609d0f6a75e33d25905cdf11438f248267a2"
+    },
+    {
+      "path": "anfa-08.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "7ff3bcfd50baccd132f42e73a2e11c27e955a70e"
+    },
+    {
+      "path": "anfa-09.bin",
+      "bytes": 2000000,
+      "git_blob_sha": "6a0bcb7c0a1108cecdc9397513e462018f1a0dcb"
+    },
+    {
+      "path": "anfa-10.bin",
+      "bytes": 501572,
+      "git_blob_sha": "caa48ee6bfc070ca257aa57d7560301978d29945"
+    }
+  ],
+  "native_execution": false,
+  "release_allowed": false
+}

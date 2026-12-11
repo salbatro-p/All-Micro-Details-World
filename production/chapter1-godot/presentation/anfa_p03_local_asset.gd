@@ -8,6 +8,9 @@ const ZIP_SIZE:=57309436
 const ZIP_SHA:="21df102045d8ac7a546fddf3171b1f9999ceb51312331d6c8f6ad2885b6974fa"
 const SOURCE:="https://drive.google.com/file/d/18dTn3L5IY8bIa-58QPFyAY8b8NyIkcf-/view"
 const CACHE_DIR:="user://private_anfa_assets"
+const BUNDLED_DIR:="res://art/p03/owner_payload"
+const PART_COUNT:=11
+const PART_SIZE:=2000000
 static var searched:=false
 static var selected:=""
 static var status:="not searched"
@@ -45,6 +48,9 @@ static func cache_from_zip(path:String,target:String) -> bool:
 		return false
 	var bytes:=zip.read_file(MODEL)
 	zip.close()
+	return cache_from_bytes(bytes,target)
+
+static func cache_from_bytes(bytes:PackedByteArray,target:String)->bool:
 	if bytes.size()!=MODEL_SIZE or digest(bytes)!=MODEL_SHA:return false
 	if DirAccess.make_dir_recursive_absolute(target.get_base_dir())!=OK:return false
 	var tmp:=target+".tmp-"+str(OS.get_process_id())+"-"+str(Time.get_ticks_usec())
@@ -62,6 +68,25 @@ static func cache_from_zip(path:String,target:String) -> bool:
 		return exact_file(target,MODEL_SIZE,MODEL_SHA)
 	return exact_file(target,MODEL_SIZE,MODEL_SHA)
 
+# The private main checkout contains the exact model bytes, not a second game.
+# Splitting is transport only. No network, ZIP download or external script.
+static func bundled_bytes()->PackedByteArray:
+	var data:=PackedByteArray()
+	for index in range(PART_COUNT):
+		var path:=BUNDLED_DIR.path_join("anfa-%02d.bin"%index)
+		var expected:=PART_SIZE if index<PART_COUNT-1 else MODEL_SIZE-PART_SIZE*(PART_COUNT-1)
+		var file:=FileAccess.open(path,FileAccess.READ)
+		if file==null:return PackedByteArray()
+		if file.get_length()!=expected:
+			file.close()
+			return PackedByteArray()
+		var part:=file.get_buffer(expected)
+		file.close()
+		if part.size()!=expected:return PackedByteArray()
+		data.append_array(part)
+	if data.size()!=MODEL_SIZE or digest(data)!=MODEL_SHA:return PackedByteArray()
+	return data
+
 static func resolve() -> String:
 	if not direct_allowed():return ""
 	if searched:return selected
@@ -73,6 +98,15 @@ static func resolve() -> String:
 		print("ANFA P03: ",status)
 		return selected
 	var args:=OS.get_cmdline_user_args()
+	# Keep explicit ZIP test fixtures isolated from the bundled normal path.
+	var zip_test:=false
+	for arg in args:
+		if arg.begins_with("--anfa-p03-test-zip="):zip_test=true
+	if not zip_test and cache_from_bytes(bundled_bytes(),target):
+		selected=target
+		status="verified Anfa P03 installed from official game files"
+		print("ANFA P03: ",status)
+		return selected
 	var candidates:Array[String]=[]
 	if "--anfa-p03-direct-test" in args:
 		for arg in args:
@@ -91,6 +125,6 @@ static func resolve() -> String:
 			status="verified and installed persistent local asset"
 			print("ANFA P03: ",status," from ",path)
 			return selected
-	status="exact private P03 ZIP missing or invalid; standard avatar retained"
+	status="bundled model and private P03 ZIP missing or invalid; standard avatar retained"
 	print("ANFA P03: ",status,". Source: ",SOURCE)
 	return ""

@@ -1,5 +1,8 @@
 # Asset transaction log
 
+## 2026-12-11 — owner requested self-contained game asset
+- Exact v0.10 GLB (20,501,572 bytes) now stored as 11 byte-identical transport chunks in private main, with raw backup in private Drive, original archive unchanged. SHA-pinned reconstruction in normal Godot startup and launcher. This is owner preview, not release approval. Native runtime gates remain.
+
 ## 2026-12-11 — P03/P04 registry reconciliation
 - Added eight existing private ZIP archives (199529800 bytes, 179 entries); checked all nine including existing v0.10 against Drive metadata and local CRC. No reupload or permission change. Registry 24 → 32. Exact dated-folder validation and cache launcher lookup corrected. [Scope](P03_P04_RECONCILIATION_20261211.md).
 
