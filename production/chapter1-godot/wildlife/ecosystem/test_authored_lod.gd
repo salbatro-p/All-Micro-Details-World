@@ -18,7 +18,7 @@ func run() -> void:
 	var verified:=0
 	for id: String in atlas.species:
 		var path:=str(atlas.species[id].art.get("hero_asset",""))
-		if not ("/batch15/" in path or "/batch17/" in path or "/batch18/" in path or "/batch19/" in path or "/batch20/" in path or "/batch21/" in path or "/batch22/" in path or "/batch23/" in path or "/batch24/" in path or "/batch25/" in path or "/batch26/" in path or "/batch27/" in path or "/batch28/" in path or "/batch29/" in path or "/batch30/" in path or "/batch31/" in path or "/batch32/" in path or "/batch33/" in path or "/batch34/" in path or "/batch35/" in path or "/batch36/" in path or "/batch37/" in path): continue
+		if not ("/batch15/" in path or "/batch17/" in path or "/batch18/" in path or "/batch19/" in path or "/batch20/" in path or "/batch21/" in path or "/batch22/" in path or "/batch23/" in path or "/batch24/" in path or "/batch25/" in path or "/batch26/" in path or "/batch27/" in path or "/batch28/" in path or "/batch29/" in path or "/batch30/" in path or "/batch31/" in path or "/batch32/" in path or "/batch33/" in path or "/batch34/" in path or "/batch35/" in path or "/batch36/" in path or "/batch37/" in path or "/batch38/" in path): continue
 		var packed:=ResourceLoader.load(path,"PackedScene") as PackedScene
 		if packed==null:
 			failures.append(id+": missing base")
@@ -48,6 +48,6 @@ func run() -> void:
 			verified+=1
 		actor.free()
 		await process_frame
-	check(verified==102,"batch15/17/18/19/20/21/22/23/24/25/26/27/28/29/30/31/32/33/34/35/36/37 compatible asset coverage")
+	check(verified==105,"batch15/17/18/19/20/21/22/23/24/25/26/27/28/29/30/31/32/33/34/35/36/37/38 compatible asset coverage")
 	print("P05 authored LOD verified=",verified," failures=",failures)
 	quit(1 if not failures.is_empty() else 0)

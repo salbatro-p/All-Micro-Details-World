@@ -1,0 +1,346 @@
+{
+  "status": "unverified_parametric_candidate",
+  "static_validation": "passed",
+  "native_godot": "NOT_RUN",
+  "assets": [
+    {
+      "id": "raphus_cucullatus",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch38/raphus_cucullatus.glb",
+          "vertices": 10731,
+          "triangles": 16298,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 1221676,
+          "bounds_m": {
+            "min": [
+              -0.2547811837660903,
+              0.0024993768297786427,
+              -0.4576
+            ],
+            "max": [
+              0.2547811837660903,
+              1.1300344317802955,
+              0.6172032743587489
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch38/raphus_cucullatus_lod1.glb",
+          "vertices": 4197,
+          "triangles": 5544,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 621840,
+          "bounds_m": {
+            "min": [
+              -0.25444874942950524,
+              0.0022985622201691057,
+              -0.4576
+            ],
+            "max": [
+              0.2547811837660903,
+              1.1307999999999998,
+              0.6172032743587489
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch38/raphus_cucullatus_lod2.glb",
+          "vertices": 1908,
+          "triangles": 2032,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 414884,
+          "bounds_m": {
+            "min": [
+              -0.25342927142988453,
+              0.0024993768297786427,
+              -0.4576
+            ],
+            "max": [
+              0.2547811837660903,
+              1.1231572120988478,
+              0.6171643305276205
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aepyornis_maximus",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch38/aepyornis_maximus.glb",
+          "vertices": 10591,
+          "triangles": 16118,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 1209304,
+          "bounds_m": {
+            "min": [
+              -0.5629782065282343,
+              -0.0069348819418160144,
+              -0.8970000000000001
+            ],
+            "max": [
+              0.5629782065282343,
+              3.1873792423737277,
+              0.9811777312073483
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch38/aepyornis_maximus_lod1.glb",
+          "vertices": 4127,
+          "triangles": 5472,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 615820,
+          "bounds_m": {
+            "min": [
+              -0.5621156741954729,
+              -0.007460344778262948,
+              -0.8970000000000001
+            ],
+            "max": [
+              0.5629782065282343,
+              3.1884,
+              0.9811777312073483
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch38/aepyornis_maximus_lod2.glb",
+          "vertices": 1860,
+          "triangles": 1992,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 410844,
+          "bounds_m": {
+            "min": [
+              -0.5590915747925593,
+              -0.0069348819418160144,
+              -0.8970000000000001
+            ],
+            "max": [
+              0.5629782065282343,
+              3.1782096161317974,
+              0.9811607390710005
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dinornis_robustus",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch38/dinornis_robustus.glb",
+          "vertices": 9023,
+          "triangles": 13898,
+          "joints": 27,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 1051756,
+          "bounds_m": {
+            "min": [
+              -0.4105831606701587,
+              -0.0026542105722918794,
+              -0.7072
+            ],
+            "max": [
+              0.4105831606701587,
+              3.2169615205212763,
+              0.8853948956649529
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch38/dinornis_robustus_lod1.glb",
+          "vertices": 3403,
+          "triangles": 4632,
+          "joints": 27,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 535916,
+          "bounds_m": {
+            "min": [
+              -0.4099991544031849,
+              -0.003009479431970887,
+              -0.7072
+            ],
+            "max": [
+              0.4105831606701587,
+              3.2178000000000004,
+              0.8853948956649529
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch38/dinornis_robustus_lod2.glb",
+          "vertices": 1428,
+          "triangles": 1600,
+          "joints": 27,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "peck",
+            "scratch"
+          ],
+          "bytes": 357332,
+          "bounds_m": {
+            "min": [
+              -0.4080101365082647,
+              -0.0026542105722918794,
+              -0.7072
+            ],
+            "max": [
+              0.4105831606701587,
+              3.2094293275368337,
+              0.8853787267842076
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

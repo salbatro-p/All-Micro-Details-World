@@ -9040,9 +9040,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "raphus_cucullatus"
+        "profile": "raphus_cucullatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch38/raphus_cucullatus.glb"
       }
     },
     {
@@ -9115,9 +9116,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "aepyornis_maximus"
+        "profile": "aepyornis_maximus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch38/aepyornis_maximus.glb"
       }
     },
     {
@@ -9152,9 +9154,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dinornis_robustus"
+        "profile": "dinornis_robustus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch38/dinornis_robustus.glb"
       }
     },
     {

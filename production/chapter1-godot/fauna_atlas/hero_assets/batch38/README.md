@@ -1,0 +1,3 @@
+# Batch38 — extinct flightless bird review candidates
+
+Dodo: compact body, hooked bill, reduced wings, curled pale tail. Elephant bird: stout body, robust legs and reduced wings. Giant moa: tall neck, narrow body and no external wings. Species-specific illustrative dimensions, layered geometric feather vanes, vertex pigments, articulated neck/leg/toe/jaw rigs, 14 in-place review clips, 25 key samples, three LODs each. Static GLB header/bounds, normals, skin weights, topology, animation keys and LOD rig/extent validation passed. No native Godot import, deformation, foot contact, gameplay, scientific reconstruction or AAA visual certification. No final 4K textures. Release and narrative gates remain unchanged. World files untouched.
