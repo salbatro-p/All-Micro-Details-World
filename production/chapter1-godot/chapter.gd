@@ -585,9 +585,9 @@ func load_world() -> void:
 	fauna_encounter=FaunaEncounter.new()
 	fauna_encounter.name="ExperimentalFaunaEncounters"
 	scene_world.add_child(fauna_encounter)
-	if state.occupied=="overworld" and ("--p05-ecosystem" in OS.get_cmdline_user_args() or "--p05-catalog-stream" in OS.get_cmdline_user_args()):
+	if state.occupied=="overworld" and (not is_test or "--p05-ecosystem" in OS.get_cmdline_user_args() or "--p05-catalog-stream" in OS.get_cmdline_user_args()):
 		wildlife_stream=WildlifeStream.new()
-		wildlife_stream.name="P05EcosystemPilot"
+		wildlife_stream.name="WorldWildlife"
 		scene_world.add_child(wildlife_stream)
 	flora_field=FloraField.new()
 	flora_field.name="BotanicalFieldPatches"
@@ -1158,7 +1158,7 @@ func fill_fauna_encounter() -> void:
 	rebuild.call("")
 	var notice:=Label.new()
 	notice.text=fauna_encounter.status
-	if is_instance_valid(wildlife_stream): notice.text+="\nP05 streaming pilot: "+str(wildlife_stream.metrics())
+	if is_instance_valid(wildlife_stream): notice.text+="\nWorld wildlife: "+str(wildlife_stream.metrics())
 	if not fauna_encounter.session_observations.is_empty():
 		for observed_id in fauna_encounter.session_observations:
 			var evidence: Dictionary=fauna_encounter.session_observations[observed_id]

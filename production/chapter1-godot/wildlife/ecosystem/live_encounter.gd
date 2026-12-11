@@ -8,6 +8,7 @@ const Cues=preload("res://wildlife/ecosystem/review_cues.gd")
 var cue_player: AudioStreamPlayer3D
 var cue_left:=0.0
 var streaming:=false
+var stationary:=false
 var wildlife_neighbors: Array[CharacterBody3D]=[]
 var hunt_target: CharacterBody3D
 var captured:=false
@@ -50,8 +51,8 @@ func configure(game: Node3D,d: Dictionary,visual_origin: Vector3,box: AABB,kind:
 	center_offset=box.get_center()
 	var hull:=CollisionShape3D.new()
 	var shape:=CapsuleShape3D.new()
-	shape.radius=clampf(minf(box.size.x,box.size.z)*0.4,0.04,0.9)
-	shape.height=maxf(shape.radius*2.0,box.size.y*0.88)
+	shape.radius=clampf(minf(box.size.x,box.size.z)*0.35,0.035,8.0)
+	shape.height=maxf(shape.radius*2.0,box.size.y)
 	half_height=shape.height*0.5
 	hull.shape=shape
 	add_child(hull)
@@ -270,6 +271,7 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 			last_observed_state=state
 			last_observed_medium=motion_medium
 	if not desired.is_zero_approx(): heading=desired
+	if stationary:desired=Vector3.ZERO
 	if not heading.is_zero_approx(): rotation.y=lerp_angle(rotation.y,atan2(-heading.x,-heading.z),minf(1.0,dt*8.0))
 	var speed:=float(definition.run_mps if memory.state in ["flee","chase"] else definition.walk_mps)
 	if memory.state=="stalk": speed*=0.65
@@ -306,10 +308,12 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 		failed=true
 
 func clip_candidates() -> Array[String]:
-	if motion_medium=="air": return ["fly","glide","idle"]
-	if motion_medium=="swim": return ["swim","idle"]
-	if memory.state=="defend": return ["warn","attack","alert","idle"]
+	if stationary:return ["idle"]
+	if motion_medium=="air": return ["flight","fly","glide","idle"]
+	if motion_medium=="swim": return ["swim","cruise","idle"]
+	if memory.state=="defend": return ["warn","attack","defend","bite","alert","idle"]
 	if memory.state=="recover": return ["recover","idle"]
+	if memory.state=="chase" and get_real_velocity().length()>.25:return ["charge","run","walk","idle"]
 	if memory.state=="flee" and get_real_velocity().length()>.25: return ["flee","run","walk","idle"]
 	if memory.state=="watch": return ["alert","idle"]
 	if memory.state=="forage" and desired.is_zero_approx(): return ["eat","feed","idle"]

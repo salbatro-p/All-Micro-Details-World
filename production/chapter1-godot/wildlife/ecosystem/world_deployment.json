@@ -1,0 +1,6952 @@
+{
+  "version": 1,
+  "owner_authorized_candidate_deployment": true,
+  "scientific_approval": false,
+  "native_validation": "NOT_RUN",
+  "count": 256,
+  "media": {
+    "land": 192,
+    "water": 49,
+    "air": 15
+  },
+  "paleo_count": 68,
+  "freshwater_requires_real_habitat": [
+    "ornithorhynchus_anatinus",
+    "ambystoma_mexicanum",
+    "andrias_japonicus",
+    "hirudo_medicinalis",
+    "daphnia_magna",
+    "hydra_vulgaris",
+    "schmidtea_mediterranea",
+    "electrophorus_electricus",
+    "pygocentrus_nattereri",
+    "arapaima_gigas",
+    "protopterus_annectens",
+    "chelydra_serpentina"
+  ],
+  "species": [
+    {
+      "id": "panthera_leo",
+      "asset": "res://fauna_atlas/hero_assets/batch01/panthera_leo.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "acinonyx_jubatus",
+      "asset": "res://fauna_atlas/hero_assets/batch01/acinonyx_jubatus.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "leptailurus_serval",
+      "asset": "res://fauna_atlas/hero_assets/batch01/leptailurus_serval.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "caracal_caracal",
+      "asset": "res://fauna_atlas/hero_assets/batch01/caracal_caracal.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "felis_lybica",
+      "asset": "res://fauna_atlas/hero_assets/batch01/felis_lybica.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "panthera_pardus",
+      "asset": "res://fauna_atlas/hero_assets/batch01/panthera_pardus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "panthera_tigris",
+      "asset": "res://fauna_atlas/hero_assets/batch01/panthera_tigris.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "panthera_uncia",
+      "asset": "res://fauna_atlas/hero_assets/batch01/panthera_uncia.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lynx_lynx",
+      "asset": "res://fauna_atlas/hero_assets/batch01/lynx_lynx.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "felis_silvestris",
+      "asset": "res://fauna_atlas/hero_assets/batch01/felis_silvestris.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "panthera_onca",
+      "asset": "res://fauna_atlas/hero_assets/batch02/panthera_onca.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "puma_concolor",
+      "asset": "res://fauna_atlas/hero_assets/batch02/puma_concolor.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "leopardus_pardalis",
+      "asset": "res://fauna_atlas/hero_assets/batch02/leopardus_pardalis.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lynx_rufus",
+      "asset": "res://fauna_atlas/hero_assets/batch02/lynx_rufus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "rainforest",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "canis_lupus",
+      "asset": "res://fauna_atlas/hero_assets/batch02/canis_lupus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "vulpes_vulpes",
+      "asset": "res://fauna_atlas/hero_assets/batch02/vulpes_vulpes.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "vulpes_lagopus",
+      "asset": "res://fauna_atlas/hero_assets/batch02/vulpes_lagopus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "canis_latrans",
+      "asset": "res://fauna_atlas/hero_assets/batch02/canis_latrans.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lycaon_pictus",
+      "asset": "res://fauna_atlas/hero_assets/batch02/lycaon_pictus.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "desert"
+      ],
+      "islands": [
+        1,
+        5,
+        8,
+        14
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "canis_mesomelas",
+      "asset": "res://fauna_atlas/hero_assets/batch02/canis_mesomelas.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "desert"
+      ],
+      "islands": [
+        1,
+        5,
+        8,
+        14
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "vulpes_zerda",
+      "asset": "res://fauna_atlas/hero_assets/batch03/vulpes_zerda.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "desert"
+      ],
+      "islands": [
+        1,
+        5,
+        8,
+        14
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ursus_arctos",
+      "asset": "res://fauna_atlas/hero_assets/batch03/ursus_arctos.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ursus_americanus",
+      "asset": "res://fauna_atlas/hero_assets/batch03/ursus_americanus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ursus_thibetanus",
+      "asset": "res://fauna_atlas/hero_assets/batch03/ursus_thibetanus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ursus_maritimus",
+      "asset": "res://fauna_atlas/hero_assets/batch03/ursus_maritimus.glb",
+      "medium": "land",
+      "habitats": [
+        "polar",
+        "coast"
+      ],
+      "islands": [
+        0,
+        3,
+        6,
+        7,
+        10,
+        11,
+        12
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ailuropoda_melanoleuca",
+      "asset": "res://fauna_atlas/hero_assets/batch03/ailuropoda_melanoleuca.glb",
+      "medium": "land",
+      "habitats": [
+        "mountain",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        10,
+        11,
+        12,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "gulo_gulo",
+      "asset": "res://fauna_atlas/hero_assets/batch03/gulo_gulo.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "river",
+        "coast"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lutra_lutra",
+      "asset": "res://fauna_atlas/hero_assets/batch03/lutra_lutra.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "coast",
+        "woodland"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "enhydra_lutris",
+      "asset": "res://fauna_atlas/hero_assets/batch03/enhydra_lutris.glb",
+      "medium": "water",
+      "habitats": [
+        "woodland",
+        "river",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mustela_erminea",
+      "asset": "res://fauna_atlas/hero_assets/batch03/mustela_erminea.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "river",
+        "coast"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "meles_meles",
+      "asset": "res://fauna_atlas/hero_assets/batch04/meles_meles.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "river",
+        "coast"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "loxodonta_africana",
+      "asset": "res://fauna_atlas/hero_assets/batch04/loxodonta_africana.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "loxodonta_cyclotis",
+      "asset": "res://fauna_atlas/hero_assets/batch04/loxodonta_cyclotis.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "giraffa_camelopardalis",
+      "asset": "res://fauna_atlas/hero_assets/batch04/giraffa_camelopardalis.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ceratotherium_simum",
+      "asset": "res://fauna_atlas/hero_assets/batch04/ceratotherium_simum.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "diceros_bicornis",
+      "asset": "res://fauna_atlas/hero_assets/batch04/diceros_bicornis.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "equus_quagga",
+      "asset": "res://fauna_atlas/hero_assets/batch04/equus_quagga.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "equus_grevyi",
+      "asset": "res://fauna_atlas/hero_assets/batch04/equus_grevyi.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "syncerus_caffer",
+      "asset": "res://fauna_atlas/hero_assets/batch04/syncerus_caffer.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "connochaetes_taurinus",
+      "asset": "res://fauna_atlas/hero_assets/batch04/connochaetes_taurinus.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "aepyceros_melampus",
+      "asset": "res://fauna_atlas/hero_assets/batch05/aepyceros_melampus.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "gazella_dorcas",
+      "asset": "res://fauna_atlas/hero_assets/batch05/gazella_dorcas.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "hippopotamus_amphibius",
+      "asset": "res://fauna_atlas/hero_assets/batch05/hippopotamus_amphibius.glb",
+      "medium": "land",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        7,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "phacochoerus_africanus",
+      "asset": "res://fauna_atlas/hero_assets/batch05/phacochoerus_africanus.glb",
+      "medium": "land",
+      "habitats": [
+        "savanna",
+        "grassland",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "cervus_elaphus",
+      "asset": "res://fauna_atlas/hero_assets/batch05/cervus_elaphus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "alces_alces",
+      "asset": "res://fauna_atlas/hero_assets/batch05/alces_alces.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "rangifer_tarandus",
+      "asset": "res://fauna_atlas/hero_assets/batch05/rangifer_tarandus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "capreolus_capreolus",
+      "asset": "res://fauna_atlas/hero_assets/batch05/capreolus_capreolus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "bison_bison",
+      "asset": "res://fauna_atlas/hero_assets/batch05/bison_bison.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "bison_bonasus",
+      "asset": "res://fauna_atlas/hero_assets/batch05/bison_bonasus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "capra_ibex",
+      "asset": "res://fauna_atlas/hero_assets/batch06/capra_ibex.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ovis_ammon",
+      "asset": "res://fauna_atlas/hero_assets/batch06/ovis_ammon.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "saiga_tatarica",
+      "asset": "res://fauna_atlas/hero_assets/batch06/saiga_tatarica.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ovibos_moschatus",
+      "asset": "res://fauna_atlas/hero_assets/batch06/ovibos_moschatus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "antilocapra_americana",
+      "asset": "res://fauna_atlas/hero_assets/batch06/antilocapra_americana.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "tundra"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "elephas_maximus",
+      "asset": "res://fauna_atlas/hero_assets/batch06/elephas_maximus.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "rhinoceros_unicornis",
+      "asset": "res://fauna_atlas/hero_assets/batch06/rhinoceros_unicornis.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "dicerorhinus_sumatrensis",
+      "asset": "res://fauna_atlas/hero_assets/batch06/dicerorhinus_sumatrensis.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "tapirus_indicus",
+      "asset": "res://fauna_atlas/hero_assets/batch06/tapirus_indicus.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "tapirus_terrestris",
+      "asset": "res://fauna_atlas/hero_assets/batch06/tapirus_terrestris.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lama_guanicoe",
+      "asset": "res://fauna_atlas/hero_assets/batch07/lama_guanicoe.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "vicugna_vicugna",
+      "asset": "res://fauna_atlas/hero_assets/batch07/vicugna_vicugna.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "camelus_ferus",
+      "asset": "res://fauna_atlas/hero_assets/batch07/camelus_ferus.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "grassland",
+        "desert"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "gorilla_gorilla",
+      "asset": "res://fauna_atlas/hero_assets/batch07/gorilla_gorilla.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pan_troglodytes",
+      "asset": "res://fauna_atlas/hero_assets/batch07/pan_troglodytes.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pan_paniscus",
+      "asset": "res://fauna_atlas/hero_assets/batch07/pan_paniscus.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pongo_pygmaeus",
+      "asset": "res://fauna_atlas/hero_assets/batch07/pongo_pygmaeus.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pongo_abelii",
+      "asset": "res://fauna_atlas/hero_assets/batch07/pongo_abelii.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "papio_anubis",
+      "asset": "res://fauna_atlas/hero_assets/batch07/papio_anubis.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mandrillus_sphinx",
+      "asset": "res://fauna_atlas/hero_assets/batch07/mandrillus_sphinx.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "macaca_mulatta",
+      "asset": "res://fauna_atlas/hero_assets/batch08/macaca_mulatta.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lemur_catta",
+      "asset": "res://fauna_atlas/hero_assets/batch08/lemur_catta.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "alouatta_seniculus",
+      "asset": "res://fauna_atlas/hero_assets/batch08/alouatta_seniculus.glb",
+      "medium": "land",
+      "habitats": [
+        "rainforest",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "sus_scrofa",
+      "asset": "res://fauna_atlas/hero_assets/batch08/sus_scrofa.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "oryctolagus_cuniculus",
+      "asset": "res://fauna_atlas/hero_assets/batch08/oryctolagus_cuniculus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lepus_europaeus",
+      "asset": "res://fauna_atlas/hero_assets/batch08/lepus_europaeus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "sciurus_vulgaris",
+      "asset": "res://fauna_atlas/hero_assets/batch08/sciurus_vulgaris.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "castor_fiber",
+      "asset": "res://fauna_atlas/hero_assets/batch08/castor_fiber.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "castor_canadensis",
+      "asset": "res://fauna_atlas/hero_assets/batch08/castor_canadensis.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "hydrochoerus_hydrochaeris",
+      "asset": "res://fauna_atlas/hero_assets/batch08/hydrochoerus_hydrochaeris.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "procyon_lotor",
+      "asset": "res://fauna_atlas/hero_assets/batch09/procyon_lotor.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "erinaceus_europaeus",
+      "asset": "res://fauna_atlas/hero_assets/batch09/erinaceus_europaeus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "hyaena_hyaena",
+      "asset": "res://fauna_atlas/hero_assets/batch09/hyaena_hyaena.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "crocuta_crocuta",
+      "asset": "res://fauna_atlas/hero_assets/batch09/crocuta_crocuta.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "myrmecophaga_tridactyla",
+      "asset": "res://fauna_atlas/hero_assets/batch09/myrmecophaga_tridactyla.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "manis_pentadactyla",
+      "asset": "res://fauna_atlas/hero_assets/batch09/manis_pentadactyla.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "osphranter_rufus",
+      "asset": "res://fauna_atlas/hero_assets/batch09/osphranter_rufus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "phascolarctos_cinereus",
+      "asset": "res://fauna_atlas/hero_assets/batch09/phascolarctos_cinereus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "vombatus_ursinus",
+      "asset": "res://fauna_atlas/hero_assets/batch09/vombatus_ursinus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "sarcophilus_harrisii",
+      "asset": "res://fauna_atlas/hero_assets/batch10/sarcophilus_harrisii.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ornithorhynchus_anatinus",
+      "asset": "res://fauna_atlas/hero_assets/batch10/ornithorhynchus_anatinus.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "tachyglossus_aculeatus",
+      "asset": "res://fauna_atlas/hero_assets/batch10/tachyglossus_aculeatus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "balaenoptera_musculus",
+      "asset": "res://fauna_atlas/hero_assets/batch10/balaenoptera_musculus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "large_study",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "megaptera_novaeangliae",
+      "asset": "res://fauna_atlas/hero_assets/batch10/megaptera_novaeangliae.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "large_study",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "physeter_macrocephalus",
+      "asset": "res://fauna_atlas/hero_assets/batch10/physeter_macrocephalus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "large_study",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "orcinus_orca",
+      "asset": "res://fauna_atlas/hero_assets/batch10/orcinus_orca.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "tursiops_truncatus",
+      "asset": "res://fauna_atlas/hero_assets/batch10/tursiops_truncatus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "delphinapterus_leucas",
+      "asset": "res://fauna_atlas/hero_assets/batch10/delphinapterus_leucas.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "monodon_monoceros",
+      "asset": "res://fauna_atlas/hero_assets/batch10/monodon_monoceros.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "odobenus_rosmarus",
+      "asset": "res://fauna_atlas/hero_assets/batch11/odobenus_rosmarus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast",
+        "polar"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "phoca_vitulina",
+      "asset": "res://fauna_atlas/hero_assets/batch11/phoca_vitulina.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast",
+        "polar"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mirounga_leonina",
+      "asset": "res://fauna_atlas/hero_assets/batch11/mirounga_leonina.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast",
+        "polar"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "zalophus_californianus",
+      "asset": "res://fauna_atlas/hero_assets/batch11/zalophus_californianus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast",
+        "polar"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "dugong_dugon",
+      "asset": "res://fauna_atlas/hero_assets/batch11/dugong_dugon.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast",
+        "polar"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "trichechus_manatus",
+      "asset": "res://fauna_atlas/hero_assets/batch11/trichechus_manatus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast",
+        "polar"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "aquila_chrysaetos",
+      "asset": "res://fauna_atlas/hero_assets/batch11/aquila_chrysaetos.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "haliaeetus_leucocephalus",
+      "asset": "res://fauna_atlas/hero_assets/batch11/haliaeetus_leucocephalus.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "falco_peregrinus",
+      "asset": "res://fauna_atlas/hero_assets/batch11/falco_peregrinus.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "bubo_bubo",
+      "asset": "res://fauna_atlas/hero_assets/batch11/bubo_bubo.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "tyto_alba",
+      "asset": "res://fauna_atlas/hero_assets/batch12/tyto_alba.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "harpia_harpyja",
+      "asset": "res://fauna_atlas/hero_assets/batch12/harpia_harpyja.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "corvus_corax",
+      "asset": "res://fauna_atlas/hero_assets/batch12/corvus_corax.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "wetland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pica_pica",
+      "asset": "res://fauna_atlas/hero_assets/batch12/pica_pica.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "wetland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "columba_livia",
+      "asset": "res://fauna_atlas/hero_assets/batch12/columba_livia.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "wetland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ciconia_ciconia",
+      "asset": "res://fauna_atlas/hero_assets/batch12/ciconia_ciconia.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "wetland",
+        "grassland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "struthio_camelus",
+      "asset": "res://fauna_atlas/hero_assets/batch13/struthio_camelus.glb",
+      "medium": "land",
+      "habitats": [
+        "grassland",
+        "woodland",
+        "polar",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "dromaius_novaehollandiae",
+      "asset": "res://fauna_atlas/hero_assets/batch13/dromaius_novaehollandiae.glb",
+      "medium": "land",
+      "habitats": [
+        "grassland",
+        "woodland",
+        "polar",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "casuarius_casuarius",
+      "asset": "res://fauna_atlas/hero_assets/batch13/casuarius_casuarius.glb",
+      "medium": "land",
+      "habitats": [
+        "grassland",
+        "woodland",
+        "polar",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "apteryx_mantelli",
+      "asset": "res://fauna_atlas/hero_assets/batch13/apteryx_mantelli.glb",
+      "medium": "land",
+      "habitats": [
+        "grassland",
+        "woodland",
+        "polar",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "aptenodytes_forsteri",
+      "asset": "res://fauna_atlas/hero_assets/batch13/aptenodytes_forsteri.glb",
+      "medium": "land",
+      "habitats": [
+        "grassland",
+        "woodland",
+        "polar",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pygoscelis_adeliae",
+      "asset": "res://fauna_atlas/hero_assets/batch14/pygoscelis_adeliae.glb",
+      "medium": "land",
+      "habitats": [
+        "grassland",
+        "woodland",
+        "polar",
+        "coast"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "crocodylus_niloticus",
+      "asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_niloticus.glb",
+      "medium": "land",
+      "habitats": [
+        "river",
+        "wetland",
+        "coast"
+      ],
+      "islands": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "crocodylus_porosus",
+      "asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_porosus.glb",
+      "medium": "land",
+      "habitats": [
+        "river",
+        "wetland",
+        "coast"
+      ],
+      "islands": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "crocodylus_acutus",
+      "asset": "res://fauna_atlas/hero_assets/batch14/crocodylus_acutus.glb",
+      "medium": "land",
+      "habitats": [
+        "river",
+        "wetland",
+        "coast"
+      ],
+      "islands": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "alligator_mississippiensis",
+      "asset": "res://fauna_atlas/hero_assets/batch14/alligator_mississippiensis.glb",
+      "medium": "land",
+      "habitats": [
+        "river",
+        "wetland",
+        "coast"
+      ],
+      "islands": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "caiman_crocodilus",
+      "asset": "res://fauna_atlas/hero_assets/batch14/caiman_crocodilus.glb",
+      "medium": "land",
+      "habitats": [
+        "river",
+        "wetland",
+        "coast"
+      ],
+      "islands": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "gavialis_gangeticus",
+      "asset": "res://fauna_atlas/hero_assets/batch14/gavialis_gangeticus.glb",
+      "medium": "land",
+      "habitats": [
+        "river",
+        "wetland",
+        "coast"
+      ],
+      "islands": [
+        0,
+        4,
+        7,
+        9,
+        10,
+        11,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ophiophagus_hannah",
+      "asset": "res://fauna_atlas/hero_assets/batch14/ophiophagus_hannah.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest",
+        "wetland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "naja_naja",
+      "asset": "res://fauna_atlas/hero_assets/batch14/naja_naja.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest",
+        "wetland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "python_regius",
+      "asset": "res://fauna_atlas/hero_assets/batch14/python_regius.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest",
+        "wetland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "malayopython_reticulatus",
+      "asset": "res://fauna_atlas/hero_assets/batch15/malayopython_reticulatus.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest",
+        "wetland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "eunectes_murinus",
+      "asset": "res://fauna_atlas/hero_assets/batch15/eunectes_murinus.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest",
+        "wetland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "crotalus_atrox",
+      "asset": "res://fauna_atlas/hero_assets/batch15/crotalus_atrox.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest",
+        "wetland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "vipera_berus",
+      "asset": "res://fauna_atlas/hero_assets/batch15/vipera_berus.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest",
+        "wetland"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "varanus_komodoensis",
+      "asset": "res://fauna_atlas/hero_assets/batch16/varanus_komodoensis.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "varanus_niloticus",
+      "asset": "res://fauna_atlas/hero_assets/batch16/varanus_niloticus.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "iguana_iguana",
+      "asset": "res://fauna_atlas/hero_assets/batch16/iguana_iguana.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "chamaeleo_chamaeleon",
+      "asset": "res://fauna_atlas/hero_assets/batch16/chamaeleo_chamaeleon.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pogona_vitticeps",
+      "asset": "res://fauna_atlas/hero_assets/batch16/pogona_vitticeps.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "gekko_gecko",
+      "asset": "res://fauna_atlas/hero_assets/batch16/gekko_gecko.glb",
+      "medium": "land",
+      "habitats": [
+        "desert",
+        "woodland",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "chelonia_mydas",
+      "asset": "res://fauna_atlas/hero_assets/batch16/chelonia_mydas.glb",
+      "medium": "water",
+      "habitats": [
+        "coast",
+        "ocean",
+        "desert",
+        "river"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "dermochelys_coriacea",
+      "asset": "res://fauna_atlas/hero_assets/batch16/dermochelys_coriacea.glb",
+      "medium": "water",
+      "habitats": [
+        "coast",
+        "ocean",
+        "desert",
+        "river"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "caretta_caretta",
+      "asset": "res://fauna_atlas/hero_assets/batch16/caretta_caretta.glb",
+      "medium": "water",
+      "habitats": [
+        "coast",
+        "ocean",
+        "desert",
+        "river"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "testudo_graeca",
+      "asset": "res://fauna_atlas/hero_assets/batch16/testudo_graeca.glb",
+      "medium": "land",
+      "habitats": [
+        "coast",
+        "ocean",
+        "desert",
+        "river"
+      ],
+      "islands": [
+        0,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "chelonoidis_niger",
+      "asset": "res://fauna_atlas/hero_assets/batch16/chelonoidis_niger.glb",
+      "medium": "land",
+      "habitats": [
+        "coast",
+        "ocean",
+        "desert",
+        "river"
+      ],
+      "islands": [
+        0,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "chelydra_serpentina",
+      "asset": "res://fauna_atlas/hero_assets/batch16/chelydra_serpentina.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "rana_temporaria",
+      "asset": "res://fauna_atlas/hero_assets/batch16/rana_temporaria.glb",
+      "medium": "land",
+      "habitats": [
+        "wetland",
+        "river",
+        "rainforest"
+      ],
+      "islands": [
+        4,
+        7,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "bufo_bufo",
+      "asset": "res://fauna_atlas/hero_assets/batch16/bufo_bufo.glb",
+      "medium": "land",
+      "habitats": [
+        "wetland",
+        "river",
+        "rainforest"
+      ],
+      "islands": [
+        4,
+        7,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "dendrobates_tinctorius",
+      "asset": "res://fauna_atlas/hero_assets/batch16/dendrobates_tinctorius.glb",
+      "medium": "land",
+      "habitats": [
+        "wetland",
+        "river",
+        "rainforest"
+      ],
+      "islands": [
+        4,
+        7,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ambystoma_mexicanum",
+      "asset": "res://fauna_atlas/hero_assets/batch16/ambystoma_mexicanum.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "salamandra_salamandra",
+      "asset": "res://fauna_atlas/hero_assets/batch16/salamandra_salamandra.glb",
+      "medium": "land",
+      "habitats": [
+        "wetland",
+        "river",
+        "rainforest"
+      ],
+      "islands": [
+        4,
+        7,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "andrias_japonicus",
+      "asset": "res://fauna_atlas/hero_assets/batch16/andrias_japonicus.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "carcharodon_carcharias",
+      "asset": "res://fauna_atlas/hero_assets/batch17/carcharodon_carcharias.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "galeocerdo_cuvier",
+      "asset": "res://fauna_atlas/hero_assets/batch17/galeocerdo_cuvier.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "sphyrna_mokarran",
+      "asset": "res://fauna_atlas/hero_assets/batch17/sphyrna_mokarran.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "rhincodon_typus",
+      "asset": "res://fauna_atlas/hero_assets/batch17/rhincodon_typus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "large_study",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mobula_birostris",
+      "asset": "res://fauna_atlas/hero_assets/batch17/mobula_birostris.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "salmo_salar",
+      "asset": "res://fauna_atlas/hero_assets/batch17/salmo_salar.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "oncorhynchus_mykiss",
+      "asset": "res://fauna_atlas/hero_assets/batch18/oncorhynchus_mykiss.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "thunnus_thynnus",
+      "asset": "res://fauna_atlas/hero_assets/batch18/thunnus_thynnus.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "gadus_morhua",
+      "asset": "res://fauna_atlas/hero_assets/batch18/gadus_morhua.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "hippocampus_hippocampus",
+      "asset": "res://fauna_atlas/hero_assets/batch19/hippocampus_hippocampus.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "electrophorus_electricus",
+      "asset": "res://fauna_atlas/hero_assets/batch18/electrophorus_electricus.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pygocentrus_nattereri",
+      "asset": "res://fauna_atlas/hero_assets/batch18/pygocentrus_nattereri.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "arapaima_gigas",
+      "asset": "res://fauna_atlas/hero_assets/batch18/arapaima_gigas.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "latimeria_chalumnae",
+      "asset": "res://fauna_atlas/hero_assets/batch18/latimeria_chalumnae.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "protopterus_annectens",
+      "asset": "res://fauna_atlas/hero_assets/batch18/protopterus_annectens.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "apis_mellifera",
+      "asset": "res://fauna_atlas/hero_assets/batch21/apis_mellifera.glb",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mantis_religiosa",
+      "asset": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "atta_cephalotes",
+      "asset": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "solenopsis_invicta",
+      "asset": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "latrodectus_mactans",
+      "asset": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pandinus_imperator",
+      "asset": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "scolopendra_gigantea",
+      "asset": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ixodes_ricinus",
+      "asset": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "araneus_diadematus",
+      "asset": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus.glb",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "desert",
+        "rainforest"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "octopus_vulgaris",
+      "asset": "res://fauna_atlas/hero_assets/batch20/octopus_vulgaris.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "architeuthis_dux",
+      "asset": "res://fauna_atlas/hero_assets/batch20/architeuthis_dux.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "sepia_officinalis",
+      "asset": "res://fauna_atlas/hero_assets/batch20/sepia_officinalis.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "nautilus_pompilius",
+      "asset": "res://fauna_atlas/hero_assets/batch20/nautilus_pompilius.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "homarus_americanus",
+      "asset": "res://fauna_atlas/hero_assets/batch20/homarus_americanus.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "carcinus_maenas",
+      "asset": "res://fauna_atlas/hero_assets/batch20/carcinus_maenas.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean",
+        "coast"
+      ],
+      "islands": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "lumbricus_terrestris",
+      "asset": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris.glb",
+      "medium": "land",
+      "habitats": [
+        "soil",
+        "river",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "cornu_aspersum",
+      "asset": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum.glb",
+      "medium": "land",
+      "habitats": [
+        "soil",
+        "river",
+        "woodland"
+      ],
+      "islands": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        9,
+        10,
+        11,
+        13,
+        15
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "hirudo_medicinalis",
+      "asset": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "daphnia_magna",
+      "asset": "res://fauna_atlas/hero_assets/batch23/daphnia_magna.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "hydra_vulgaris",
+      "asset": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "stationary",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "schmidtea_mediterranea",
+      "asset": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea.glb",
+      "medium": "water",
+      "habitats": [
+        "river",
+        "wetland"
+      ],
+      "islands": [
+        4,
+        9,
+        13
+      ],
+      "paleo": false,
+      "locomotion": "micro",
+      "water_type": "fresh",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "smilodon_fatalis",
+      "asset": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "smilodon_populator",
+      "asset": "res://fauna_atlas/hero_assets/batch24/smilodon_populator.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "panthera_atrox",
+      "asset": "res://fauna_atlas/hero_assets/batch24/panthera_atrox.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "aenocyon_dirus",
+      "asset": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mammuthus_primigenius",
+      "asset": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mammuthus_columbi",
+      "asset": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "mammut_americanum",
+      "asset": "res://fauna_atlas/hero_assets/batch25/mammut_americanum.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "coelodonta_antiquitatis",
+      "asset": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "megaloceros_giganteus",
+      "asset": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "equus_ferus_ferus",
+      "asset": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "bos_primigenius",
+      "asset": "res://fauna_atlas/hero_assets/batch26/bos_primigenius.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "bison_priscus",
+      "asset": "res://fauna_atlas/hero_assets/batch26/bison_priscus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ursus_spelaeus",
+      "asset": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "arctodus_simus",
+      "asset": "res://fauna_atlas/hero_assets/batch26/arctodus_simus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "megatherium_americanum",
+      "asset": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "glyptodon_clavipes",
+      "asset": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "doedicurus_clavicaudatus",
+      "asset": "res://fauna_atlas/hero_assets/batch27/doedicurus_clavicaudatus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "toxodon_platensis",
+      "asset": "res://fauna_atlas/hero_assets/batch27/toxodon_platensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "macrauchenia_patachonica",
+      "asset": "res://fauna_atlas/hero_assets/batch27/macrauchenia_patachonica.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "thylacinus_cynocephalus",
+      "asset": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "diprotodon_optatum",
+      "asset": "res://fauna_atlas/hero_assets/batch27/diprotodon_optatum.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "procoptodon_goliah",
+      "asset": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "thylacoleo_carnifex",
+      "asset": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "raphus_cucullatus",
+      "asset": "res://fauna_atlas/hero_assets/batch38/raphus_cucullatus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "pinguinus_impennis",
+      "asset": "res://fauna_atlas/hero_assets/batch15/pinguinus_impennis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "aepyornis_maximus",
+      "asset": "res://fauna_atlas/hero_assets/batch38/aepyornis_maximus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "dinornis_robustus",
+      "asset": "res://fauna_atlas/hero_assets/batch38/dinornis_robustus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "tyrannosaurus_rex",
+      "asset": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "albertosaurus_sarcophagus",
+      "asset": "res://fauna_atlas/hero_assets/batch30/albertosaurus_sarcophagus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "deinonychus_antirrhopus",
+      "asset": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "utahraptor_ostrommaysi",
+      "asset": "res://fauna_atlas/hero_assets/batch30/utahraptor_ostrommaysi.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "velociraptor_mongoliensis",
+      "asset": "res://fauna_atlas/hero_assets/batch30/velociraptor_mongoliensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "spinosaurus_aegyptiacus",
+      "asset": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "carcharodontosaurus_saharicus",
+      "asset": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "giganotosaurus_carolinii",
+      "asset": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "carnotaurus_sastrei",
+      "asset": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "baryonyx_walkeri",
+      "asset": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "allosaurus_fragilis",
+      "asset": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ceratosaurus_nasicornis",
+      "asset": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "triceratops_horridus",
+      "asset": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "styracosaurus_albertensis",
+      "asset": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "protoceratops_andrewsi",
+      "asset": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "pachyrhinosaurus_canadensis",
+      "asset": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "brachiosaurus_altithorax",
+      "asset": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "diplodocus_carnegii",
+      "asset": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "apatosaurus_ajax",
+      "asset": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "giraffatitan_brancai",
+      "asset": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "argentinosaurus_huinculensis",
+      "asset": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "patagotitan_mayorum",
+      "asset": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "stegosaurus_stenops",
+      "asset": "res://fauna_atlas/hero_assets/batch35/stegosaurus_stenops.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "ankylosaurus_magniventris",
+      "asset": "res://fauna_atlas/hero_assets/batch35/ankylosaurus_magniventris.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "euoplocephalus_tutus",
+      "asset": "res://fauna_atlas/hero_assets/batch35/euoplocephalus_tutus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "kentrosaurus_aethiopicus",
+      "asset": "res://fauna_atlas/hero_assets/batch35/kentrosaurus_aethiopicus.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "parasaurolophus_walkeri",
+      "asset": "res://fauna_atlas/hero_assets/batch36/parasaurolophus_walkeri.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "edmontosaurus_annectens",
+      "asset": "res://fauna_atlas/hero_assets/batch36/edmontosaurus_annectens.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "maiasaura_peeblesorum",
+      "asset": "res://fauna_atlas/hero_assets/batch36/maiasaura_peeblesorum.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "iguanodon_bernissartensis",
+      "asset": "res://fauna_atlas/hero_assets/batch36/iguanodon_bernissartensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "quetzalcoatlus_northropi",
+      "asset": "res://fauna_atlas/hero_assets/batch37/quetzalcoatlus_northropi.glb",
+      "medium": "air",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "pteranodon_longiceps",
+      "asset": "res://fauna_atlas/hero_assets/batch37/pteranodon_longiceps.glb",
+      "medium": "air",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "anhanguera_blittersdorffi",
+      "asset": "res://fauna_atlas/hero_assets/batch37/anhanguera_blittersdorffi.glb",
+      "medium": "air",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "sarcosuchus_imperator",
+      "asset": "res://fauna_atlas/hero_assets/batch15/sarcosuchus_imperator.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "deinosuchus_riograndensis",
+      "asset": "res://fauna_atlas/hero_assets/batch15/deinosuchus_riograndensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "titanoboa_cerrejonensis",
+      "asset": "res://fauna_atlas/hero_assets/batch15/titanoboa_cerrejonensis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "otodus_megalodon",
+      "asset": "res://fauna_atlas/hero_assets/batch19/otodus_megalodon.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "large_study",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "dunkleosteus_terrelli",
+      "asset": "res://fauna_atlas/hero_assets/batch19/dunkleosteus_terrelli.glb",
+      "medium": "water",
+      "habitats": [
+        "ocean"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "marine",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 0
+    },
+    {
+      "id": "meganeura_monyi",
+      "asset": "res://fauna_atlas/hero_assets/batch39/meganeura_monyi.glb",
+      "medium": "air",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "dimetrodon_grandis",
+      "asset": "res://fauna_atlas/hero_assets/batch39/dimetrodon_grandis.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    },
+    {
+      "id": "inostrancevia_alexandri",
+      "asset": "res://fauna_atlas/hero_assets/batch39/inostrancevia_alexandri.glb",
+      "medium": "land",
+      "habitats": [
+        "paleo_reserve"
+      ],
+      "islands": [
+        12,
+        13,
+        15
+      ],
+      "paleo": true,
+      "locomotion": "mobile",
+      "water_type": "none",
+      "enabled": true,
+      "scientific_status": "provisional",
+      "forward_yaw_deg": 180
+    }
+  ]
+}

@@ -2,7 +2,7 @@ extends RefCounted
 const SHADER=preload("res://fauna_atlas/finish/painterly.gdshader")
 const PROFILE_PATH="res://fauna_atlas/finish/profiles.json"
 const MAP_ROOT="res://fauna_atlas/finish/maps/"
-const LOOP_NAMES=["idle","walk","run","swim","fly","glide","cruise","climb","hop","slither","flee"]
+const LOOP_NAMES=["idle","walk","run","swim","fly","flight","glide","cruise","climb","hop","slither","flee"]
 static var _profiles: Dictionary={}
 static var _textures: Dictionary={}
 static func profile(id: String) -> Dictionary:
