@@ -10278,9 +10278,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "parasaurolophus_walkeri"
+        "profile": "parasaurolophus_walkeri",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch36/parasaurolophus_walkeri.glb"
       }
     },
     {
@@ -10316,9 +10317,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "edmontosaurus_annectens"
+        "profile": "edmontosaurus_annectens",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch36/edmontosaurus_annectens.glb"
       }
     },
     {
@@ -10354,9 +10356,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "maiasaura_peeblesorum"
+        "profile": "maiasaura_peeblesorum",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch36/maiasaura_peeblesorum.glb"
       }
     },
     {
@@ -10391,9 +10394,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "iguanodon_bernissartensis"
+        "profile": "iguanodon_bernissartensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch36/iguanodon_bernissartensis.glb"
       }
     },
     {
