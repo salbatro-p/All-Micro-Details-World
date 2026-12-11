@@ -10,6 +10,13 @@ const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
 var ecosystem=Core.new()
 var live: CharacterBody3D
 var current_clip: StringName=&""
+const Groups=preload("res://wildlife/ecosystem/group_logic.gd")
+const Tracks=preload("res://wildlife/ecosystem/track_pool.gd")
+var companions: Array[Dictionary]=[]
+var tracks: Node3D
+var last_track: Dictionary={}
+var session_observations: Dictionary={}
+var marker_update:=0.0
 const WATER_KINDS=["cetacean","shark","sirenian","ray","fish","seahorse","eel","cephalopod","jelly","star","urchin","coral","sponge","marine_reptile"]
 const FLYING_KINDS=["bird","bat","pterosaur","butterfly"]
 const STATIONARY_KINDS=["coral","sponge","shell","urchin","star"]
@@ -63,6 +70,14 @@ func _find_player(node: Node) -> AnimationPlayer:
 		if found!=null: return found
 	return null
 func clear() -> void:
+	for entry in companions:
+		for node in [entry.body,entry.visual]:
+			if is_instance_valid(node):
+				remove_child(node)
+				node.queue_free()
+	companions.clear()
+	last_track.clear()
+	if is_instance_valid(tracks): tracks.reset()
 	if is_instance_valid(live):
 		remove_child(live)
 		live.queue_free()
@@ -87,7 +102,7 @@ func build_visual(id: String) -> Node3D:
 	var art: Dictionary=row.art
 	var path: String=str(art.get("hero_asset",""))
 	if not path.is_empty() and ResourceLoader.exists(path,"PackedScene"):
-		var packed: Resource=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_IGNORE)
+		var packed: Resource=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_REUSE)
 		if packed is PackedScene:
 			source="skinned candidate"
 			return packed.instantiate() as Node3D
@@ -186,8 +201,70 @@ func encounter(game: Node3D,id: String) -> bool:
 		live=Live.new()
 		add_child(live)
 		live.configure(game,ecosystem.definitions[id],anchor,box,live_medium)
-		status="P05 live candidate: "+label_for(id)+" · "+live_medium+" · no combat or release approval."
+		if not is_instance_valid(tracks):
+			tracks=Tracks.new()
+			add_child(tracks)
+		_spawn_companions(box,live_medium)
+		status="P05 live candidate: "+label_for(id)+" · "+live_medium+" · "+str(1+companions.size())+" individuals · no combat or release approval."
 	return true
+func _spawn_companions(box: AABB,live_medium: String) -> void:
+	var d: Dictionary=ecosystem.definitions[active_id]
+	if live_medium!="land": return
+	for i in range(1,Groups.group_size(d)):
+		var visual:=build_visual(active_id)
+		if visual==null: continue
+		add_child(visual)
+		visual.visible=false
+		var body:=Live.new()
+		add_child(body)
+		body.configure(world,d,anchor+Vector3(float(i)*2.8,0,1.6),box,live_medium)
+		var anim:=_find_player(visual)
+		if anim!=null: Finish.prepare_motion(anim)
+		companions.append({"body":body,"visual":visual,"animator":anim,"clip":&""})
+
+func _tracks_for(body: CharacterBody3D) -> void:
+	if not is_instance_valid(tracks) or body.track_events.is_empty(): return
+	var key:=body.get_instance_id()
+	var event: Dictionary=body.track_events.back()
+	if int(last_track.get(key,0))>=int(event.serial): return
+	last_track[key]=event.serial
+	var p: Vector3=event.at
+	var ray:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*.5,p-Vector3.UP*.5,1)
+	var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+	if hit.is_empty() or absf(float(hit.position.y)-p.y)>.18: return
+	tracks.emit_track(hit.position,event.heading,hit.normal,0.85 if event.species=="sus_scrofa" else 0.6)
+
+func _tick_group(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> void:
+	var all: Array[CharacterBody3D]=[live]
+	for e in companions:
+		if is_instance_valid(e.body) and not e.body.failed: all.append(e.body)
+	for body in all:
+		var peers: Array[Vector3]=[]
+		for other in all:
+			if other!=body and other.initialized: peers.append(other.global_position)
+		body.peer_positions=peers
+	for e in companions:
+		var body: CharacterBody3D=e.body
+		if body.failed:
+			e.visual.hide()
+			body.collision_layer=0
+			body.collision_mask=0
+			continue
+		body.tick(dt,player,quiet,feet_speed)
+		e.visual.visible=body.initialized and not body.failed
+		e.visual.global_position=body.visual_position()
+		e.visual.rotation.y=body.rotation.y
+		var anim: AnimationPlayer=e.animator
+		if is_instance_valid(anim):
+			var candidates: Array[String]=body.clip_candidates()
+			for wanted in candidates:
+				if anim.has_animation(wanted):
+					if str(e.clip)!=wanted or not anim.is_playing():
+						Finish.play(anim,wanted,active_id)
+						e.clip=wanted
+					break
+		_tracks_for(body)
+
 func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=0.0) -> void:
 	if not is_instance_valid(actor): return
 	if not is_instance_valid(player) or player.global_position.distance_to(anchor)>maxf(60.0,size_hint*2.0):
@@ -195,6 +272,7 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=
 		return
 	clock+=dt
 	if is_instance_valid(live):
+		_tick_group(dt,player,quiet,feet_speed)
 		live.tick(dt,player,quiet,feet_speed)
 		if live.failed:
 			clear()
@@ -203,7 +281,14 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=
 		actor.global_position=live.visual_position()
 		actor.rotation.y=live.rotation.y
 		_play(live.clip_candidates())
-		marker.text=label_for(active_id)+"\nP05 candidate · "+str(live.memory.state)+("\nObserved in this encounter" if live.observed else "")
+		if is_instance_valid(tracks): tracks.advance(dt)
+		_tracks_for(live)
+		if live.observed and not session_observations.has(active_id):
+			session_observations[active_id]={"identified":true,"observed_state":str(live.memory.state),"medium":live.motion_medium}
+		marker_update-=dt
+		if marker_update<=0.0:
+			marker_update=.25
+			marker.text=label_for(active_id)+"\nP05 candidate · "+str(live.memory.state)+("\nObserved in this session" if session_observations.has(active_id) else "")
 	if actor.has_method("animate") and source=="procedural candidate":
 		actor.animate(dt,mode)
 	# No artificial forward translation: in-place clips are not navigation.

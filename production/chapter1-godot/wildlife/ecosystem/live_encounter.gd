@@ -2,6 +2,12 @@ extends CharacterBody3D
 ## Experimental physics adapter for a catalog-defined individual. No combat damage,
 ## population release, fake food or persistent save mutations.
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
+const Groups=preload("res://wildlife/ecosystem/group_logic.gd")
+var peer_positions: Array[Vector3]=[]
+var food_goal: Dictionary={}
+var water_goal: Dictionary={}
+var resource_left:=0.0
+var track_serial:=0
 var definition: Dictionary={}
 var memory: Dictionary={}
 var host: Node3D
@@ -40,7 +46,7 @@ func configure(game: Node3D,d: Dictionary,visual_origin: Vector3,box: AABB,kind:
 	hull.shape=shape
 	add_child(hull)
 	collision_layer=8
-	collision_mask=7
+	collision_mask=15
 	motion_mode=CharacterBody3D.MOTION_MODE_GROUNDED if kind=="land" else CharacterBody3D.MOTION_MODE_FLOATING
 	floor_snap_length=0.24
 	floor_max_angle=atan(float(d.max_slope))
@@ -136,6 +142,24 @@ func _choose_direction(goal: Vector3) -> Vector3:
 		if has_waypoint: return Vector3(waypoint.x-p.x,0,waypoint.z-p.z).normalized()
 	return Core.steer(p,aim,func(q: Vector3) -> bool: return _edge(p,_surface(q)),0.8)
 
+# Actual currently available Chapter I resource markers, read-only.
+func _resource(kind: String) -> Dictionary:
+	if motion_medium!="land" or host.state.occupied!="overworld": return {}
+	if kind=="berries" and "fruit" not in definition.diet: return {}
+	var result: Dictionary={}
+	var best:=18.0
+	for i in range(host.STARTER.size()):
+		var entry: Array=host.STARTER[i]
+		if str(entry[2])!=kind: continue
+		if host.state.tick<int(host.state.world().removed.get("starter-%d"%i,-1)): continue
+		var point: Vector3=host.resource_foot(i)
+		var candidate:=_surface(point)
+		var distance:=global_position.distance_to(candidate)
+		if distance>=best or not _medium_ok(candidate): continue
+		best=distance
+		result={"position":candidate,"index":i}
+	return result
+
 func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> void:
 	if failed or not is_instance_valid(player): return
 	if not initialized:
@@ -143,6 +167,11 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 		failed=not initialized
 		if failed: return
 	elapsed+=dt
+	resource_left-=dt
+	if resource_left<=0.0:
+		resource_left=2.0
+		food_goal=_resource("berries")
+		water_goal=_resource("water")
 	route_left=maxf(0.0,route_left-dt)
 	var delta_to:=player.global_position-global_position
 	var distance:=delta_to.length()
@@ -159,10 +188,15 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 		var escape:=_edge(global_position,_surface(global_position-flat_to*0.9))
 		# No fictional resources, vulnerable-player classification or predation target.
 		# Chapter I has fixed lighting; use a fixed preview hour, not an invented live day cycle.
-		var env: Dictionary={"detected":perception.detected,"distance":distance,"threat":threat,"escape_available":escape,"provoked":distance<2.0 and noise>0.6,"hour":8.0,"food_available":false,"water_available":false}
+		var at_food:=not food_goal.is_empty() and global_position.distance_to(food_goal.position)<1.1 and _clear_line(global_position,food_goal.position)
+		var at_water:=not water_goal.is_empty() and global_position.distance_to(water_goal.position)<1.1 and _clear_line(global_position,water_goal.position)
+		var env: Dictionary={"detected":perception.detected,"distance":distance,"threat":threat,"escape_available":escape,"provoked":distance<2.0 and noise>0.6,"hour":8.0,"food_available":not food_goal.is_empty(),"water_available":not water_goal.is_empty(),"at_food":at_food,"at_water":at_water}
 		var state:=Core.step(definition,memory,env,period)
 		var goal:=home+Vector3(sin(elapsed*0.17),0,cos(elapsed*0.13))*6.0
+		if state=="explore": goal+=Groups.social_offset(global_position,peer_positions)
 		match state:
+			"forage": goal=global_position if at_food else food_goal.position
+			"drink": goal=global_position if at_water else water_goal.position
 			"flee": goal=global_position-flat_to*6.0
 			"watch","defend": heading=flat_to
 			"rest","recover": goal=global_position
@@ -185,7 +219,8 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 	move_and_slide()
 	if motion_medium=="land" and is_on_floor() and global_position.distance_to(track_at)>1.1:
 		track_at=global_position
-		track_events.append({"at":Vector3(global_position.x,float(host.ground(global_position.x,global_position.z)),global_position.z),"heading":heading,"time":elapsed,"species":definition.id})
+		track_serial+=1
+		track_events.append({"at":Vector3(global_position.x,float(host.ground(global_position.x,global_position.z)),global_position.z),"heading":heading,"time":elapsed,"species":definition.id,"serial":track_serial})
 		if track_events.size()>24: track_events.pop_front()
 	if not _medium_ok(global_position) or global_position.y<host.SEA-4.0 and motion_medium=="land":
 		# Fail closed rather than teleport through a building or swim on land.
@@ -198,6 +233,8 @@ func clip_candidates() -> Array[String]:
 	if motion_medium=="swim": return ["swim","idle"]
 	if memory.state=="defend": return ["attack","alert","idle"]
 	if memory.state=="watch": return ["alert","idle"]
+	if memory.state=="forage" and desired.is_zero_approx(): return ["eat","feed","idle"]
+	if memory.state=="drink" and desired.is_zero_approx(): return ["drink","idle"]
 	if get_real_velocity().length()>float(definition.walk_mps)*1.5: return ["run","walk","idle"]
 	if get_real_velocity().length()>0.2: return ["walk","idle"]
 	return ["idle"]

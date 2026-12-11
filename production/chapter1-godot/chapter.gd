@@ -1148,6 +1148,10 @@ func fill_fauna_encounter() -> void:
 	rebuild.call("")
 	var notice:=Label.new()
 	notice.text=fauna_encounter.status
+	if not fauna_encounter.session_observations.is_empty():
+		for observed_id in fauna_encounter.session_observations:
+			var evidence: Dictionary=fauna_encounter.session_observations[observed_id]
+			notice.text+="\nObserved: "+fauna_encounter.label_for(observed_id)+" · "+str(evidence.observed_state)+" · "+str(evidence.medium)
 	notice.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	shell.body.add_child(notice)
 	shell.button("fauna-encounter","Observe selected species in the world","+",true)
