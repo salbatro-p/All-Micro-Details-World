@@ -1128,7 +1128,7 @@ func show_shell(page: String) -> void:
 func fill_fauna_encounter() -> void:
 	if not is_instance_valid(fauna_encounter) or inside_shelter: return
 	var info:=Label.new()
-	info.text="Experimental field encounters · %d species\nAll 291 have provisional ecosystem profiles. Mobile candidates use physical encounters; tiny, sessile and oversized species use study mode. Extinct animals are fictional previews."%fauna_encounter.ids.size()
+	info.text="Field encounters · %d species · Observed this world session: %d/%d\nMobile wildlife and specialist studies. Extinct animals are fictional previews."%[fauna_encounter.ids.size(),fauna_encounter.session_observations.size(),fauna_encounter.ids.size()]
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	shell.body.add_child(info)
 	var search:=LineEdit.new()

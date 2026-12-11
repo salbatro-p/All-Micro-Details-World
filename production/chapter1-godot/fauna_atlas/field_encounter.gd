@@ -116,6 +116,17 @@ func build_visual(id: String) -> Node3D:
 	fallback.mesh_quality=1
 	source="procedural candidate"
 	return fallback
+func _site_clear(origin: Vector3, box: AABB) -> bool:
+	# Conservative footprint clearance for stationary and large studies as well as mobile rigs.
+	var shape:=BoxShape3D.new()
+	shape.size=Vector3(maxf(.01,box.size.x*.84),maxf(.01,box.size.y*.84),maxf(.01,box.size.z*.84))
+	var query:=PhysicsShapeQueryParameters3D.new()
+	query.shape=shape
+	query.transform=Transform3D(Basis.IDENTITY,origin+box.get_center()+Vector3.UP*.04)
+	query.collision_mask=13
+	query.collide_with_areas=false
+	return get_world_3d().direct_space_state.intersect_shape(query,1).is_empty()
+
 func _site(origin: Vector3, box: AABB) -> Dictionary:
 	# Use the existing terrain and water queries; never manufacture a habitat.
 	var extent: float=maxf(box.size.x,box.size.z)
@@ -138,6 +149,7 @@ func _site(origin: Vector3, box: AABB) -> Dictionary:
 					p.y=world.SEA-depth
 					if not world.water_at(p) or floor_y>p.y-half: continue
 					p.y-=box.get_center().y
+				if not _site_clear(p,box): continue
 				return {"ok":true,"position":p}
 			if floor_y<=world.SEA+.20: continue
 			var ray:=PhysicsRayQueryParameters3D.create(Vector3(p.x,floor_y+maxf(3.0,box.size.y+1.0),p.z),Vector3(p.x,floor_y-.5,p.z),1)
@@ -145,13 +157,14 @@ func _site(origin: Vector3, box: AABB) -> Dictionary:
 			if hit.is_empty() or absf(float(hit.position.y)-floor_y)>.25: continue
 			p.y=floor_y-bottom
 			if medium=="air": p.y+=maxf(2.5,half+1.0)
+			if not _site_clear(p,box): continue
 			return {"ok":true,"position":p}
 	return {"ok":false}
 func _play(candidates: Array[String]) -> void:
 	if not is_instance_valid(animator): return
 	for wanted: String in candidates:
 		for clip: StringName in animator.get_animation_list():
-			if str(clip).to_lower()==wanted:
+			if str(clip).get_file().to_lower()==wanted:
 				if current_clip!=clip or not animator.is_playing():
 					Finish.play(animator,clip,active_id)
 					current_clip=clip
