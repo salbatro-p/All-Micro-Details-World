@@ -8310,9 +8310,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "mammuthus_primigenius"
+        "profile": "mammuthus_primigenius",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius.glb"
       }
     },
     {
@@ -8348,9 +8349,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "mammuthus_columbi"
+        "profile": "mammuthus_columbi",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi.glb"
       }
     },
     {
@@ -8386,9 +8388,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "mammut_americanum"
+        "profile": "mammut_americanum",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch25/mammut_americanum.glb"
       }
     },
     {
@@ -8424,9 +8427,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "coelodonta_antiquitatis"
+        "profile": "coelodonta_antiquitatis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis.glb"
       }
     },
     {

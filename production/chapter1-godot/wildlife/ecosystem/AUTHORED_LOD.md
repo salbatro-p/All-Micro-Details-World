@@ -18,3 +18,5 @@ Batch22: five nonmarine arthropod candidates with three LOD levels each; 188/256
 Batch23: six remaining living nonmarine invertebrate candidates, 18 authored LOD files; 194/256 revised production target, 62 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 46 candidates; native run pending.
 
 Batch24: four extinct terrestrial predator candidates, 12 authored LOD files; 198/256 revised production target, 58 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 50 candidates; native run pending.
+
+Batch25: four extinct megaherbivore review candidates, 12 authored LOD files; 202/256 revised production target, 54 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 54 candidates; native run pending.

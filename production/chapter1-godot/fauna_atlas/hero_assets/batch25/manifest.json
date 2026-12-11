@@ -1,0 +1,403 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "mammuthus_primigenius",
+      "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius.glb",
+          "triangles": 54848
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius_lod1.glb",
+          "triangles": 16028
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius_lod2.glb",
+          "triangles": 5274
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "mammuthus_columbi",
+      "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi.glb",
+          "triangles": 49448
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi_lod1.glb",
+          "triangles": 15776
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi_lod2.glb",
+          "triangles": 5130
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "mammut_americanum",
+      "path": "res://fauna_atlas/hero_assets/batch25/mammut_americanum.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammut_americanum.glb",
+          "triangles": 54848
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammut_americanum_lod1.glb",
+          "triangles": 16028
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammut_americanum_lod2.glb",
+          "triangles": 5274
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "coelodonta_antiquitatis",
+      "path": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis.glb",
+          "triangles": 44208
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis_lod1.glb",
+          "triangles": 12604
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis_lod2.glb",
+          "triangles": 4104
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "mammuthus_primigenius",
+      "levels": [
+        {
+          "filename": "mammuthus_primigenius.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius.glb",
+          "vertices": 31347,
+          "triangles": 54848,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 3100248,
+          "sha": "2b1feccf5483d61d49d71a9371fc0317cd886e7a"
+        },
+        {
+          "filename": "mammuthus_primigenius_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius_lod1.glb",
+          "vertices": 9986,
+          "triangles": 16028,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1095984,
+          "sha": "f8060a31066b51e2edd970220b452b40e0d7df05"
+        },
+        {
+          "filename": "mammuthus_primigenius_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_primigenius_lod2.glb",
+          "vertices": 3790,
+          "triangles": 5274,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 520844,
+          "sha": "088416af4e0fd50225c399b6691f4451521fbfea"
+        }
+      ]
+    },
+    {
+      "id": "mammuthus_columbi",
+      "levels": [
+        {
+          "filename": "mammuthus_columbi.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi.glb",
+          "vertices": 27927,
+          "triangles": 49448,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 2789232,
+          "sha": "bacfed6508a998a6ea2960e59bfef2d76ece16c6"
+        },
+        {
+          "filename": "mammuthus_columbi_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi_lod1.glb",
+          "vertices": 9741,
+          "triangles": 15776,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1075340,
+          "sha": "0a992c98e66298c0565acbb90c6c6775eee65086"
+        },
+        {
+          "filename": "mammuthus_columbi_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammuthus_columbi_lod2.glb",
+          "vertices": 3650,
+          "triangles": 5130,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 509052,
+          "sha": "5f8593f07434f583cb44f345e0fa8ffaaa04de24"
+        }
+      ]
+    },
+    {
+      "id": "mammut_americanum",
+      "levels": [
+        {
+          "filename": "mammut_americanum.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammut_americanum.glb",
+          "vertices": 31347,
+          "triangles": 54848,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 3100224,
+          "sha": "f415af30a65b159fb99d443f148abe1aff29c82e"
+        },
+        {
+          "filename": "mammut_americanum_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammut_americanum_lod1.glb",
+          "vertices": 9986,
+          "triangles": 16028,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1095956,
+          "sha": "2f0df1da444db22d42d6acb8c474dbadce31af1d"
+        },
+        {
+          "filename": "mammut_americanum_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/mammut_americanum_lod2.glb",
+          "vertices": 3790,
+          "triangles": 5274,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 520820,
+          "sha": "55795b7fbd9ceed1406a42fa01ae9fb3de2ec2c2"
+        }
+      ]
+    },
+    {
+      "id": "coelodonta_antiquitatis",
+      "levels": [
+        {
+          "filename": "coelodonta_antiquitatis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis.glb",
+          "vertices": 25460,
+          "triangles": 44208,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 2516804,
+          "sha": "63513653bf38ba232c9b059d7003ebc22dba1653"
+        },
+        {
+          "filename": "coelodonta_antiquitatis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis_lod1.glb",
+          "vertices": 7946,
+          "triangles": 12604,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 876184,
+          "sha": "ae182a28def94520bc9fa245dadc92918db2540f"
+        },
+        {
+          "filename": "coelodonta_antiquitatis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch25/coelodonta_antiquitatis_lod2.glb",
+          "vertices": 3010,
+          "triangles": 4104,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 418804,
+          "sha": "c90a9e293b9b7b9087e816cb1cc51695d60abdaf"
+        }
+      ]
+    }
+  ]
+}
