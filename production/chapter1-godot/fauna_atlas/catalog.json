@@ -6284,9 +6284,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "carcharodon_carcharias"
+        "profile": "carcharodon_carcharias",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch17/carcharodon_carcharias.glb"
       }
     },
     {
@@ -6319,9 +6320,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "galeocerdo_cuvier"
+        "profile": "galeocerdo_cuvier",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch17/galeocerdo_cuvier.glb"
       }
     },
     {
@@ -6354,9 +6356,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "sphyrna_mokarran"
+        "profile": "sphyrna_mokarran",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch17/sphyrna_mokarran.glb"
       }
     },
     {
@@ -6389,9 +6392,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "rhincodon_typus"
+        "profile": "rhincodon_typus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch17/rhincodon_typus.glb"
       }
     },
     {
@@ -6424,9 +6428,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "mobula_birostris"
+        "profile": "mobula_birostris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch17/mobula_birostris.glb"
       }
     },
     {
@@ -6460,9 +6465,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "salmo_salar"
+        "profile": "salmo_salar",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch17/salmo_salar.glb"
       }
     },
     {

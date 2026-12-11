@@ -1,0 +1,134 @@
+{
+  "status": "unverified_parametric_candidate",
+  "species": [
+    {
+      "id": "carcharodon_carcharias",
+      "levels": [
+        {
+          "filename": "carcharodon_carcharias.glb",
+          "sha": "aca04f4d94031b416ee34bac0ee78d15deeaff1b",
+          "bytes": 752268,
+          "vertices": 12154,
+          "triangles": 22240,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
+        }
+      ]
+    },
+    {
+      "id": "galeocerdo_cuvier",
+      "levels": [
+        {
+          "filename": "galeocerdo_cuvier.glb",
+          "sha": "16039fe26a31f64c9e9df9301fd02b0b6a246593",
+          "bytes": 772784,
+          "vertices": 12529,
+          "triangles": 22912,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
+        }
+      ]
+    },
+    {
+      "id": "sphyrna_mokarran",
+      "levels": [
+        {
+          "filename": "sphyrna_mokarran.glb",
+          "sha": "c582d0adfa22f4f8ef7ba50e63d2b8acef144ec9",
+          "bytes": 772892,
+          "vertices": 12529,
+          "triangles": 22912,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
+        }
+      ]
+    },
+    {
+      "id": "rhincodon_typus",
+      "levels": [
+        {
+          "filename": "rhincodon_typus.glb",
+          "sha": "13f0ef93a5984d722b2d5745f0004e2fed9861ca",
+          "bytes": 765772,
+          "vertices": 12529,
+          "triangles": 22912,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        }
+      ]
+    },
+    {
+      "id": "mobula_birostris",
+      "levels": [
+        {
+          "filename": "mobula_birostris.glb",
+          "sha": "c55ab1b75f53dc5248c46f67448e72e154d0e2d4",
+          "bytes": 413204,
+          "vertices": 6097,
+          "triangles": 11328,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        }
+      ]
+    },
+    {
+      "id": "salmo_salar",
+      "levels": [
+        {
+          "filename": "salmo_salar.glb",
+          "sha": "e0e77fc77a51231c0a7c49628ee03099805d44de",
+          "bytes": 480852,
+          "vertices": 7330,
+          "triangles": 13552,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        }
+      ]
+    }
+  ]
+}
