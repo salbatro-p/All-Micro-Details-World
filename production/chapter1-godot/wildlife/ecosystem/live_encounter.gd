@@ -3,6 +3,12 @@ extends CharacterBody3D
 ## population release, fake food or persistent save mutations.
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Groups=preload("res://wildlife/ecosystem/group_logic.gd")
+const Population=preload("res://wildlife/ecosystem/population_director.gd")
+var wildlife_neighbors: Array[CharacterBody3D]=[]
+var hunt_target: CharacterBody3D
+var captured:=false
+var last_observed_state: String=""
+var last_observed_medium: String=""
 var peer_positions: Array[Vector3]=[]
 var food_goal: Dictionary={}
 var water_goal: Dictionary={}
@@ -160,8 +166,23 @@ func _resource(kind: String) -> Dictionary:
 		result={"position":candidate,"index":i}
 	return result
 
+func _nearest_wildlife(wants_prey: bool) -> CharacterBody3D:
+	var best: CharacterBody3D
+	var best_distance:=float(definition.sight_m)
+	for other in wildlife_neighbors:
+		if other==self or not is_instance_valid(other) or other.captured or other.failed or not other.initialized: continue
+		var compatible: bool=Population.compatible(definition,other.definition) if wants_prey else Population.compatible(other.definition,definition)
+		if not compatible: continue
+		var toward:=other.global_position-global_position
+		var dist:=toward.length()
+		if dist>=best_distance or not _clear_line(global_position,other.global_position): continue
+		if wants_prey and dist>2.0 and heading.dot(toward.normalized())<cos(deg_to_rad(float(definition.fov_deg)*0.5)): continue
+		best=other
+		best_distance=dist
+	return best
+
 func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> void:
-	if failed or not is_instance_valid(player): return
+	if failed or captured or not is_instance_valid(player): return
 	if not initialized:
 		initialized=_open_initial()
 		failed=not initialized
@@ -185,20 +206,35 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 		var noise:=0.0 if quiet else clampf(feet_speed/5.0,0.0,1.0)
 		var perception:=Core.perception(definition,distance,heading.dot(flat_to),clear_sight,noise)
 		var threat:=clampf(1.0-distance/12.0+noise*0.45,0.0,1.0)
-		var escape:=_edge(global_position,_surface(global_position-flat_to*0.9))
+		var threat_direction:=flat_to
+		var predator:=_nearest_wildlife(false)
+		if is_instance_valid(predator):
+			var to_predator:=predator.global_position-global_position
+			var predator_threat:=clampf(1.1-to_predator.length()/20.0,0.0,1.0)
+			if predator_threat>threat or not perception.detected:
+				threat=predator_threat
+				threat_direction=Vector3(to_predator.x,0,to_predator.z).normalized()
+				perception.detected=true
+		hunt_target=_nearest_wildlife(true)
+		var escape:=_edge(global_position,_surface(global_position-threat_direction*0.9))
 		# No fictional resources, vulnerable-player classification or predation target.
 		# Chapter I has fixed lighting; use a fixed preview hour, not an invented live day cycle.
 		var at_food:=not food_goal.is_empty() and global_position.distance_to(food_goal.position)<1.1 and _clear_line(global_position,food_goal.position)
 		var at_water:=not water_goal.is_empty() and global_position.distance_to(water_goal.position)<1.1 and _clear_line(global_position,water_goal.position)
 		var env: Dictionary={"detected":perception.detected,"distance":distance,"threat":threat,"escape_available":escape,"provoked":distance<2.0 and noise>0.6,"hour":8.0,"food_available":not food_goal.is_empty(),"water_available":not water_goal.is_empty(),"at_food":at_food,"at_water":at_water}
+		if is_instance_valid(hunt_target):
+			env.prey_visible=true
+			env.prey_in_range=global_position.distance_to(hunt_target.global_position)<9.0
 		var state:=Core.step(definition,memory,env,period)
 		var goal:=home+Vector3(sin(elapsed*0.17),0,cos(elapsed*0.13))*6.0
 		if state=="explore": goal+=Groups.social_offset(global_position,peer_positions)
 		match state:
 			"forage": goal=global_position if at_food else food_goal.position
 			"drink": goal=global_position if at_water else water_goal.position
-			"flee": goal=global_position-flat_to*6.0
-			"watch","defend": heading=flat_to
+			"flee": goal=global_position-threat_direction*6.0
+			"watch","defend": heading=threat_direction
+			"stalk","chase":
+				if is_instance_valid(hunt_target): goal=hunt_target.global_position
 			"rest","recover": goal=global_position
 		desired=Vector3.ZERO if state in ["watch","defend","rest","recover"] else _choose_direction(goal)
 		if motion_medium=="air" and state in ["watch","rest","recover"]:
@@ -207,16 +243,34 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 		if clear_sight and quiet and distance>=3.4 and distance<=10.5 and state in ["rest","explore","watch"]:
 			observed_seconds+=period
 		else: observed_seconds=0.0
-		if Core.note_unlocked({"direct_observation":clear_sight,"identified":true,"clear_observation_seconds":observed_seconds}): observed=true
+		if Core.note_unlocked({"direct_observation":clear_sight,"identified":true,"clear_observation_seconds":observed_seconds}) and not observed:
+			observed=true
+			last_observed_state=state
+			last_observed_medium=motion_medium
 	if not desired.is_zero_approx(): heading=desired
 	if not heading.is_zero_approx(): rotation.y=lerp_angle(rotation.y,atan2(-heading.x,-heading.z),minf(1.0,dt*8.0))
-	var speed:=float(definition.run_mps if memory.state=="flee" else definition.walk_mps)
+	var speed:=float(definition.run_mps if memory.state in ["flee","chase"] else definition.walk_mps)
+	if memory.state=="stalk": speed*=0.65
 	var target:=desired*speed
 	velocity.x=move_toward(velocity.x,target.x,dt*8.0)
 	velocity.z=move_toward(velocity.z,target.z,dt*8.0)
 	if motion_medium=="land": velocity.y=-0.2 if is_on_floor() else maxf(-15.0,velocity.y-dt*9.81)
 	else: velocity.y=clampf((_surface(global_position).y-global_position.y)*2.0,-2.0,2.0)
 	move_and_slide()
+	if is_instance_valid(hunt_target) and not hunt_target.captured and not hunt_target.failed:
+		var contact:=false
+		for i in range(get_slide_collision_count()):
+			if get_slide_collision(i).get_collider()==hunt_target: contact=true
+		if Population.capture_allowed(str(memory.state),float(memory.hunger),float(memory.stamina),global_position.distance_to(hunt_target.global_position),_clear_line(global_position,hunt_target.global_position),contact):
+			hunt_target.captured=true
+			hunt_target.velocity=Vector3.ZERO
+			hunt_target.collision_layer=0
+			hunt_target.collision_mask=0
+			memory.hunger=0.15
+			memory.state="recover"
+			memory.state_seconds=0.0
+			hunt_target=null
+			desired=Vector3.ZERO
 	if motion_medium=="land" and is_on_floor() and global_position.distance_to(track_at)>1.1:
 		track_at=global_position
 		track_serial+=1

@@ -126,7 +126,10 @@
         "thirst_per_second": 0.004,
         "fatigue_per_second": 0.002
       },
-      "release_enabled": false
+      "release_enabled": false,
+      "prey_ids": [
+        "oryctolagus_cuniculus"
+      ]
     },
     {
       "id": "corvus_corax",
@@ -201,6 +204,47 @@
       "avoid": [
         "fire",
         "occupied_building"
+      ],
+      "needs": {
+        "hunger_per_second": 0.003,
+        "thirst_per_second": 0.004,
+        "fatigue_per_second": 0.002
+      },
+      "release_enabled": false
+    },
+    {
+      "id": "oryctolagus_cuniculus",
+      "family": "herbivore",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "diet": [
+        "grass",
+        "browse"
+      ],
+      "active_hours": [
+        5,
+        10,
+        16,
+        21
+      ],
+      "sight_m": 15,
+      "hearing_m": 17,
+      "fov_deg": 230,
+      "walk_mps": 0.9,
+      "run_mps": 5.5,
+      "fear": 0.95,
+      "aggression": 0,
+      "group_min": 2,
+      "group_max": 6,
+      "max_slope": 0.5,
+      "endurance_seconds": 8,
+      "avoid": [
+        "fire",
+        "occupied_building",
+        "deep_water"
       ],
       "needs": {
         "hunger_per_second": 0.003,

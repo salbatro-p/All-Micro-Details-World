@@ -12,6 +12,9 @@ var live: CharacterBody3D
 var current_clip: StringName=&""
 const Groups=preload("res://wildlife/ecosystem/group_logic.gd")
 const Tracks=preload("res://wildlife/ecosystem/track_pool.gd")
+const Population=preload("res://wildlife/ecosystem/population_director.gd")
+var population=Population.new()
+var population_left:=0.0
 var companions: Array[Dictionary]=[]
 var tracks: Node3D
 var last_track: Dictionary={}
@@ -76,6 +79,8 @@ func clear() -> void:
 				remove_child(node)
 				node.queue_free()
 	companions.clear()
+	population=Population.new()
+	population_left=0.0
 	last_track.clear()
 	if is_instance_valid(tracks): tracks.reset()
 	if is_instance_valid(live):
@@ -205,6 +210,7 @@ func encounter(game: Node3D,id: String) -> bool:
 			tracks=Tracks.new()
 			add_child(tracks)
 		_spawn_companions(box,live_medium)
+		if id=="vulpes_vulpes" and live_medium=="land": _spawn_prey()
 		status="P05 live candidate: "+label_for(id)+" · "+live_medium+" · "+str(1+companions.size())+" individuals · no combat or release approval."
 	return true
 func _spawn_companions(box: AABB,live_medium: String) -> void:
@@ -220,7 +226,37 @@ func _spawn_companions(box: AABB,live_medium: String) -> void:
 		body.configure(world,d,anchor+Vector3(float(i)*2.8,0,1.6),box,live_medium)
 		var anim:=_find_player(visual)
 		if anim!=null: Finish.prepare_motion(anim)
-		companions.append({"body":body,"visual":visual,"animator":anim,"clip":&""})
+		companions.append({"body":body,"visual":visual,"animator":anim,"clip":&"","species":active_id})
+
+func _spawn_prey() -> void:
+	var d: Dictionary=ecosystem.definitions.get(active_id,{})
+	var prey_ids: Array=d.get("prey_ids",[])
+	if prey_ids.is_empty(): return
+	var id: String=prey_ids[0]
+	if not ecosystem.definitions.has(id): return
+	var old_source:=source
+	for i in range(2):
+		if companions.size()+1>=Population.MAX_INDIVIDUALS: break
+		var visual:=build_visual(id)
+		if visual==null: continue
+		if source!="skinned candidate":
+			visual.free()
+			continue
+		add_child(visual)
+		visual.hide()
+		var box:=Bounds.measure(visual)
+		if box.size.length()<=.00001:
+			visual.queue_free()
+			continue
+		var body:=Live.new()
+		add_child(body)
+		body.configure(world,ecosystem.definitions[id],anchor+Vector3(2.0+float(i)*2.0,0,-5.0-float(i)*2.0),box,"land")
+		var anim:=_find_player(visual)
+		if anim!=null: Finish.prepare_motion(anim)
+		companions.append({"body":body,"visual":visual,"animator":anim,"clip":&"","species":id})
+	source=old_source
+	# Intentional hungry fox fixture, not a claim of autonomous campaign population.
+	if not companions.is_empty(): live.memory.hunger=0.8
 
 func _tracks_for(body: CharacterBody3D) -> void:
 	if not is_instance_valid(tracks) or body.track_events.is_empty(): return
@@ -237,16 +273,23 @@ func _tracks_for(body: CharacterBody3D) -> void:
 func _tick_group(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> void:
 	var all: Array[CharacterBody3D]=[live]
 	for e in companions:
-		if is_instance_valid(e.body) and not e.body.failed: all.append(e.body)
-	for body in all:
-		var peers: Array[Vector3]=[]
-		for other in all:
-			if other!=body and other.initialized: peers.append(other.global_position)
-		body.peer_positions=peers
+		if is_instance_valid(e.body) and not e.body.failed and not e.body.captured: all.append(e.body)
+	population_left-=dt
+	if population_left<=0.0:
+		population_left=.2
+		population.rebuild(all)
+		for body in all:
+			var peers: Array[Vector3]=[]
+			var neighbors: Array[CharacterBody3D]=population.nearby(body.global_position,float(body.definition.sight_m))
+			body.wildlife_neighbors=neighbors
+			for other in neighbors:
+				if other!=body and other.definition.id==body.definition.id: peers.append(other.global_position)
+			body.peer_positions=peers
 	for e in companions:
 		var body: CharacterBody3D=e.body
-		if body.failed:
+		if body.failed or body.captured:
 			e.visual.hide()
+			if is_instance_valid(e.animator): e.animator.stop()
 			body.collision_layer=0
 			body.collision_mask=0
 			continue
@@ -260,7 +303,7 @@ func _tick_group(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float
 			for wanted in candidates:
 				if anim.has_animation(wanted):
 					if str(e.clip)!=wanted or not anim.is_playing():
-						Finish.play(anim,wanted,active_id)
+						Finish.play(anim,wanted,str(e.species))
 						e.clip=wanted
 					break
 		_tracks_for(body)
@@ -284,11 +327,15 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=
 		if is_instance_valid(tracks): tracks.advance(dt)
 		_tracks_for(live)
 		if live.observed and not session_observations.has(active_id):
-			session_observations[active_id]={"identified":true,"observed_state":str(live.memory.state),"medium":live.motion_medium}
+			session_observations[active_id]={"identified":true,"observed_state":live.last_observed_state,"medium":live.last_observed_medium}
 		marker_update-=dt
 		if marker_update<=0.0:
 			marker_update=.25
+			var count:=0
+			for entry in companions:
+				if entry.body.captured: count+=1
 			marker.text=label_for(active_id)+"\nP05 candidate · "+str(live.memory.state)+("\nObserved in this session" if session_observations.has(active_id) else "")
+			if count>0: marker.text+="\nPrey captured: "+str(count)
 	if actor.has_method("animate") and source=="procedural candidate":
 		actor.animate(dt,mode)
 	# No artificial forward translation: in-place clips are not navigation.
