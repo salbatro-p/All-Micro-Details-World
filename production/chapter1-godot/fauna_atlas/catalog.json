@@ -5613,9 +5613,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "varanus_komodoensis"
+        "profile": "varanus_komodoensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/varanus_komodoensis.glb"
       }
     },
     {
@@ -5649,9 +5650,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "varanus_niloticus"
+        "profile": "varanus_niloticus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/varanus_niloticus.glb"
       }
     },
     {
@@ -5685,9 +5687,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "iguana_iguana"
+        "profile": "iguana_iguana",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/iguana_iguana.glb"
       }
     },
     {
@@ -5721,9 +5724,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "chamaeleo_chamaeleon"
+        "profile": "chamaeleo_chamaeleon",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/chamaeleo_chamaeleon.glb"
       }
     },
     {
@@ -5757,9 +5761,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pogona_vitticeps"
+        "profile": "pogona_vitticeps",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/pogona_vitticeps.glb"
       }
     },
     {
@@ -5793,9 +5798,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "gekko_gecko"
+        "profile": "gekko_gecko",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/gekko_gecko.glb"
       }
     },
     {
@@ -5830,9 +5836,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "chelonia_mydas"
+        "profile": "chelonia_mydas",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/chelonia_mydas.glb"
       }
     },
     {
@@ -5867,9 +5874,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dermochelys_coriacea"
+        "profile": "dermochelys_coriacea",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/dermochelys_coriacea.glb"
       }
     },
     {
@@ -5904,9 +5912,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "caretta_caretta"
+        "profile": "caretta_caretta",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/caretta_caretta.glb"
       }
     },
     {
@@ -5941,9 +5950,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "testudo_graeca"
+        "profile": "testudo_graeca",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/testudo_graeca.glb"
       }
     },
     {
@@ -5978,9 +5988,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "chelonoidis_niger"
+        "profile": "chelonoidis_niger",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/chelonoidis_niger.glb"
       }
     },
     {
@@ -6015,9 +6026,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "chelydra_serpentina"
+        "profile": "chelydra_serpentina",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/chelydra_serpentina.glb"
       }
     },
     {
@@ -6051,9 +6063,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "rana_temporaria"
+        "profile": "rana_temporaria",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/rana_temporaria.glb"
       }
     },
     {
@@ -6087,9 +6100,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "bufo_bufo"
+        "profile": "bufo_bufo",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/bufo_bufo.glb"
       }
     },
     {
@@ -6123,9 +6137,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dendrobates_tinctorius"
+        "profile": "dendrobates_tinctorius",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/dendrobates_tinctorius.glb"
       }
     },
     {
@@ -6159,9 +6174,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ambystoma_mexicanum"
+        "profile": "ambystoma_mexicanum",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/ambystoma_mexicanum.glb"
       }
     },
     {
@@ -6195,9 +6211,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "salamandra_salamandra"
+        "profile": "salamandra_salamandra",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/salamandra_salamandra.glb"
       }
     },
     {
@@ -6231,9 +6248,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "andrias_japonicus"
+        "profile": "andrias_japonicus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch16/andrias_japonicus.glb"
       }
     },
     {

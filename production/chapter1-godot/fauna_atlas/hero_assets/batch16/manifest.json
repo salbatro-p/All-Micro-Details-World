@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "status": "candidate_static_checked_native_pending",
+  "texture_resolution": 256,
+  "assets": [
+    {
+      "id": "varanus_komodoensis",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "varanus_komodoensis.glb",
+          "blob": "5b2921b7b53c72c126c7d47f49580133118ce4f9",
+          "bytes": 1129624,
+          "vertices": 7204,
+          "triangles": 12752,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "varanus_niloticus",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "varanus_niloticus.glb",
+          "blob": "1b12d5c80b8ea8b5d4d8785e5354f6717a05c5e4",
+          "bytes": 1129772,
+          "vertices": 7204,
+          "triangles": 12752,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "iguana_iguana",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "iguana_iguana.glb",
+          "blob": "838dec8bc0d931bb6bcc38ff8bf305dc05479382",
+          "bytes": 1151416,
+          "vertices": 7624,
+          "triangles": 13292,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "chamaeleo_chamaeleon",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chamaeleo_chamaeleon.glb",
+          "blob": "2fa90e8aee1a298b3121c3151080c236bc20e209",
+          "bytes": 1132004,
+          "vertices": 7240,
+          "triangles": 12800,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "pogona_vitticeps",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "pogona_vitticeps.glb",
+          "blob": "846abdb75ecf7138fd9afbe7365d1b2517ed4bc3",
+          "bytes": 1166096,
+          "vertices": 7904,
+          "triangles": 13652,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "gekko_gecko",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "gekko_gecko.glb",
+          "blob": "b4063b29ec044a6e2ad38993ca4214a85bbebc37",
+          "bytes": 1186884,
+          "vertices": 8284,
+          "triangles": 14352,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "chelonia_mydas",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chelonia_mydas.glb",
+          "blob": "745631baa72a72481c457a5f7ad46a4b640f23ab",
+          "bytes": 1173488,
+          "vertices": 8678,
+          "triangles": 15792,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "dermochelys_coriacea",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "dermochelys_coriacea.glb",
+          "blob": "4f45303c32abd7832ff9d0d96659e81003fc94e2",
+          "bytes": 1207496,
+          "vertices": 9315,
+          "triangles": 16800,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "caretta_caretta",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "caretta_caretta.glb",
+          "blob": "ba3ae90eeae14e45a4189472af6b3765112d1079",
+          "bytes": 1173492,
+          "vertices": 8678,
+          "triangles": 15792,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "testudo_graeca",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "testudo_graeca.glb",
+          "blob": "cacc5247ec7c3d7a57b66220391fd100a991393b",
+          "bytes": 1131456,
+          "vertices": 7654,
+          "triangles": 13568,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "chelonoidis_niger",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chelonoidis_niger.glb",
+          "blob": "450eecda86b8287455e97b25cb13bfb2f118f222",
+          "bytes": 1131244,
+          "vertices": 7654,
+          "triangles": 13568,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "chelydra_serpentina",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chelydra_serpentina.glb",
+          "blob": "5524ef3a4f4ff76e322275ffbff951a63a7ea2eb",
+          "bytes": 1131412,
+          "vertices": 7654,
+          "triangles": 13568,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "rana_temporaria",
+      "kind": "frog",
+      "lods": [
+        {
+          "level": 0,
+          "file": "rana_temporaria.glb",
+          "blob": "a73b3fdd5bf58c96d0678c61ede853bc5399d491",
+          "bytes": 927188,
+          "vertices": 4947,
+          "triangles": 8512,
+          "joints": 17,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "bufo_bufo",
+      "kind": "frog",
+      "lods": [
+        {
+          "level": 0,
+          "file": "bufo_bufo.glb",
+          "blob": "ce7d8c7b2e5f7d4dc6eddf8ef5bd0b3bbf580420",
+          "bytes": 927012,
+          "vertices": 4947,
+          "triangles": 8512,
+          "joints": 17,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "dendrobates_tinctorius",
+      "kind": "frog",
+      "lods": [
+        {
+          "level": 0,
+          "file": "dendrobates_tinctorius.glb",
+          "blob": "f8811f2b46452a540ca78257c5123bd6cbe90ac7",
+          "bytes": 927216,
+          "vertices": 4947,
+          "triangles": 8512,
+          "joints": 17,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "ambystoma_mexicanum",
+      "kind": "salamander",
+      "lods": [
+        {
+          "level": 0,
+          "file": "ambystoma_mexicanum.glb",
+          "blob": "1927eb3537451a8659ca05f6466dc0727b7a4cbc",
+          "bytes": 1205868,
+          "vertices": 8092,
+          "triangles": 13904,
+          "joints": 36,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "salamandra_salamandra",
+      "kind": "salamander",
+      "lods": [
+        {
+          "level": 0,
+          "file": "salamandra_salamandra.glb",
+          "blob": "0cdd0d32c1e2b96c96e0f30e6150372f2cbbc4fc",
+          "bytes": 1129796,
+          "vertices": 7204,
+          "triangles": 12752,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "andrias_japonicus",
+      "kind": "salamander",
+      "lods": [
+        {
+          "level": 0,
+          "file": "andrias_japonicus.glb",
+          "blob": "e7a6fe90bf50efee4cbc1d80802280816be635f0",
+          "bytes": 1129820,
+          "vertices": 7204,
+          "triangles": 12752,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    }
+  ]
+}
