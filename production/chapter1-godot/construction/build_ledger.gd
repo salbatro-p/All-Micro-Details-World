@@ -79,11 +79,14 @@ static func support_for(rec: Dictionary,r: Dictionary) -> String:
 		if r.kind=="deck" and str(base.support).is_empty():
 			if base.kind=="deck" and distance==1 and rise==0:return id
 			if base.kind=="wall" and distance==0 and rise==8:return id
+		# The upper landing belongs to the cell beyond the high end, not above the treads.
+		if f=="stairs" and rise==4 and kind in ["floor","deck"]:
+			var direction:=Vector3i((Basis(Vector3.UP,float(base.rot)*PI/2.0)*Vector3.FORWARD).round())
+			if int(r.x)-int(base.x)==direction.x and int(r.z)-int(base.z)==direction.z:return id
 		# All new supports are strictly below their load: no circular chains.
 		if distance!=0 or rise<=0:continue
 		if f in ["foundation","floor","deck","roof"] and rise==1 and kind not in ["foundation","roof"]:return id
 		if f in ["column","panel","wall","door","window"] and rise==8 and kind in ["floor","roof","deck","column"]:return id
-		if f=="stairs" and rise==4 and kind in ["floor","deck"]:return id
 	return ""
 
 static func valid(raw: Variant) -> bool:

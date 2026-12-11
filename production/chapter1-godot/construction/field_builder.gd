@@ -12,6 +12,11 @@ var item_index:=0
 var moving_parts:Dictionary={}
 var crop_parts:Dictionary={}
 var station_labels:Dictionary={}
+var flow_root:Node3D
+var flow_nodes:Dictionary={}
+var flow_signature:=""
+var flow_left:=0.0
+var flow_phase:=0.0
 const WIDTH := 1.98
 const ROOF_MARGIN := 0.03
 var game: Node3D
@@ -53,6 +58,9 @@ func setup(host: Node3D) -> void:
 	ghost=Node3D.new()
 	add_child(ghost)
 	ghost.hide()
+	flow_root=Node3D.new()
+	flow_root.name="ResourceConnections"
+	add_child(flow_root)
 	refresh_window(true)
 
 func toggle() -> String:
@@ -223,6 +231,7 @@ func hint() -> String:
 
 func tick(delta: float) -> void:
 	refresh_window()
+	update_flow(delta)
 	var showing:bool=active and not game.shell.visible and not game.asag.visible
 	for id:String in moving_parts.keys():
 		var node:Node3D=moving_parts[id]
@@ -507,3 +516,54 @@ func station_action(key:int,id:String)->String:
 			link_source=""
 			return "Link updated: "+item if Net.link(game.state,source,id,item) else "Link rejected: ports, range or fiber cost."
 	return str(s)
+
+func update_flow(delta:float)->void:
+	if not is_instance_valid(flow_root):return
+	var r:=Net.read(game.state)
+	flow_left-=delta
+	flow_phase=fmod(flow_phase+delta*.45,1.0)
+	if flow_left<=0.0:
+		flow_left=.3
+		var available:Array=[]
+		for e:Array in r.get("links",[]):
+			if bodies.has(e[0]) and bodies.has(e[1]):available.append(e)
+		var signature:=str(available)
+		if signature!=flow_signature:
+			flow_signature=signature
+			for child:Node in flow_root.get_children():
+				flow_root.remove_child(child)
+				child.queue_free()
+			flow_nodes.clear()
+			for e:Array in available:
+				var a:Vector3=bodies[e[0]].position+Vector3.UP*.8
+				var b:Vector3=bodies[e[1]].position+Vector3.UP*.8
+				var span:=b-a
+				if span.length()<.02:continue
+				var material:=StandardMaterial3D.new()
+				material.albedo_color=Color("#56b8d1") if e[2]=="water" else (Color("#d9b65b") if e[2]=="power" else Color("#a6a194"))
+				var pipe:=MeshInstance3D.new()
+				var tube:=CylinderMesh.new()
+				tube.top_radius=.025
+				tube.bottom_radius=.025
+				tube.height=span.length()
+				tube.radial_segments=6
+				pipe.mesh=tube
+				pipe.material_override=material
+				flow_root.add_child(pipe)
+				pipe.position=a.lerp(b,.5)
+				pipe.basis=Basis(Quaternion(Vector3.UP,span.normalized()))
+				var pulse:=MeshInstance3D.new()
+				var ball:=SphereMesh.new()
+				ball.radius=.075
+				ball.height=.15
+				ball.radial_segments=8
+				ball.rings=4
+				pulse.mesh=ball
+				pulse.material_override=material
+				flow_root.add_child(pulse)
+				flow_nodes[str(e)]={"pulse":pulse,"a":a,"b":b}
+	for key:String in flow_nodes:
+		var item:Dictionary=flow_nodes[key]
+		var pulse:MeshInstance3D=item.pulse
+		pulse.visible=int(r.get("flow",{}).get(key,0))>0
+		if pulse.visible:pulse.position=Vector3(item.a).lerp(Vector3(item.b),flow_phase)

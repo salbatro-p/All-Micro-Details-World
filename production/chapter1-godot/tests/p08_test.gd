@@ -6,6 +6,13 @@ const Builder=preload("res://construction/field_builder.gd")
 const State=preload("res://state.gd")
 var errors:Array[String]=[]
 var checks:=0
+class Fixture extends Node3D:
+	const STARTER:Array=[]
+	var state:RefCounted
+	var player:CharacterBody3D
+	var stone_relay:Node3D
+	var chunks:Dictionary={}
+	func water_at(_p:Vector3)->bool:return false
 func check(ok:bool,label:String)->void:
 	checks+=1
 	if not ok:errors.append(label)
@@ -35,7 +42,7 @@ func run()->void:
 	var column:=place(s,"stone_column",101,104,9,0,Data.key(101,104,8))
 	var upper:=place(s,"ceramic_floor",101,104,17,0,column)
 	var stair:=place(s,"stairs",102,104,9,0,Data.key(102,104,8))
-	var landing:=place(s,"floor",102,104,13,0,stair)
+	var landing:=place(s,"floor",102,103,13,0,stair)
 	place(s,"window",103,104,9,0,Data.key(103,104,8))
 	place(s,"stone_panel",104,104,9,0,Data.key(104,104,8))
 	place(s,"fence",105,104,9,0,Data.key(105,104,8))
@@ -65,7 +72,7 @@ func run()->void:
 	s.advance(200)
 	var elapsed:=Time.get_ticks_usec()-t
 	for i:int in range(200):step.advance(1)
-	check(s.snapshot()==step.snapshot(),"batch equals individual earned ticks")
+	check(JSON.stringify(s.snapshot())==JSON.stringify(step.snapshot()),"batch equals individual earned ticks")
 	var network:=Net.read(s)
 	check(network.stations[station.drive].cycles>0,"drive produced")
 	check(network.stations[station.pump].cycles>0,"pump operated")
@@ -86,16 +93,54 @@ func run()->void:
 	var old:=State.new()
 	old.start(54321)
 	check(restored.restore(old.snapshot()),"legacy save without P08")
-	# Real native collision bodies using the same production spawn implementation.
+	# Spawn the actual production module bodies in an isolated flat physics world.
+	var host:=Fixture.new()
+	host.state=s
+	root.add_child(host)
 	var builder:=Builder.new()
-	root.add_child(builder)
-	var closed:Dictionary=Data.entry("door",0,0,4,0)
-	# Geometry is checked directly here; world/placement test stays separate.
-	check(Geo.parts("door",false).size()==4 and Geo.parts("door",true)[3][0]!=Geo.parts("door",false)[3][0],"door panel positions")
+	builder.game=host
+	host.add_child(builder)
+	host.player=CharacterBody3D.new()
+	host.add_child(host.player)
+	host.player.position=Vector3(218,2.25,220)
+	for z:int in range(11,16):
+		for x:int in range(11,16):host.chunks[Vector2i(x,z)]=true
+	var terrain:=StaticBody3D.new()
+	terrain.collision_layer=32
+	host.add_child(terrain)
+	var ground_shape:=CollisionShape3D.new()
+	var ground_box:=BoxShape3D.new()
+	ground_box.size=Vector3(100,2,100)
+	ground_shape.shape=ground_box
+	terrain.add_child(ground_shape)
+	terrain.position=Vector3(210,1,210)
+	for id:String in Data.existing(s):builder.spawn(id,Data.existing(s)[id])
+	await physics_frame
+	await physics_frame
+	check(builder.bodies.size()==78,"78 actual production bodies instantiated")
+	var check_at:=Data.entry("foundation",110,110,9,0)
+	check(builder.check(check_at).is_empty(),"placement actual physics clear site")
+	var invalid:=Data.entry("foundation",110,110,17,0)
+	check(not builder.check(invalid).is_empty(),"floating placement rejected")
+	var door_ray:=PhysicsRayQueryParameters3D.create(Vector3(200,3.15,205.9),Vector3(200,3.15,208.1),1)
+	check(host.get_world_3d().direct_space_state.intersect_ray(door_ray).is_empty(),"open doorway clears center")
+	Net.record(s).doors[door]=false
+	builder.remove_child(builder.bodies[door])
+	builder.bodies[door].queue_free()
+	builder.bodies.erase(door)
+	builder.spawn(door,Data.existing(s)[door])
+	await physics_frame
+	await physics_frame
+	check(not host.get_world_3d().direct_space_state.intersect_ray(door_ray).is_empty(),"closed door blocks center")
 	var stair_parts:=Geo.parts("stairs")
 	check(stair_parts.size()==8 and is_equal_approx(float(stair_parts[7][1].y),1.0),"stair treads")
-	builder.queue_free()
-	var report:Dictionary={"checks":checks,"failures":errors,"facility_modules":Data.existing(s).size(),"station_count":network.stations.size(),"links":network.links.size(),"batch_200_tick_us":elapsed,"scope":"ledger/geometry and resource conservation; not full playthrough or rendered collision verification"}
+	var first_step:=PhysicsRayQueryParameters3D.create(Vector3(204,5,208.875),Vector3(204,2.2,208.875),1)
+	var top_step:=PhysicsRayQueryParameters3D.create(Vector3(204,5,207.125),Vector3(204,2.2,207.125),1)
+	var first_hit:=host.get_world_3d().direct_space_state.intersect_ray(first_step)
+	var top_hit:=host.get_world_3d().direct_space_state.intersect_ray(top_step)
+	check(not first_hit.is_empty() and not top_hit.is_empty() and float(top_hit.position.y)>float(first_hit.position.y)+.7,"real stair collision rises")
+	host.queue_free()
+	var report:Dictionary={"checks":checks,"failures":errors,"facility_modules":Data.existing(s).size(),"station_count":network.stations.size(),"links":network.links.size(),"batch_200_tick_us":elapsed,"scope":"ledger, real modular static bodies and isolated placement/collision fixture; not full world playthrough"}
 	var f:=FileAccess.open("res://qa-reports/p08.json",FileAccess.WRITE)
 	if f!=null:f.store_string(JSON.stringify(report,"\t"))
 	print("P08_SUMMARY ",JSON.stringify(report))

@@ -60,7 +60,7 @@ static func discharge(state:RefCounted,id:String)->bool:
 	# Energy is not a bag item. Explicitly dissipate stored energy before removal.
 	var s:Dictionary=read(state).get("stations",{}).get(id,{})
 	if s.is_empty():return false
-	var removed:=s.input.erase("power")
+	var removed:bool=s.input.erase("power")
 	return s.output.erase("power") or removed
 static func service(state:RefCounted,id:String)->bool:
 	var s:Dictionary=read(state).get("stations",{}).get(id,{})
@@ -80,6 +80,7 @@ static func link(state:RefCounted,a:String,b:String,item:String)->bool:
 	var edge:=[a,b,item]
 	if edge in r.links:
 		r.links.erase(edge)
+		r.get("flow",{}).erase(str(edge))
 		return true
 	if r.links.size()>=128 or not state.spend({"fiber":1}):return false
 	r.links.append(edge)
@@ -118,6 +119,7 @@ static func advance(r:Dictionary,to_tick:int)->void:
 	var ids:Array=r.stations.keys()
 	ids.sort()
 	for _period:int in range(periods):
+		r["flow"]={}
 		# Transfer only existing outputs, then produce. No same-tick multi-hop amplification.
 		for e:Array in r.links:
 			var source:Dictionary=r.stations[e[0]]
@@ -127,12 +129,13 @@ static func advance(r:Dictionary,to_tick:int)->void:
 			if n>0:
 				stock_add(source.output,item,-n)
 				stock_add(target.input,item,n)
+				r.flow[str(e)]=n
 		for id:String in ids:cycle(r.stations[id])
 	r.cursor=to_tick
 static func natural(v:Variant,cap:int)->bool:
 	return (v is int or v is float) and is_finite(float(v)) and float(v)==floorf(float(v)) and v>=0 and v<=cap
 static func valid(r:Variant,build:Dictionary,tick:int)->bool:
-	if not r is Dictionary or r.size()!=4 or not natural(r.get("cursor"),1000000000) or int(r.cursor)!=tick:return false
+	if not r is Dictionary or r.size() not in [4,5] or not natural(r.get("cursor"),1000000000) or int(r.cursor)!=tick:return false
 	if not r.get("stations") is Dictionary or not r.get("links") is Array or not r.get("doors") is Dictionary:return false
 	if r.stations.size()>CAP or r.links.size()>128 or r.doors.size()>384:return false
 	for id in r.stations:
@@ -152,6 +155,10 @@ static func valid(r:Variant,build:Dictionary,tick:int)->bool:
 		if not e is Array or e.size()!=3 or not e[0] is String or not e[1] is String or not e[2] is String:return false
 		if not link_valid(r,build,e[0],e[1],e[2]) or seen.has(str(e)):return false
 		seen[str(e)]=true
+	var flow:Variant=r.get("flow",{})
+	if not flow is Dictionary:return false
+	for key in flow:
+		if not seen.has(key) or not natural(flow[key],2) or int(flow[key])==0:return false
 	for id in r.doors:
 		if not build.has(id) or build[id].kind!="door" or not r.doors[id] is bool:return false
 	return true
