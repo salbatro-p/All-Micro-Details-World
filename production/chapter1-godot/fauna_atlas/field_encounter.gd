@@ -9,6 +9,7 @@ const Finish=preload("res://fauna_atlas/finish/finish.gd")
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
 const Hero=preload("res://wildlife/ecosystem/hero_visual.gd")
+const AuthoredLOD=preload("res://wildlife/ecosystem/authored_lod.gd")
 var ecosystem=Core.new()
 var live: CharacterBody3D
 var current_clip: StringName=&""
@@ -112,7 +113,9 @@ func build_visual(id: String) -> Node3D:
 		var packed: Resource=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_REUSE)
 		if packed is PackedScene:
 			source="skinned candidate"
-			return packed.instantiate() as Node3D
+			var candidate:=packed.instantiate() as Node3D
+			if candidate!=null: AuthoredLOD.setup(candidate,path)
+			return candidate
 	var fallback:=Procedural.new()
 	fallback.mesh_quality=1
 	source="procedural candidate"
@@ -330,6 +333,7 @@ func _tick_group(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float
 		e.visual.visible=body.initialized and not body.failed
 		e.visual.global_position=body.visual_position()
 		e.visual.rotation.y=body.rotation.y
+		AuthoredLOD.tick(e.visual,player.global_position,dt)
 		var anim: AnimationPlayer=e.animator
 		if is_instance_valid(anim):
 			var candidates: Array[String]=body.clip_candidates()
@@ -383,4 +387,5 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=
 		actor.animate(dt,mode)
 	# No artificial forward translation: in-place clips are not navigation.
 	# Actual species AI, collisions, movement paths and ecological approval remain separate.
+	AuthoredLOD.tick(actor,player.global_position,dt)
 	if is_instance_valid(marker): marker.global_position=actor.global_position+visual_offset

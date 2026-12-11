@@ -4,6 +4,7 @@ const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Roster=preload("res://wildlife/ecosystem/flight_roster.gd")
 const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
 const Hero=preload("res://wildlife/ecosystem/hero_visual.gd")
+const AuthoredLOD=preload("res://wildlife/ecosystem/authored_lod.gd")
 const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
 const Finish=preload("res://fauna_atlas/finish/finish.gd")
 const Atlas=preload("res://fauna_atlas/atlas.gd")
@@ -133,6 +134,7 @@ func _spawn(key: Vector2i,site: Dictionary) -> bool:
 	var visual:=packed.instantiate() as Node3D
 	if visual==null: return false
 	visual.hide()
+	AuthoredLOD.setup(visual,path)
 	add_child(visual)
 	var box:=Bounds.measure(visual)
 	if box.size.length()<=.00001:
@@ -233,6 +235,7 @@ func tick(game: Node3D,dt: float,player: CharacterBody3D,quiet: bool,speed: floa
 		if not visual.visible: continue
 		visual.global_position=body.visual_position()
 		visual.rotation.y=body.rotation.y
+		AuthoredLOD.tick(visual,player.global_position,dt)
 		var anim: AnimationPlayer=e.animator
 		if is_instance_valid(anim):
 			var candidates: Array[String]=body.clip_candidates()
