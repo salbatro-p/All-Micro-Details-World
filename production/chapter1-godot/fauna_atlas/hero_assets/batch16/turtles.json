@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "candidate_static_checked",
+  "texture_resolution": 256,
+  "assets": [
+    {
+      "id": "chelonia_mydas",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chelonia_mydas.glb",
+          "blob": "745631baa72a72481c457a5f7ad46a4b640f23ab",
+          "bytes": 1173488,
+          "vertices": 8678,
+          "triangles": 15792,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "dermochelys_coriacea",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "dermochelys_coriacea.glb",
+          "blob": "4f45303c32abd7832ff9d0d96659e81003fc94e2",
+          "bytes": 1207496,
+          "vertices": 9315,
+          "triangles": 16800,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "caretta_caretta",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "caretta_caretta.glb",
+          "blob": "ba3ae90eeae14e45a4189472af6b3765112d1079",
+          "bytes": 1173492,
+          "vertices": 8678,
+          "triangles": 15792,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "testudo_graeca",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "testudo_graeca.glb",
+          "blob": "cacc5247ec7c3d7a57b66220391fd100a991393b",
+          "bytes": 1131456,
+          "vertices": 7654,
+          "triangles": 13568,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "chelonoidis_niger",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chelonoidis_niger.glb",
+          "blob": "450eecda86b8287455e97b25cb13bfb2f118f222",
+          "bytes": 1131244,
+          "vertices": 7654,
+          "triangles": 13568,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "chelydra_serpentina",
+      "kind": "turtle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chelydra_serpentina.glb",
+          "blob": "5524ef3a4f4ff76e322275ffbff951a63a7ea2eb",
+          "bytes": 1131412,
+          "vertices": 7654,
+          "triangles": 13568,
+          "joints": 30,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    }
+  ]
+}
