@@ -19,6 +19,38 @@
             "feed"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "oncorhynchus_mykiss_lod1.glb",
+          "sha": "16a28e2907051dfdb9d4c527f8fad62c809949d6",
+          "bytes": 364556,
+          "vertices": 3247,
+          "triangles": 5646,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "oncorhynchus_mykiss_lod2.glb",
+          "sha": "de882ab1b5d563c85ccffebb3d3ccd405d78cfb6",
+          "bytes": 244032,
+          "vertices": 1057,
+          "triangles": 1632,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -40,6 +72,38 @@
             "feed"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "thunnus_thynnus_lod1.glb",
+          "sha": "4aa37220b4ea886ef07c3ca86efad9738215401e",
+          "bytes": 473792,
+          "vertices": 5263,
+          "triangles": 9078,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "thunnus_thynnus_lod2.glb",
+          "sha": "f51682fe37d41a67932a6c3267174466941ad247",
+          "bytes": 278284,
+          "vertices": 1705,
+          "triangles": 2592,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -52,6 +116,38 @@
           "bytes": 777300,
           "vertices": 10711,
           "triangles": 19712,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "gadus_morhua_lod1.glb",
+          "sha": "eb07b55ed4096dfe4a0d82d615f3351e68764843",
+          "bytes": 391804,
+          "vertices": 3751,
+          "triangles": 6504,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "gadus_morhua_lod2.glb",
+          "sha": "94805c500b2bc4d7afd6a0e2fe0816f250d426d2",
+          "bytes": 252532,
+          "vertices": 1219,
+          "triangles": 1872,
           "joints": 14,
           "clips": [
             "idle",
@@ -83,6 +179,40 @@
             "bite"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "pygocentrus_nattereri_lod1.glb",
+          "sha": "44c83f33c4aa2782356bdfc22a9c43ac257a5c62",
+          "bytes": 378848,
+          "vertices": 3382,
+          "triangles": 5870,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "pygocentrus_nattereri_lod2.glb",
+          "sha": "b91145f9736eff5bd6809f767ba6f90d62c1683a",
+          "bytes": 253888,
+          "vertices": 1111,
+          "triangles": 1712,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -95,6 +225,38 @@
           "bytes": 671192,
           "vertices": 8779,
           "triangles": 16192,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "arapaima_gigas_lod1.glb",
+          "sha": "4667a5d81312e7bcfc44fa637b94252a448cd5f8",
+          "bytes": 355396,
+          "vertices": 3079,
+          "triangles": 5360,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "arapaima_gigas_lod2.glb",
+          "sha": "c8119182091a6a0267e9cb928d7ad979c66675fd",
+          "bytes": 241132,
+          "vertices": 1003,
+          "triangles": 1552,
           "joints": 14,
           "clips": [
             "idle",
@@ -125,6 +287,38 @@
             "feed"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "latimeria_chalumnae_lod1.glb",
+          "sha": "306bb7cb277b8347400ad1f3b9445c874b4ff3c4",
+          "bytes": 386416,
+          "vertices": 3652,
+          "triangles": 6318,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "latimeria_chalumnae_lod2.glb",
+          "sha": "a38f7173d87f0ec47a1c41ea77855fdf40f29bf2",
+          "bytes": 252616,
+          "vertices": 1219,
+          "triangles": 1872,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -146,6 +340,38 @@
             "feed"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "electrophorus_electricus_lod1.glb",
+          "sha": "cf2b79f43917da787ef0be2b63c095003868cb75",
+          "bytes": 327144,
+          "vertices": 2552,
+          "triangles": 4508,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "electrophorus_electricus_lod2.glb",
+          "sha": "911d1360bd02c80bdb1534e30922fa4666d8b27d",
+          "bytes": 234276,
+          "vertices": 868,
+          "triangles": 1392,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -158,6 +384,38 @@
           "bytes": 715876,
           "vertices": 9577,
           "triangles": 17792,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "protopterus_annectens_lod1.glb",
+          "sha": "eced3cbe6f560373d59d70a065064142ef60ee33",
+          "bytes": 371632,
+          "vertices": 3369,
+          "triangles": 5944,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "protopterus_annectens_lod2.glb",
+          "sha": "03585a3764eea2983595e04192e8ad9a5fcad3d1",
+          "bytes": 250152,
+          "vertices": 1165,
+          "triangles": 1872,
           "joints": 14,
           "clips": [
             "idle",
