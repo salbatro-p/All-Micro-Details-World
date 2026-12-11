@@ -3,6 +3,7 @@ extends Node3D
 const Data = preload("res://construction/build_ledger.gd")
 const Art = preload("res://presentation/art.gd")
 const Solid = preload("res://physics/world_solids.gd")
+const ModuleArt=preload("res://construction/p08_art.gd")
 const Geometry=preload("res://construction/p08_geometry.gd")
 const Net=preload("res://construction/p08_network.gd")
 var ghost:Node3D
@@ -420,10 +421,7 @@ func spawn(id: String,r: Dictionary) -> void:
 		for i:int in range(parts.size()):
 			var part:Array=parts[i]
 			Solid.box(body,part[0],part[1])
-			var mat:=StandardMaterial3D.new()
-			mat.albedo_color=Geometry.color(r.kind,i)
-			mat.roughness=.78
-			Geometry.mesh(body,part,mat)
+		ModuleArt.install(body,r.kind,opened)
 		if Net.is_station(r.kind):
 			var label:=Label3D.new()
 			label.position=Vector3(0,1.65,0)

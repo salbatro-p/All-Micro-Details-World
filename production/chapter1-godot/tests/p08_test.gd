@@ -2,6 +2,8 @@ extends SceneTree
 const Data=preload("res://construction/build_ledger.gd")
 const Net=preload("res://construction/p08_network.gd")
 const Geo=preload("res://construction/p08_geometry.gd")
+const ModuleArt=preload("res://construction/p08_art.gd")
+const Motion=preload("res://physics/player_motion.gd")
 const Builder=preload("res://construction/field_builder.gd")
 const State=preload("res://state.gd")
 var errors:Array[String]=[]
@@ -138,6 +140,12 @@ func run()->void:
 	await physics_frame
 	await physics_frame
 	check(builder.bodies.size()==78,"78 actual production bodies instantiated")
+	var meshes:=0
+	for id:String in builder.bodies:
+		var node:MeshInstance3D=builder.bodies[id].get_node_or_null("P08Art")
+		if node!=null and node.mesh!=null and node.mesh.get_surface_count()>0:meshes+=1
+	check(meshes==78,"78 native cached art meshes")
+	check(ModuleArt.build("foundation")==ModuleArt.build("foundation"),"mesh cache reuse")
 	var check_at:=Data.entry("foundation",110,110,9,0)
 	check(builder.check(check_at).is_empty(),"placement actual physics clear site")
 	var invalid:=Data.entry("foundation",110,110,17,0)
@@ -159,6 +167,34 @@ func run()->void:
 	var first_hit:=host.get_world_3d().direct_space_state.intersect_ray(first_step)
 	var top_hit:=host.get_world_3d().direct_space_state.intersect_ray(top_step)
 	check(not first_hit.is_empty() and not top_hit.is_empty() and float(top_hit.position.y)>float(first_hit.position.y)+.7,"real stair collision rises")
+	# Actual gameplay capsule and motor walk up and back down the stair flight.
+	host.player.collision_layer=2
+	host.player.collision_mask=1
+	var capsule:=CapsuleShape3D.new()
+	capsule.radius=.32
+	capsule.height=1.8
+	var collider:=CollisionShape3D.new()
+	collider.shape=capsule
+	collider.position.y=.9
+	host.player.add_child(collider)
+	var motor:=Motion.new()
+	motor.configure(host.player)
+	host.player.position=Vector3(204,2.29,209.5)
+	host.player.velocity=Vector3.ZERO
+	for i:int in range(18):
+		await physics_frame
+		motor.simulate(host.player,Vector2.ZERO,false,false,1.0/60.0)
+	var max_y:=host.player.position.y
+	for i:int in range(85):
+		await physics_frame
+		motor.simulate(host.player,Vector2(0,-1),false,false,1.0/60.0,.45)
+		max_y=maxf(max_y,host.player.position.y)
+	check(max_y>=3.18,"native player motor ascends stairs")
+	check(host.player.position.z<207.0 and host.player.position.y>=3.15,"native player reaches upper landing")
+	for i:int in range(85):
+		await physics_frame
+		motor.simulate(host.player,Vector2(0,1),false,false,1.0/60.0,.45)
+	check(host.player.position.z>209.0 and host.player.position.y<2.65,"native player descends stair route")
 	host.queue_free()
 	# Isolated structural wear, repair and overload checks do not alter the facility test.
 	var repair_state:=State.new()
@@ -180,7 +216,23 @@ func run()->void:
 		var id:=Data.key(200,200,8+i*8)
 		chain[id]=Data.entry("column",200,200,8+i*8,0,Data.key(200,200,8+(i-1)*8) if i>0 else "")
 	check(not Data.stability(chain,Data.entry("column",200,200,80,0,Data.key(200,200,72))),"excessive support depth rejected")
-	var report:Dictionary={"checks":checks,"failures":errors,"facility_modules":Data.existing(s).size(),"station_count":network.stations.size(),"links":network.links.size(),"batch_200_tick_us":elapsed,"scope":"ledger, real modular static bodies and isolated placement/collision fixture; not full world playthrough"}
+	# Maximum supported station count, multiple independent real recipe chains.
+	var stress:Dictionary={"cursor":0,"stations":{},"links":[],"doors":{}}
+	for i:int in range(16):
+		for kind:String in ["drive","tank","pump","grow"]:
+			var id:="%d-%s"%[i,kind]
+			var input:Dictionary={"wood":100} if kind=="drive" else ({"water":100} if kind=="tank" else ({"berries":100} if kind=="grow" else {}))
+			stress.stations[id]={"kind":kind,"input":input,"output":{},"wear":0,"cycles":0,"enabled":true}
+		stress.links.append(["%d-drive"%i,"%d-pump"%i,"power"])
+		stress.links.append(["%d-tank"%i,"%d-pump"%i,"water"])
+		stress.links.append(["%d-pump"%i,"%d-grow"%i,"water"])
+	var stress_start:=Time.get_ticks_usec()
+	Net.advance(stress,600)
+	var stress_us:=Time.get_ticks_usec()-stress_start
+	check(stress.stations.size()==64,"64 concurrent station fixture")
+	for i:int in range(16):
+		check(int(stress.stations["%d-grow"%i].cycles)>0,"concurrent grow chain "+str(i))
+	var report:Dictionary={"stress_station_count":64,"stress_600_tick_us":stress_us,"stair_max_y":max_y,"checks":checks,"failures":errors,"facility_modules":Data.existing(s).size(),"station_count":network.stations.size(),"links":network.links.size(),"batch_200_tick_us":elapsed,"scope":"ledger, real modular static bodies and isolated placement/collision fixture; not full world playthrough"}
 	var f:=FileAccess.open("res://qa-reports/p08.json",FileAccess.WRITE)
 	if f!=null:f.store_string(JSON.stringify(report,"\t"))
 	print("P08_SUMMARY ",JSON.stringify(report))
