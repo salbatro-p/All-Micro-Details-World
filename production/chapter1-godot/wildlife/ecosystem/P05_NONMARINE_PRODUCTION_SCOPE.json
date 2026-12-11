@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "owner_directive_date": "2026-12-11",
+  "baseline_commit": "01b9880a226e25b6fc860cc7a2dc81efc19744ce",
+  "source_catalog": "res://fauna_atlas/catalog.json",
+  "source_flight_policy": "res://wildlife/ecosystem/flight_roster.gd",
+  "purpose": "Production scheduling only; never a runtime spawn filter or release approval.",
+  "policy": {
+    "skip_remaining_marine_asset_production": true,
+    "preserve_existing_marine_assets": true,
+    "preserve_catalog_and_flight_roster": true,
+    "preserve_freshwater_and_semiaquatic_nonmarine": true,
+    "extinct_candidates": "fictional opt-in only; existing release gates unchanged",
+    "marine_classifier": "marine_reptile or marine_invertebrate rig family, or habitat candidates exclusively ocean/coast; re-evaluate ambiguous taxa individually",
+    "completion": "Candidate is not AAA approval. Native Godot import, deformation, movement, collision, material, LOD and visual review required."
+  },
+  "baseline_counts": {
+    "archive": 291,
+    "flight_excluded": 20,
+    "playable": 271,
+    "skinned_candidates": 179,
+    "procedural_candidates": 92,
+    "marine_deferred": 15,
+    "nonmarine_pending": 77,
+    "revised_asset_production_target": 256
+  },
+  "deferred_marine_ids": [
+    "limulus_polyphemus",
+    "aurelia_aurita",
+    "asterias_rubens",
+    "strongylocentrotus_purpuratus",
+    "acropora_cervicornis",
+    "spongia_officinalis",
+    "mytilus_edulis",
+    "mosasaurus_hoffmannii",
+    "tylosaurus_proriger",
+    "elasmosaurus_platyurus",
+    "plesiosaurus_dolichodeirus",
+    "ichthyosaurus_communis",
+    "liopleurodon_ferox",
+    "anomalocaris_canadensis",
+    "olenoides_serratus"
+  ],
+  "ordered_production_queue": [
+    {
+      "id": "apis_mellifera",
+      "name": "Western honey bee",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "mantis_religiosa",
+      "name": "European mantis",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "atta_cephalotes",
+      "name": "Leafcutter ant",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "solenopsis_invicta",
+      "name": "Red imported fire ant",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "latrodectus_mactans",
+      "name": "Southern black widow",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "pandinus_imperator",
+      "name": "Emperor scorpion",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "scolopendra_gigantea",
+      "name": "Giant centipede",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "ixodes_ricinus",
+      "name": "Castor bean tick",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "araneus_diadematus",
+      "name": "Cross orbweaver",
+      "rig_family": "arthropod",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "lumbricus_terrestris",
+      "name": "Common earthworm",
+      "rig_family": "other_invertebrate",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "cornu_aspersum",
+      "name": "Garden snail",
+      "rig_family": "other_invertebrate",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "hirudo_medicinalis",
+      "name": "Medicinal leech",
+      "rig_family": "other_invertebrate",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "daphnia_magna",
+      "name": "Water flea",
+      "rig_family": "other_invertebrate",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "hydra_vulgaris",
+      "name": "Common hydra",
+      "rig_family": "other_invertebrate",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "schmidtea_mediterranea",
+      "name": "Planarian",
+      "rig_family": "other_invertebrate",
+      "extinction": "living_candidate"
+    },
+    {
+      "id": "smilodon_fatalis",
+      "name": "Saber-toothed cat",
+      "rig_family": "felid",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "smilodon_populator",
+      "name": "Smilodon populator",
+      "rig_family": "felid",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "panthera_atrox",
+      "name": "American lion",
+      "rig_family": "felid",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "aenocyon_dirus",
+      "name": "Dire wolf",
+      "rig_family": "canid",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "mammuthus_primigenius",
+      "name": "Woolly mammoth",
+      "rig_family": "elephant",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "mammuthus_columbi",
+      "name": "Columbian mammoth",
+      "rig_family": "elephant",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "mammut_americanum",
+      "name": "American mastodon",
+      "rig_family": "elephant",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "coelodonta_antiquitatis",
+      "name": "Woolly rhinoceros",
+      "rig_family": "rhinoceros",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "megaloceros_giganteus",
+      "name": "Giant deer",
+      "rig_family": "ungulate",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "equus_ferus_ferus",
+      "name": "Tarpan",
+      "rig_family": "ungulate",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "bos_primigenius",
+      "name": "Aurochs",
+      "rig_family": "ungulate",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "bison_priscus",
+      "name": "Steppe bison",
+      "rig_family": "ungulate",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "ursus_spelaeus",
+      "name": "Cave bear",
+      "rig_family": "bear",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "arctodus_simus",
+      "name": "Short-faced bear",
+      "rig_family": "bear",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "megatherium_americanum",
+      "name": "Giant ground sloth",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "glyptodon_clavipes",
+      "name": "Glyptodon",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "doedicurus_clavicaudatus",
+      "name": "Doedicurus",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "toxodon_platensis",
+      "name": "Toxodon",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "macrauchenia_patachonica",
+      "name": "Macrauchenia",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "thylacinus_cynocephalus",
+      "name": "Thylacine",
+      "rig_family": "marsupial",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "diprotodon_optatum",
+      "name": "Diprotodon",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "procoptodon_goliah",
+      "name": "Giant short-faced kangaroo",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "thylacoleo_carnifex",
+      "name": "Marsupial lion",
+      "rig_family": "megafauna",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "raphus_cucullatus",
+      "name": "Dodo",
+      "rig_family": "flightless_bird",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "aepyornis_maximus",
+      "name": "Elephant bird",
+      "rig_family": "flightless_bird",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "dinornis_robustus",
+      "name": "South Island giant moa",
+      "rig_family": "flightless_bird",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "tyrannosaurus_rex",
+      "name": "Tyrannosaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "albertosaurus_sarcophagus",
+      "name": "Albertosaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "deinonychus_antirrhopus",
+      "name": "Deinonychus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "utahraptor_ostrommaysi",
+      "name": "Utahraptor",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "velociraptor_mongoliensis",
+      "name": "Velociraptor",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "spinosaurus_aegyptiacus",
+      "name": "Spinosaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "carcharodontosaurus_saharicus",
+      "name": "Carcharodontosaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "giganotosaurus_carolinii",
+      "name": "Giganotosaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "carnotaurus_sastrei",
+      "name": "Carnotaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "baryonyx_walkeri",
+      "name": "Baryonyx",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "allosaurus_fragilis",
+      "name": "Allosaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "ceratosaurus_nasicornis",
+      "name": "Ceratosaurus",
+      "rig_family": "theropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "triceratops_horridus",
+      "name": "Triceratops",
+      "rig_family": "ceratopsian",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "styracosaurus_albertensis",
+      "name": "Styracosaurus",
+      "rig_family": "ceratopsian",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "protoceratops_andrewsi",
+      "name": "Protoceratops",
+      "rig_family": "ceratopsian",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "pachyrhinosaurus_canadensis",
+      "name": "Pachyrhinosaurus",
+      "rig_family": "ceratopsian",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "brachiosaurus_altithorax",
+      "name": "Brachiosaurus",
+      "rig_family": "sauropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "diplodocus_carnegii",
+      "name": "Diplodocus",
+      "rig_family": "sauropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "apatosaurus_ajax",
+      "name": "Apatosaurus",
+      "rig_family": "sauropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "giraffatitan_brancai",
+      "name": "Giraffatitan",
+      "rig_family": "sauropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "argentinosaurus_huinculensis",
+      "name": "Argentinosaurus",
+      "rig_family": "sauropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "patagotitan_mayorum",
+      "name": "Patagotitan",
+      "rig_family": "sauropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "stegosaurus_stenops",
+      "name": "Stegosaurus",
+      "rig_family": "armored_dinosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "ankylosaurus_magniventris",
+      "name": "Ankylosaurus",
+      "rig_family": "armored_dinosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "euoplocephalus_tutus",
+      "name": "Euoplocephalus",
+      "rig_family": "armored_dinosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "kentrosaurus_aethiopicus",
+      "name": "Kentrosaurus",
+      "rig_family": "armored_dinosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "parasaurolophus_walkeri",
+      "name": "Parasaurolophus",
+      "rig_family": "hadrosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "edmontosaurus_annectens",
+      "name": "Edmontosaurus",
+      "rig_family": "hadrosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "maiasaura_peeblesorum",
+      "name": "Maiasaura",
+      "rig_family": "hadrosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "iguanodon_bernissartensis",
+      "name": "Iguanodon",
+      "rig_family": "ornithopod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "quetzalcoatlus_northropi",
+      "name": "Quetzalcoatlus",
+      "rig_family": "pterosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "pteranodon_longiceps",
+      "name": "Pteranodon",
+      "rig_family": "pterosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "anhanguera_blittersdorffi",
+      "name": "Anhanguera",
+      "rig_family": "pterosaur",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "meganeura_monyi",
+      "name": "Meganeura",
+      "rig_family": "arthropod",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "dimetrodon_grandis",
+      "name": "Dimetrodon",
+      "rig_family": "prehistoric_quadruped",
+      "extinction": "extinct_candidate"
+    },
+    {
+      "id": "inostrancevia_alexandri",
+      "name": "Inostrancevia",
+      "rig_family": "prehistoric_quadruped",
+      "extinction": "extinct_candidate"
+    }
+  ],
+  "next_batch_priority": [
+    "apis_mellifera",
+    "mantis_religiosa",
+    "atta_cephalotes",
+    "solenopsis_invicta",
+    "latrodectus_mactans",
+    "pandinus_imperator",
+    "scolopendra_gigantea",
+    "ixodes_ricinus",
+    "araneus_diadematus"
+  ]
+}
