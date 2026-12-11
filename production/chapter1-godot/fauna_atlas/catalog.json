@@ -6836,9 +6836,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "apis_mellifera"
+        "profile": "apis_mellifera",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch21/apis_mellifera.glb"
       }
     },
     {
@@ -7021,9 +7022,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "mantis_religiosa"
+        "profile": "mantis_religiosa",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa.glb"
       }
     },
     {
@@ -7206,9 +7208,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "atta_cephalotes"
+        "profile": "atta_cephalotes",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes.glb"
       }
     },
     {
@@ -7243,9 +7246,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "solenopsis_invicta"
+        "profile": "solenopsis_invicta",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta.glb"
       }
     },
     {

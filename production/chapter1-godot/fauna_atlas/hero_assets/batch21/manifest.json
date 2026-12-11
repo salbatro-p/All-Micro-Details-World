@@ -1,0 +1,505 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "apis_mellifera",
+      "path": "res://fauna_atlas/hero_assets/batch21/apis_mellifera.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/apis_mellifera.glb",
+          "triangles": 10488
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/apis_mellifera_lod1.glb",
+          "triangles": 3800
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/apis_mellifera_lod2.glb",
+          "triangles": 1392
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "mantis_religiosa",
+      "path": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa.glb",
+          "triangles": 9864
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa_lod1.glb",
+          "triangles": 3752
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa_lod2.glb",
+          "triangles": 1520
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "atta_cephalotes",
+      "path": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes.glb",
+          "triangles": 8424
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes_lod1.glb",
+          "triangles": 3016
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes_lod2.glb",
+          "triangles": 1248
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "solenopsis_invicta",
+      "path": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta.glb",
+          "triangles": 8424
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta_lod1.glb",
+          "triangles": 3016
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta_lod2.glb",
+          "triangles": 1248
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "apis_mellifera",
+      "levels": [
+        {
+          "filename": "apis_mellifera.glb",
+          "vertices": 6693,
+          "triangles": 10488,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "fly"
+          ],
+          "bytes": 699768,
+          "bounds": {
+            "min": [
+              -0.47286837711409024,
+              0.003406847878253747,
+              -0.5700000000000001
+            ],
+            "max": [
+              0.47286837711409024,
+              0.4087964398409019,
+              0.46233839237567986
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/apis_mellifera.glb",
+          "sha": "5958919aa106a91a15b0dc4c5e570f2c56c49659"
+        },
+        {
+          "filename": "apis_mellifera_lod1.glb",
+          "vertices": 2799,
+          "triangles": 3800,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "fly"
+          ],
+          "bytes": 339136,
+          "bounds": {
+            "min": [
+              -0.46950000000000003,
+              0.003406847878253747,
+              -0.5700000000000001
+            ],
+            "max": [
+              0.46950000000000003,
+              0.4087964398409019,
+              0.4622349856719262
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/apis_mellifera_lod1.glb",
+          "sha": "fb1462b4759fb78bbc646d1b9c97fe63ef64dcc9"
+        },
+        {
+          "filename": "apis_mellifera_lod2.glb",
+          "vertices": 1212,
+          "triangles": 1392,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "fly"
+          ],
+          "bytes": 195972,
+          "bounds": {
+            "min": [
+              -0.46950000000000003,
+              0.003631652744278315,
+              -0.5700000000000001
+            ],
+            "max": [
+              0.46950000000000003,
+              0.4086106288494123,
+              0.46231928567760006
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/apis_mellifera_lod2.glb",
+          "sha": "fc0679ba95c439130656a39adf88ecb70db30bc3"
+        }
+      ]
+    },
+    {
+      "id": "mantis_religiosa",
+      "levels": [
+        {
+          "filename": "mantis_religiosa.glb",
+          "vertices": 6411,
+          "triangles": 9864,
+          "joints": 32,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "attack"
+          ],
+          "bytes": 678176,
+          "bounds": {
+            "min": [
+              -0.48280905939466556,
+              0.003294627570347968,
+              -0.6399999999999999
+            ],
+            "max": [
+              0.48280905939466556,
+              0.5837964398409019,
+              0.58233839237568
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa.glb",
+          "sha": "04104ed7ff6bd0ec3b789d01e63c5f8c85f9b853"
+        },
+        {
+          "filename": "mantis_religiosa_lod1.glb",
+          "vertices": 2817,
+          "triangles": 3752,
+          "joints": 32,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "attack"
+          ],
+          "bytes": 346060,
+          "bounds": {
+            "min": [
+              -0.4827622503047869,
+              0.003294627570347968,
+              -0.6399999999999999
+            ],
+            "max": [
+              0.4827622503047869,
+              0.5837964398409019,
+              0.5822349856719263
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa_lod1.glb",
+          "sha": "626ca3290d2f3650f2914dc5565991f061155afa"
+        },
+        {
+          "filename": "mantis_religiosa_lod2.glb",
+          "vertices": 1332,
+          "triangles": 1520,
+          "joints": 32,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "attack"
+          ],
+          "bytes": 212352,
+          "bounds": {
+            "min": [
+              -0.48242821465589314,
+              0.0035249248891838754,
+              -0.6399999999999999
+            ],
+            "max": [
+              0.4828333294295803,
+              0.5836106288494123,
+              0.5823192856776002
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/mantis_religiosa_lod2.glb",
+          "sha": "d0e56260f71288533874700c7a5e237515479c3b"
+        }
+      ]
+    },
+    {
+      "id": "atta_cephalotes",
+      "levels": [
+        {
+          "filename": "atta_cephalotes.glb",
+          "vertices": 5421,
+          "triangles": 8424,
+          "joints": 28,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "bytes": 567388,
+          "bounds": {
+            "min": [
+              -0.39330017348021823,
+              0.003406847878253747,
+              -0.48
+            ],
+            "max": [
+              0.39330017348021823,
+              0.40886417909897976,
+              0.4629547763011767
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes.glb",
+          "sha": "680a544984ea915679798a3bf7f0f714f424e8c0"
+        },
+        {
+          "filename": "atta_cephalotes_lod1.glb",
+          "vertices": 2223,
+          "triangles": 3016,
+          "joints": 28,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "bytes": 272232,
+          "bounds": {
+            "min": [
+              -0.39319173449562483,
+              0.003406847878253747,
+              -0.48
+            ],
+            "max": [
+              0.39319173449562483,
+              0.40886417909897976,
+              0.46290381073562326
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes_lod1.glb",
+          "sha": "a816025a97f9bf719c0110052ba9bcb88f18c1ef"
+        },
+        {
+          "filename": "atta_cephalotes_lod2.glb",
+          "vertices": 1092,
+          "triangles": 1248,
+          "joints": 28,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "bytes": 169540,
+          "bounds": {
+            "min": [
+              -0.3932960833600372,
+              0.003631652744278315,
+              -0.48
+            ],
+            "max": [
+              0.3932960833600372,
+              0.4086750527122162,
+              0.46290381073562326
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/atta_cephalotes_lod2.glb",
+          "sha": "9c34a583be4d81df75abe9811ad6da5535a3441c"
+        }
+      ]
+    },
+    {
+      "id": "solenopsis_invicta",
+      "levels": [
+        {
+          "filename": "solenopsis_invicta.glb",
+          "vertices": 5421,
+          "triangles": 8424,
+          "joints": 28,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "bytes": 567412,
+          "bounds": {
+            "min": [
+              -0.39330017348021823,
+              0.003406847878253747,
+              -0.44999999999999996
+            ],
+            "max": [
+              0.39330017348021823,
+              0.40886417909897976,
+              0.4629547763011767
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta.glb",
+          "sha": "5629f7beb64d0fe391dec46004d04742e00e228c"
+        },
+        {
+          "filename": "solenopsis_invicta_lod1.glb",
+          "vertices": 2223,
+          "triangles": 3016,
+          "joints": 28,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "bytes": 272256,
+          "bounds": {
+            "min": [
+              -0.39319173449562483,
+              0.003406847878253747,
+              -0.44999999999999996
+            ],
+            "max": [
+              0.39319173449562483,
+              0.40886417909897976,
+              0.46290381073562326
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta_lod1.glb",
+          "sha": "18409995c8101d31b2fb850775231ab12ee2fec4"
+        },
+        {
+          "filename": "solenopsis_invicta_lod2.glb",
+          "vertices": 1092,
+          "triangles": 1248,
+          "joints": 28,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "bytes": 169564,
+          "bounds": {
+            "min": [
+              -0.3932960833600372,
+              0.003631652744278315,
+              -0.44999999999999996
+            ],
+            "max": [
+              0.3932960833600372,
+              0.4086750527122162,
+              0.46290381073562326
+            ]
+          },
+          "material": "vertex-pigmented PBR; no baked texture maps",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch21/solenopsis_invicta_lod2.glb",
+          "sha": "6270068848fb1c3228792936b3c46dd380def7dd"
+        }
+      ]
+    }
+  ]
+}

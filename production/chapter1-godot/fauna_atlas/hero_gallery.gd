@@ -25,7 +25,17 @@ func _ready() -> void:
 	for batch: int in range(1,100):
 		if not FileAccess.file_exists("res://fauna_atlas/hero_assets/batch%02d/manifest.json"%batch): break
 		var part: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/hero_assets/batch%02d/manifest.json"%batch))
-		data.assets.append_array(part.assets)
+		if part.has("assets"):
+			data.assets.append_array(part.assets)
+		else:
+			for entry: Dictionary in part.get("species", []):
+				var levels: Array=entry.get("levels", [])
+				if levels.is_empty(): continue
+				var lods: Array=[]
+				for i: int in range(levels.size()):
+					var l: Dictionary=levels[i]
+					lods.append({"level":i,"path":"res://fauna_atlas/hero_assets/batch%02d/%s"%[batch,str(l.filename)],"triangles":int(l.triangles)})
+				data.assets.append({"id":entry.id,"path":lods[0].path,"lods":lods})
 	var env:=WorldEnvironment.new()
 	env.environment=Environment.new()
 	env.environment.background_mode=Environment.BG_COLOR
@@ -100,6 +110,7 @@ func rebuild() -> void:
 	if is_instance_valid(actor):
 		remove_child(actor)
 		actor.queue_free()
+	if choose.selected<0 or choose.selected>=data.assets.size(): return
 	var d: Dictionary=data.assets[choose.selected]
 	current_id=str(d.id)
 	lod_status.text="Imported LODs · generation unverified"
