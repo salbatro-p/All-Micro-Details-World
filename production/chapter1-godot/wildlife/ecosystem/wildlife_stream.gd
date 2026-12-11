@@ -2,6 +2,7 @@ extends Node3D
 ## Opt-in streaming pilot. No changes to existing campaign animal or save contracts.
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
+const Hero=preload("res://wildlife/ecosystem/hero_visual.gd")
 const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
 const Finish=preload("res://fauna_atlas/finish/finish.gd")
 const Atlas=preload("res://fauna_atlas/atlas.gd")
@@ -96,7 +97,9 @@ func _site(cell: Vector2i,player: CharacterBody3D) -> Dictionary:
 
 func _spawn(key: Vector2i,site: Dictionary) -> bool:
 	var id: String=site.id
-	var path: String=str(atlas.species[id].art.get("hero_asset",""))
+	var original: String=str(atlas.species[id].art.get("hero_asset",""))
+	var path: String=Hero.asset_path(id,original)
+	if not ResourceLoader.exists(path,"PackedScene"): path=original
 	if path.is_empty() or not ResourceLoader.exists(path,"PackedScene"): return false
 	var packed:=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_REUSE) as PackedScene
 	if packed==null: return false

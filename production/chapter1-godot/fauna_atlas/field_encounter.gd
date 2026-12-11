@@ -7,6 +7,7 @@ const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
 const Finish=preload("res://fauna_atlas/finish/finish.gd")
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
+const Hero=preload("res://wildlife/ecosystem/hero_visual.gd")
 var ecosystem=Core.new()
 var live: CharacterBody3D
 var current_clip: StringName=&""
@@ -105,7 +106,9 @@ func build_visual(id: String) -> Node3D:
 	if not atlas.species.has(id) or not profiles.has(id): return null
 	var row: Dictionary=atlas.species[id]
 	var art: Dictionary=row.art
-	var path: String=str(art.get("hero_asset",""))
+	var original: String=str(art.get("hero_asset",""))
+	var path: String=Hero.asset_path(id,original)
+	if not ResourceLoader.exists(path,"PackedScene"): path=original
 	if not path.is_empty() and ResourceLoader.exists(path,"PackedScene"):
 		var packed: Resource=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_REUSE)
 		if packed is PackedScene:

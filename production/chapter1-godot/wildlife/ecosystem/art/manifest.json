@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "status": "candidate_binary_structure_checked_native_review_pending",
+  "units": "m",
+  "axis": "+Y up -Z forward",
+  "provenance": "Derivative of existing original WILDHAVEN procedural candidate GLBs; original vertex topology, skin weights and skeleton unchanged. New species-specific vertex color grading, generated painterly coat and roughness textures, five additional authored procedural rotation clips.",
+  "assets": [
+    {
+      "id": "capreolus_capreolus",
+      "source_blob": "ed6cc9173fbbe98c0ed5ab0c5cf74df628023993",
+      "file": "capreolus_capreolus_p05_v02.glb",
+      "blob": "4f1ae5e11f402928449d19981bbe9c182f8ca353",
+      "bytes": 928972,
+      "vertices": 5070,
+      "triangles": 10088,
+      "bones": 22
+    },
+    {
+      "id": "sus_scrofa",
+      "source_blob": "90eb0f0c3dc253e567dc004d4c001ec1caee6cf0",
+      "file": "sus_scrofa_p05_v02.glb",
+      "blob": "c8a146709a992b485de8d0d1e2466b8f0ffb4b50",
+      "bytes": 1122684,
+      "vertices": 8522,
+      "triangles": 17040,
+      "bones": 22
+    }
+  ],
+  "embedded_maps": [
+    {
+      "channel": "baseColor",
+      "resolution": [
+        512,
+        512
+      ],
+      "encoding": "PNG indexed RGB; multiplied by COLOR_0"
+    },
+    {
+      "channel": "metallicRoughness",
+      "resolution": [
+        512,
+        512
+      ],
+      "encoding": "PNG indexed RGB; G roughness, B zero metallic"
+    }
+  ],
+  "clips": [
+    "idle",
+    "walk",
+    "run",
+    "alert",
+    "feed",
+    "warn",
+    "recover",
+    "drink",
+    "flee",
+    "charge"
+  ],
+  "structural_checks": [
+    "GLB byte length",
+    "buffer view bounds",
+    "accessor references",
+    "animation sampler input/output counts",
+    "22 joints",
+    "ten animation clips"
+  ],
+  "limitations": [
+    "source topology unchanged",
+    "no hand sculpt or retopology",
+    "cylindrical source UV unchanged",
+    "no tangent normal or baked AO",
+    "no native Godot import, visual or LOD measurements",
+    "no Blender source or 4K texture claim",
+    "no final art approval"
+  ]
+}

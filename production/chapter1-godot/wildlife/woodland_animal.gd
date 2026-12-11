@@ -2,6 +2,8 @@ extends CharacterBody3D
 ## One detailed animal agent; navigation sampled from the native terrain/colliders.
 const Rig = preload("res://wildlife/animal_rig.gd")
 const Log = preload("res://wildlife/track_ledger.gd")
+const Hero=preload("res://wildlife/ecosystem/hero_visual.gd")
+var hero_visual: Node3D
 enum Mood { FORAGE, ALERT, WARN, CHARGE, RECOVER, FLEE }
 const START_BOAR := Vector2(12.6,-9.6)
 const START_DEER := Vector2(-24.3,-19.8)
@@ -51,6 +53,15 @@ func setup(game: Node3D,is_boar: bool) -> void:
 	body=Rig.new()
 	add_child(body)
 	body.setup(boar)
+	if "--p05-hero-wildlife" in OS.get_cmdline_user_args():
+		var candidate:=Hero.new()
+		add_child(candidate)
+		if candidate.setup(boar):
+			hero_visual=candidate
+			body.hide()
+		else:
+			remove_child(candidate)
+			candidate.queue_free()
 	alert_label=Label3D.new()
 	alert_label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 	alert_label.font_size=42
@@ -231,7 +242,9 @@ func advance(dt: float,actor: CharacterBody3D,stealth: bool,sprint: bool,move_sp
 		velocity=Vector3.ZERO
 		signal_state(Mood.FORAGE)
 	var actual:=get_real_velocity()
-	body.animate(dt,Vector2(actual.x,actual.z).length(),mood,is_on_floor())
+	var actual_speed:=Vector2(actual.x,actual.z).length()
+	body.animate(dt,actual_speed,mood,is_on_floor())
+	if is_instance_valid(hero_visual): hero_visual.animate(actual_speed,mood)
 	alert_label.visible=line and dist<10.3 and mood in [Mood.ALERT,Mood.WARN,Mood.CHARGE,Mood.FLEE]
 	if alert_label.visible and alert_label.text!=MARKS[mood]:
 		alert_label.text=MARKS[mood]
