@@ -1742,6 +1742,7 @@ func interaction_choice(aimed:int) -> Dictionary:
 		return {}
 	# Exact collision hit takes precedence over the resource proximity cone
 	# and the nearby garden. Off-reticle crates never steal other actions.
+	if is_instance_valid(builder) and not builder.door_prompt().is_empty():return {"kind":"p08-door","text":builder.door_prompt()}
 	if aimed_push_crate():
 		return {"kind":"push-crate","text":loose_props.action_text()}
 	if aimed>=0 and resource_reachable(aimed):
@@ -1788,6 +1789,7 @@ func execute_interaction(choice:Dictionary) -> void:
 	if not exhaustion_phase.is_empty():return
 	match str(choice.get("kind","")):
 		"intro": intro_interact()
+		"p08-door": set_message(builder.toggle_door(builder.aim_piece()))
 		"flora-study":
 			if is_instance_valid(flora_field):
 				var detail: String=flora_field.nearest_description(player.global_position)
@@ -2539,7 +2541,7 @@ func handle_key(key: int) -> void:
 		if key==KEY_B:
 			set_message(builder.toggle())
 			return
-		if builder.active and (key in [KEY_E,KEY_R,KEY_Q,KEY_1,KEY_2,KEY_3,KEY_X,KEY_C,KEY_G] or (using_pad and key in [KEY_F5,KEY_M])):
+		if builder.active and (key in [KEY_E,KEY_R,KEY_Q,KEY_1,KEY_2,KEY_3,KEY_X,KEY_C,KEY_G,KEY_V,KEY_Y,KEY_U,KEY_I,KEY_T,KEY_L,KEY_O] or (using_pad and key in [KEY_F5,KEY_M])):
 			var result: String=builder.input(key,using_pad)
 			if result.ends_with(" built."):
 				avatar.place_gesture()

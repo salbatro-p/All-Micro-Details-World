@@ -3,6 +3,13 @@ extends Node3D
 const Data = preload("res://construction/build_ledger.gd")
 const Art = preload("res://presentation/art.gd")
 const Solid = preload("res://physics/world_solids.gd")
+const Geometry=preload("res://construction/p08_geometry.gd")
+const Net=preload("res://construction/p08_network.gd")
+var ghost:Node3D
+var ghost_kind:=""
+var link_source:=""
+var item_index:=0
+var moving_parts:Dictionary={}
 const WIDTH := 1.98
 const ROOF_MARGIN := 0.03
 var game: Node3D
@@ -41,6 +48,9 @@ func setup(host: Node3D) -> void:
 	preview_toe.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	preview_toe.hide()
 	add_child(preview_toe)
+	ghost=Node3D.new()
+	add_child(ghost)
+	ghost.hide()
 	refresh_window(true)
 
 func toggle() -> String:
@@ -53,6 +63,7 @@ func toggle() -> String:
 	if not active:
 		preview.hide()
 		preview_toe.hide()
+		ghost.hide()
 	message=""
 	timer=0.0
 	return "Build mode on. Aim at a clear site." if active else "Build mode off."
@@ -62,10 +73,11 @@ static func dims(kind: String) -> Vector3:
 		"deck": return Vector3(WIDTH,0.20,WIDTH)
 		"wall": return Vector3(WIDTH,1.92,0.18)
 		"ramp": return Vector3(1.87,0.14,2.11)
-	return Vector3.ONE
+	return Vector3(WIDTH,float(Data.HEIGHT.get(kind,1.0)),WIDTH)
 
 static func pose(r: Dictionary) -> Transform3D:
 	var yaw:=Basis(Vector3.UP,float(r.rot)*PI/2.0)
+	if Data.FAMILY.has(r.kind):return Transform3D(yaw,Data.origin(r))
 	var local:=Basis(Vector3.RIGHT,0.37) if r.kind=="ramp" else Basis.IDENTITY
 	var center_y:=0.445 if r.kind=="ramp" else (0.96 if r.kind=="wall" else 0.10)
 	return Transform3D(yaw*local,Data.origin(r)+Vector3.UP*center_y)
@@ -103,8 +115,8 @@ func target() -> Dictionary:
 	var pick:=Data.entry(Data.PIECES[selected],x,z,y,orientation)
 	var rec:=Data.existing(game.state)
 	pick.support=Data.support_for(rec,pick)
-	if pick.kind=="deck" and pick.support=="":
-		for dy in [1,-1,2,-2,3,4]:
+	if pick.support=="" and (pick.kind=="deck" or Data.FAMILY.has(pick.kind)):
+		for dy in [1,-1,2,-2,3,4,5,6,7,8]:
 			var snap:=Data.entry(pick.kind,x,z,y+dy,orientation)
 			var pin:=Data.support_for(rec,snap)
 			if pin!="" and float(y+dy)*0.25>height+0.015:
@@ -121,6 +133,8 @@ func check(r: Dictionary) -> String:
 		return "First build a workbench in the overworld."
 	if is_instance_valid(game.stone_relay) and not game.stone_relay.permits_build(r):
 		return "Keep the stone relay walkway clear. Put a ramp facing north in the brass slot."
+	if not Data.unlocked(game.state,r.kind):return "Complete the optics experiment and required kiln first."
+	if not Net.can_install(game.state,r.kind):return "Station limit reached."
 	var pos:=Data.origin(r)
 	var feet: Vector3=game.player.global_position
 	if feet.distance_to(pos)>5.05 or absf(feet.y-pos.y)>2.55:
@@ -163,13 +177,14 @@ func check(r: Dictionary) -> String:
 	if game.water_at(pos+Vector3.UP*0.12):
 		return "Keep the walking surface above the water."
 	var form:=BoxShape3D.new()
-	form.size=dims(r.kind)-Vector3.ONE*0.045
 	var query:=PhysicsShapeQueryParameters3D.new()
-	query.shape=form
-	query.transform=pose(r)
 	query.collision_mask=63
-	if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():
-		return "Clear the site: a body or solid object overlaps it."
+	var shapes:Array=Geometry.parts(r.kind) if Data.FAMILY.has(r.kind) else [[Vector3.ZERO,dims(r.kind)]]
+	for part:Array in shapes:
+		form.size=(part[1]-Vector3.ONE*.035).max(Vector3.ONE*.005)
+		query.shape=form
+		query.transform=pose(r)*Transform3D(Basis.IDENTITY,part[0])
+		if not get_world_3d().direct_space_state.intersect_shape(query,1).is_empty():return "Clear the site: a body or solid object overlaps it."
 	var sight:=PhysicsRayQueryParameters3D.create(feet+Vector3.UP*1.31,pose(r).origin+Vector3.UP*0.12,33)
 	sight.exclude=[game.player.get_rid()]
 	if not get_world_3d().direct_space_state.intersect_ray(sight).is_empty():
@@ -206,9 +221,18 @@ func hint() -> String:
 
 func tick(delta: float) -> void:
 	refresh_window()
-	preview.visible=active and not game.shell.visible and not game.asag.visible
+	var showing:bool=active and not game.shell.visible and not game.asag.visible
+	for id:String in moving_parts.keys():
+		var node:Node3D=moving_parts[id]
+		if not is_instance_valid(node):
+			moving_parts.erase(id)
+			continue
+		var station:Dictionary=Net.read(game.state).get("stations",{}).get(id,{})
+		if not station.is_empty() and station.enabled and int(station.wear)<100 and not station.input.is_empty():node.rotate_y(delta*2.0)
+	preview.visible=showing and not Data.FAMILY.has(todo.get("kind",""))
+	ghost.visible=showing and Data.FAMILY.has(todo.get("kind",""))
 	preview_toe.visible=preview.visible and todo.get("kind","")=="ramp"
-	if not preview.visible:
+	if not showing:
 		preview_checked=false
 		return
 	timer-=delta
@@ -224,6 +248,19 @@ func tick(delta: float) -> void:
 		cached_meshes[todo.kind]=mesh
 	preview.mesh=cached_meshes[todo.kind]
 	preview.transform=pose(todo)
+	if Data.FAMILY.has(todo.kind):
+		if ghost_kind!=todo.kind:
+			for child:Node in ghost.get_children():
+				ghost.remove_child(child)
+				child.queue_free()
+			for part:Array in Geometry.parts(todo.kind):Geometry.mesh(ghost,part,tint)
+			ghost_kind=todo.kind
+		ghost.transform=pose(todo)
+		ghost.show()
+		preview.hide()
+	else:
+		ghost.hide()
+		preview.show()
 	preview_toe.visible=todo.kind=="ramp"
 	if preview_toe.visible:
 		preview_toe.transform=toe(todo)
@@ -254,7 +291,7 @@ func reclaim(id: String) -> String:
 	var rec:=Data.existing(game.state)
 	if not rec.has(id):
 		return "Aim at the piece you want to reclaim."
-	if not Data.removable(rec,id):
+	if not Data.removable(rec,id) or not Net.can_remove(game.state,id):
 		return "Remove supported pieces first."
 	var element: Dictionary=rec[id]
 	var pos:=Data.origin(element)
@@ -271,7 +308,7 @@ func reclaim(id: String) -> String:
 	if not Data.recycle(game.state,id):
 		return "Cannot reclaim this support."
 	refresh_window(true)
-	return "Reclaimed: recovered 1 wood."
+	return "Reclaimed: partial original materials recovered."
 
 func input(key: int,pad: bool) -> String:
 	match key:
@@ -297,6 +334,11 @@ func input(key: int,pad: bool) -> String:
 				select(selected-1)
 				return Data.NAME[Data.PIECES[selected]]
 			return reclaim(aim_piece())
+		KEY_V: return toggle_door(aim_piece())
+		KEY_Y:
+			item_index=(item_index+1)%Net.ITEMS.size()
+			return "Selected transfer item: "+Net.ITEMS[item_index]
+		KEY_U,KEY_I,KEY_T,KEY_L,KEY_O: return station_action(key,aim_piece())
 		KEY_M:
 			if pad:
 				return reclaim(aim_piece())
@@ -320,6 +362,7 @@ func refresh_window(force: bool=false) -> void:
 			remove_child(bodies[id])
 			bodies[id].queue_free()
 			bodies.erase(id)
+			moving_parts.erase(id)
 	for id in needed:
 		if not bodies.has(id):
 			spawn(id,needed[id])
@@ -329,6 +372,25 @@ func spawn(id: String,r: Dictionary) -> void:
 	body.set_meta("construction_id",id)
 	body.set_meta("construction_kind",r.kind)
 	body.transform=pose(r)
+	if Data.FAMILY.has(r.kind):
+		var opened:bool=Net.read(game.state).get("doors",{}).get(id,false)
+		var parts:Array=Geometry.parts(r.kind,opened)
+		for i:int in range(parts.size()):
+			var part:Array=parts[i]
+			Solid.box(body,part[0],part[1])
+			var mat:=StandardMaterial3D.new()
+			mat.albedo_color=Geometry.color(r.kind,i)
+			mat.roughness=.78
+			Geometry.mesh(body,part,mat)
+		if Net.is_station(r.kind) and r.kind not in ["chest","tank"]:
+			var wheel:=Node3D.new()
+			body.add_child(wheel)
+			wheel.position=Vector3(0,1.2,0)
+			Art.box(wheel,Vector3.ZERO,Vector3(.75,.08,.14),"#9d784b")
+			Art.box(wheel,Vector3.ZERO,Vector3(.14,.08,.75),"#627d7e")
+			moving_parts[id]=wheel
+		bodies[id]=body
+		return
 	var box:=dims(r.kind)
 	Solid.box(body,Vector3.ZERO,box)
 	if r.kind=="wall":
@@ -356,3 +418,53 @@ func spawn(id: String,r: Dictionary) -> void:
 		end.transform=t.transform
 		body.add_child(end)
 	bodies[id]=body
+
+func reachable_piece(id:String)->bool:
+	return Data.existing(game.state).has(id) and game.player.global_position.distance_to(Data.origin(Data.existing(game.state)[id]))<4.7
+
+func door_prompt()->String:
+	var id:=aim_piece()
+	if not reachable_piece(id) or Data.existing(game.state)[id].kind!="door":return ""
+	return "Close door" if Net.read(game.state).get("doors",{}).get(id,false) else "Open door"
+
+func toggle_door(id:String)->String:
+	if not reachable_piece(id) or Data.existing(game.state)[id].kind!="door":return "Aim at a nearby door."
+	var r:Dictionary=Data.existing(game.state)[id]
+	var opened:bool=not Net.read(game.state).get("doors",{}).get(id,false)
+	var part:Array=Geometry.parts("door",opened)[3]
+	var form:=BoxShape3D.new()
+	form.size=part[1]
+	var q:=PhysicsShapeQueryParameters3D.new()
+	q.shape=form
+	q.transform=pose(r)*Transform3D(Basis.IDENTITY,part[0])
+	q.collision_mask=15
+	if bodies.has(id):q.exclude=[bodies[id].get_rid()]
+	if not get_world_3d().direct_space_state.intersect_shape(q,1).is_empty():return "Door swing blocked."
+	Net.record(game.state).doors[id]=opened
+	if bodies.has(id):
+		remove_child(bodies[id])
+		bodies[id].queue_free()
+		bodies.erase(id)
+	spawn(id,r)
+	return "Door opened." if opened else "Door closed."
+
+func station_action(key:int,id:String)->String:
+	var stations:Dictionary=Net.read(game.state).get("stations",{})
+	if not reachable_piece(id) or not stations.has(id):return "Aim at a nearby station."
+	var s:Dictionary=stations[id]
+	var item:String=Net.ITEMS[item_index]
+	match key:
+		KEY_U:return "Deposited 1 "+item if Net.deposit(game.state,id,item,1) else "Deposit rejected: "+item
+		KEY_I:return "Withdrew 1 "+item if Net.withdraw(game.state,id,item,1) else "Nothing available to withdraw: "+item
+		KEY_T:return "Station serviced." if Net.service(game.state,id) else "Service needs 1 stone and wear."
+		KEY_O:
+			s.enabled=not s.enabled
+			return "Station enabled." if s.enabled else "Station paused."
+		KEY_L:
+			if link_source.is_empty():
+				link_source=id
+				return "Source selected. Aim at destination and press L."
+			var source:=link_source
+			link_source=""
+			return "Link updated: "+item if Net.link(game.state,source,id,item) else "Link rejected: ports, range or fiber cost."
+	return str(s)

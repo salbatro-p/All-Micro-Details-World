@@ -26,7 +26,7 @@ func _ready() -> void:
 	var grid := HBoxContainer.new()
 	grid.add_theme_constant_override("separation",5)
 	stack.add_child(grid)
-	for i in range(Data.PIECES.size()):
+	for i in range(3):
 		var id: String = Data.PIECES[i]
 		var card := PanelContainer.new()
 		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -76,7 +76,8 @@ func update_catalog(active: bool, state: RefCounted, index: int, orientation: in
 		placement_status = ""
 		return
 	var kind: String = Data.PIECES[index]
-	var counts: Array = [state.count("wood"),state.count("fiber"),state.count("stone")]
+	var counts:Array=[]
+	for item:String in Data.COST[kind]:counts.append(state.count(item))
 	var sig := str([kind,orientation,offset,checked,reason,pad,counts,Data.existing(state).size()])
 	if sig == signature:
 		return
@@ -96,6 +97,8 @@ func update_catalog(active: bool, state: RefCounted, index: int, orientation: in
 	state_label.text = "%d / %d placed modules" % [Data.existing(state).size(),Data.CAP]
 	pose_line.text = "%s  •  %d°  •  +%.1f m" % [Data.NAME[kind],orientation*90,offset*.5]
 	placement_status = "CHECKING" if not checked else ("READY" if reason.is_empty() else "BLOCKED")
-	status.text = "Checking footprint…" if not checked else ("Ready to place" if reason.is_empty() else reason)
+	var bill:=PackedStringArray()
+	for item:String in Data.COST[kind]:bill.append("%s %d/%d"%[item,state.count(item),Data.COST[kind][item]])
+	status.text = ("Checking footprint…" if not checked else ("Ready to place" if reason.is_empty() else reason))+"\n"+" · ".join(bill)
 	status.add_theme_color_override("font_color",Look.MINT if placement_status=="READY" else Look.WARM)
-	controls.text = "D-pad ←/→ Select · X Place\nLB Turn · ↑ Height · ↓ Reclaim · B Exit" if pad else "1–3 Select · E / Right click Place\nR Turn · Q Height · X Reclaim · B Exit"
+	controls.text = "D-pad ←/→ Select · X Place\nLB Turn · ↑ Height · ↓ Reclaim · B Exit" if pad else "1–3 Select · E / Right click Place\nC Cycle all parts · R Turn · Q Height · X Reclaim · B Exit\nV Door · Y Item · U Deposit · I Withdraw · L Link · T Service · O Pause"

@@ -3,12 +3,23 @@ extends RefCounted
 const SurveyFooting = preload("res://expedition/survey_ledger.gd")
 const WorksFooting = preload("res://settlement/works_ledger.gd")
 const GAP := 2.0
-const CAP := 112
-const LIMIT := 4000
-const PIECES := ["deck","wall","ramp"]
-const NAME := {"deck":"Timber deck","wall":"Screen wall","ramp":"Timber ramp"}
-const COST := {"deck":{"wood":2},"wall":{"wood":3,"fiber":1},"ramp":{"wood":3,"stone":1}}
-const HEIGHT := {"deck":0.20,"wall":1.92,"ramp":0.92}
+const CAP := 384
+const LIMIT := 8385
+const PIECES := ["deck","wall","ramp","foundation","floor","panel","door","window","stairs","roof","column","fence","chest","tank","drive","pump","grow","processor","stone_floor","stone_panel","stone_column","stone_roof","stone_fence","ceramic_floor","ceramic_panel","ceramic_column","ceramic_roof","ceramic_fence"]
+const NAME := {"deck":"Timber deck","wall":"Screen wall","ramp":"Timber ramp","foundation":"Foundation","floor":"Floor","panel":"Panel","door":"Door","window":"Window","stairs":"Stairs","roof":"Roof","column":"Column","fence":"Fence","chest":"Chest","tank":"Tank","drive":"Drive","pump":"Pump","grow":"Grow","processor":"Processor","stone_floor":"Stone floor","stone_panel":"Stone panel","stone_column":"Stone column","stone_roof":"Stone roof","stone_fence":"Stone fence","ceramic_floor":"Ceramic floor","ceramic_panel":"Ceramic panel","ceramic_column":"Ceramic column","ceramic_roof":"Ceramic roof","ceramic_fence":"Ceramic fence"}
+const COST := {"deck":{"wood":2},"wall":{"wood":3,"fiber":1},"ramp":{"wood":3,"stone":1},"foundation":{"stone":4},"floor":{"wood":3},"panel":{"wood":3,"fiber":1},"door":{"wood":4,"fiber":1},"window":{"wood":3,"glass":1},"stairs":{"wood":5,"stone":1},"roof":{"wood":4},"column":{"wood":3},"fence":{"wood":2,"fiber":1},"chest":{"wood":4},"tank":{"ceramic":3,"wood":1},"drive":{"stone":4,"ceramic":2,"wood":2},"pump":{"ceramic":2,"wood":2},"grow":{"wood":3,"fiber":2},"processor":{"stone":5,"ceramic":3},"stone_floor":{"stone":5,"wood":1},"stone_panel":{"stone":5,"wood":1},"stone_column":{"stone":4,"wood":1},"stone_roof":{"stone":5,"wood":1},"stone_fence":{"stone":5,"wood":1},"ceramic_floor":{"ceramic":4,"stone":1},"ceramic_panel":{"ceramic":4,"stone":1},"ceramic_column":{"ceramic":3,"stone":1},"ceramic_roof":{"ceramic":4,"stone":1},"ceramic_fence":{"ceramic":4,"stone":1}}
+const HEIGHT := {"deck":0.2,"wall":1.92,"ramp":0.92,"foundation":0.25,"floor":0.25,"panel":1.92,"door":2,"window":2,"stairs":1,"roof":0.25,"column":2,"fence":1.2,"chest":0.9,"tank":1.25,"drive":1.15,"pump":1.05,"grow":0.65,"processor":1.3,"stone_floor":0.25,"stone_panel":1.92,"stone_column":2,"stone_roof":0.25,"stone_fence":1.2,"ceramic_floor":0.25,"ceramic_panel":1.92,"ceramic_column":2,"ceramic_roof":0.25,"ceramic_fence":1.2}
+const FAMILY := {"foundation":"foundation","floor":"floor","panel":"panel","door":"door","window":"window","stairs":"stairs","roof":"roof","column":"column","fence":"fence","chest":"chest","tank":"tank","drive":"drive","pump":"pump","grow":"grow","processor":"processor","stone_floor":"floor","stone_panel":"panel","stone_column":"column","stone_roof":"roof","stone_fence":"fence","ceramic_floor":"floor","ceramic_panel":"panel","ceramic_column":"column","ceramic_roof":"roof","ceramic_fence":"fence"}
+const TIER := {"foundation":0,"floor":0,"panel":0,"door":0,"window":1,"stairs":0,"roof":0,"column":0,"fence":0,"chest":0,"tank":2,"drive":2,"pump":2,"grow":0,"processor":2,"stone_floor":0,"stone_panel":0,"stone_column":0,"stone_roof":0,"stone_fence":0,"ceramic_floor":2,"ceramic_panel":2,"ceramic_column":2,"ceramic_roof":2,"ceramic_fence":2}
+const Net=preload("res://construction/p08_network.gd")
+
+static func family(kind:String)->String:
+	return str(FAMILY.get(kind,kind))
+
+static func unlocked(state:RefCounted,kind:String)->bool:
+	var level:=int(TIER.get(kind,0))
+	return (level==0 or state.knowledge.get("optics_tested",false)) and (level<2 or state.world().buildings.has("kiln"))
+
 
 static func key(x: int,z: int,y: int) -> String:
 	return "%d:%d:%d" % [x,z,y]
@@ -48,7 +59,7 @@ static func shape_valid(k: Variant,r: Variant) -> bool:
 	for name: String in ["kind","x","z","y","rot","support"]:
 		if not r.has(name):
 			return false
-	return r.kind in PIECES and natural(r.x,-LIMIT,LIMIT) and natural(r.z,-LIMIT,LIMIT) and natural(r.y,1,76) and natural(r.rot,0,3) and r.support is String and r.support.length()<32 and k==key(int(r.x),int(r.z),int(r.y))
+	return r.kind in PIECES and natural(r.x,-LIMIT,LIMIT) and natural(r.z,-LIMIT,LIMIT) and natural(r.y,1,2040) and natural(r.rot,0,3) and r.support is String and r.support.length()<32 and k==key(int(r.x),int(r.z),int(r.y))
 
 static func overlap(a: Dictionary,b: Dictionary) -> bool:
 	if int(a.x)!=int(b.x) or int(a.z)!=int(b.z):
@@ -58,17 +69,21 @@ static func overlap(a: Dictionary,b: Dictionary) -> bool:
 	return ay+float(HEIGHT[a.kind])-0.025>by and by+float(HEIGHT[b.kind])-0.025>ay
 
 static func support_for(rec: Dictionary,r: Dictionary) -> String:
-	if r.kind!="deck":
-		return ""
-	for id in rec:
-		var base: Dictionary=rec[id]
-		if base.get("support","")!="":
-			continue
-		var distance := absi(int(r.x)-int(base.x))+absi(int(r.z)-int(base.z))
-		if base.kind=="deck" and distance==1 and int(base.y)==int(r.y):
-			return id
-		if base.kind=="wall" and distance==0 and int(r.y)-int(base.y)==8:
-			return id
+	var kind:=family(str(r.kind))
+	for id:String in rec:
+		var base:Dictionary=rec[id]
+		var f:=family(str(base.kind))
+		var distance:=absi(int(r.x)-int(base.x))+absi(int(r.z)-int(base.z))
+		var rise:=int(r.y)-int(base.y)
+		# Preserve the old one-cell deck cantilever and legacy wall support.
+		if r.kind=="deck" and str(base.support).is_empty():
+			if base.kind=="deck" and distance==1 and rise==0:return id
+			if base.kind=="wall" and distance==0 and rise==8:return id
+		# All new supports are strictly below their load: no circular chains.
+		if distance!=0 or rise<=0:continue
+		if f in ["foundation","floor","deck","roof"] and rise==1 and kind not in ["foundation","roof"]:return id
+		if f in ["column","panel","wall","door","window"] and rise==8 and kind in ["floor","roof","deck","column"]:return id
+		if f=="stairs" and rise==4 and kind in ["floor","deck"]:return id
 	return ""
 
 static func valid(raw: Variant) -> bool:
@@ -106,11 +121,11 @@ static func can_pay(state: RefCounted,kind: String) -> bool:
 	return true
 
 static func attach_record(state: RefCounted,r: Dictionary) -> bool:
-	if state.occupied!="overworld" or not state.world().buildings.has("bench") or r.kind not in PIECES:
+	if state.occupied!="overworld" or not state.world().buildings.has("bench") or r.kind not in PIECES or not unlocked(state,r.kind):
 		return false
 	var id:=key(int(r.x),int(r.z),int(r.y))
 	var old:=existing(state)
-	if not shape_valid(id,r) or old.has(id) or old.size()>=CAP or not can_pay(state,r.kind):
+	if not shape_valid(id,r) or old.has(id) or old.size()>=CAP or not can_pay(state,r.kind) or not Net.can_install(state,r.kind):
 		return false
 	var o:=origin(r)
 	for dx in [-0.88,0.88]:
@@ -127,6 +142,7 @@ static func attach_record(state: RefCounted,r: Dictionary) -> bool:
 	if not state.world().has("construction"):
 		state.world().construction={}
 	state.world().construction[id]=r.duplicate()
+	Net.install(state,id,str(r.kind))
 	return true
 
 static func removable(rec: Dictionary,id: String) -> bool:
@@ -139,8 +155,14 @@ static func removable(rec: Dictionary,id: String) -> bool:
 
 static func recycle(state: RefCounted,id: String) -> bool:
 	var rec:=existing(state)
-	if state.occupied!="overworld" or not removable(rec,id):
+	if state.occupied!="overworld" or not removable(rec,id) or not Net.can_remove(state,id):
 		return false
+	var kind:String=str(rec[id].kind)
+	Net.remove(state,id)
 	rec.erase(id)
-	state.add("wood",1)
+	if kind in ["deck","wall","ramp"]:state.add("wood",1)
+	else:
+		for item:String in COST[kind]:
+			var amount:=floori(float(COST[kind][item])*.5)
+			if amount>0:state.add(item,amount)
 	return true

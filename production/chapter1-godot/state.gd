@@ -5,6 +5,7 @@ const Industry = preload("res://industry.gd")
 const FieldLedger = preload("res://expedition/survey_ledger.gd")
 const TrackLedger = preload("res://wildlife/track_ledger.gd")
 const Works = preload("res://settlement/works_ledger.gd")
+const P08=preload("res://construction/p08_network.gd")
 const Build = preload("res://construction/build_ledger.gd")
 const FloraFarm = preload("res://flora/farm.gd")
 const WorldLandforms=preload("res://frontier/world_landforms.gd")
@@ -382,6 +383,7 @@ func advance(steps: int) -> void:
 		farm.harvest += growth * 2
 		flora.advance(entry,elapsed)
 		Industry.advance(entry.factory,next_tick)
+		if key=="overworld" and entry.has("p08"):P08.advance(entry.p08,next_tick)
 		if key=="overworld" and entry.has("island_works"):
 			Works.advance(entry.island_works,next_tick,entry.get("field_survey",{}))
 		entry.cursor = next_tick
@@ -443,6 +445,10 @@ func restore(d: Variant) -> bool:
 			return false
 		if w.has("construction") and (key!="overworld" or not w.buildings.has("bench") or not Build.valid(w.construction)):
 			return false
+		if w.has("p08") and (key!="overworld" or not P08.valid(w.p08,w.get("construction",{}),int(d.tick))):return false
+		if not w.has("p08"):
+			for piece:Dictionary in w.get("construction",{}).values():
+				if P08.is_station(str(piece.kind)):return false
 		if w.has("island_works") and (key!="overworld" or not Works.valid(w.island_works,int(d.tick)) or (w.island_works.filed and not w.get("buildings",{}).has("beacon")) or (w.island_works.intake and not w.get("field_survey",{}).get("returned",false))):
 			return false
 		if w.removed.size() > 100000 or w.terrain.size() > 8192:
