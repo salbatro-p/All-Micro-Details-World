@@ -1,0 +1,66 @@
+name: Wildlife native runtime gate
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wildlife-runtime-gate.yml'
+      - 'production/chapter1-godot/wildlife/ecosystem/qa/runtime_gate.gd'
+permissions:
+  contents: read
+concurrency:
+  group: wildlife-native-main
+  cancel-in-progress: true
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: production/chapter1-godot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Install pinned Godot
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip' -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+      - name: Import project
+        run: |
+          set -o pipefail
+          mkdir -p qa-reports
+          Godot_v4.7.2-stable_linux.x86_64 --version
+          Godot_v4.7.2-stable_linux.x86_64 --headless --editor --path . --import --quit 2>&1 | tee qa-reports/import.log
+      - name: Native roster and 256 fixture tests
+        run: |
+          set -uo pipefail
+          status=0
+          Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/world_deployment_test.gd 2>&1 | tee qa-reports/deployment.log || status=1
+          Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://tests/water_geography_test.gd 2>&1 | tee qa-reports/water.log || status=1
+          for shard in 0 1 2 3 4 5 6 7; do
+            Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://wildlife/ecosystem/qa/runtime_gate.gd -- --shards=8 --shard="$shard" --report="res://qa-reports/shard-$shard.json" 2>&1 | tee "qa-reports/shard-$shard.log" || status=1
+          done
+          python3 - <<'PY' || status=1
+          import json, pathlib
+          reports = [json.loads(p.read_text()) for p in pathlib.Path("qa-reports").glob("shard-*.json")]
+          rows = [r for report in reports for r in report["species"]]
+          ids = {r["id"] for r in rows}
+          summary = {"reports": len(reports), "processed": len(rows), "unique": len(ids), "passed": sum(r["status"] == "PASS_FIXTURE" for r in rows), "scope": "controlled native fixture only"}
+          pathlib.Path("qa-reports/summary.json").write_text(json.dumps(summary, indent=2))
+          print(summary)
+          assert len(reports) == 8 and len(rows) == len(ids) == summary["passed"] == 256
+          PY
+          exit "$status"
+      - name: Preserve evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wildlife-native-evidence
+          path: production/chapter1-godot/qa-reports/
+          retention-days: 14
