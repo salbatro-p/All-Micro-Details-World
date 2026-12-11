@@ -27,6 +27,8 @@ var index=Population.new()
 var entries: Dictionary={}
 var history: Dictionary={}
 var retry: Dictionary={}
+var attempt_cursor:Dictionary={}
+var last_spawn_failure:=""
 var scan_left:=0.0
 var neighbor_left:=0.0
 var tracks: Node3D
@@ -146,30 +148,35 @@ func _site(cell: Vector2i,player: CharacterBody3D) -> Dictionary:
 				if absf(host.ground(p.x+v.x,p.z+v.z)-p.y)>float(d.max_slope):suitable=false
 			if not suitable:continue
 		valid.append(id)
-		# Bound per-cell asset loading attempts; rotate rejected cells on next scan.
-		if valid.size()>=4:break
+		# Keep the whole valid pool. Actual loading remains one attempt per scan.
 	if valid.is_empty():return {}
 	return {"point":p,"wet":wet,"id":valid[0],"choices":valid}
 
 func _spawn(key:Vector2i,site:Dictionary)->bool:
+	last_spawn_failure=""
 	var id:String=site.id
 	var original:String=str(atlas.species[id].art.get("hero_asset",""))
 	var path:String=Hero.asset_path(id,original)
 	if not ResourceLoader.exists(path,"PackedScene"):path=original
 	if path.is_empty() or not ResourceLoader.exists(path,"PackedScene"):
 		blocked_asset+=1
+		last_spawn_failure="missing_or_unloadable_asset"
 		return false
 	var packed:=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_REUSE) as PackedScene
 	if packed==null:
 		blocked_asset+=1
+		last_spawn_failure="missing_or_unloadable_asset"
 		return false
 	var visual:=packed.instantiate() as Node3D
-	if visual==null:return false
+	if visual==null:
+		last_spawn_failure="invalid_scene"
+		return false
 	visual.hide()
 	add_child(visual)
 	var box:=Bounds.measure(visual)
 	if box.size.length()<=.00001 or not box.size.is_finite() or box.size.length()>80.0:
 		blocked_fit+=1
+		last_spawn_failure="invalid_bounds"
 		remove_child(visual)
 		visual.queue_free()
 		return false
@@ -183,6 +190,7 @@ func _spawn(key:Vector2i,site:Dictionary)->bool:
 		var depth:float=host.SEA-origin.y
 		if depth<half_height*2.0+.65:
 			blocked_depth+=1
+			last_spawn_failure="water_depth_or_footprint"
 			remove_child(visual)
 			visual.queue_free()
 			return false
@@ -199,6 +207,7 @@ func _spawn(key:Vector2i,site:Dictionary)->bool:
 			if Hydro.water_type(at.x,at.y)!=water_type or host.SEA-host.ground(at.x,at.y)<center_depth+half_height+.15:swim_fit=false
 		if not swim_fit:
 			blocked_depth+=1
+			last_spawn_failure="water_depth_or_footprint"
 			remove_child(visual)
 			visual.queue_free()
 			return false
@@ -211,6 +220,7 @@ func _spawn(key:Vector2i,site:Dictionary)->bool:
 			if y<=host.SEA+.2 or absf(y-origin.y)>float(definition.max_slope)*footprint+.25:clear=false
 		if not clear:
 			blocked_fit+=1
+			last_spawn_failure="land_footprint"
 			remove_child(visual)
 			visual.queue_free()
 			return false
@@ -224,10 +234,14 @@ func _spawn(key:Vector2i,site:Dictionary)->bool:
 	body.stationary=definition.locomotion=="stationary"
 	if history.has(key) and history[key].id==id:body.memory=history[key].memory.duplicate(true)
 	var anim:=_animator(visual)
-	if anim!=null:Finish.prepare_motion(anim)
+	var clips:Dictionary={}
+	if anim!=null:
+		Finish.prepare_motion(anim)
+		for clip:StringName in anim.get_animation_list():
+			clips[str(clip).get_file().to_lower()]=clip
 	var yaw:=0.0
 	if deployment.entries.has(id):yaw=deg_to_rad(float(deployment.entries[id].forward_yaw_deg))
-	entries[key]={"id":id,"body":body,"visual":visual,"animator":anim,"clip":&"","last_track":0,"yaw":yaw}
+	entries[key]={"id":id,"body":body,"visual":visual,"animator":anim,"clip":&"","last_track":0,"yaw":yaw,"clips":clips}
 	total_spawns+=1
 	peak_agents=maxi(peak_agents,entries.size())
 	return true
@@ -257,9 +271,14 @@ func _scan(player: CharacterBody3D) -> void:
 		scan_cursor=posmod(n+1,25)
 		# Only one actual resource load per scan; rotate choice on future retry.
 		var choices:Array=site.choices
-		var attempt:=posmod(floori(elapsed/30.0),choices.size()) if not history.has(key) else 0
+		var attempt:=posmod(int(attempt_cursor.get(key,0)),choices.size())
 		site.id=choices[attempt]
-		if not _spawn(key,site):retry[key]=elapsed+30.0
+		if not _spawn(key,site):
+			retry[key]=elapsed+30.0
+			attempt_cursor.erase(key)
+			attempt_cursor[key]=attempt+1
+			while attempt_cursor.size()>MAX_RECORDS:attempt_cursor.erase(attempt_cursor.keys()[0])
+		else:attempt_cursor.erase(key)
 		return
 
 func _neighbors() -> void:
@@ -313,10 +332,11 @@ func tick(game: Node3D,dt: float,player: CharacterBody3D,quiet: bool,speed: floa
 		if is_instance_valid(anim):
 			var candidates: Array[String]=body.clip_candidates()
 			for clip in candidates:
-				if anim.has_animation(clip):
-					if str(e.clip)!=clip or not anim.is_playing():
-						Finish.play(anim,clip,str(e.id))
-						e.clip=clip
+				if e.clips.has(clip):
+					var full:StringName=e.clips[clip]
+					if e.clip!=full or not anim.is_playing():
+						Finish.play(anim,full,str(e.id))
+						e.clip=full
 					break
 		_trace(e)
 	tick_us=Time.get_ticks_usec()-start

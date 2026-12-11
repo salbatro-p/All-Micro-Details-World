@@ -55,6 +55,7 @@ func configure(game: Node3D,d: Dictionary,visual_origin: Vector3,box: AABB,kind:
 	shape.radius=clampf(minf(box.size.x,box.size.z)*0.35,0.035,8.0)
 	shape.height=maxf(shape.radius*2.0,box.size.y)
 	half_height=shape.height*0.5
+	if kind=="land":center_offset.y=box.position.y+half_height
 	hull.shape=shape
 	add_child(hull)
 	collision_layer=8
@@ -63,7 +64,7 @@ func configure(game: Node3D,d: Dictionary,visual_origin: Vector3,box: AABB,kind:
 	floor_snap_length=0.24
 	floor_max_angle=atan(float(d.max_slope))
 	global_position=visual_origin+center_offset
-	if kind=="land": global_position.y=float(host.ground(global_position.x,global_position.z))+half_height+0.08
+	if kind=="land": global_position.y=float(host.ground(global_position.x,global_position.z))+half_height+0.02
 	home=global_position
 	track_at=home
 	if DisplayServer.get_name()!="headless":
@@ -82,7 +83,7 @@ func _clear_line(a: Vector3,b: Vector3) -> bool:
 
 func _surface(p: Vector3) -> Vector3:
 	var y: float=host.ground(p.x,p.z)
-	if motion_medium=="land": p.y=y+half_height+0.08
+	if motion_medium=="land": p.y=y+half_height+0.02
 	elif motion_medium=="air": p.y=maxf(home.y,y+half_height+2.0)
 	else: p.y=home.y
 	return p
@@ -310,7 +311,7 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 
 func clip_candidates() -> Array[String]:
 	if stationary:return ["idle"]
-	if motion_medium=="air": return ["flight","fly","glide","idle"]
+	if motion_medium=="air": return ["flight","fly","glide","cruise","idle"]
 	if motion_medium=="swim": return ["swim","cruise","idle"]
 	if memory.state=="defend": return ["warn","attack","defend","bite","alert","idle"]
 	if memory.state=="recover": return ["recover","idle"]
@@ -320,5 +321,5 @@ func clip_candidates() -> Array[String]:
 	if memory.state=="forage" and desired.is_zero_approx(): return ["eat","feed","idle"]
 	if memory.state=="drink" and desired.is_zero_approx(): return ["drink","idle"]
 	if get_real_velocity().length()>float(definition.walk_mps)*1.5: return ["run","walk","idle"]
-	if get_real_velocity().length()>0.2: return ["walk","idle"]
+	if get_real_velocity().length()>0.2: return ["walk","crawl","slither","hop","climb","idle"]
 	return ["idle"]

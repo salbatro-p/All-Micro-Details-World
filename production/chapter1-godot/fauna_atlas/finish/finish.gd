@@ -89,7 +89,7 @@ static func prepare_motion(player: AnimationPlayer) -> int:
 		var local:=AnimationLibrary.new()
 		for clip_name: StringName in source.get_animation_list():
 			var clip: Animation=source.get_animation(clip_name).duplicate(true) as Animation
-			var kind:=str(clip_name).to_lower()
+			var kind:=str(clip_name).get_file().to_lower()
 			if kind in LOOP_NAMES:
 				clip.loop_mode=Animation.LOOP_LINEAR
 				for track: int in range(clip.get_track_count()):
@@ -117,5 +117,5 @@ static func play(player: AnimationPlayer, clip: StringName, id: String) -> void:
 	if not player.has_animation(clip): return
 	var p:=profile(id)
 	var kind:=str(clip).get_file().to_lower()
-	var pace:=float(p.get("pace",1.0)) if kind in ["walk","run","swim","fly","hop","climb"] else 1.0
+	var pace:=float(p.get("pace",1.0)) if kind in ["walk","run","swim","fly","flight","cruise","hop","climb","crawl","slither"] else 1.0
 	player.play(clip,0.15 if player.is_playing() else 0.0,pace)
