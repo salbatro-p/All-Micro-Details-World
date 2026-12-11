@@ -7284,9 +7284,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "latrodectus_mactans"
+        "profile": "latrodectus_mactans",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans.glb"
       }
     },
     {
@@ -7321,9 +7322,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pandinus_imperator"
+        "profile": "pandinus_imperator",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator.glb"
       }
     },
     {
@@ -7358,9 +7360,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "scolopendra_gigantea"
+        "profile": "scolopendra_gigantea",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea.glb"
       }
     },
     {
@@ -7395,9 +7398,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ixodes_ricinus"
+        "profile": "ixodes_ricinus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus.glb"
       }
     },
     {
@@ -7432,9 +7436,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "araneus_diadematus"
+        "profile": "araneus_diadematus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus.glb"
       }
     },
     {

@@ -1,0 +1,460 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "latrodectus_mactans",
+      "path": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans.glb",
+          "triangles": 7416
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans_lod1.glb",
+          "triangles": 2120
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans_lod2.glb",
+          "triangles": 1232
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "pandinus_imperator",
+      "path": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator.glb",
+          "triangles": 13180
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator_lod1.glb",
+          "triangles": 3892
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator_lod2.glb",
+          "triangles": 1916
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "scolopendra_gigantea",
+      "path": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea.glb",
+          "triangles": 26724
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea_lod1.glb",
+          "triangles": 7308
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea_lod2.glb",
+          "triangles": 3684
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "ixodes_ricinus",
+      "path": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus.glb",
+          "triangles": 6648
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus_lod1.glb",
+          "triangles": 1800
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus_lod2.glb",
+          "triangles": 912
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "araneus_diadematus",
+      "path": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus.glb",
+          "triangles": 11016
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus_lod1.glb",
+          "triangles": 2120
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus_lod2.glb",
+          "triangles": 1232
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "latrodectus_mactans",
+      "levels": [
+        {
+          "filename": "latrodectus_mactans.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans.glb",
+          "vertices": 4938,
+          "triangles": 7416,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 540000,
+          "sha": "9e66bc864374a752538221bacd4413c93843d991",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        },
+        {
+          "filename": "latrodectus_mactans_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans_lod1.glb",
+          "vertices": 1698,
+          "triangles": 2120,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 243164,
+          "sha": "19b22663a111f58dff488117062a159acafb11a0",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        },
+        {
+          "filename": "latrodectus_mactans_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/latrodectus_mactans_lod2.glb",
+          "vertices": 1128,
+          "triangles": 1232,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 191460,
+          "sha": "5238266b42d433c3c65577c9efdbc877b9ac0a68",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pandinus_imperator",
+      "levels": [
+        {
+          "filename": "pandinus_imperator.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator.glb",
+          "vertices": 8568,
+          "triangles": 13180,
+          "joints": 41,
+          "walking_leg_pairs": 4,
+          "bytes": 915888,
+          "sha": "08fc9dc9c7f1097dfb6f2dd0f0b3467e214bb986",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "sting",
+            "pinch"
+          ]
+        },
+        {
+          "filename": "pandinus_imperator_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator_lod1.glb",
+          "vertices": 3008,
+          "triangles": 3892,
+          "joints": 41,
+          "walking_leg_pairs": 4,
+          "bytes": 404104,
+          "sha": "fc2fa7af913cfbc5564a6904d01a2f80a8647e90",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "sting",
+            "pinch"
+          ]
+        },
+        {
+          "filename": "pandinus_imperator_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/pandinus_imperator_lod2.glb",
+          "vertices": 1745,
+          "triangles": 1916,
+          "joints": 41,
+          "walking_leg_pairs": 4,
+          "bytes": 289496,
+          "sha": "4fb2d43cfe7694d77a3437fa359631c7dc195b56",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "sting",
+            "pinch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scolopendra_gigantea",
+      "levels": [
+        {
+          "filename": "scolopendra_gigantea.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea.glb",
+          "vertices": 17280,
+          "triangles": 26724,
+          "joints": 117,
+          "walking_leg_pairs": 21,
+          "bytes": 1925300,
+          "sha": "8aedad0b9997caffea9f9febd8fd5456f9fef375",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        },
+        {
+          "filename": "scolopendra_gigantea_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea_lod1.glb",
+          "vertices": 5712,
+          "triangles": 7308,
+          "joints": 117,
+          "walking_leg_pairs": 21,
+          "bytes": 858460,
+          "sha": "ca8ec309362dc1e9fd4a35b71fb2f7f8dc19d860",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        },
+        {
+          "filename": "scolopendra_gigantea_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/scolopendra_gigantea_lod2.glb",
+          "vertices": 3363,
+          "triangles": 3684,
+          "joints": 117,
+          "walking_leg_pairs": 21,
+          "bytes": 645856,
+          "sha": "c4129cb5763bfb757caf6eb5b0d4d77ede0f93a5",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ixodes_ricinus",
+      "levels": [
+        {
+          "filename": "ixodes_ricinus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus.glb",
+          "vertices": 4314,
+          "triangles": 6648,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 485888,
+          "sha": "e34ae41aa14d36a9eb2333842eec5d873a1b2f2b",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "attach"
+          ]
+        },
+        {
+          "filename": "ixodes_ricinus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus_lod1.glb",
+          "vertices": 1410,
+          "triangles": 1800,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 218616,
+          "sha": "2fc8701baa665c4b121ee1b7d12890a5fe81350a",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "attach"
+          ]
+        },
+        {
+          "filename": "ixodes_ricinus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/ixodes_ricinus_lod2.glb",
+          "vertices": 840,
+          "triangles": 912,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 166740,
+          "sha": "fe45d81fe5aff846c4b2f2759906b1de06293972",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "attach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "araneus_diadematus",
+      "levels": [
+        {
+          "filename": "araneus_diadematus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus.glb",
+          "vertices": 7242,
+          "triangles": 11016,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 748896,
+          "sha": "7a2433fc6773e49dc2665d71856bd2231e69ae35",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        },
+        {
+          "filename": "araneus_diadematus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus_lod1.glb",
+          "vertices": 1698,
+          "triangles": 2120,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 242968,
+          "sha": "e22200b5e07dfa165409dbd3753f66c2edd9388e",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        },
+        {
+          "filename": "araneus_diadematus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch22/araneus_diadematus_lod2.glb",
+          "vertices": 1128,
+          "triangles": 1232,
+          "joints": 31,
+          "walking_leg_pairs": 4,
+          "bytes": 191248,
+          "sha": "8cf69163eb6aa2b22a4f75c05329afc4016c7b8c",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite"
+          ]
+        }
+      ]
+    }
+  ]
+}
