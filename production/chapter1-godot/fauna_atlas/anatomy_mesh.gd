@@ -1,6 +1,6 @@
 extends RefCounted
 ## Continuous variable-radius cross sections, painterly vertex colors. All dimensions in local metres.
-const Skin=preload("res://fauna_atlas/creature_skin.gdshader")
+const SkinShader=preload("res://fauna_atlas/creature_skin.gdshader")
 static var materials: Dictionary={}
 static var surface_kind:=0
 static var quality:=1
@@ -14,7 +14,7 @@ static func material(mark: String, dark: Color) -> ShaderMaterial:
 	var key:=str([skin,pattern,dark])
 	if not materials.has(key):
 		var m:=ShaderMaterial.new()
-		m.shader=Skin
+		m.shader=SkinShader
 		m.set_shader_parameter("surface_kind",skin)
 		m.set_shader_parameter("pattern_kind",pattern)
 		m.set_shader_parameter("pigment_dark",dark)

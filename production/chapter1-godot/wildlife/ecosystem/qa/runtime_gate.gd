@@ -72,6 +72,8 @@ func run()->void:
 			if not has_motion:result.errors.append("missing_medium_motion")
 			if not e.clips.has("idle"):result.errors.append("missing_idle")
 			var first:=body.global_position
+			result["initial_body_y"]=first.y
+			result["half_height"]=body.half_height
 			stream.scan_left=9999.0
 			for frame:int in range(24):
 				await physics_frame
@@ -82,6 +84,8 @@ func run()->void:
 			result["position_finite"]=body.global_position.is_finite()
 			result["displacement_m"]=body.global_position.distance_to(first)
 			result["decision_count"]=body.decision_count
+			result["floor_contact"]=body.is_on_floor()
+			result["final_body_y"]=body.global_position.y
 			result["physics_probes"]=body.probe_count
 			result["active_clip"]=str(e.clip)
 			if not body.initialized or body.failed or not visual.visible:result.errors.append("initialization_or_medium_failure")

@@ -24,7 +24,7 @@ func configure(state:RefCounted,here:Vector3)->void:
 			if y>.15:
 				col=Color("#b9a676").lerp(Color("#587846"),smoothstep(.3,5.0,y))
 				col=col.lerp(Color("#888b83"),smoothstep(20.0,160.0,y))
-			col=col.lerp(Color("#e0ddce"),smoothstep(160.0,300.0,y))
+				col=col.lerp(Color("#e0ddce"),smoothstep(160.0,300.0,y))
 				var dx:float=heights[z*N+mini(x+1,N-1)]-heights[z*N+maxi(x-1,0)]
 				var dz:float=heights[mini(z+1,N-1)*N+x]-heights[maxi(z-1,0)*N+x]
 				var normal:=Vector3(-dx/(4.0*RANGE/float(N-1)),1.0,-dz/(4.0*RANGE/float(N-1))).normalized()

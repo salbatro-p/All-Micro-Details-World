@@ -16,7 +16,7 @@ static func cell_grade(state:RefCounted,x:int,z:int)->float:
 	return maxf(Vector2(b-a,c-a).length(),Vector2(d-c,d-b).length())
 
 static func at_site(state:RefCounted,x:float,z:float,height:float,tree:bool)->bool:
-	var starter:=state.occupied=="overworld" and Vector2(x,z).length()<310.0
+	var starter:bool=state.occupied=="overworld" and Vector2(x,z).length()<310.0
 	var limit:float=(78.0 if starter else 170.0) if tree else (105.0 if starter else 240.0)
 	if height<=.6 or height>=limit:return false
 	var ix:=floori(x)

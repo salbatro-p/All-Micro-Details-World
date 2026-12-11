@@ -427,7 +427,7 @@ func clear_progression()->void:
 func recipe_icon(parent:Control,id:String,amount:int)->void:
 	var frame:=PanelContainer.new()
 	frame.size_flags_horizontal=Control.SIZE_EXPAND_FILL
-	var enough:=amount<=0 or state.count(id)>=amount
+	var enough:bool=amount<=0 or state.count(id)>=amount
 	var edge:Color=Color("#587c6d") if enough else Color("#967352")
 	frame.add_theme_stylebox_override("panel",Look.panel(Color("#17282b"),edge,6,4))
 	parent.add_child(frame)

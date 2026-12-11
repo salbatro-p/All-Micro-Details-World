@@ -16,8 +16,14 @@ func _init()->void:
 	for row:Dictionary in doc.get("species",[]):
 		var id:=str(row.id)
 		if not row.enabled or not Roster.allows(id) or entries.has(id):continue
+		# JSON numeric values arrive as floats; normalize stable island IDs once.
+		var islands:Array[int]=[]
+		for value in row.islands:
+			var island:=int(value)
+			if island>=0 and island<Land.SHAPES.size() and island not in islands:islands.append(island)
+		row["islands"]=islands
 		entries[id]=row
-		for island in row.islands:
+		for island:int in islands:
 			var key:="%d:%s:%s"%[int(island),str(row.medium),"paleo" if row.paleo else "living"]
 			if not pools.has(key):pools[key]=[]
 			pools[key].append(id)

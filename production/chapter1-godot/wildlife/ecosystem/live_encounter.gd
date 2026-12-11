@@ -25,6 +25,7 @@ var memory: Dictionary={}
 var host: Node3D
 var home:=Vector3.ZERO
 var motion_medium: String="land"
+const LAND_CLEARANCE:=.10
 var half_height:=0.3
 var center_offset:=Vector3.ZERO
 var heading:=Vector3.FORWARD
@@ -64,7 +65,7 @@ func configure(game: Node3D,d: Dictionary,visual_origin: Vector3,box: AABB,kind:
 	floor_snap_length=0.24
 	floor_max_angle=atan(float(d.max_slope))
 	global_position=visual_origin+center_offset
-	if kind=="land": global_position.y=float(host.ground(global_position.x,global_position.z))+half_height+0.02
+	if kind=="land": global_position.y=float(host.ground(global_position.x,global_position.z))+half_height+LAND_CLEARANCE
 	home=global_position
 	track_at=home
 	if DisplayServer.get_name()!="headless":
@@ -83,7 +84,7 @@ func _clear_line(a: Vector3,b: Vector3) -> bool:
 
 func _surface(p: Vector3) -> Vector3:
 	var y: float=host.ground(p.x,p.z)
-	if motion_medium=="land": p.y=y+half_height+0.02
+	if motion_medium=="land": p.y=y+half_height+LAND_CLEARANCE
 	elif motion_medium=="air": p.y=maxf(home.y,y+half_height+2.0)
 	else: p.y=home.y
 	return p
