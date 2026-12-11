@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "status": "candidate_static_binary_verified_native_pending",
+  "source": "original WILDHAVEN batch14 generator, modified for species-specific candidates; no third-party asset",
+  "texture_resolution": 128,
+  "assets": [
+    {
+      "id": "malayopython_reticulatus",
+      "kind": "snake",
+      "lods": [
+        {
+          "level": 0,
+          "file": "malayopython_reticulatus.glb",
+          "blob": "f98034ed60be308144a81d19b3f2a900b73661d2",
+          "bytes": 637556,
+          "vertices": 6639,
+          "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "eunectes_murinus",
+      "kind": "snake",
+      "lods": [
+        {
+          "level": 0,
+          "file": "eunectes_murinus.glb",
+          "blob": "9aeb67cc8c348bb9d36093af0188c787efb2f9cf",
+          "bytes": 637504,
+          "vertices": 6639,
+          "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "crotalus_atrox",
+      "kind": "snake",
+      "lods": [
+        {
+          "level": 0,
+          "file": "crotalus_atrox.glb",
+          "blob": "1dd4b7efa6937c72220fdac579561bd8eb65271e",
+          "bytes": 651748,
+          "vertices": 6909,
+          "triangles": 12864,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "vipera_berus",
+      "kind": "snake",
+      "lods": [
+        {
+          "level": 0,
+          "file": "vipera_berus.glb",
+          "blob": "ebe4f64ecd4087a0c37e2f3f609e166577ec9a7d",
+          "bytes": 637564,
+          "vertices": 6639,
+          "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "titanoboa_cerrejonensis",
+      "kind": "snake",
+      "lods": [
+        {
+          "level": 0,
+          "file": "titanoboa_cerrejonensis.glb",
+          "blob": "43fe8b1e2f3cc2c08717bfd262f9f61e7b32a0a8",
+          "bytes": 637492,
+          "vertices": 6639,
+          "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "sarcosuchus_imperator",
+      "kind": "croc",
+      "lods": [
+        {
+          "level": 0,
+          "file": "sarcosuchus_imperator.glb",
+          "blob": "2ff41b9a79397fc29a20311411938be201e020f2",
+          "bytes": 1022028,
+          "vertices": 13419,
+          "triangles": 23120,
+          "joints": 25,
+          "clips": 7,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "deinosuchus_riograndensis",
+      "kind": "croc",
+      "lods": [
+        {
+          "level": 0,
+          "file": "deinosuchus_riograndensis.glb",
+          "blob": "493b0724fcde0a50d17a10c1337aabe75f191a3d",
+          "bytes": 1021900,
+          "vertices": 13419,
+          "triangles": 23120,
+          "joints": 25,
+          "clips": 7,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "pinguinus_impennis",
+      "kind": "penguin",
+      "lods": [
+        {
+          "level": 0,
+          "file": "pinguinus_impennis.glb",
+          "blob": "00f7d170c956f991ae1356059f246cba2f654be5",
+          "bytes": 512112,
+          "vertices": 5871,
+          "triangles": 10600,
+          "joints": 11,
+          "clips": 5,
+          "textures": 3
+        }
+      ]
+    }
+  ]
+}
