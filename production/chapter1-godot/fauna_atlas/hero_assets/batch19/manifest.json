@@ -1,0 +1,70 @@
+{
+  "status": "unverified_parametric_candidate",
+  "species": [
+    {
+      "id": "hippocampus_hippocampus",
+      "levels": [
+        {
+          "filename": "hippocampus_hippocampus.glb",
+          "sha": "e0008a0d0ce065bf052cb5b0cf08c84f12a1a7c3",
+          "bytes": 832896,
+          "vertices": 11405,
+          "triangles": 21184,
+          "joints": 18,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "otodus_megalodon",
+      "levels": [
+        {
+          "filename": "otodus_megalodon.glb",
+          "sha": "19c61e474654719e3cbb69495240a638c91ae88f",
+          "bytes": 930576,
+          "vertices": 13387,
+          "triangles": 24464,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "dunkleosteus_terrelli",
+      "levels": [
+        {
+          "filename": "dunkleosteus_terrelli.glb",
+          "sha": "3158ef83dd2437cd9f2f12856fe7c8c05c01e039",
+          "bytes": 842576,
+          "vertices": 11779,
+          "triangles": 21568,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
+        }
+      ]
+    }
+  ]
+}

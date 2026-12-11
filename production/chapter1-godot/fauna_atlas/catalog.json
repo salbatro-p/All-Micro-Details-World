@@ -6613,9 +6613,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "hippocampus_hippocampus"
+        "profile": "hippocampus_hippocampus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch19/hippocampus_hippocampus.glb"
       }
     },
     {
@@ -10815,9 +10816,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "otodus_megalodon"
+        "profile": "otodus_megalodon",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch19/otodus_megalodon.glb"
       }
     },
     {
@@ -10852,9 +10854,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dunkleosteus_terrelli"
+        "profile": "dunkleosteus_terrelli",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch19/dunkleosteus_terrelli.glb"
       }
     },
     {
