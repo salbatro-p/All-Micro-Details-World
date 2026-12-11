@@ -10,6 +10,8 @@ var ghost_kind:=""
 var link_source:=""
 var item_index:=0
 var moving_parts:Dictionary={}
+var crop_parts:Dictionary={}
+var station_labels:Dictionary={}
 const WIDTH := 1.98
 const ROOF_MARGIN := 0.03
 var game: Node3D
@@ -228,7 +230,22 @@ func tick(delta: float) -> void:
 			moving_parts.erase(id)
 			continue
 		var station:Dictionary=Net.read(game.state).get("stations",{}).get(id,{})
-		if not station.is_empty() and station.enabled and int(station.wear)<100 and not station.input.is_empty():node.rotate_y(delta*2.0)
+		if not station.is_empty() and Net.ready(station):node.rotate_y(delta*2.0)
+	for id:String in station_labels.keys():
+		var label:Label3D=station_labels[id]
+		if not is_instance_valid(label):
+			station_labels.erase(id)
+			continue
+		var s:Dictionary=Net.read(game.state).get("stations",{}).get(id,{})
+		if s.is_empty():continue
+		var status:="RUNNING" if Net.ready(s) else ("SERVICE" if int(s.wear)>=100 else ("PAUSED" if not s.enabled else "WAITING"))
+		var value:="%s · %s"%[Data.NAME[s.kind],status]
+		if label.text!=value:label.text=value
+		if crop_parts.has(id) and is_instance_valid(crop_parts[id]):
+			var crop:Node3D=crop_parts[id]
+			crop.visible=int(s.output.get("berries",0))>0 or int(s.input.get("berries",0))>0
+			var target_scale:=1.0 if int(s.output.get("berries",0))>0 else .35
+			crop.scale.y=move_toward(crop.scale.y,target_scale,delta*.8)
 	preview.visible=showing and not Data.FAMILY.has(todo.get("kind",""))
 	ghost.visible=showing and Data.FAMILY.has(todo.get("kind",""))
 	preview_toe.visible=preview.visible and todo.get("kind","")=="ramp"
@@ -338,7 +355,7 @@ func input(key: int,pad: bool) -> String:
 		KEY_Y:
 			item_index=(item_index+1)%Net.ITEMS.size()
 			return "Selected transfer item: "+Net.ITEMS[item_index]
-		KEY_U,KEY_I,KEY_T,KEY_L,KEY_O: return station_action(key,aim_piece())
+		KEY_U,KEY_I,KEY_T,KEY_L,KEY_O,KEY_P,KEY_J: return station_action(key,aim_piece())
 		KEY_M:
 			if pad:
 				return reclaim(aim_piece())
@@ -363,6 +380,8 @@ func refresh_window(force: bool=false) -> void:
 			bodies[id].queue_free()
 			bodies.erase(id)
 			moving_parts.erase(id)
+			crop_parts.erase(id)
+			station_labels.erase(id)
 	for id in needed:
 		if not bodies.has(id):
 			spawn(id,needed[id])
@@ -382,7 +401,25 @@ func spawn(id: String,r: Dictionary) -> void:
 			mat.albedo_color=Geometry.color(r.kind,i)
 			mat.roughness=.78
 			Geometry.mesh(body,part,mat)
-		if Net.is_station(r.kind) and r.kind not in ["chest","tank"]:
+		if Net.is_station(r.kind):
+			var label:=Label3D.new()
+			label.position=Vector3(0,1.65,0)
+			label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
+			label.font_size=28
+			label.pixel_size=.003
+			label.text=Data.NAME[r.kind]
+			body.add_child(label)
+			station_labels[id]=label
+		if r.kind=="grow":
+			var crops:=Node3D.new()
+			body.add_child(crops)
+			crops.position.y=.4
+			for x:float in [-.50,0.,.50]:
+				for z:float in [-.50,0.,.50]:
+					Art.box(crops,Vector3(x,.12,z),Vector3(.12,.24,.12),"#456b36")
+					Art.box(crops,Vector3(x,.25,z),Vector3(.25,.14,.25),"#79a74c")
+			crop_parts[id]=crops
+		if Net.is_station(r.kind) and r.kind not in ["chest","tank","grow"]:
 			var wheel:=Node3D.new()
 			body.add_child(wheel)
 			wheel.position=Vector3(0,1.2,0)
@@ -454,6 +491,8 @@ func station_action(key:int,id:String)->String:
 	var s:Dictionary=stations[id]
 	var item:String=Net.ITEMS[item_index]
 	match key:
+		KEY_P:return "%s | In %s | Out %s | Wear %d | Links %d"%[Data.NAME[s.kind],str(s.input),str(s.output),int(s.wear),Net.read(game.state).links.size()]
+		KEY_J:return "Stored power dissipated." if Net.discharge(game.state,id) else "No stored power."
 		KEY_U:return "Deposited 1 "+item if Net.deposit(game.state,id,item,1) else "Deposit rejected: "+item
 		KEY_I:return "Withdrew 1 "+item if Net.withdraw(game.state,id,item,1) else "Nothing available to withdraw: "+item
 		KEY_T:return "Station serviced." if Net.service(game.state,id) else "Service needs 1 stone and wear."

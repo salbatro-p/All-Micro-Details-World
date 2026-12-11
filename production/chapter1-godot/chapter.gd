@@ -2541,7 +2541,7 @@ func handle_key(key: int) -> void:
 		if key==KEY_B:
 			set_message(builder.toggle())
 			return
-		if builder.active and (key in [KEY_E,KEY_R,KEY_Q,KEY_1,KEY_2,KEY_3,KEY_X,KEY_C,KEY_G,KEY_V,KEY_Y,KEY_U,KEY_I,KEY_T,KEY_L,KEY_O] or (using_pad and key in [KEY_F5,KEY_M])):
+		if builder.active and (key in [KEY_E,KEY_R,KEY_Q,KEY_1,KEY_2,KEY_3,KEY_X,KEY_C,KEY_G,KEY_V,KEY_Y,KEY_U,KEY_I,KEY_T,KEY_L,KEY_O,KEY_P,KEY_J] or (using_pad and key in [KEY_F5,KEY_M])):
 			var result: String=builder.input(key,using_pad)
 			if result.ends_with(" built."):
 				avatar.place_gesture()

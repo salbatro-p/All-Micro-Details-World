@@ -56,6 +56,12 @@ static func withdraw(state:RefCounted,id:String,item:String,n:int)->bool:
 	stock_add(bin,item,-n)
 	state.add(item,n)
 	return true
+static func discharge(state:RefCounted,id:String)->bool:
+	# Energy is not a bag item. Explicitly dissipate stored energy before removal.
+	var s:Dictionary=read(state).get("stations",{}).get(id,{})
+	if s.is_empty():return false
+	var removed:=s.input.erase("power")
+	return s.output.erase("power") or removed
 static func service(state:RefCounted,id:String)->bool:
 	var s:Dictionary=read(state).get("stations",{}).get(id,{})
 	if s.is_empty() or int(s.wear)<=0 or not state.spend({"stone":1}):return false
@@ -78,8 +84,17 @@ static func link(state:RefCounted,a:String,b:String,item:String)->bool:
 	if r.links.size()>=128 or not state.spend({"fiber":1}):return false
 	r.links.append(edge)
 	return true
+static func ready(s:Dictionary)->bool:
+	if not s.enabled or int(s.wear)>=100:return false
+	if s.kind=="chest":return not s.input.is_empty()
+	var recipe:Dictionary=RECIPES[s.kind]
+	for item:String in recipe["in"]:
+		if int(s.input.get(item,0))<int(recipe["in"][item]):return false
+	for item:String in recipe.out:
+		if int(s.output.get(item,0))+int(recipe.out[item])>STOCK:return false
+	return true
 static func cycle(s:Dictionary)->void:
-	if not s.enabled or int(s.wear)>=100:return
+	if not ready(s):return
 	if s.kind=="chest":
 		for item:String in s.input.keys():
 			var n:=mini(int(s.input[item]),STOCK-int(s.output.get(item,0)))

@@ -101,4 +101,4 @@ func update_catalog(active: bool, state: RefCounted, index: int, orientation: in
 	for item:String in Data.COST[kind]:bill.append("%s %d/%d"%[item,state.count(item),Data.COST[kind][item]])
 	status.text = ("Checking footprint…" if not checked else ("Ready to place" if reason.is_empty() else reason))+"\n"+" · ".join(bill)
 	status.add_theme_color_override("font_color",Look.MINT if placement_status=="READY" else Look.WARM)
-	controls.text = "D-pad ←/→ Select · X Place\nLB Turn · ↑ Height · ↓ Reclaim · B Exit" if pad else "1–3 Select · E / Right click Place\nC Cycle all parts · R Turn · Q Height · X Reclaim · B Exit\nV Door · Y Item · U Deposit · I Withdraw · L Link · T Service · O Pause"
+	controls.text = "D-pad ←/→ Select · X Place\nLB Turn · ↑ Height · ↓ Reclaim · B Exit" if pad else "1–3 Select · E / Right click Place\nC Cycle all parts · R Turn · Q Height · X Reclaim · B Exit\nV Door · Y Item · U Deposit · I Withdraw · L Link · T Service · O Pause · P Inspect · J Discharge"
