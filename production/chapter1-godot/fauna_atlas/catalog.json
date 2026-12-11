@@ -8466,9 +8466,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "megaloceros_giganteus"
+        "profile": "megaloceros_giganteus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus.glb"
       }
     },
     {
@@ -8503,9 +8504,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "equus_ferus_ferus"
+        "profile": "equus_ferus_ferus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus.glb"
       }
     },
     {
@@ -8541,9 +8543,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "bos_primigenius"
+        "profile": "bos_primigenius",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/bos_primigenius.glb"
       }
     },
     {
@@ -8579,9 +8582,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "bison_priscus"
+        "profile": "bison_priscus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/bison_priscus.glb"
       }
     },
     {
@@ -8617,9 +8621,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ursus_spelaeus"
+        "profile": "ursus_spelaeus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus.glb"
       }
     },
     {
@@ -8655,9 +8660,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "arctodus_simus"
+        "profile": "arctodus_simus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/arctodus_simus.glb"
       }
     },
     {
@@ -8692,9 +8698,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "megatherium_americanum"
+        "profile": "megatherium_americanum",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum.glb"
       }
     },
     {
@@ -8729,9 +8736,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "glyptodon_clavipes"
+        "profile": "glyptodon_clavipes",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes.glb"
       }
     },
     {

@@ -1,0 +1,799 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "megaloceros_giganteus",
+      "path": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus.glb",
+          "triangles": 26896
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus_lod1.glb",
+          "triangles": 9280
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus_lod2.glb",
+          "triangles": 3040
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "equus_ferus_ferus",
+      "path": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus.glb",
+          "triangles": 20948
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus_lod1.glb",
+          "triangles": 6980
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus_lod2.glb",
+          "triangles": 2372
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "bos_primigenius",
+      "path": "res://fauna_atlas/hero_assets/batch26/bos_primigenius.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/bos_primigenius.glb",
+          "triangles": 22924
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/bos_primigenius_lod1.glb",
+          "triangles": 8112
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/bos_primigenius_lod2.glb",
+          "triangles": 2496
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "bison_priscus",
+      "path": "res://fauna_atlas/hero_assets/batch26/bison_priscus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/bison_priscus.glb",
+          "triangles": 25224
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/bison_priscus_lod1.glb",
+          "triangles": 8656
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/bison_priscus_lod2.glb",
+          "triangles": 2776
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "ursus_spelaeus",
+      "path": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus.glb",
+          "triangles": 29380
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus_lod1.glb",
+          "triangles": 11424
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus_lod2.glb",
+          "triangles": 4512
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "arctodus_simus",
+      "path": "res://fauna_atlas/hero_assets/batch26/arctodus_simus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/arctodus_simus.glb",
+          "triangles": 29380
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/arctodus_simus_lod1.glb",
+          "triangles": 11424
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/arctodus_simus_lod2.glb",
+          "triangles": 4512
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "megatherium_americanum",
+      "path": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum.glb",
+          "triangles": 29380
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum_lod1.glb",
+          "triangles": 11424
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum_lod2.glb",
+          "triangles": 4512
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "glyptodon_clavipes",
+      "path": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes.glb",
+          "triangles": 37860
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes_lod1.glb",
+          "triangles": 14740
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes_lod2.glb",
+          "triangles": 5956
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "megaloceros_giganteus",
+      "levels": [
+        {
+          "filename": "megaloceros_giganteus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus.glb",
+          "vertices": 15665,
+          "triangles": 26896,
+          "joints": 30,
+          "bytes": 1608888,
+          "sha": "62177608aa25a009026fc505845f3794890f9b58",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "megaloceros_giganteus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus_lod1.glb",
+          "vertices": 5964,
+          "triangles": 9280,
+          "joints": 30,
+          "bytes": 698676,
+          "sha": "e047064f3c4b9c51ac81488d9bc5d98aad8c5d6b",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "megaloceros_giganteus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/megaloceros_giganteus_lod2.glb",
+          "vertices": 2339,
+          "triangles": 3040,
+          "joints": 30,
+          "bytes": 362792,
+          "sha": "5a2d5b49c19e922fe1525a427d7590c6fa04ec27",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equus_ferus_ferus",
+      "levels": [
+        {
+          "filename": "equus_ferus_ferus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus.glb",
+          "vertices": 12388,
+          "triangles": 20948,
+          "joints": 30,
+          "bytes": 1301552,
+          "sha": "9661304452d1b062e0e110bab7eb169e4e53ceac",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "equus_ferus_ferus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus_lod1.glb",
+          "vertices": 4585,
+          "triangles": 6980,
+          "joints": 30,
+          "bytes": 571740,
+          "sha": "29eb56ba9320afa5d4cddacbc1ee3f8122149e8b",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "equus_ferus_ferus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/equus_ferus_ferus_lod2.glb",
+          "vertices": 1908,
+          "triangles": 2372,
+          "joints": 30,
+          "bytes": 323676,
+          "sha": "cbf9e39eeb0007352da520611f4b320da342cac5",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bos_primigenius",
+      "levels": [
+        {
+          "filename": "bos_primigenius.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/bos_primigenius.glb",
+          "vertices": 13340,
+          "triangles": 22924,
+          "joints": 30,
+          "bytes": 1393724,
+          "sha": "83ffa51bf80bfe3f83bcf5b3b43d18813b52f07f",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "bos_primigenius_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/bos_primigenius_lod1.glb",
+          "vertices": 5194,
+          "triangles": 8112,
+          "joints": 30,
+          "bytes": 629092,
+          "sha": "5feac42fb34a1c8262c89ac3021629c297cc88bc",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "bos_primigenius_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/bos_primigenius_lod2.glb",
+          "vertices": 1935,
+          "triangles": 2496,
+          "joints": 30,
+          "bytes": 327048,
+          "sha": "4ddfb74da8ad9e5e841fbe2569a6a4aa4240afb2",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bison_priscus",
+      "levels": [
+        {
+          "filename": "bison_priscus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/bison_priscus.glb",
+          "vertices": 14807,
+          "triangles": 25224,
+          "joints": 30,
+          "bytes": 1527096,
+          "sha": "a447eeab95ac9906184a3392343e14e9ed06e884",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "bison_priscus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/bison_priscus_lod1.glb",
+          "vertices": 5622,
+          "triangles": 8656,
+          "joints": 30,
+          "bytes": 666584,
+          "sha": "9618291d9e9c65c166f4c51abee47e4e25741d01",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "bison_priscus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/bison_priscus_lod2.glb",
+          "vertices": 2199,
+          "triangles": 2776,
+          "joints": 30,
+          "bytes": 349564,
+          "sha": "becb3e0046b815ca1fef1ae419144d95acfa64fe",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ursus_spelaeus",
+      "levels": [
+        {
+          "filename": "ursus_spelaeus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus.glb",
+          "vertices": 17448,
+          "triangles": 29380,
+          "joints": 30,
+          "bytes": 1767104,
+          "sha": "86435f9922495fcf15fc46d78d3539d37d5a5092",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "ursus_spelaeus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus_lod1.glb",
+          "vertices": 7490,
+          "triangles": 11424,
+          "joints": 30,
+          "bytes": 834280,
+          "sha": "646233c79559b467d48e8928e46e92723c77d582",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "ursus_spelaeus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/ursus_spelaeus_lod2.glb",
+          "vertices": 3437,
+          "triangles": 4512,
+          "joints": 30,
+          "bytes": 459492,
+          "sha": "0fa47736cba2bfe192c6c95434ccf8c401b45e54",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arctodus_simus",
+      "levels": [
+        {
+          "filename": "arctodus_simus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/arctodus_simus.glb",
+          "vertices": 17448,
+          "triangles": 29380,
+          "joints": 30,
+          "bytes": 1767200,
+          "sha": "f1c3dac943a2286dd81ce969d2bae3a36a2585ce",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "arctodus_simus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/arctodus_simus_lod1.glb",
+          "vertices": 7490,
+          "triangles": 11424,
+          "joints": 30,
+          "bytes": 834376,
+          "sha": "c3af867c10bd5f4b1ad77b22ef31deb3fcb57096",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "arctodus_simus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/arctodus_simus_lod2.glb",
+          "vertices": 3437,
+          "triangles": 4512,
+          "joints": 30,
+          "bytes": 459592,
+          "sha": "cb8373818cf79fcc6088f581db4323c2c38c996d",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "megatherium_americanum",
+      "levels": [
+        {
+          "filename": "megatherium_americanum.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum.glb",
+          "vertices": 17448,
+          "triangles": 29380,
+          "joints": 30,
+          "bytes": 1767184,
+          "sha": "52319f6a61e32c1e2afa92798e74602e0160a728",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "megatherium_americanum_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum_lod1.glb",
+          "vertices": 7490,
+          "triangles": 11424,
+          "joints": 30,
+          "bytes": 834364,
+          "sha": "88b404d176e1f1ec936d120f644aec10385034f2",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "megatherium_americanum_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/megatherium_americanum_lod2.glb",
+          "vertices": 3437,
+          "triangles": 4512,
+          "joints": 30,
+          "bytes": 459600,
+          "sha": "053bbe8083d0e92fd5fc05268682bd5352a8f233",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glyptodon_clavipes",
+      "levels": [
+        {
+          "filename": "glyptodon_clavipes.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes.glb",
+          "vertices": 25911,
+          "triangles": 37860,
+          "joints": 30,
+          "bytes": 2478276,
+          "sha": "40fe0c9c5996e2e2b68bae665f00066434800ccb",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "glyptodon_clavipes_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes_lod1.glb",
+          "vertices": 10717,
+          "triangles": 14740,
+          "joints": 30,
+          "bytes": 1106616,
+          "sha": "7845e77cac303095f650962311c599805db765ab",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "glyptodon_clavipes_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch26/glyptodon_clavipes_lod2.glb",
+          "vertices": 4775,
+          "triangles": 5956,
+          "joints": 30,
+          "bytes": 573232,
+          "sha": "e5b99d11a34073754ae4e57fa9d16b7f95a1e1c0",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    }
+  ]
+}
