@@ -5462,9 +5462,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "malayopython_reticulatus"
+        "profile": "malayopython_reticulatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/malayopython_reticulatus.glb"
       }
     },
     {
@@ -5499,9 +5500,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "eunectes_murinus"
+        "profile": "eunectes_murinus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/eunectes_murinus.glb"
       }
     },
     {
@@ -5536,9 +5538,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "crotalus_atrox"
+        "profile": "crotalus_atrox",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/crotalus_atrox.glb"
       }
     },
     {
@@ -5573,9 +5576,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "vipera_berus"
+        "profile": "vipera_berus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/vipera_berus.glb"
       }
     },
     {
@@ -8996,9 +9000,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pinguinus_impennis"
+        "profile": "pinguinus_impennis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/pinguinus_impennis.glb"
       }
     },
     {
@@ -10662,9 +10667,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "sarcosuchus_imperator"
+        "profile": "sarcosuchus_imperator",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/sarcosuchus_imperator.glb"
       }
     },
     {
@@ -10700,9 +10706,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "deinosuchus_riograndensis"
+        "profile": "deinosuchus_riograndensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/deinosuchus_riograndensis.glb"
       }
     },
     {
@@ -10737,9 +10744,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "titanoboa_cerrejonensis"
+        "profile": "titanoboa_cerrejonensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch15/titanoboa_cerrejonensis.glb"
       }
     },
     {
