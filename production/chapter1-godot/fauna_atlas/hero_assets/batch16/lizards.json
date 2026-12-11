@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "status": "candidate_static_checked",
+  "texture_resolution": 256,
+  "assets": [
+    {
+      "id": "varanus_komodoensis",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "varanus_komodoensis.glb",
+          "blob": "5b2921b7b53c72c126c7d47f49580133118ce4f9",
+          "bytes": 1129624,
+          "vertices": 7204,
+          "triangles": 12752,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "varanus_niloticus",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "varanus_niloticus.glb",
+          "blob": "1b12d5c80b8ea8b5d4d8785e5354f6717a05c5e4",
+          "bytes": 1129772,
+          "vertices": 7204,
+          "triangles": 12752,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "iguana_iguana",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "iguana_iguana.glb",
+          "blob": "838dec8bc0d931bb6bcc38ff8bf305dc05479382",
+          "bytes": 1151416,
+          "vertices": 7624,
+          "triangles": 13292,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "chamaeleo_chamaeleon",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "chamaeleo_chamaeleon.glb",
+          "blob": "2fa90e8aee1a298b3121c3151080c236bc20e209",
+          "bytes": 1132004,
+          "vertices": 7240,
+          "triangles": 12800,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "pogona_vitticeps",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "pogona_vitticeps.glb",
+          "blob": "846abdb75ecf7138fd9afbe7365d1b2517ed4bc3",
+          "bytes": 1166096,
+          "vertices": 7904,
+          "triangles": 13652,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    },
+    {
+      "id": "gekko_gecko",
+      "kind": "lizard",
+      "lods": [
+        {
+          "level": 0,
+          "file": "gekko_gecko.glb",
+          "blob": "b4063b29ec044a6e2ad38993ca4214a85bbebc37",
+          "bytes": 1186884,
+          "vertices": 8284,
+          "triangles": 14352,
+          "joints": 30,
+          "clips": 6,
+          "textures": 3
+        }
+      ]
+    }
+  ]
+}
