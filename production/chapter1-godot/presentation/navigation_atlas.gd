@@ -809,7 +809,7 @@ func map_input(event:InputEvent)->bool:
 			KEY_C:clear_waypoint()
 			KEY_O:fit_island()
 			KEY_P:
-				center=Vector2.ZERO
+				center=Overview.WorldLandforms.OVERVIEW_CENTER if game.state.occupied=="overworld" else Vector2.ZERO
 				zoom=Overview.MIN_ZOOM
 			KEY_EQUAL,KEY_KP_ADD:change_zoom(1.25,full_map_rect().get_center())
 			KEY_MINUS,KEY_KP_SUBTRACT:change_zoom(1.0/1.25,full_map_rect().get_center())

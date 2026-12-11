@@ -31,7 +31,17 @@ func _initialize()->void:
 				if state.baseline(x,z,"overworld")<=Land.SEA:sea_cells+=1
 				total+=1
 		var fraction:=float(sea_cells)/float(total)
-		if fraction<.94 or fraction>.995:failures.append("ocean dominance "+str(seed_id))
+		if fraction<.78 or fraction>.94:failures.append("ocean dominance "+str(seed_id))
+		if Land.SHAPES.size()!=16 or Land.COASTS.size()!=15:failures.append("island count")
+		# Measure each real dry mask at 16 m resolution, not its bounding rectangle.
+		for id:int in range(1,16):
+			var box:Array=Land.COAST_BOUNDS[id-1]
+			var measured:=0
+			for iz:int in range(int(box[1])-16,int(box[3])+17,16):
+				for ix:int in range(int(box[0])-16,int(box[2])+17,16):
+					if Land.island_height(ix,iz,seed_id,id)>Land.SEA:measured+=256
+			var target:=float(Land.COAST_AREAS_M2[id-1])
+			if absf(float(measured)/target-1.0)>.08:failures.append("island area "+str(id)+" seed "+str(seed_id))
 		for shape: Array in Land.SHAPES:
 			if state.baseline(int(shape[0]),int(shape[1]),"overworld")<=Land.SEA:failures.append("missing island")
 		for p: Vector2i in [Vector2i(6000,0),Vector2i(0,-6000),Vector2i(8192,8192)]:
