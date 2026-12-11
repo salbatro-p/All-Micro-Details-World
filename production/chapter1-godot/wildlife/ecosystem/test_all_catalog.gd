@@ -1,5 +1,6 @@
 extends SceneTree
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
+const Roster=preload("res://wildlife/ecosystem/flight_roster.gd")
 const Atlas=preload("res://fauna_atlas/atlas.gd")
 const Encounter=preload("res://fauna_atlas/field_encounter.gd")
 var failures:=0
@@ -17,7 +18,7 @@ func _initialize() -> void:
 	var procedural:=0
 	var pool:=0
 	var modes: Dictionary={}
-	check(core.definitions.size()==291 and atlas.species.size()==291 and field.ids.size()==291,"coverage")
+	check(core.definitions.size()==291 and atlas.species.size()==291 and field.ids.size()==Roster.PLAYABLE_COUNT,"source and playable coverage")
 	for id: String in atlas.species:
 		check(core.definitions.has(id),"definition "+id)
 		if not core.definitions.has(id): continue
@@ -26,6 +27,8 @@ func _initialize() -> void:
 		check(d.locomotion in ["mobile","stationary","micro","large_study"],"mode "+id)
 		check(field.habitat_mode(id) in ["land","water","air"],"medium "+id)
 		check(not d.release_enabled and not atlas.species[id].release.enabled,"release gate "+id)
+		check(d.gameplay_enabled==Roster.allows(id) and field.ids.has(id)==Roster.allows(id),"roster "+id)
+		if not Roster.allows(id): check(not d.stream_candidate,"excluded stream "+id)
 		modes[d.locomotion]=int(modes.get(d.locomotion,0))+1
 		if d.extinction=="extinct_candidate":
 			extinct+=1

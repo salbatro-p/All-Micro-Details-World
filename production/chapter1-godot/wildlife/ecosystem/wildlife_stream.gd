@@ -1,6 +1,7 @@
 extends Node3D
 ## Opt-in streaming pilot. No changes to existing campaign animal or save contracts.
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
+const Roster=preload("res://wildlife/ecosystem/flight_roster.gd")
 const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
 const Hero=preload("res://wildlife/ecosystem/hero_visual.gd")
 const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
@@ -51,7 +52,7 @@ func _ready() -> void:
 	full_catalog_mode="--p05-catalog-stream" in OS.get_cmdline_user_args()
 	for id: String in core.definitions:
 		var d: Dictionary=core.definitions[id]
-		if not d.stream_candidate or d.extinction!="living_candidate": continue
+		if not Roster.allows(id) or not d.stream_candidate or d.extinction!="living_candidate": continue
 		for biome in d.habitats:
 			var key:=str(biome)+":"+str(d.encounter_medium)
 			if not biome_pools.has(key): biome_pools[key]=[]
@@ -105,7 +106,7 @@ func _site(cell: Vector2i,player: CharacterBody3D) -> Dictionary:
 	if distance<18.0 or distance>38.0: return {}
 	var wet: bool=host.water_at(Vector3(p.x,host.SEA-.15,p.z))
 	var id:=_catalog_plan(int(host.state.seed_value),cell,wet,p.y) if full_catalog_mode else plan(int(host.state.seed_value),cell,wet)
-	if id.is_empty() or not core.definitions.has(id): return {}
+	if id.is_empty() or not Roster.allows(id) or not core.definitions.has(id): return {}
 	if history.has(cell):
 		if history[cell].captured or history[cell].id!=id: return {}
 	elif history.size()>=MAX_RECORDS: return {}

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Additive future atlas: never consulted by Chapter I spawn code.
 const PATH := "res://fauna_atlas/catalog.json"
+const Roster=preload("res://wildlife/ecosystem/flight_roster.gd")
 var species: Dictionary = {}
 func _init() -> void:
 	var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string(PATH))
@@ -20,7 +21,7 @@ func candidates(region: String, biome: String, extinct: bool=false) -> Array[Str
 	return result
 
 func can_spawn(id: String, chapter: int, region: String, biome: String, paleo_authorized: bool=false) -> bool:
-	if chapter<=1 or not species.has(id): return false
+	if chapter<=1 or not Roster.allows(id) or not species.has(id): return false
 	var d: Dictionary=species[id]
 	if not d.release.enabled or chapter<int(d.release.minimum_chapter): return false
 	if d.taxonomy_review!="approved" or d.habitat_review!="approved": return false

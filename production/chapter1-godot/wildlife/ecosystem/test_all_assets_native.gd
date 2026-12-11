@@ -12,7 +12,7 @@ func run() -> void:
 	root.add_child(encounter)
 	var core=Core.new()
 	var rows: Array[Dictionary]=[]
-	for id in encounter.ids:
+	for id in encounter.atlas.species:
 		var d: Dictionary=core.definitions[id]
 		var visual:=encounter.build_visual(id)
 		if visual==null:

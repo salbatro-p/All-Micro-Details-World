@@ -2,6 +2,7 @@ extends Node3D
 ## Explicit opt-in, in-world observation of provisional atlas art.
 ## Deliberately separate from the two campaign animals, saves, combat and release gates.
 const AtlasData=preload("res://fauna_atlas/atlas.gd")
+const Roster=preload("res://wildlife/ecosystem/flight_roster.gd")
 const Procedural=preload("res://fauna_atlas/extended_creature.gd")
 const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
 const Finish=preload("res://fauna_atlas/finish/finish.gd")
@@ -47,7 +48,7 @@ func _init() -> void:
 	var raw: Variant=JSON.parse_string(FileAccess.get_file_as_string("res://fauna_atlas/art_profiles.json"))
 	if raw is Dictionary: profiles=raw
 	for id: String in atlas.species:
-		if profiles.has(id): ids.append(id)
+		if profiles.has(id) and Roster.allows(id): ids.append(id)
 	if not ids.is_empty(): selected_id=ids[0]
 func habitat_mode(id: String) -> String:
 	if not ecosystem.definitions.has(id): return ""
@@ -173,7 +174,7 @@ func encounter(game: Node3D,id: String) -> bool:
 	clear()
 	world=game
 	if not ids.has(id):
-		status="Unknown species."
+		status="Species not in the playable roster."
 		return false
 	selected_id=id
 	medium=habitat_mode(id)
