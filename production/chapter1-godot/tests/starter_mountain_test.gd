@@ -12,15 +12,15 @@ func _initialize()->void:
 		var highland:=0
 		var core_ok:=true
 		var interior_wet:=0
-		for z:int in range(-260,261,2):
-			for x:int in range(-260,261,2):
+		for z:int in range(-600,601,4):
+			for x:int in range(-600,601,4):
 				var r:=Vector2(x,z).length()
 				var h:=state.baseline(x,z,"overworld")
 				peak=maxf(peak,h)
-				if h>=10.0:highland+=4
+				if h>=10.0:highland+=16
 				if r<=64.0 and h!=Land.legacy(x,z,seed_id,"overworld"):core_ok=false
 				if r>=82.0 and r<=170.0 and h<=Land.SEA:interior_wet+=1
-		if not core_ok or interior_wet!=0 or peak<85.0 or peak>150.0 or highland<25000:failures.append("starter landform "+str(seed_id))
+		if not core_ok or interior_wet!=0 or peak<85.0 or peak>150.0 or highland<100000:failures.append("starter landform "+str(seed_id))
 		# Trace the valley axis at metre spacing, independent of graph reachability.
 		for sign:int in [-1,1]:
 			var max_grade:=0.0

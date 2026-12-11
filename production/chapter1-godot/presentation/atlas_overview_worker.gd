@@ -4,7 +4,7 @@ const Geology=preload("res://geology/strata.gd")
 ## CPU-only multiscale atlas layer. Not a routing grid.
 const SIDE:=257
 const WIDE_SIDE:=513
-const MIN_ZOOM:=0.015625
+const MIN_ZOOM:=0.00390625
 const MAX_ZOOM:=8.0
 const SEA=preload("res://physics/ocean_motion.gd").SURFACE
 const WorldLandforms=preload("res://frontier/world_landforms.gd")
@@ -17,13 +17,17 @@ static func side_for(step: int) -> int:
 
 static func spacing_for(rect: Rect2,zoom: float) -> int:
 	var needed:=maxf(rect.size.x,rect.size.y)/scale_for(rect,zoom)*1.35
-	for step: int in [2,4,8,16,24,32,48,64]:
+	for step: int in [2,4,8,16,24,32,48,64,96,128,192]:
 		if float((side_for(step)-1)*step)>=needed: return step
-	return 64
+	return 192
 
 static func fit_zoom(rect: Rect2) -> float:
-	# Fit the full +/-280 m expansion with breathing room.
-	return clampf(minf(rect.size.x,rect.size.y)/maxf(1.0,maxf(rect.size.x,rect.size.y))*256.0/640.0,MIN_ZOOM,1.0)
+	# Fit the enlarged starter with breathing room.
+	return clampf(minf(rect.size.x,rect.size.y)/maxf(1.0,maxf(rect.size.x,rect.size.y))*256.0/(640.0*WorldLandforms.LINEAR_SCALE),MIN_ZOOM,1.0)
+
+static func fit_archipelago_zoom(rect:Rect2)->float:
+	var pixels_per_m:=minf(rect.size.x/WorldLandforms.OVERVIEW_EXTENT.x,rect.size.y/WorldLandforms.OVERVIEW_EXTENT.y)
+	return clampf(pixels_per_m*256.0/maxf(1.0,maxf(rect.size.x,rect.size.y)),MIN_ZOOM,1.0)
 
 static func sample(x: int,z: int,seed_id: int,world: String,terrain: Dictionary,columns: Dictionary,cave_data:Variant=null) -> float:
 	var h:=WorldLandforms.height(x,z,seed_id,world)
