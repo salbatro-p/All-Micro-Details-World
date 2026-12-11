@@ -6649,9 +6649,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "electrophorus_electricus"
+        "profile": "electrophorus_electricus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/electrophorus_electricus.glb"
       }
     },
     {
@@ -6722,9 +6723,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "arapaima_gigas"
+        "profile": "arapaima_gigas",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/arapaima_gigas.glb"
       }
     },
     {
@@ -6758,9 +6760,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "latimeria_chalumnae"
+        "profile": "latimeria_chalumnae",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/latimeria_chalumnae.glb"
       }
     },
     {
@@ -6794,9 +6797,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "protopterus_annectens"
+        "profile": "protopterus_annectens",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/protopterus_annectens.glb"
       }
     },
     {

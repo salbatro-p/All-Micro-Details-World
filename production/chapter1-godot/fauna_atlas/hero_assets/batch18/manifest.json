@@ -85,6 +85,90 @@
           "texture_size": 128
         }
       ]
+    },
+    {
+      "id": "arapaima_gigas",
+      "levels": [
+        {
+          "filename": "arapaima_gigas.glb",
+          "sha": "343b433efb59d5597aad56174a21f234a49db250",
+          "bytes": 671192,
+          "vertices": 8779,
+          "triangles": 16192,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "latimeria_chalumnae",
+      "levels": [
+        {
+          "filename": "latimeria_chalumnae.glb",
+          "sha": "cb4220874ba51cc3c4d123b806143522f40677cd",
+          "bytes": 759376,
+          "vertices": 10387,
+          "triangles": 19088,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "electrophorus_electricus",
+      "levels": [
+        {
+          "filename": "electrophorus_electricus.glb",
+          "sha": "d30507259a000dee079c95a128c673c97b48a2fa",
+          "bytes": 587464,
+          "vertices": 7246,
+          "triangles": 13472,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "protopterus_annectens",
+      "levels": [
+        {
+          "filename": "protopterus_annectens.glb",
+          "sha": "5d873c66048cc45deaca048ac47d9cc5c9d525c9",
+          "bytes": 715876,
+          "vertices": 9577,
+          "triangles": 17792,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
     }
   ]
 }
