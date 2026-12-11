@@ -22,3 +22,5 @@ Batch24: four extinct terrestrial predator candidates, 12 authored LOD files; 19
 Batch25: four extinct megaherbivore review candidates, 12 authored LOD files; 202/256 revised production target, 54 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 54 candidates; native run pending.
 
 Batch26: eight extinct terrestrial megafauna candidates, 24 authored LOD files; 210/256 revised production target, 46 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 62 candidates; native run pending.
+
+Batch27: four extinct terrestrial mammal candidates; 12 authored LOD files. 214/256 revised production target, 42 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 66 candidates; native run pending.

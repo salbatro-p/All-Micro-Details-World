@@ -8774,9 +8774,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "doedicurus_clavicaudatus"
+        "profile": "doedicurus_clavicaudatus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch27/doedicurus_clavicaudatus.glb"
       }
     },
     {
@@ -8811,9 +8812,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "toxodon_platensis"
+        "profile": "toxodon_platensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch27/toxodon_platensis.glb"
       }
     },
     {
@@ -8848,9 +8850,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "macrauchenia_patachonica"
+        "profile": "macrauchenia_patachonica",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch27/macrauchenia_patachonica.glb"
       }
     },
     {
@@ -8922,9 +8925,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "diprotodon_optatum"
+        "profile": "diprotodon_optatum",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch27/diprotodon_optatum.glb"
       }
     },
     {
