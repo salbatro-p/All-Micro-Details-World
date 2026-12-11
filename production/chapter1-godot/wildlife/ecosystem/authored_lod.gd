@@ -25,9 +25,19 @@ static func compatible(a: MeshInstance3D,b: MeshInstance3D) -> bool:
 	# Geometry stays in the original mesh-instance coordinate system.
 	return a.transform.is_equal_approx(b.transform)
 
+static func mesh_count(node: Node) -> int:
+	var total:=1 if node is MeshInstance3D else 0
+	for child in node.get_children(): total+=mesh_count(child)
+	return total
+
 static func setup(actor: Node3D,path: String) -> bool:
 	if not FLAG in OS.get_cmdline_user_args(): return false
-	if not path.ends_with(".glb") or not "/batch15/" in path: return false
+	return setup_review(actor,path)
+
+## Explicit test entry point; does not enable the runtime feature.
+static func setup_review(actor: Node3D,path: String) -> bool:
+	if actor==null or not path.ends_with(".glb"): return false
+	if mesh_count(actor)!=1: return false
 	var target:=first_mesh(actor)
 	if target==null or target.mesh==null: return false
 	var meshes: Array[Mesh]=[target.mesh]
@@ -38,7 +48,7 @@ static func setup(actor: Node3D,path: String) -> bool:
 		if packed==null: return false
 		var candidate:=packed.instantiate()
 		var alternate:=first_mesh(candidate)
-		var ok:=compatible(target,alternate)
+		var ok:=mesh_count(candidate)==1 and compatible(target,alternate)
 		if ok: meshes.append(alternate.mesh)
 		candidate.free()
 		if not ok: return false
@@ -52,11 +62,12 @@ static func select_level(distance: float,previous: int) -> int:
 		_: return 0 if distance<16.0 else (1 if distance<32.0 else 2)
 
 static func tick(actor: Node3D,observer: Vector3,dt: float) -> void:
-	if not actor.has_meta(METADATA): return
+	if not is_instance_valid(actor) or not actor.has_meta(METADATA): return
 	var data: Dictionary=actor.get_meta(METADATA)
 	data.left=float(data.left)-dt
 	if data.left>0.0: return
 	data.left=.25
+	actor.set_meta(METADATA,data)
 	var distance:=actor.global_position.distance_to(observer)
 	var level:=select_level(distance,int(data.level))
 	if level==int(data.level): return
@@ -64,3 +75,4 @@ static func tick(actor: Node3D,observer: Vector3,dt: float) -> void:
 	if not is_instance_valid(target): return
 	target.mesh=data.meshes[level]
 	data.level=level
+	actor.set_meta(METADATA,data)
