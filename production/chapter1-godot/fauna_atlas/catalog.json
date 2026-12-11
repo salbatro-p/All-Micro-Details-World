@@ -7571,9 +7571,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "nautilus_pompilius"
+        "profile": "nautilus_pompilius",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch20/nautilus_pompilius.glb"
       }
     },
     {
@@ -7606,9 +7607,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "homarus_americanus"
+        "profile": "homarus_americanus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch20/homarus_americanus.glb"
       }
     },
     {
@@ -7641,9 +7643,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "carcinus_maenas"
+        "profile": "carcinus_maenas",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch20/carcinus_maenas.glb"
       }
     },
     {

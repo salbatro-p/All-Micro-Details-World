@@ -63,6 +63,73 @@
           "texture_size": 128
         }
       ]
+    },
+    {
+      "id": "nautilus_pompilius",
+      "levels": [
+        {
+          "filename": "nautilus_pompilius.glb",
+          "sha": "3d74461f2fbeb90a60ace4119712d8ee22767c3e",
+          "bytes": 1263992,
+          "vertices": 15046,
+          "triangles": 27328,
+          "joints": 75,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "homarus_americanus",
+      "levels": [
+        {
+          "filename": "homarus_americanus.glb",
+          "sha": "102471f3e33892702c4a7196654b1c4cab2e23ac",
+          "bytes": 1346852,
+          "vertices": 17406,
+          "triangles": 30754,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "carcinus_maenas",
+      "levels": [
+        {
+          "filename": "carcinus_maenas.glb",
+          "sha": "e89ee527278c775f9935c6cc29d2bb8088caf1c2",
+          "bytes": 954392,
+          "vertices": 11638,
+          "triangles": 20312,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "texture_size": 128
+        }
+      ]
     }
   ]
 }
