@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "status": "gameplay tuning candidates; not verified biological measurements or spawn approval",
+  "species": [
+    {
+      "id": "capreolus_capreolus",
+      "family": "herbivore",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "mountain"
+      ],
+      "diet": [
+        "browse",
+        "grass"
+      ],
+      "active_hours": [
+        5,
+        10,
+        16,
+        21
+      ],
+      "sight_m": 18,
+      "hearing_m": 12,
+      "fov_deg": 150,
+      "walk_mps": 1.2,
+      "run_mps": 5.4,
+      "fear": 0.82,
+      "aggression": 0.05,
+      "group_min": 2,
+      "group_max": 5,
+      "max_slope": 0.55,
+      "endurance_seconds": 12,
+      "avoid": [
+        "fire",
+        "occupied_building",
+        "deep_water"
+      ],
+      "needs": {
+        "hunger_per_second": 0.003,
+        "thirst_per_second": 0.004,
+        "fatigue_per_second": 0.002
+      },
+      "release_enabled": false
+    },
+    {
+      "id": "sus_scrofa",
+      "family": "defensive",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland",
+        "river"
+      ],
+      "diet": [
+        "roots",
+        "fruit",
+        "invertebrates"
+      ],
+      "active_hours": [
+        17,
+        24,
+        0,
+        7
+      ],
+      "sight_m": 12,
+      "hearing_m": 18,
+      "fov_deg": 120,
+      "walk_mps": 1.1,
+      "run_mps": 5.35,
+      "fear": 0.55,
+      "aggression": 0.62,
+      "group_min": 2,
+      "group_max": 6,
+      "max_slope": 0.6,
+      "endurance_seconds": 12,
+      "avoid": [
+        "fire",
+        "occupied_building",
+        "deep_water"
+      ],
+      "needs": {
+        "hunger_per_second": 0.003,
+        "thirst_per_second": 0.004,
+        "fatigue_per_second": 0.002
+      },
+      "release_enabled": false
+    },
+    {
+      "id": "vulpes_vulpes",
+      "family": "predator",
+      "medium": "land",
+      "habitats": [
+        "woodland",
+        "grassland"
+      ],
+      "diet": [
+        "small_prey",
+        "fruit"
+      ],
+      "active_hours": [
+        17,
+        24,
+        0,
+        8
+      ],
+      "sight_m": 22,
+      "hearing_m": 20,
+      "fov_deg": 135,
+      "walk_mps": 1.5,
+      "run_mps": 6,
+      "fear": 0.72,
+      "aggression": 0.25,
+      "group_min": 1,
+      "group_max": 2,
+      "max_slope": 0.55,
+      "endurance_seconds": 12,
+      "avoid": [
+        "fire",
+        "occupied_building",
+        "deep_water"
+      ],
+      "needs": {
+        "hunger_per_second": 0.003,
+        "thirst_per_second": 0.004,
+        "fatigue_per_second": 0.002
+      },
+      "release_enabled": false
+    },
+    {
+      "id": "corvus_corax",
+      "family": "bird",
+      "medium": "air",
+      "habitats": [
+        "woodland",
+        "wetland",
+        "grassland"
+      ],
+      "diet": [
+        "carrion",
+        "invertebrates",
+        "seeds"
+      ],
+      "active_hours": [
+        5,
+        20
+      ],
+      "sight_m": 40,
+      "hearing_m": 16,
+      "fov_deg": 170,
+      "walk_mps": 2.5,
+      "run_mps": 10,
+      "fear": 0.75,
+      "aggression": 0.1,
+      "group_min": 2,
+      "group_max": 8,
+      "max_slope": 0.7,
+      "endurance_seconds": 35,
+      "avoid": [
+        "fire",
+        "occupied_building"
+      ],
+      "needs": {
+        "hunger_per_second": 0.003,
+        "thirst_per_second": 0.004,
+        "fatigue_per_second": 0.002
+      },
+      "release_enabled": false
+    },
+    {
+      "id": "lutra_lutra",
+      "family": "aquatic",
+      "medium": "amphibious",
+      "habitats": [
+        "river",
+        "coast",
+        "woodland"
+      ],
+      "diet": [
+        "fish",
+        "crustaceans"
+      ],
+      "active_hours": [
+        17,
+        24,
+        0,
+        8
+      ],
+      "sight_m": 15,
+      "hearing_m": 12,
+      "fov_deg": 140,
+      "walk_mps": 1.2,
+      "run_mps": 3.5,
+      "fear": 0.7,
+      "aggression": 0.15,
+      "group_min": 1,
+      "group_max": 3,
+      "max_slope": 0.65,
+      "endurance_seconds": 30,
+      "avoid": [
+        "fire",
+        "occupied_building"
+      ],
+      "needs": {
+        "hunger_per_second": 0.003,
+        "thirst_per_second": 0.004,
+        "fatigue_per_second": 0.002
+      },
+      "release_enabled": false
+    }
+  ]
+}
