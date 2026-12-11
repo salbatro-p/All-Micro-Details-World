@@ -20,6 +20,40 @@
             "bite"
           ],
           "texture_size": 64
+        },
+        {
+          "filename": "carcharodon_carcharias_lod1.glb",
+          "sha": "dc79f2aa76ff14a06323f2fe4020ca0e7e541594",
+          "bytes": 317232,
+          "vertices": 4294,
+          "triangles": 7376,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "carcharodon_carcharias_lod2.glb",
+          "sha": "b863f8c32d9c47443fd06dff192163a0e36e4df0",
+          "bytes": 163116,
+          "vertices": 1489,
+          "triangles": 2272,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
         }
       ]
     },
@@ -32,6 +66,40 @@
           "bytes": 772784,
           "vertices": 12529,
           "triangles": 22912,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "galeocerdo_cuvier_lod1.glb",
+          "sha": "72bb6c0a80fbf668ed95d7da0c7a3c554710a23f",
+          "bytes": 324512,
+          "vertices": 4429,
+          "triangles": 7600,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "galeocerdo_cuvier_lod2.glb",
+          "sha": "e102cabda0adfcd3825a1131840f49ac1bdba0cc",
+          "bytes": 165964,
+          "vertices": 1543,
+          "triangles": 2352,
           "joints": 14,
           "clips": [
             "idle",
@@ -64,6 +132,40 @@
             "bite"
           ],
           "texture_size": 64
+        },
+        {
+          "filename": "sphyrna_mokarran_lod1.glb",
+          "sha": "27a3303d0238166f2569bacb2a1c98012caebda8",
+          "bytes": 324608,
+          "vertices": 4429,
+          "triangles": 7600,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "sphyrna_mokarran_lod2.glb",
+          "sha": "bef08c799460a42eea9cfe6677c12a8e9d0d5f04",
+          "bytes": 166072,
+          "vertices": 1543,
+          "triangles": 2352,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 64
         }
       ]
     },
@@ -76,6 +178,38 @@
           "bytes": 765772,
           "vertices": 12529,
           "triangles": 22912,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "rhincodon_typus_lod1.glb",
+          "sha": "bdebd5476f188cebeb7154730e5564d7e7e884f4",
+          "bytes": 317500,
+          "vertices": 4429,
+          "triangles": 7600,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "rhincodon_typus_lod2.glb",
+          "sha": "27e15268c6c76843bf8a6b63787b93f8bb402039",
+          "bytes": 158952,
+          "vertices": 1543,
+          "triangles": 2352,
           "joints": 14,
           "clips": [
             "idle",
@@ -106,6 +240,38 @@
             "feed"
           ],
           "texture_size": 64
+        },
+        {
+          "filename": "mobula_birostris_lod1.glb",
+          "sha": "449336e72b57bfd982f80f8b9406c10f1e3d63e7",
+          "bytes": 193596,
+          "vertices": 2137,
+          "triangles": 3768,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "mobula_birostris_lod2.glb",
+          "sha": "ea4bbeb6dc537e14d8268a08613cf5847963fce0",
+          "bytes": 113192,
+          "vertices": 679,
+          "triangles": 1072,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
         }
       ]
     },
@@ -118,6 +284,38 @@
           "bytes": 480852,
           "vertices": 7330,
           "triangles": 13552,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "salmo_salar_lod1.glb",
+          "sha": "d2918aa2c7053d4852fe66808f9da98f5e46539c",
+          "bytes": 217332,
+          "vertices": 2575,
+          "triangles": 4502,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 64
+        },
+        {
+          "filename": "salmo_salar_lod2.glb",
+          "sha": "9be1249cd75f1ace47f846f07829b4f3bc0d051e",
+          "bytes": 121816,
+          "vertices": 841,
+          "triangles": 1312,
           "joints": 14,
           "clips": [
             "idle",
