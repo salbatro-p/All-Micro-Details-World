@@ -18,6 +18,28 @@
           "joints": 29,
           "clips": 5,
           "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "malayopython_reticulatus_lod1.glb",
+          "blob": "285786f8328b8bf63b7d70ffa140afda59084186",
+          "bytes": 366616,
+          "vertices": 1758,
+          "triangles": 3104,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "malayopython_reticulatus_lod2.glb",
+          "blob": "59dde634942c633b4c67ce1cd614b60ef31a2d2b",
+          "bytes": 302808,
+          "vertices": 603,
+          "triangles": 960,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
         }
       ]
     },
@@ -32,6 +54,28 @@
           "bytes": 637504,
           "vertices": 6639,
           "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "eunectes_murinus_lod1.glb",
+          "blob": "7bde624e8afc11761ba6ced9da4292efe48f433b",
+          "bytes": 366564,
+          "vertices": 1758,
+          "triangles": 3104,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "eunectes_murinus_lod2.glb",
+          "blob": "39cccc131c530e7460af7f260ff67971940ef264",
+          "bytes": 302760,
+          "vertices": 603,
+          "triangles": 960,
           "joints": 29,
           "clips": 5,
           "textures": 3
@@ -52,6 +96,28 @@
           "joints": 29,
           "clips": 5,
           "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "crotalus_atrox_lod1.glb",
+          "blob": "8d5448cdf2b71c52217c10026d83c5f0e7ea11b9",
+          "bytes": 380816,
+          "vertices": 2028,
+          "triangles": 3504,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "crotalus_atrox_lod2.glb",
+          "blob": "deab6829251cf1f7a30457c472ad73302fe1b6e2",
+          "bytes": 317032,
+          "vertices": 873,
+          "triangles": 1360,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
         }
       ]
     },
@@ -66,6 +132,28 @@
           "bytes": 637564,
           "vertices": 6639,
           "triangles": 12464,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "vipera_berus_lod1.glb",
+          "blob": "fe02979d1bb04ca11bf738119b597552ebb3341e",
+          "bytes": 366624,
+          "vertices": 1758,
+          "triangles": 3104,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "vipera_berus_lod2.glb",
+          "blob": "0a4121f36c673337c3884918a93a9d5e400339e4",
+          "bytes": 302820,
+          "vertices": 603,
+          "triangles": 960,
           "joints": 29,
           "clips": 5,
           "textures": 3
