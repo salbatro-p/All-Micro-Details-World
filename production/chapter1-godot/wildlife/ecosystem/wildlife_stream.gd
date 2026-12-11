@@ -212,7 +212,6 @@ func _spawn(key:Vector2i,site:Dictionary)->bool:
 	var yaw:=0.0
 	if deployment.entries.has(id):yaw=deg_to_rad(float(deployment.entries[id].forward_yaw_deg))
 	entries[key]={"id":id,"body":body,"visual":visual,"animator":anim,"clip":&"","last_track":0,"yaw":yaw}
-	seen_species[id]=true
 	total_spawns+=1
 	peak_agents=maxi(peak_agents,entries.size())
 	return true
@@ -290,6 +289,7 @@ func tick(game: Node3D,dt: float,player: CharacterBody3D,quiet: bool,speed: floa
 		var visual: Node3D=e.visual
 		visual.visible=body.initialized and not body.failed and not body.captured
 		if not visual.visible: continue
+		seen_species[str(e.id)]=true
 		visual.rotation.y=body.rotation.y+float(e.get("yaw",0.0))
 		visual.global_position=body.global_position-Basis(Vector3.UP,visual.rotation.y)*body.center_offset
 		AuthoredLOD.tick(visual,player.global_position,dt)
