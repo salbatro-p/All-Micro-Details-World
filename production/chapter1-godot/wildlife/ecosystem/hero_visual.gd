@@ -67,10 +67,9 @@ func _play(key: String,pace: float) -> void:
 	if not clips.has(key): key="idle"
 	var clip: StringName=clips[key]
 	if clip!=active_clip:
-		animator.play(clip,.14,pace)
+		animator.play(clip,.14,1.0)
 		active_clip=clip
-	else:
-		animator.speed_scale=pace
+	animator.speed_scale=pace
 
 func animate(speed: float,mood: int) -> void:
 	if not is_instance_valid(animator): return

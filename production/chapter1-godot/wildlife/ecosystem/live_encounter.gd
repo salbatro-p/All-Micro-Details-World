@@ -308,7 +308,9 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 func clip_candidates() -> Array[String]:
 	if motion_medium=="air": return ["fly","glide","idle"]
 	if motion_medium=="swim": return ["swim","idle"]
-	if memory.state=="defend": return ["attack","alert","idle"]
+	if memory.state=="defend": return ["warn","attack","alert","idle"]
+	if memory.state=="recover": return ["recover","idle"]
+	if memory.state=="flee" and get_real_velocity().length()>.25: return ["flee","run","walk","idle"]
 	if memory.state=="watch": return ["alert","idle"]
 	if memory.state=="forage" and desired.is_zero_approx(): return ["eat","feed","idle"]
 	if memory.state=="drink" and desired.is_zero_approx(): return ["drink","idle"]
