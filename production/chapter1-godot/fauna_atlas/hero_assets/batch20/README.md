@@ -1,0 +1,2 @@
+# P05 batch20 — marine invertebrates
+Initial three cephalopod candidates registered with LOD0. Original procedural skinned mesh construction, individual arms and sucker geometry, squid/cuttlefish mantle fins, five in-place clips, 128px procedural detail maps. Native import, anatomy, rig deformation, physics, locomotion and visual quality unverified. No hand sculpt or painted 4K bake; no AAA approval. Generator also defines nautilus, lobster and crab; not registered until their binaries are committed. Release/automatic spawn unchanged.

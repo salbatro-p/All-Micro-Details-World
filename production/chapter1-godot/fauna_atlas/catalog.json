@@ -7463,9 +7463,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "octopus_vulgaris"
+        "profile": "octopus_vulgaris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch20/octopus_vulgaris.glb"
       }
     },
     {
@@ -7498,9 +7499,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "architeuthis_dux"
+        "profile": "architeuthis_dux",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch20/architeuthis_dux.glb"
       }
     },
     {
@@ -7533,9 +7535,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "sepia_officinalis"
+        "profile": "sepia_officinalis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch20/sepia_officinalis.glb"
       }
     },
     {

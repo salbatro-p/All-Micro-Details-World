@@ -9858,7 +9858,7 @@
       "region_candidates": [
         "ocean"
       ],
-      "asset_kind": "procedural_candidate",
+      "asset_kind": "skinned_candidate",
       "profile_basis": "family-scale provisional gameplay defaults",
       "stream_candidate": false,
       "gameplay_enabled": true,
@@ -9905,7 +9905,7 @@
       "region_candidates": [
         "ocean"
       ],
-      "asset_kind": "procedural_candidate",
+      "asset_kind": "skinned_candidate",
       "profile_basis": "family-scale provisional gameplay defaults",
       "stream_candidate": false,
       "gameplay_enabled": true,
@@ -9952,7 +9952,7 @@
       "region_candidates": [
         "ocean"
       ],
-      "asset_kind": "procedural_candidate",
+      "asset_kind": "skinned_candidate",
       "profile_basis": "family-scale provisional gameplay defaults",
       "stream_candidate": false,
       "gameplay_enabled": true,

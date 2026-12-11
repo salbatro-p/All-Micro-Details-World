@@ -1,0 +1,68 @@
+{
+  "status": "unverified_parametric_candidate",
+  "species": [
+    {
+      "id": "octopus_vulgaris",
+      "levels": [
+        {
+          "filename": "octopus_vulgaris.glb",
+          "sha": "962ad68b47c7948f615402ebd3cabf1c2e075643",
+          "bytes": 1994052,
+          "vertices": 31062,
+          "triangles": 52448,
+          "joints": 43,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "architeuthis_dux",
+      "levels": [
+        {
+          "filename": "architeuthis_dux.glb",
+          "sha": "8a45a5eb4cb3d3e33a03c03688496e928814e334",
+          "bytes": 2384220,
+          "vertices": 37230,
+          "triangles": 63136,
+          "joints": 57,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "sepia_officinalis",
+      "levels": [
+        {
+          "filename": "sepia_officinalis.glb",
+          "sha": "ebf2f0451078b362093bf563f459d698ac3e41c5",
+          "bytes": 2384288,
+          "vertices": 37230,
+          "triangles": 63136,
+          "joints": 57,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    }
+  ]
+}
