@@ -174,6 +174,28 @@
           "joints": 29,
           "clips": 5,
           "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "titanoboa_cerrejonensis_lod1.glb",
+          "blob": "de43d352ddc1b693f3df22be0eb8862a2dedadef",
+          "bytes": 366556,
+          "vertices": 1758,
+          "triangles": 3104,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "titanoboa_cerrejonensis_lod2.glb",
+          "blob": "5343dcd21a6b5ea974a576c3719d355246b080e1",
+          "bytes": 302748,
+          "vertices": 603,
+          "triangles": 960,
+          "joints": 29,
+          "clips": 5,
+          "textures": 3
         }
       ]
     },
@@ -188,6 +210,28 @@
           "bytes": 1022028,
           "vertices": 13419,
           "triangles": 23120,
+          "joints": 25,
+          "clips": 7,
+          "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "sarcosuchus_imperator_lod1.glb",
+          "blob": "babc659684078108835a6a1251cc5b56a68177a8",
+          "bytes": 540752,
+          "vertices": 4651,
+          "triangles": 7208,
+          "joints": 25,
+          "clips": 7,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "sarcosuchus_imperator_lod2.glb",
+          "blob": "f91c4becd92c46bce46afe37724665152fdd3bc3",
+          "bytes": 418860,
+          "vertices": 2399,
+          "triangles": 3408,
           "joints": 25,
           "clips": 7,
           "textures": 3
@@ -208,6 +252,28 @@
           "joints": 25,
           "clips": 7,
           "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "deinosuchus_riograndensis_lod1.glb",
+          "blob": "4d16269c80b231969b5612232e4a7828980ec445",
+          "bytes": 540624,
+          "vertices": 4651,
+          "triangles": 7208,
+          "joints": 25,
+          "clips": 7,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "deinosuchus_riograndensis_lod2.glb",
+          "blob": "715eeeddd6534b3c53d883bcb6cfe4bd60d23b76",
+          "bytes": 418728,
+          "vertices": 2399,
+          "triangles": 3408,
+          "joints": 25,
+          "clips": 7,
+          "textures": 3
         }
       ]
     },
@@ -222,6 +288,28 @@
           "bytes": 512112,
           "vertices": 5871,
           "triangles": 10600,
+          "joints": 11,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 1,
+          "file": "pinguinus_impennis_lod1.glb",
+          "blob": "94da357bd59dbeebd9534d80d98a126ee4297ea7",
+          "bytes": 285020,
+          "vertices": 1764,
+          "triangles": 2872,
+          "joints": 11,
+          "clips": 5,
+          "textures": 3
+        },
+        {
+          "level": 2,
+          "file": "pinguinus_impennis_lod2.glb",
+          "blob": "9e7c8aaef0908ca852216328d2f4721c1386c948",
+          "bytes": 235336,
+          "vertices": 859,
+          "triangles": 1236,
           "joints": 11,
           "clips": 5,
           "textures": 3
