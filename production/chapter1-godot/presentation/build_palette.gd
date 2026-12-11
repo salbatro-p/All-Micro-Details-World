@@ -12,6 +12,10 @@ var signature := ""
 var selected_kind := ""
 var placement_status := ""
 var state_label: Label
+var category_line:Label
+var cards_grid:HBoxContainer
+var icons:Dictionary={}
+var card_titles:Dictionary={}
 
 func _ready() -> void:
 	name = "ConstructionPalette"
@@ -23,10 +27,12 @@ func _ready() -> void:
 	add_child(stack)
 	Look.label(stack,"FIELD CONSTRUCTION",14,Look.MINT)
 	Look.rule(stack)
+	category_line=Look.label(stack,"",13,Look.MINT)
 	var grid := HBoxContainer.new()
+	cards_grid=grid
 	grid.add_theme_constant_override("separation",5)
 	stack.add_child(grid)
-	for i in range(3):
+	for i in range(Data.PIECES.size()):
 		var id: String = Data.PIECES[i]
 		var card := PanelContainer.new()
 		card.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -39,12 +45,15 @@ func _ready() -> void:
 		numbers[id] = Look.label(column,str(i+1),11,Look.MUTED)
 		var art := TextureRect.new()
 		art.texture = load("res://presentation/icons/build_%s.svg" % id)
+		icons[id]=art
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		art.custom_minimum_size = Vector2(64,48)
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(art)
-		var title := Look.label(column,id.capitalize(),13,Look.PAPER)
+		var title := Look.label(column,Data.NAME[id],12,Look.PAPER)
+		title.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		card_titles[id]=title
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cards[id] = card
 		var costs := VBoxContainer.new()
@@ -77,15 +86,24 @@ func update_catalog(active: bool, state: RefCounted, index: int, orientation: in
 		return
 	var kind: String = Data.PIECES[index]
 	var counts:Array=[]
-	for item:String in Data.COST[kind]:counts.append(state.count(item))
+	var cat:=Data.category(kind)
+	var group:Array=Data.CATEGORIES[cat]
+	var index_in_group:=group.find(kind)
+	var page:=floori(float(index_in_group)/3.0)
+	var visible_group:=group.slice(page*3,mini(page*3+3,group.size()))
+	for part:String in visible_group:
+		for item:String in Data.COST[part]:counts.append(state.count(item))
 	var sig := str([kind,orientation,offset,checked,reason,pad,counts,Data.existing(state).size()])
 	if sig == signature:
 		return
 	signature = sig
 	selected_kind = kind
+	category_line.text="%s · %d/%d · N next category"%[Data.CATEGORY_NAMES[cat],index_in_group+1,group.size()]
 	for id: String in cards:
 		var selected := id==kind
 		var card: PanelContainer = cards[id]
+		card.visible=id in visible_group
+		if not card.visible:continue
 		card.add_theme_stylebox_override("panel",Look.panel(Color("#22453e") if selected else Color("#14252e"),Look.MINT if selected else Look.EDGE,6,5))
 		numbers[id].text = ("‹" if id==Data.PIECES[posmod(index-1,Data.PIECES.size())] else ("›" if id==Data.PIECES[posmod(index+1,Data.PIECES.size())] else "●")) if pad else str(Data.PIECES.find(id)+1)
 		for item: String in Data.COST[id]:
@@ -101,4 +119,4 @@ func update_catalog(active: bool, state: RefCounted, index: int, orientation: in
 	for item:String in Data.COST[kind]:bill.append("%s %d/%d"%[item,state.count(item),Data.COST[kind][item]])
 	status.text = ("Checking footprint…" if not checked else ("Ready to place" if reason.is_empty() else reason))+"\n"+" · ".join(bill)
 	status.add_theme_color_override("font_color",Look.MINT if placement_status=="READY" else Look.WARM)
-	controls.text = "D-pad ←/→ Select · X Place\nLB Turn · ↑ Height · ↓ Reclaim · B Exit" if pad else "1–3 Select · E / Right click Place\nC Cycle all parts · R Turn · Q Height · X Reclaim · B Exit\nV Door · Y Item · U Deposit · I Withdraw · L Link · T Service · O Pause · P Inspect · J Discharge"
+	controls.text = "D-pad ←/→ Select · X Place\nLB Turn · ↑ Height · ↓ Reclaim · B Exit" if pad else "1–3 Select · E / Right click Place\nN Category · C Cycle parts · R Turn · Q Height · X Reclaim · B Exit\nV Door · Y Item · U Deposit · I Withdraw · L Link · T Repair/service · O Pause · P Inspect · J Discharge"

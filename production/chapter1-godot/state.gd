@@ -383,6 +383,7 @@ func advance(steps: int) -> void:
 		farm.harvest += growth * 2
 		flora.advance(entry,elapsed)
 		Industry.advance(entry.factory,next_tick)
+		if key=="overworld":Build.wear(entry,int(entry.cursor),next_tick)
 		if key=="overworld" and entry.has("p08"):P08.advance(entry.p08,next_tick)
 		if key=="overworld" and entry.has("island_works"):
 			Works.advance(entry.island_works,next_tick,entry.get("field_survey",{}))
@@ -445,6 +446,7 @@ func restore(d: Variant) -> bool:
 			return false
 		if w.has("construction") and (key!="overworld" or not w.buildings.has("bench") or not Build.valid(w.construction)):
 			return false
+		if w.has("p08_condition") and (key!="overworld" or not Build.condition_valid(w.p08_condition,w.get("construction",{}))):return false
 		if w.has("p08") and (key!="overworld" or not P08.valid(w.p08,w.get("construction",{}),int(d.tick))):return false
 		if not w.has("p08"):
 			for piece:Dictionary in w.get("construction",{}).values():

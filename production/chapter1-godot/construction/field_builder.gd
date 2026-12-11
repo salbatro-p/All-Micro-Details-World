@@ -184,6 +184,7 @@ func check(r: Dictionary) -> String:
 		return "Lower the part, or snap a deck to a built support."
 	if r.support!="" and (not rec.has(r.support) or Data.support_for({r.support:rec[r.support]},r)!=r.support):
 		return "Support changed. Aim again."
+	if not Data.stability(rec,r):return "Support overloaded or chain too long."
 	if game.water_at(pos+Vector3.UP*0.12):
 		return "Keep the walking surface above the water."
 	var form:=BoxShape3D.new()
@@ -352,6 +353,9 @@ func input(key: int,pad: bool) -> String:
 		KEY_1,KEY_2,KEY_3:
 			select(key-KEY_1)
 			return Data.NAME[Data.PIECES[selected]]
+		KEY_N:
+			select(Data.next_category(selected))
+			return Data.NAME[Data.PIECES[selected]]
 		KEY_C:
 			select(selected+1)
 			return Data.NAME[Data.PIECES[selected]]
@@ -364,7 +368,17 @@ func input(key: int,pad: bool) -> String:
 		KEY_Y:
 			item_index=(item_index+1)%Net.ITEMS.size()
 			return "Selected transfer item: "+Net.ITEMS[item_index]
-		KEY_U,KEY_I,KEY_T,KEY_L,KEY_O,KEY_P,KEY_J: return station_action(key,aim_piece())
+		KEY_T:
+			var id:=aim_piece()
+			if reachable_piece(id) and not Net.is_station(str(Data.existing(game.state)[id].kind)):
+				return "Structure repaired." if Data.repair(game.state,id) else "No repair needed or materials missing."
+			return station_action(key,id)
+		KEY_P:
+			var id:=aim_piece()
+			if reachable_piece(id) and not Net.is_station(str(Data.existing(game.state)[id].kind)):
+				return "%s | condition %d%%"%[Data.NAME[Data.existing(game.state)[id].kind],Data.condition(game.state,id)]
+			return station_action(key,id)
+		KEY_U,KEY_I,KEY_L,KEY_O,KEY_J: return station_action(key,aim_piece())
 		KEY_M:
 			if pad:
 				return reclaim(aim_piece())

@@ -11,6 +11,16 @@ const COST := {"deck":{"wood":2},"wall":{"wood":3,"fiber":1},"ramp":{"wood":3,"s
 const HEIGHT := {"deck":0.2,"wall":1.92,"ramp":0.92,"foundation":0.25,"floor":0.25,"panel":1.92,"door":2,"window":2,"stairs":1,"roof":0.25,"column":2,"fence":1.2,"chest":0.9,"tank":1.25,"drive":1.15,"pump":1.05,"grow":0.65,"processor":1.3,"stone_floor":0.25,"stone_panel":1.92,"stone_column":2,"stone_roof":0.25,"stone_fence":1.2,"ceramic_floor":0.25,"ceramic_panel":1.92,"ceramic_column":2,"ceramic_roof":0.25,"ceramic_fence":1.2}
 const FAMILY := {"foundation":"foundation","floor":"floor","panel":"panel","door":"door","window":"window","stairs":"stairs","roof":"roof","column":"column","fence":"fence","chest":"chest","tank":"tank","drive":"drive","pump":"pump","grow":"grow","processor":"processor","stone_floor":"floor","stone_panel":"panel","stone_column":"column","stone_roof":"roof","stone_fence":"fence","ceramic_floor":"floor","ceramic_panel":"panel","ceramic_column":"column","ceramic_roof":"roof","ceramic_fence":"fence"}
 const TIER := {"foundation":0,"floor":0,"panel":0,"door":0,"window":1,"stairs":0,"roof":0,"column":0,"fence":0,"chest":0,"tank":2,"drive":2,"pump":2,"grow":0,"processor":2,"stone_floor":0,"stone_panel":0,"stone_column":0,"stone_roof":0,"stone_fence":0,"ceramic_floor":2,"ceramic_panel":2,"ceramic_column":2,"ceramic_roof":2,"ceramic_fence":2}
+const CATEGORIES=[["deck","wall","ramp","foundation","floor","roof"],["panel","door","window","stairs","column","fence"],["chest","tank","drive","pump","grow","processor"],["stone_floor","stone_panel","stone_column","stone_roof","stone_fence"],["ceramic_floor","ceramic_panel","ceramic_column","ceramic_roof","ceramic_fence"]]
+const CATEGORY_NAMES=["Footings & floors","Walls & access","Industry & storage","Stone","Ceramic"]
+static func category(kind:String)->int:
+	for i:int in range(CATEGORIES.size()):
+		if kind in CATEGORIES[i]:return i
+	return 0
+static func next_category(index:int)->int:
+	return PIECES.find(CATEGORIES[(category(PIECES[index])+1)%CATEGORIES.size()][0])
+const MAX_SUPPORT_DEPTH:=8
+const WEAR_PERIOD:=600
 const Net=preload("res://construction/p08_network.gd")
 
 static func family(kind:String)->String:
@@ -89,6 +99,66 @@ static func support_for(rec: Dictionary,r: Dictionary) -> String:
 		if f in ["column","panel","wall","door","window"] and rise==8 and kind in ["floor","roof","deck","column"]:return id
 	return ""
 
+# Bounded game-unit support tree. A support cannot carry an unlimited chain.
+static func weight(kind:String)->int:
+	if kind.begins_with("stone_") or kind.begins_with("ceramic_") or kind=="foundation":return 3
+	return 2 if Net.is_station(kind) else 1
+static func capacity(kind:String)->int:
+	var f:=family(kind)
+	if f=="foundation":return 32
+	if f=="column":return 20 if kind.begins_with("stone_") or kind.begins_with("ceramic_") else 12
+	if f in ["wall","panel","door","window"]:return 8
+	if f in ["floor","roof","deck"]:return 10
+	if f=="stairs":return 5
+	return 0
+static func ancestors(rec:Dictionary,id:String)->Array[String]:
+	var result:Array[String]=[]
+	while not id.is_empty() and rec.has(id) and id not in result:
+		result.append(id)
+		id=str(rec[id].support)
+	return result
+static func stability(rec:Dictionary,r:Dictionary)->bool:
+	var parent:=str(r.support)
+	if parent.is_empty():return true
+	var chain:=ancestors(rec,parent)
+	if chain.is_empty() or chain.size()>MAX_SUPPORT_DEPTH:return false
+	var load:=weight(str(r.kind))
+	for id:String in chain:
+		var used:=0
+		for other:String in rec:
+			if other!=id and id in ancestors(rec,str(rec[other].support)):used+=weight(str(rec[other].kind))
+		if used+load>capacity(str(rec[id].kind)):return false
+	return true
+
+static func condition(state:RefCounted,id:String)->int:
+	return int(state.world().get("p08_condition",{}).get(id,100))
+static func wear(w:Dictionary,from_tick:int,to_tick:int)->void:
+	var periods:=floori(float(to_tick)/WEAR_PERIOD)-floori(float(from_tick)/WEAR_PERIOD)
+	if periods<=0:return
+	var records:Dictionary=w.get("construction",{})
+	var condition_map:Dictionary=w.get("p08_condition",{})
+	for id:String in records:
+		var kind:=str(records[id].kind)
+		if not FAMILY.has(kind):continue
+		var loss:=periods*(1 if kind.begins_with("stone_") or kind.begins_with("ceramic_") or kind=="foundation" else 2)
+		condition_map[id]=maxi(1,int(condition_map.get(id,100))-loss)
+	if not condition_map.is_empty():w["p08_condition"]=condition_map
+static func condition_valid(raw:Variant,rec:Dictionary)->bool:
+	if not raw is Dictionary or raw.size()>CAP:return false
+	for id in raw:
+		if not rec.has(id) or not FAMILY.has(rec[id].kind) or not natural(raw[id],1,99):return false
+	return true
+static func repair(state:RefCounted,id:String)->bool:
+	var records:=existing(state)
+	if not records.has(id) or condition(state,id)>=100:return false
+	var kind:String=records[id].kind
+	var bill:Dictionary={}
+	for item:String in COST[kind]:
+		bill[item]=maxi(1,ceili(float(COST[kind][item])*.25))
+	if not state.spend(bill):return false
+	state.world().p08_condition.erase(id)
+	return true
+
 static func valid(raw: Variant) -> bool:
 	if not raw is Dictionary or raw.size()>CAP:
 		return false
@@ -140,6 +210,7 @@ static func attach_record(state: RefCounted,r: Dictionary) -> bool:
 	for other: Dictionary in old.values():
 		if overlap(r,other):
 			return false
+	if not stability(old,r):return false
 	if not state.spend(COST[r.kind]):
 		return false
 	if not state.world().has("construction"):
@@ -162,6 +233,7 @@ static func recycle(state: RefCounted,id: String) -> bool:
 		return false
 	var kind:String=str(rec[id].kind)
 	Net.remove(state,id)
+	state.world().get("p08_condition",{}).erase(id)
 	rec.erase(id)
 	if kind in ["deck","wall","ramp"]:state.add("wood",1)
 	else:

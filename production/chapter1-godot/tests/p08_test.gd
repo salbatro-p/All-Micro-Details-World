@@ -16,6 +16,25 @@ class Fixture extends Node3D:
 func check(ok:bool,label:String)->void:
 	checks+=1
 	if not ok:errors.append(label)
+# Compare logical state recursively: JSON numbers may round-trip as floats.
+# Keep exact numeric equality (no tolerance for integer resource quantities).
+func difference(a:Variant,b:Variant,path:String="root")->String:
+	if (a is int or a is float) and (b is int or b is float):
+		return "" if float(a)==float(b) else "%s: %s != %s"%[path,str(a),str(b)]
+	if a is Dictionary and b is Dictionary:
+		if a.size()!=b.size():return path+": dictionary size"
+		for k in a:
+			if not b.has(k):return path+"/"+str(k)+": missing"
+			var detail:=difference(a[k],b[k],path+"/"+str(k))
+			if not detail.is_empty():return detail
+		return ""
+	if a is Array and b is Array:
+		if a.size()!=b.size():return path+": array size"
+		for i:int in range(a.size()):
+			var detail:=difference(a[i],b[i],path+"/"+str(i))
+			if not detail.is_empty():return detail
+		return ""
+	return "" if a==b else "%s: %s != %s"%[path,str(a),str(b)]
 func _initialize()->void:call_deferred("run")
 func place(s:RefCounted,kind:String,x:int,z:int,y:int,rot:int=0,support:String="")->String:
 	var id:=Data.key(x,z,y)
@@ -72,7 +91,8 @@ func run()->void:
 	s.advance(200)
 	var elapsed:=Time.get_ticks_usec()-t
 	for i:int in range(200):step.advance(1)
-	check(JSON.stringify(s.snapshot())==JSON.stringify(step.snapshot()),"batch equals individual earned ticks")
+	var diff:=difference(s.snapshot(),step.snapshot())
+	check(diff.is_empty(),"batch equals individual earned ticks: "+diff)
 	var network:=Net.read(s)
 	check(network.stations[station.drive].cycles>0,"drive produced")
 	check(network.stations[station.pump].cycles>0,"pump operated")
@@ -140,6 +160,26 @@ func run()->void:
 	var top_hit:=host.get_world_3d().direct_space_state.intersect_ray(top_step)
 	check(not first_hit.is_empty() and not top_hit.is_empty() and float(top_hit.position.y)>float(first_hit.position.y)+.7,"real stair collision rises")
 	host.queue_free()
+	# Isolated structural wear, repair and overload checks do not alter the facility test.
+	var repair_state:=State.new()
+	repair_state.start(54321)
+	repair_state.world().buildings["bench"]=true
+	repair_state.add("stone",100)
+	repair_state.add("wood",100)
+	var footing:=place(repair_state,"foundation",200,200,8)
+	var pole:=place(repair_state,"column",200,200,9,0,footing)
+	repair_state.advance(600)
+	check(Data.condition(repair_state,footing)==99 and Data.condition(repair_state,pole)==98,"earned structural wear")
+	var repair_stock:=repair_state.count("wood")
+	check(Data.repair(repair_state,pole) and Data.condition(repair_state,pole)==100 and repair_state.count("wood")==repair_stock-1,"paid structural repair")
+	check(not Data.repair(repair_state,pole),"no repeat repair debit")
+	var structural_restore:=State.new()
+	check(structural_restore.restore(JSON.parse_string(JSON.stringify(repair_state.snapshot()))) and Data.condition(structural_restore,footing)==99,"condition save restore")
+	var chain:Dictionary={}
+	for i:int in range(9):
+		var id:=Data.key(200,200,8+i*8)
+		chain[id]=Data.entry("column",200,200,8+i*8,0,Data.key(200,200,8+(i-1)*8) if i>0 else "")
+	check(not Data.stability(chain,Data.entry("column",200,200,80,0,Data.key(200,200,72))),"excessive support depth rejected")
 	var report:Dictionary={"checks":checks,"failures":errors,"facility_modules":Data.existing(s).size(),"station_count":network.stations.size(),"links":network.links.size(),"batch_200_tick_us":elapsed,"scope":"ledger, real modular static bodies and isolated placement/collision fixture; not full world playthrough"}
 	var f:=FileAccess.open("res://qa-reports/p08.json",FileAccess.WRITE)
 	if f!=null:f.store_string(JSON.stringify(report,"\t"))
