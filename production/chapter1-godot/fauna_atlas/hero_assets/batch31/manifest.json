@@ -1,0 +1,310 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "allosaurus_fragilis",
+      "path": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis.glb",
+          "triangles": 16512
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis_lod1.glb",
+          "triangles": 7360
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis_lod2.glb",
+          "triangles": 4240
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "ceratosaurus_nasicornis",
+      "path": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis.glb",
+          "triangles": 17552
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis_lod1.glb",
+          "triangles": 7952
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis_lod2.glb",
+          "triangles": 4576
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "carcharodontosaurus_saharicus",
+      "path": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus.glb",
+          "triangles": 16616
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus_lod1.glb",
+          "triangles": 7464
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus_lod2.glb",
+          "triangles": 4344
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "allosaurus_fragilis",
+      "levels": [
+        {
+          "filename": "allosaurus_fragilis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis.glb",
+          "vertices": 10062,
+          "triangles": 16512,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1112388,
+          "sha": "0ffeabf8575a786f689946b318bb93be3b0c0653"
+        },
+        {
+          "filename": "allosaurus_fragilis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis_lod1.glb",
+          "vertices": 5050,
+          "triangles": 7360,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 641624,
+          "sha": "40f6153e12bcd5512b0e8f5739f2c3ce809e4a3b"
+        },
+        {
+          "filename": "allosaurus_fragilis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis_lod2.glb",
+          "vertices": 3252,
+          "triangles": 4240,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 474728,
+          "sha": "7e9adb8516215a8f522d1172b796f200d653cb86"
+        }
+      ]
+    },
+    {
+      "id": "ceratosaurus_nasicornis",
+      "levels": [
+        {
+          "filename": "ceratosaurus_nasicornis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis.glb",
+          "vertices": 10923,
+          "triangles": 17552,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1187236,
+          "sha": "ce055b7a7c4e053867596ae5b392dd74f32e95dc"
+        },
+        {
+          "filename": "ceratosaurus_nasicornis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis_lod1.glb",
+          "vertices": 5533,
+          "triangles": 7952,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 683516,
+          "sha": "bc08674a5e140b874284d2c64d5e1912ddea5bea"
+        },
+        {
+          "filename": "ceratosaurus_nasicornis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis_lod2.glb",
+          "vertices": 3519,
+          "triangles": 4576,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 497992,
+          "sha": "efdf18318e1ab7ea64a11c915a8879dd568f3690"
+        }
+      ]
+    },
+    {
+      "id": "carcharodontosaurus_saharicus",
+      "levels": [
+        {
+          "filename": "carcharodontosaurus_saharicus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus.glb",
+          "vertices": 10176,
+          "triangles": 16616,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1121948,
+          "sha": "dd81f76a44716901613bb2dcd3b181ad4f9ca028"
+        },
+        {
+          "filename": "carcharodontosaurus_saharicus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus_lod1.glb",
+          "vertices": 5164,
+          "triangles": 7464,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 651128,
+          "sha": "4f40cbe7a08ab64b68f563a85ab10442d12b4cd4"
+        },
+        {
+          "filename": "carcharodontosaurus_saharicus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus_lod2.glb",
+          "vertices": 3366,
+          "triangles": 4344,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 484240,
+          "sha": "14a75428e4f47521572182e02966cfce4bf100bf"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "static_checks": "passed",
+    "godot_native": "NOT_RUN",
+    "visual_review": "NOT_RUN",
+    "narrative_approval": "NOT_GRANTED"
+  }
+}

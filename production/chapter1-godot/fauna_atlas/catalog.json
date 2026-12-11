@@ -9496,9 +9496,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "carcharodontosaurus_saharicus"
+        "profile": "carcharodontosaurus_saharicus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch31/carcharodontosaurus_saharicus.glb"
       }
     },
     {
@@ -9651,9 +9652,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "allosaurus_fragilis"
+        "profile": "allosaurus_fragilis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch31/allosaurus_fragilis.glb"
       }
     },
     {
@@ -9688,9 +9690,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ceratosaurus_nasicornis"
+        "profile": "ceratosaurus_nasicornis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch31/ceratosaurus_nasicornis.glb"
       }
     },
     {
