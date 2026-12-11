@@ -10433,9 +10433,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "quetzalcoatlus_northropi"
+        "profile": "quetzalcoatlus_northropi",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch37/quetzalcoatlus_northropi.glb"
       }
     },
     {
@@ -10471,9 +10472,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pteranodon_longiceps"
+        "profile": "pteranodon_longiceps",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch37/pteranodon_longiceps.glb"
       }
     },
     {
@@ -10508,9 +10510,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "anhanguera_blittersdorffi"
+        "profile": "anhanguera_blittersdorffi",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch37/anhanguera_blittersdorffi.glb"
       }
     },
     {

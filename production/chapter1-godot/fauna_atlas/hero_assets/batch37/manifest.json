@@ -1,0 +1,208 @@
+{
+  "status": "unverified_parametric_candidate",
+  "static_validation": "passed",
+  "native_godot": "NOT_RUN",
+  "assets": [
+    {
+      "id": "quetzalcoatlus_northropi",
+      "path": "res://fauna_atlas/hero_assets/batch37/quetzalcoatlus_northropi.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch37/quetzalcoatlus_northropi.glb",
+          "triangles": 22120,
+          "vertices": 12649,
+          "joints": 36,
+          "bytes": 1661348,
+          "bounds_m": {
+            "min": [
+              -5.1024724883797274,
+              0.0006272217678262449,
+              -0.9215109400102137
+            ],
+            "max": [
+              5.1024724883797274,
+              3.739182069797541,
+              2.2914834316935067
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch37/quetzalcoatlus_northropi_lod1.glb",
+          "triangles": 8158,
+          "vertices": 5107,
+          "joints": 36,
+          "bytes": 950116,
+          "bounds_m": {
+            "min": [
+              -5.1024724883797274,
+              0.0005827252628610689,
+              -0.9214780720071533
+            ],
+            "max": [
+              5.1024724883797274,
+              3.735301148706238,
+              2.291456267798942
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch37/quetzalcoatlus_northropi_lod2.glb",
+          "triangles": 2824,
+          "vertices": 2079,
+          "joints": 36,
+          "bytes": 668092,
+          "bounds_m": {
+            "min": [
+              -5.1024724883797274,
+              0.0006272217678262449,
+              -0.9215109400102137
+            ],
+            "max": [
+              5.1024724883797274,
+              3.7342791750380933,
+              2.2914834316935067
+            ]
+          }
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "pteranodon_longiceps",
+      "path": "res://fauna_atlas/hero_assets/batch37/pteranodon_longiceps.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch37/pteranodon_longiceps.glb",
+          "triangles": 22216,
+          "vertices": 12674,
+          "joints": 36,
+          "bytes": 1664228,
+          "bounds_m": {
+            "min": [
+              -3.201538944083006,
+              -0.00047277823217374885,
+              -0.806
+            ],
+            "max": [
+              3.201538944083006,
+              1.7943193354620344,
+              1.552099874211072
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch37/pteranodon_longiceps_lod1.glb",
+          "triangles": 8214,
+          "vertices": 5122,
+          "joints": 36,
+          "bytes": 951792,
+          "bounds_m": {
+            "min": [
+              -3.201538944083006,
+              -0.0005172747371389248,
+              -0.806
+            ],
+            "max": [
+              3.201538944083006,
+              1.794100723517614,
+              1.5520823269033903
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch37/pteranodon_longiceps_lod2.glb",
+          "triangles": 2856,
+          "vertices": 2088,
+          "joints": 36,
+          "bytes": 669048,
+          "bounds_m": {
+            "min": [
+              -3.201538944083006,
+              -0.00047277823217374885,
+              -0.806
+            ],
+            "max": [
+              3.201538944083006,
+              1.7943193354620344,
+              1.552099874211072
+            ]
+          }
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "anhanguera_blittersdorffi",
+      "path": "res://fauna_atlas/hero_assets/batch37/anhanguera_blittersdorffi.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch37/anhanguera_blittersdorffi.glb",
+          "triangles": 29192,
+          "vertices": 17009,
+          "joints": 36,
+          "bytes": 2060212,
+          "bounds_m": {
+            "min": [
+              -2.276559604989361,
+              -0.0005727782321737513,
+              -0.6572
+            ],
+            "max": [
+              2.276559604989361,
+              1.3683595603876089,
+              1.375898427942807
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch37/anhanguera_blittersdorffi_lod1.glb",
+          "triangles": 11742,
+          "vertices": 7497,
+          "joints": 36,
+          "bytes": 1165320,
+          "bounds_m": {
+            "min": [
+              -2.276559604989361,
+              -0.0006172747371389273,
+              -0.6572
+            ],
+            "max": [
+              2.276559604989361,
+              1.365593371950191,
+              1.3758809168960904
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch37/anhanguera_blittersdorffi_lod2.glb",
+          "triangles": 4488,
+          "vertices": 3333,
+          "joints": 36,
+          "bytes": 778428,
+          "bounds_m": {
+            "min": [
+              -2.276559604989361,
+              -0.0005727782321737513,
+              -0.6572
+            ],
+            "max": [
+              2.276559604989361,
+              1.3648649439101301,
+              1.375898427942807
+            ]
+          }
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ]
+}
