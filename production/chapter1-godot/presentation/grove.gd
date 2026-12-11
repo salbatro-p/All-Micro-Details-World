@@ -1,4 +1,6 @@
 extends RefCounted
+const Regions=preload("res://frontier/island_regions.gd")
+const Recovery=preload("res://frontier/island_recovery.gd")
 const TerrainSuitability=preload("res://flora/terrain_suitability.gd")
 ## Deterministic coastal flora. Only trunk geometry blocks movement; ground cover is decorative.
 const Solid = preload("res://physics/world_solids.gd")
@@ -242,11 +244,15 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 	var edits: bool = game.volume_window.has(id) if draft==null else edited
 	var sample: RefCounted = game.coastal if draft==null else draft
 	var coast_path: bool=game.headland_available and game.state.occupied=="overworld"
-	for index in range(13):
+	var region:Array=Regions.profile(float(id.x*width)+width*.5,float(id.y*width)+width*.5,game.state.seed_value,game.state.occupied)
+	var reserved:Dictionary=Recovery.chunk_candidate(game.state.seed_value,id) if not region.is_empty() and width==Recovery.CHUNK else {}
+	var tree_count:=13 if region.is_empty() else clampi(roundi(13.0*float(region[2])),1,19)
+	for index in range(tree_count):
 		var x := float(id.x*width)+random.randf_range(0.5,width-0.5)
 		var z := float(id.y*width)+random.randf_range(0.5,width-0.5)
 		var p := Vector2(x,z)
 		var y: float = game.ground(x,z)
+		if not reserved.is_empty() and p.distance_to(Vector2(reserved.at))<2.3:continue
 		if y < 0.87 or p.length()<10.8 or p.distance_to(Vector2(18,10))<4.9 or (p.x>8.0 and p.x<19.0 and absf(p.y-p.x*0.53)<2.65):
 			continue
 		if game.state.occupied=="overworld" and x<-9.0 and x>-31.0 and z<-5.0 and z>-16.9:
@@ -269,6 +275,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 		if not removed:
 			stalks.append(Transform3D(Basis(Vector3.RIGHT,tilt).scaled_local(Vector3(height*0.88,height,height*0.88)),base+Vector3(0,height*0.88,0)))
 		var evergreen := sin(x*0.21+z*0.18+float(index))>0.05
+		if not region.is_empty():evergreen=Regions.roll(game.state.seed_value,roundi(x*10.0),roundi(z*10.0),91)<float(region[3])
 		var variance := 0.5+0.5*sin(x*2.8+z*0.5)
 		# Preserve every trunk and its collider; clear just the sightline under the crown.
 		var lift := 0.0
@@ -285,7 +292,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 				stalks[-1]=tr
 		if evergreen and not removed:
 			needles.append(Transform3D(Basis(Vector3.UP,index*0.43).scaled_local(Vector3(height*.78,height*1.35,height*.76)),base+Vector3(0,height*1.18+lift,0)))
-			needle_colors.append(Color("#275b31").lerp(Color("#7b9b43"),variance*.75))
+			needle_colors.append(Color("#275b31").lerp(Color("#7b9b43"),variance*.75) if region.is_empty() else Color(str(region[4])).lerp(Color(str(region[5])),variance*.75))
 		for lobe in range(3):
 			var heading := lobe*TAU/3.0+index*0.35
 			var depth := random.randf_range(0.77,1.20)*height
@@ -294,7 +301,7 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 			var where := base+Vector3(cos(heading)*height*0.52,height*(1.50+lobe*0.20)+lift,sin(heading)*height*0.49)
 			var wings := Vector3(depth*1.52,depth*.76,depth*1.40)
 			crowns.append(Transform3D(Basis(Vector3.UP,heading).scaled_local(wings),where))
-			crown_colors.append(Color("#386839").lerp(Color("#91ad49"),variance))
+			crown_colors.append(Color("#386839").lerp(Color("#91ad49"),variance) if region.is_empty() else Color(str(region[4])).lerp(Color(str(region[5])),variance))
 	if not stalks.is_empty():
 		var wood := Solid.body(chunk,"GroveTrunks")
 		for tr in stalks:
@@ -313,7 +320,11 @@ static func visual_for(game: Node3D,chunk: Node3D,id: Vector2i,width: int,draft:
 static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,random: RandomNumberGenerator) -> void:
 	var entries: Array[Transform3D] = []
 	var colors: Array[Color] = []
-	for i in range(108):
+	var region:Array=Regions.profile(float(id.x*width)+width*.5,float(id.y*width)+width*.5,game.state.seed_value,game.state.occupied)
+	var count:=108
+	if not region.is_empty() and str(region[1])=="desert":count=24
+	elif not region.is_empty() and str(region[1])=="savanna":count=70
+	for i in range(count):
 		var x := float(id.x*width)+random.randf_range(0.24,width-0.24)
 		var z := float(id.y*width)+random.randf_range(0.24,width-0.24)
 		var height: float = game.ground(x,z)
@@ -330,7 +341,7 @@ static func ground_cover(game: Node3D,chunk: Node3D,id: Vector2i,width: int,rand
 		entries.append(Transform3D(Basis(Vector3.UP,angle).scaled_local(Vector3.ONE*size),Vector3(x,height-0.014,z)))
 		var shore := clampf(1.0-(height-0.65)*0.48,0,1)
 		var shade := (0.25+shore*0.37)*random.randf_range(0.35,1.35)
-		colors.append(Color("#628d32").lerp(Color("#d4cc74"),shade))
+		colors.append(Color("#628d32").lerp(Color("#d4cc74"),shade) if region.is_empty() else Color(str(region[4])).lerp(Color(str(region[5])),shade))
 	batch(chunk,"GroveGroundCover",grass_mesh,entries,colors,grass_material,CoastReview.enabled and game.state.occupied=="overworld")
 	if not CoastReview.enabled and game.state.occupied=="overworld" and "--shore-detail" in OS.get_cmdline_user_args() and not "--qa-no-shore-detail" in OS.get_cmdline_user_args(): GroundFinish.scatter(game,chunk,entries)
 	if game.state.occupied=="overworld":

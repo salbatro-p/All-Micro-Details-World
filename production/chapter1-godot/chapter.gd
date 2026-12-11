@@ -45,6 +45,7 @@ const FirstShore = preload("res://presentation/first_shore.gd")
 const Front = preload("res://presentation/front_end.gd")
 const Art = preload("res://presentation/art.gd")
 const Anfa = preload("res://presentation/anfa.gd")
+const IslandRecovery=preload("res://frontier/island_recovery.gd")
 const Grove = preload("res://presentation/grove.gd")
 const CoastReview=preload("res://presentation/coastal_art_review.gd")
 const LimestoneLandmarks=preload("res://presentation/limestone_landmarks.gd")
@@ -684,6 +685,7 @@ func decorate_chunk(id: Vector2i,surface: MeshInstance3D,draft: RefCounted=null,
 			child.collision_layer |= 32
 			child.add_to_group("wild_mountain_terrain")
 	Grove.visual_for(self,surface,id,CHUNK,draft,edited)
+	IslandRecovery.install(self,surface,id,edited)
 
 func render_edits(x: int,z: int,changed_chunks: Variant=null) -> void:
 	# The depth texture samples neighbouring cells; conservatively discard all cached
@@ -1772,6 +1774,10 @@ func interaction_choice(aimed:int) -> Dictionary:
 		return {"kind":"harvest","text":"Collect harvest"}
 	if is_instance_valid(flora_field) and not flora_field.nearest_description(player.global_position).is_empty():
 		return {"kind":"flora-study","text":"Inspect botanical specimen"}
+	var recovery:=IslandRecovery.nearest(self)
+	if recovery!=null:
+		var row:Dictionary=recovery.get_meta(IslandRecovery.META)
+		return {"kind":"island-recovery","text":"Inspect sealed cache" if row.sealed else "Recover field cache"}
 	if near_gateway() and not is_gateway_open():
 		return {"kind":"arch-note","text":"Inspect sealed arch"}
 	if is_instance_valid(loose_props) and loose_props.packed_state() and tide.zone==Tide.Zone.DRY:
@@ -1786,6 +1792,9 @@ func execute_interaction(choice:Dictionary) -> void:
 			if is_instance_valid(flora_field):
 				var detail: String=flora_field.nearest_description(player.global_position)
 				if not detail.is_empty(): set_message(detail)
+		"island-recovery":
+			var recovered:=IslandRecovery.interact(self)
+			if not recovered.is_empty():set_message(recovered)
 		"resource": fieldcraft.request(int(choice.index))
 		"lookout":
 			if is_instance_valid(quartz_lookout) and quartz_lookout.at_observation(player.position):

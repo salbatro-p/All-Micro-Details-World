@@ -52,8 +52,8 @@ static func color(id:String)->Color:
 static func cave_layout(seed_id:int,world:String)->Array[Dictionary]:
 	var result:Array[Dictionary]=[]
 	if world!="overworld":return result
-	# One candidate passage per island, accepted only when sampled terrain gives
-	# a daylight entrance and a buried chamber. Never create a flooded cave.
+	# Up to three separated natural passages on large islands. Each must have
+	# a dry daylight entrance and solid chamber roof; never force a cave.
 	for id:int in range(Land.SHAPES.size()):
 		var shape:Array=Land.SHAPES[id]
 		var center:=Vector2(float(shape[0]),float(shape[1]))
@@ -61,30 +61,42 @@ static func cave_layout(seed_id:int,world:String)->Array[Dictionary]:
 		var rz:float=shape[3]
 		var axis:=Vector2(float(shape[4]),float(shape[5]))
 		var side:=Vector2(-axis.y,axis.x)
-		var selected:Dictionary={}
-		for attempt:int in range(16):
-			var angle:=float(posmod(attempt+seed_id+id*3,8))*TAU/8.0
-			var fraction:=.72 if attempt<8 else .59
+		var target:=1 if id==0 else clampi(ceili(float(Land.COAST_AREAS_M2[id-1])/6000000.0),1,3)
+		var accepted:=0
+		for attempt:int in range(80):
+			if accepted>=target:break
+			var angle:=float(posmod(attempt*7+seed_id+id*3,16))*TAU/16.0
+			var fraction:=.48+float(attempt/16)*.11
 			var anchor:=center+(axis*cos(angle)*rx+side*sin(angle)*rz)*fraction
-			if anchor.length()<105.0:continue
+			if anchor.length()<220.0:continue
 			var inward:Vector2=(center-anchor).normalized()
-			var outer:=anchor-inward*18.0
-			var inner:=anchor+inward*30.0
-			var bend:=inner+Vector2(-inward.y,inward.x)*7.0
 			var level:=floorf(Land.height(roundi(anchor.x),roundi(anchor.y),seed_id,world))+1.0
 			if level<12.0 or level>490.0:continue
+			var outer:=anchor-inward*34.0
+			var inner:=anchor+inward*58.0
+			var bend:=inner+Vector2(-inward.y,inward.x)*9.0
 			var outside:=Land.height(roundi(outer.x),roundi(outer.y),seed_id,world)
+			if outside<Land.SEA+.5 or outside>level-2.0:continue
 			var roof:=Land.height(roundi(inner.x),roundi(inner.y),seed_id,world)
 			var chamber_roof:=Land.height(roundi(bend.x),roundi(bend.y),seed_id,world)
-			if outside>level-2.0 or roof<level+6.5 or chamber_roof<level+6.5:continue
-			var a:=Vector3(outer.x,level,outer.y)
-			var bb:=Vector3(inner.x,level,inner.y)
-			var cc:=Vector3(bend.x,level-.35,bend.y)
+			if roof<level+8.0 or chamber_roof<level+8.0:continue
+			var safe:=true
+			for t:int in range(1,9):
+				var p:=outer.lerp(inner,float(t)/9.0)
+				if Land.height(roundi(p.x),roundi(p.y),seed_id,world)<Land.SEA+.5:
+					safe=false
+					break
+			if not safe:continue
 			var low:=Vector2(minf(outer.x,minf(inner.x,bend.x)),minf(outer.y,minf(inner.y,bend.y)))-Vector2.ONE*6.0
 			var high:=Vector2(maxf(outer.x,maxf(inner.x,bend.x)),maxf(outer.y,maxf(inner.y,bend.y)))+Vector2.ONE*6.0
-			selected={"id":id,"a":a,"b":bb,"c":cc,"entrance":anchor,"rect":Rect2(low,high-low),"low":floori(level-6.0),"high":ceili(level+6.0)}
-			break
-		if not selected.is_empty():result.append(selected)
+			var bounds:=Rect2(low,high-low)
+			for cave:Dictionary in result:
+				if bounds.grow(45.0).intersects(cave.rect):
+					safe=false
+					break
+			if not safe:continue
+			result.append({"id":id if accepted==0 else 100+id*3+accepted,"island":id,"a":Vector3(outer.x,level,outer.y),"b":Vector3(inner.x,level,inner.y),"c":Vector3(bend.x,level-.35,bend.y),"entrance":anchor,"rect":bounds,"low":floori(level-6.0),"high":ceili(level+6.0)})
+			accepted+=1
 	return result
 
 static func intersecting(caves:Array[Dictionary],start:Vector2i,width:int)->Array[Dictionary]:

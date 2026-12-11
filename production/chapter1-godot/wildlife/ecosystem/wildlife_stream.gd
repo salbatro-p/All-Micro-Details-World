@@ -1,5 +1,6 @@
 extends Node3D
 ## Opt-in streaming pilot. No changes to existing campaign animal or save contracts.
+const Regions=preload("res://frontier/island_regions.gd")
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Roster=preload("res://wildlife/ecosystem/flight_roster.gd")
 const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
@@ -88,7 +89,7 @@ func suspend() -> void:
 func _catalog_plan(seed_id: int,cell: Vector2i,wet: bool,height: float) -> String:
 	var hash_value:=posmod(hash("catalog:%d:%d:%d"%[seed_id,cell.x,cell.y]),1000000)
 	if hash_value%100<35: return ""
-	var biomes: Array[String]=["coast","ocean"] if wet else (["mountain"] if height>35.0 else ["woodland","grassland"])
+	var biomes:Array[String]=Regions.habitat((float(cell.x)+.5)*CELL,(float(cell.y)+.5)*CELL,height,seed_id,wet)
 	var pool: Array[String]=[]
 	for biome in biomes:
 		var media: Array[String]=["water"] if wet else ["land","air"]
