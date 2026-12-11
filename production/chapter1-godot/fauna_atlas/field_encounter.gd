@@ -38,6 +38,8 @@ var visual_offset:=Vector3.ZERO
 var mode: String=""
 var medium: String=""
 var clock:=0.0
+var study_seconds:=0.0
+var study_scale:=1.0
 var size_hint:=1.0
 var source: String=""
 var status: String="Choose a species to observe in the expedition."
@@ -48,14 +50,8 @@ func _init() -> void:
 		if profiles.has(id): ids.append(id)
 	if not ids.is_empty(): selected_id=ids[0]
 func habitat_mode(id: String) -> String:
-	if not profiles.has(id): return ""
-	var kind: String=str(profiles[id].kind)
-	var row: Dictionary=atlas.species[id]
-	if kind in WATER_KINDS: return "water"
-	# Some shelled or crustacean profiles represent marine species.
-	if kind in ["shell","crustacean","worm","slug","turtle","pinniped"] and "ocean" in row.habitat_candidates and not ("woodland" in row.habitat_candidates or "soil" in row.habitat_candidates): return "water"
-	if kind in FLYING_KINDS: return "air"
-	return "land"
+	if not ecosystem.definitions.has(id): return ""
+	return str(ecosystem.definitions[id].encounter_medium)
 func matching(query: String) -> Array[String]:
 	var matches: Array[String]=[]
 	var needle:=query.strip_edges().to_lower()
@@ -99,6 +95,8 @@ func clear() -> void:
 	animator=null
 	marker=null
 	active_id=""
+	study_seconds=0.0
+	study_scale=1.0
 	mode=""
 	source=""
 	status="No active atlas encounter."
@@ -108,7 +106,7 @@ func build_visual(id: String) -> Node3D:
 	var art: Dictionary=row.art
 	var original: String=str(art.get("hero_asset",""))
 	var path: String=Hero.asset_path(id,original)
-	if not ResourceLoader.exists(path,"PackedScene"): path=original
+	if path.is_empty() or not ResourceLoader.exists(path,"PackedScene"): path=original
 	if not path.is_empty() and ResourceLoader.exists(path,"PackedScene"):
 		var packed: Resource=ResourceLoader.load(path,"PackedScene",ResourceLoader.CACHE_MODE_REUSE)
 		if packed is PackedScene:
@@ -131,10 +129,20 @@ func _site(origin: Vector3, box: AABB) -> Dictionary:
 			var p:=origin+Vector3(sin(a),0,cos(a))*(radius+float(ring)*6.0)
 			var floor_y: float=world.ground(p.x,p.z)
 			if medium=="water":
-				p.y=world.SEA-depth
-				if not world.water_at(p) or floor_y>p.y-half: continue
-				return {"ok":true,"position":p-box.get_center()*Vector3(0,1,0)}
+				var d: Dictionary=ecosystem.definitions.get(selected_id,{})
+				if d.get("locomotion","")=="stationary":
+					p.y=floor_y+.03
+					if not world.water_at(p+Vector3.UP*box.size.y) or p.y+box.size.y>=world.SEA: continue
+					p.y-=bottom
+				else:
+					p.y=world.SEA-depth
+					if not world.water_at(p) or floor_y>p.y-half: continue
+					p.y-=box.get_center().y
+				return {"ok":true,"position":p}
 			if floor_y<=world.SEA+.20: continue
+			var ray:=PhysicsRayQueryParameters3D.create(Vector3(p.x,floor_y+maxf(3.0,box.size.y+1.0),p.z),Vector3(p.x,floor_y-.5,p.z),1)
+			var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+			if hit.is_empty() or absf(float(hit.position.y)-floor_y)>.25: continue
 			p.y=floor_y-bottom
 			if medium=="air": p.y+=maxf(2.5,half+1.0)
 			return {"ok":true,"position":p}
@@ -169,6 +177,11 @@ func encounter(game: Node3D,id: String) -> bool:
 		clear()
 		status="Asset has no measurable mesh: "+id
 		return false
+	var definition: Dictionary=ecosystem.definitions[id]
+	if definition.locomotion=="micro" and box.size.length()<.20:
+		study_scale=minf(50.0,.20/maxf(.001,box.size.length()))
+		actor.scale*=study_scale
+		box=Bounds.measure(actor)
 	# Prefer a real wet site for the amphibious pilot; land is an explicit fallback.
 	var live_medium:=medium
 	var placement: Dictionary={}
@@ -176,7 +189,9 @@ func encounter(game: Node3D,id: String) -> bool:
 		medium="water"
 		placement=_site(game.player.global_position,box)
 		if placement.get("ok",false): live_medium="swim"
-		else: medium="land"
+		else:
+			medium="land"
+			live_medium="land"
 	if placement.is_empty() or not placement.get("ok",false): placement=_site(game.player.global_position,box)
 	if live_medium=="water": live_medium="swim"
 	if not placement.get("ok",false):
@@ -189,13 +204,14 @@ func encounter(game: Node3D,id: String) -> bool:
 	active_id=id
 	size_hint=maxf(.1,box.size.length())
 	clock=0.0
-	mode="swim" if medium=="water" and not str(profiles[id].kind) in STATIONARY_KINDS else ("fly" if medium=="air" else "idle")
+	mode="idle" if definition.locomotion=="stationary" else ("swim" if medium=="water" else ("fly" if medium=="air" else "idle"))
 	animator=_find_player(actor)
 	if animator!=null:
 		Finish.prepare_motion(animator)
 		_play([mode,"idle"])
 	marker=Label3D.new()
-	marker.text=label_for(id)+"\nExperimental · "+source
+	marker.text=label_for(id)+"\nExperimental · "+source+" · "+str(definition.locomotion)
+	if study_scale>1.0: marker.text+="\nMagnified study ×%.1f"%study_scale
 	marker.billboard=BaseMaterial3D.BILLBOARD_ENABLED
 	marker.pixel_size=.004
 	marker.font_size=36
@@ -204,15 +220,15 @@ func encounter(game: Node3D,id: String) -> bool:
 	add_child(marker)
 	marker.global_position=anchor+Vector3.UP*(maxf(box.end.y,.3)+.4)
 	visual_offset=marker.global_position-anchor
-	status="Encounter: "+label_for(id)+" ("+source+"). Observation only."
-	if ecosystem.definitions.has(id) and source=="skinned candidate":
+	status="Encounter: "+label_for(id)+" ("+source+"). "+str(definition.locomotion)+" study."
+	if definition.locomotion=="mobile" and box.size.length()<=5.0:
 		live=Live.new()
 		add_child(live)
 		live.configure(game,ecosystem.definitions[id],anchor,box,live_medium)
 		if not is_instance_valid(tracks):
 			tracks=Tracks.new()
 			add_child(tracks)
-		_spawn_companions(box,live_medium)
+		if source=="skinned candidate" and id in ["capreolus_capreolus","sus_scrofa","oryctolagus_cuniculus"]: _spawn_companions(box,live_medium)
 		if id=="vulpes_vulpes" and live_medium=="land": _spawn_prey()
 		status="P05 live candidate: "+label_for(id)+" · "+live_medium+" · "+str(1+companions.size())+" individuals · no combat or release approval."
 	return true
@@ -326,7 +342,10 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=
 			return
 		actor.global_position=live.visual_position()
 		actor.rotation.y=live.rotation.y
-		_play(live.clip_candidates())
+		var candidates: Array[String]=live.clip_candidates()
+		_play(candidates)
+		mode=candidates[0]
+		if mode not in ["walk","run","swim","fly","idle","feed"]: mode="idle"
 		if is_instance_valid(tracks): tracks.advance(dt)
 		_tracks_for(live)
 		if live.observed and not session_observations.has(active_id):
@@ -339,6 +358,13 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=
 				if entry.body.captured: count+=1
 			marker.text=label_for(active_id)+"\nP05 candidate · "+str(live.memory.state)+("\nObserved in this session" if session_observations.has(active_id) else "")
 			if count>0: marker.text+="\nPrey captured: "+str(count)
+	if not is_instance_valid(live):
+		var distance:=player.global_position.distance_to(actor.global_position)
+		var ray:=PhysicsRayQueryParameters3D.create(player.global_position+Vector3.UP*.9,actor.global_position+visual_offset*.4,1)
+		var clear_path:=get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+		study_seconds=study_seconds+dt if quiet and distance<10.5 and clear_path else 0.0
+		if Core.note_unlocked({"direct_observation":clear_path,"identified":true,"clear_observation_seconds":study_seconds}) and not session_observations.has(active_id):
+			session_observations[active_id]={"identified":true,"observed_state":"study","medium":medium}
 	if actor.has_method("animate") and source=="procedural candidate":
 		actor.animate(dt,mode)
 	# No artificial forward translation: in-place clips are not navigation.

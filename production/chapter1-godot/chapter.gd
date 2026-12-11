@@ -584,7 +584,7 @@ func load_world() -> void:
 	fauna_encounter=FaunaEncounter.new()
 	fauna_encounter.name="ExperimentalFaunaEncounters"
 	scene_world.add_child(fauna_encounter)
-	if state.occupied=="overworld" and "--p05-ecosystem" in OS.get_cmdline_user_args():
+	if state.occupied=="overworld" and ("--p05-ecosystem" in OS.get_cmdline_user_args() or "--p05-catalog-stream" in OS.get_cmdline_user_args()):
 		wildlife_stream=WildlifeStream.new()
 		wildlife_stream.name="P05EcosystemPilot"
 		scene_world.add_child(wildlife_stream)
@@ -1128,7 +1128,7 @@ func show_shell(page: String) -> void:
 func fill_fauna_encounter() -> void:
 	if not is_instance_valid(fauna_encounter) or inside_shelter: return
 	var info:=Label.new()
-	info.text="Experimental field encounters · %d species\nProvisional art; six P05 species have experimental physical movement. Other species remain observation previews."%fauna_encounter.ids.size()
+	info.text="Experimental field encounters · %d species\nAll 291 have provisional ecosystem profiles. Mobile candidates use physical encounters; tiny, sessile and oversized species use study mode. Extinct animals are fictional previews."%fauna_encounter.ids.size()
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	shell.body.add_child(info)
 	var search:=LineEdit.new()

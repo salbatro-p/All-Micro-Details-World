@@ -50,7 +50,7 @@ func configure(game: Node3D,d: Dictionary,visual_origin: Vector3,box: AABB,kind:
 	center_offset=box.get_center()
 	var hull:=CollisionShape3D.new()
 	var shape:=CapsuleShape3D.new()
-	shape.radius=clampf(minf(box.size.x,box.size.z)*0.4,0.12,0.7)
+	shape.radius=clampf(minf(box.size.x,box.size.z)*0.4,0.04,0.9)
 	shape.height=maxf(shape.radius*2.0,box.size.y*0.88)
 	half_height=shape.height*0.5
 	hull.shape=shape
@@ -294,7 +294,7 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 			memory.state_seconds=0.0
 			hunt_target=null
 			desired=Vector3.ZERO
-	if motion_medium=="land" and is_on_floor() and global_position.distance_to(track_at)>1.1:
+	if motion_medium=="land" and is_on_floor() and half_height>.15 and global_position.distance_to(track_at)>1.1:
 		track_at=global_position
 		track_serial+=1
 		track_events.append({"at":Vector3(global_position.x,float(host.ground(global_position.x,global_position.z)),global_position.z),"heading":heading,"time":elapsed,"species":definition.id,"serial":track_serial})

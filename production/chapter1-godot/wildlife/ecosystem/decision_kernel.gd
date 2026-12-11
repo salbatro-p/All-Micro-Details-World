@@ -1,6 +1,6 @@
 extends RefCounted
 ## P05 candidate decision kernel. No scene or save side effects.
-const DATA = "res://wildlife/ecosystem/species.json"
+const DATA = "res://wildlife/ecosystem/species_all.json"
 const ATLAS = preload("res://fauna_atlas/atlas.gd")
 const STATES = ["forage","rest","drink","explore","watch","flee","defend","stalk","chase","recover"]
 var definitions: Dictionary = {}

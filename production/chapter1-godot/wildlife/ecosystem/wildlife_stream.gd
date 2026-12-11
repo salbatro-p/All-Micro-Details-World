@@ -26,6 +26,8 @@ var neighbor_left:=0.0
 var tracks: Node3D
 var host: Node3D
 var elapsed:=0.0
+var biome_pools: Dictionary={}
+var full_catalog_mode:=false
 var peak_agents:=0
 var total_spawns:=0
 var total_captures:=0
@@ -46,6 +48,15 @@ static func plan(seed_id: int,cell: Vector2i,wet: bool) -> String:
 	return LAND_IDS[4]
 
 func _ready() -> void:
+	full_catalog_mode="--p05-catalog-stream" in OS.get_cmdline_user_args()
+	for id: String in core.definitions:
+		var d: Dictionary=core.definitions[id]
+		if not d.stream_candidate or d.extinction!="living_candidate": continue
+		for biome in d.habitats:
+			var key:=str(biome)+":"+str(d.encounter_medium)
+			if not biome_pools.has(key): biome_pools[key]=[]
+			biome_pools[key].append(id)
+	for key in biome_pools: biome_pools[key].sort()
 	tracks=Tracks.new()
 	add_child(tracks)
 
@@ -71,6 +82,21 @@ func suspend() -> void:
 	for key: Vector2i in entries.keys(): _remove(key)
 	if is_instance_valid(tracks): tracks.reset()
 
+# Habitat proxy, not a certified geographic distribution or complete biome simulation.
+func _catalog_plan(seed_id: int,cell: Vector2i,wet: bool,height: float) -> String:
+	var hash_value:=posmod(hash("catalog:%d:%d:%d"%[seed_id,cell.x,cell.y]),1000000)
+	if hash_value%100<35: return ""
+	var biomes: Array[String]=["coast","ocean"] if wet else (["mountain"] if height>35.0 else ["woodland","grassland"])
+	var pool: Array[String]=[]
+	for biome in biomes:
+		var media: Array[String]=["water"] if wet else ["land","air"]
+		for medium in media:
+			for id in biome_pools.get(biome+":"+medium,[]):
+				if id not in pool: pool.append(id)
+	pool.sort()
+	if pool.is_empty(): return ""
+	return pool[posmod(floori(float(hash_value)/100.0),pool.size())]
+
 func _site(cell: Vector2i,player: CharacterBody3D) -> Dictionary:
 	var p:=Vector3((float(cell.x)+.5)*CELL,0,(float(cell.y)+.5)*CELL)
 	p.y=host.ground(p.x,p.z)
@@ -78,7 +104,7 @@ func _site(cell: Vector2i,player: CharacterBody3D) -> Dictionary:
 	var distance:=Vector2(p.x-player.global_position.x,p.z-player.global_position.z).length()
 	if distance<18.0 or distance>38.0: return {}
 	var wet: bool=host.water_at(Vector3(p.x,host.SEA-.15,p.z))
-	var id:=plan(int(host.state.seed_value),cell,wet)
+	var id:=_catalog_plan(int(host.state.seed_value),cell,wet,p.y) if full_catalog_mode else plan(int(host.state.seed_value),cell,wet)
 	if id.is_empty() or not core.definitions.has(id): return {}
 	if history.has(cell):
 		if history[cell].captured or history[cell].id!=id: return {}
@@ -113,7 +139,11 @@ func _spawn(key: Vector2i,site: Dictionary) -> bool:
 		visual.queue_free()
 		return false
 	var origin: Vector3=site.point
-	var medium: String="air" if id=="corvus_corax" else ("swim" if site.wet else "land")
+	var medium: String="air" if core.definitions[id].encounter_medium=="air" else ("swim" if site.wet else "land")
+	if box.size.length()>5.0:
+		remove_child(visual)
+		visual.queue_free()
+		return false
 	if medium=="swim":
 		origin.y=host.SEA-maxf(.55,box.size.y*.65)-box.get_center().y
 	elif medium=="air": origin.y+=3.5-box.position.y

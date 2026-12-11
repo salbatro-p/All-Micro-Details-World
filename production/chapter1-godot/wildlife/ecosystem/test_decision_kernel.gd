@@ -7,11 +7,11 @@ func check(ok: bool, label: String) -> void:
 		printerr("FAIL: ",label)
 func _initialize() -> void:
 	var c = Core.new()
-	check(c.definitions.size()==6,"six catalog-linked profiles")
+	check(c.definitions.size()==291,"all 291 catalog-linked profiles")
 	var families: Dictionary={}
 	for d in c.definitions.values(): families[d.family]=true
 	check(families.size()==5,"five behavioral families")
-	if c.definitions.size()!=6:
+	if c.definitions.size()!=291:
 		quit(1)
 		return
 	var deer: Dictionary = c.definitions.capreolus_capreolus
