@@ -9263,9 +9263,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "tyrannosaurus_rex"
+        "profile": "tyrannosaurus_rex",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex.glb"
       }
     },
     {
@@ -9337,9 +9338,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "deinonychus_antirrhopus"
+        "profile": "deinonychus_antirrhopus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus.glb"
       }
     },
     {
@@ -9569,9 +9571,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "carnotaurus_sastrei"
+        "profile": "carnotaurus_sastrei",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei.glb"
       }
     },
     {

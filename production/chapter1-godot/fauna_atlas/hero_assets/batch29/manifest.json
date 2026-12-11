@@ -1,0 +1,304 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "tyrannosaurus_rex",
+      "path": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex.glb",
+          "triangles": 16112
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex_lod1.glb",
+          "triangles": 6960
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex_lod2.glb",
+          "triangles": 3840
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "deinonychus_antirrhopus",
+      "path": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus.glb",
+          "triangles": 17068
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus_lod1.glb",
+          "triangles": 7484
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus_lod2.glb",
+          "triangles": 4148
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "carnotaurus_sastrei",
+      "path": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei.glb",
+          "triangles": 17680
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei_lod1.glb",
+          "triangles": 7952
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei_lod2.glb",
+          "triangles": 4400
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "tyrannosaurus_rex",
+      "levels": [
+        {
+          "filename": "tyrannosaurus_rex.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex.glb",
+          "vertices": 9788,
+          "triangles": 16112,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1087784,
+          "sha": "463491005131c07d47f9590165bc3e8b1ef45bf6"
+        },
+        {
+          "filename": "tyrannosaurus_rex_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex_lod1.glb",
+          "vertices": 4776,
+          "triangles": 6960,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 617076,
+          "sha": "0649f75f219cb17fa7619ad5bdc79a1e94f30593"
+        },
+        {
+          "filename": "tyrannosaurus_rex_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch29/tyrannosaurus_rex_lod2.glb",
+          "vertices": 2978,
+          "triangles": 3840,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 450192,
+          "sha": "15bb852c8465cc97d6ae0deed65ac6e9ce70ae78"
+        }
+      ]
+    },
+    {
+      "id": "deinonychus_antirrhopus",
+      "levels": [
+        {
+          "filename": "deinonychus_antirrhopus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus.glb",
+          "vertices": 10701,
+          "triangles": 17068,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1165312,
+          "sha": "32742c2401441230f9fd6c0ce9f9c036341ff8ef"
+        },
+        {
+          "filename": "deinonychus_antirrhopus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus_lod1.glb",
+          "vertices": 5269,
+          "triangles": 7484,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 658856,
+          "sha": "8f909067bad1823cc2f6225151cc229ee34da526"
+        },
+        {
+          "filename": "deinonychus_antirrhopus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch29/deinonychus_antirrhopus_lod2.glb",
+          "vertices": 3261,
+          "triangles": 4148,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 474256,
+          "sha": "b8be3337f26a8c1ff00d6021581f8a134a3eb40e"
+        }
+      ]
+    },
+    {
+      "id": "carnotaurus_sastrei",
+      "levels": [
+        {
+          "filename": "carnotaurus_sastrei.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei.glb",
+          "vertices": 11278,
+          "triangles": 17680,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1214312,
+          "sha": "7777f2f2b151e4d5fbf92307c3445ac6d67d0f92"
+        },
+        {
+          "filename": "carnotaurus_sastrei_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei_lod1.glb",
+          "vertices": 5706,
+          "triangles": 7952,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 695944,
+          "sha": "0590438f4a7bd461e0161f134114269fe89a5381"
+        },
+        {
+          "filename": "carnotaurus_sastrei_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch29/carnotaurus_sastrei_lod2.glb",
+          "vertices": 3488,
+          "triangles": 4400,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 493624,
+          "sha": "606a2050374b6e1e3f0e093e0073105ce1de2c8e"
+        }
+      ]
+    }
+  ]
+}
