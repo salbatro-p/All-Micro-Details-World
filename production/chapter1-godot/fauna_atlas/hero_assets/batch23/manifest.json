@@ -1,0 +1,487 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "lumbricus_terrestris",
+      "path": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris.glb",
+          "triangles": 6384
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris_lod1.glb",
+          "triangles": 2128
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris_lod2.glb",
+          "triangles": 608
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "cornu_aspersum",
+      "path": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum.glb",
+          "triangles": 11424
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum_lod1.glb",
+          "triangles": 4112
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum_lod2.glb",
+          "triangles": 1600
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "hirudo_medicinalis",
+      "path": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis.glb",
+          "triangles": 6480
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis_lod1.glb",
+          "triangles": 2184
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis_lod2.glb",
+          "triangles": 640
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "daphnia_magna",
+      "path": "res://fauna_atlas/hero_assets/batch23/daphnia_magna.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/daphnia_magna.glb",
+          "triangles": 6204
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/daphnia_magna_lod1.glb",
+          "triangles": 2440
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/daphnia_magna_lod2.glb",
+          "triangles": 1336
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "hydra_vulgaris",
+      "path": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris.glb",
+          "triangles": 10656
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris_lod1.glb",
+          "triangles": 5080
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris_lod2.glb",
+          "triangles": 3104
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "schmidtea_mediterranea",
+      "path": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea.glb",
+          "triangles": 7968
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea_lod1.glb",
+          "triangles": 2716
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea_lod2.glb",
+          "triangles": 816
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "lumbricus_terrestris",
+      "levels": [
+        {
+          "filename": "lumbricus_terrestris.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris.glb",
+          "vertices": 3350,
+          "triangles": 6384,
+          "joints": 21,
+          "bytes": 375788,
+          "sha": "fda623dedb4d530d8353fcf01f610b1a3042818e",
+          "clips": [
+            "idle",
+            "walk",
+            "flee",
+            "feed",
+            "alert",
+            "burrow"
+          ]
+        },
+        {
+          "filename": "lumbricus_terrestris_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris_lod1.glb",
+          "vertices": 1155,
+          "triangles": 2128,
+          "joints": 21,
+          "bytes": 166668,
+          "sha": "5b9456f6d58252192414fada5617e6ae954cdc8a",
+          "clips": [
+            "idle",
+            "walk",
+            "flee",
+            "feed",
+            "alert",
+            "burrow"
+          ]
+        },
+        {
+          "filename": "lumbricus_terrestris_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris_lod2.glb",
+          "vertices": 351,
+          "triangles": 608,
+          "joints": 21,
+          "bytes": 90400,
+          "sha": "f4c5f34025c03578bd5a5a241c0e1a27ccae1017",
+          "clips": [
+            "idle",
+            "walk",
+            "flee",
+            "feed",
+            "alert",
+            "burrow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cornu_aspersum",
+      "levels": [
+        {
+          "filename": "cornu_aspersum.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum.glb",
+          "vertices": 6286,
+          "triangles": 11424,
+          "joints": 20,
+          "bytes": 649024,
+          "sha": "fae142ecf878376ebf0aa3c4556c2af3aae4c09e",
+          "clips": [
+            "idle",
+            "walk",
+            "flee",
+            "feed",
+            "alert",
+            "retract"
+          ]
+        },
+        {
+          "filename": "cornu_aspersum_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum_lod1.glb",
+          "vertices": 2406,
+          "triangles": 4112,
+          "joints": 20,
+          "bytes": 281912,
+          "sha": "7250b9908f7ec36d3b2e4ee464f5440d69dba9b1",
+          "clips": [
+            "idle",
+            "walk",
+            "flee",
+            "feed",
+            "alert",
+            "retract"
+          ]
+        },
+        {
+          "filename": "cornu_aspersum_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum_lod2.glb",
+          "vertices": 1028,
+          "triangles": 1600,
+          "joints": 20,
+          "bytes": 152520,
+          "sha": "fb4340ce5f9c0f97741d32caf6566a8f5a045217",
+          "clips": [
+            "idle",
+            "walk",
+            "flee",
+            "feed",
+            "alert",
+            "retract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hirudo_medicinalis",
+      "levels": [
+        {
+          "filename": "hirudo_medicinalis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis.glb",
+          "vertices": 3500,
+          "triangles": 6480,
+          "joints": 17,
+          "bytes": 376412,
+          "sha": "5b00d5a60e4a567d5518061122e4f5251024050a",
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "feed",
+            "alert",
+            "attach"
+          ]
+        },
+        {
+          "filename": "hirudo_medicinalis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis_lod1.glb",
+          "vertices": 1245,
+          "triangles": 2184,
+          "joints": 17,
+          "bytes": 162492,
+          "sha": "6881478579b7e5d4a25423951e294a5e48aea8d1",
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "feed",
+            "alert",
+            "attach"
+          ]
+        },
+        {
+          "filename": "hirudo_medicinalis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis_lod2.glb",
+          "vertices": 405,
+          "triangles": 640,
+          "joints": 17,
+          "bytes": 83368,
+          "sha": "75df394c83ba328b9e0f33e01ae225fbdc818c6b",
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "feed",
+            "alert",
+            "attach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daphnia_magna",
+      "levels": [
+        {
+          "filename": "daphnia_magna.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/daphnia_magna.glb",
+          "vertices": 3885,
+          "triangles": 6204,
+          "joints": 38,
+          "bytes": 441800,
+          "sha": "b4c77babf30fc3a8dc9733bc41c20fad2fb7e5a9",
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "feed",
+            "alert"
+          ]
+        },
+        {
+          "filename": "daphnia_magna_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/daphnia_magna_lod1.glb",
+          "vertices": 1595,
+          "triangles": 2440,
+          "joints": 38,
+          "bytes": 231760,
+          "sha": "4c9bcfcf328125f4477c67adb56c796eef29d867",
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "feed",
+            "alert"
+          ]
+        },
+        {
+          "filename": "daphnia_magna_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/daphnia_magna_lod2.glb",
+          "vertices": 944,
+          "triangles": 1336,
+          "joints": 38,
+          "bytes": 171552,
+          "sha": "88a8c67965142db100484adc5c43091a8d68d4a3",
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "feed",
+            "alert"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hydra_vulgaris",
+      "levels": [
+        {
+          "filename": "hydra_vulgaris.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris.glb",
+          "vertices": 5875,
+          "triangles": 10656,
+          "joints": 66,
+          "bytes": 707600,
+          "sha": "9e6f2e499171e4aa98646ea301bfa65727dfd56e",
+          "clips": [
+            "idle",
+            "feed",
+            "contract",
+            "alert",
+            "defend"
+          ]
+        },
+        {
+          "filename": "hydra_vulgaris_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris_lod1.glb",
+          "vertices": 2945,
+          "triangles": 5080,
+          "joints": 66,
+          "bytes": 429728,
+          "sha": "ef096d88c2d21fb307ac0b0fb8bd6ddfd99cc397",
+          "clips": [
+            "idle",
+            "feed",
+            "contract",
+            "alert",
+            "defend"
+          ]
+        },
+        {
+          "filename": "hydra_vulgaris_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris_lod2.glb",
+          "vertices": 1895,
+          "triangles": 3104,
+          "joints": 66,
+          "bytes": 330412,
+          "sha": "a0fad8c8d5e82c69099b82cb0459f550a4edb5ac",
+          "clips": [
+            "idle",
+            "feed",
+            "contract",
+            "alert",
+            "defend"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "schmidtea_mediterranea",
+      "levels": [
+        {
+          "filename": "schmidtea_mediterranea.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea.glb",
+          "vertices": 4425,
+          "triangles": 7968,
+          "joints": 15,
+          "bytes": 455440,
+          "sha": "ed15d6e9c8b4a78e8f6cca444564360d81d79d72",
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "feed",
+            "alert"
+          ]
+        },
+        {
+          "filename": "schmidtea_mediterranea_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea_lod1.glb",
+          "vertices": 1620,
+          "triangles": 2716,
+          "joints": 15,
+          "bytes": 190452,
+          "sha": "7ad662cd7f7331102a534a2ef370f8680dec8f19",
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "feed",
+            "alert"
+          ]
+        },
+        {
+          "filename": "schmidtea_mediterranea_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea_lod2.glb",
+          "vertices": 558,
+          "triangles": 816,
+          "joints": 15,
+          "bytes": 91080,
+          "sha": "07ad15e84751821f661ca0379df5ec36fecfc18c",
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "feed",
+            "alert"
+          ]
+        }
+      ]
+    }
+  ]
+}

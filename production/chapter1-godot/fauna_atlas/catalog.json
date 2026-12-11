@@ -7934,9 +7934,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "lumbricus_terrestris"
+        "profile": "lumbricus_terrestris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch23/lumbricus_terrestris.glb"
       }
     },
     {
@@ -7970,9 +7971,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "cornu_aspersum"
+        "profile": "cornu_aspersum",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch23/cornu_aspersum.glb"
       }
     },
     {
@@ -8006,9 +8008,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "hirudo_medicinalis"
+        "profile": "hirudo_medicinalis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch23/hirudo_medicinalis.glb"
       }
     },
     {
@@ -8042,9 +8045,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "daphnia_magna"
+        "profile": "daphnia_magna",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch23/daphnia_magna.glb"
       }
     },
     {
@@ -8078,9 +8082,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "hydra_vulgaris"
+        "profile": "hydra_vulgaris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch23/hydra_vulgaris.glb"
       }
     },
     {
@@ -8114,9 +8119,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "schmidtea_mediterranea"
+        "profile": "schmidtea_mediterranea",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch23/schmidtea_mediterranea.glb"
       }
     },
     {
