@@ -11046,9 +11046,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "meganeura_monyi"
+        "profile": "meganeura_monyi",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch39/meganeura_monyi.glb"
       }
     },
     {
@@ -11084,9 +11085,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "dimetrodon_grandis"
+        "profile": "dimetrodon_grandis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch39/dimetrodon_grandis.glb"
       }
     },
     {
@@ -11121,9 +11123,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "inostrancevia_alexandri"
+        "profile": "inostrancevia_alexandri",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch39/inostrancevia_alexandri.glb"
       }
     }
   ]

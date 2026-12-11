@@ -1,0 +1,408 @@
+{
+  "status": "unverified_parametric_candidate",
+  "static_validation": "passed",
+  "native_godot": "NOT_RUN",
+  "coverage": {
+    "archive": 291,
+    "archive_hero": 266,
+    "playable_roster": 271,
+    "playable_hero": 256,
+    "nonmarine_total": 236,
+    "nonmarine_hero": 236,
+    "marine_deferred": [
+      "limulus_polyphemus",
+      "aurelia_aurita",
+      "asterias_rubens",
+      "strongylocentrotus_purpuratus",
+      "acropora_cervicornis",
+      "spongia_officinalis",
+      "mytilus_edulis",
+      "mosasaurus_hoffmannii",
+      "tylosaurus_proriger",
+      "elasmosaurus_platyurus",
+      "plesiosaurus_dolichodeirus",
+      "ichthyosaurus_communis",
+      "liopleurodon_ferox",
+      "anomalocaris_canadensis",
+      "olenoides_serratus"
+    ],
+    "approved_enabled": 0
+  },
+  "assets": [
+    {
+      "id": "meganeura_monyi",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch39/meganeura_monyi.glb",
+          "vertices": 10514,
+          "triangles": 17320,
+          "joints": 40,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 1504176,
+          "bounds_m": {
+            "min": [
+              -0.35,
+              0.005031807135743526,
+              -0.32618711210789
+            ],
+            "max": [
+              0.35,
+              0.17261779544800543,
+              0.14637716216827767
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch39/meganeura_monyi_lod1.glb",
+          "vertices": 4806,
+          "triangles": 7188,
+          "joints": 40,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 970948,
+          "bounds_m": {
+            "min": [
+              -0.35,
+              0.005007505619733364,
+              -0.32618711210789
+            ],
+            "max": [
+              0.35,
+              0.17263330203406382,
+              0.14637548317440965
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch39/meganeura_monyi_lod2.glb",
+          "vertices": 2256,
+          "triangles": 2928,
+          "joints": 40,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 736224,
+          "bounds_m": {
+            "min": [
+              -0.35,
+              0.005031807135743526,
+              -0.32618711210789
+            ],
+            "max": [
+              0.35,
+              0.17261779544800543,
+              0.14637716216827767
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dimetrodon_grandis",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch39/dimetrodon_grandis.glb",
+          "vertices": 17406,
+          "triangles": 28996,
+          "joints": 31,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 2017848,
+          "bounds_m": {
+            "min": [
+              -0.6595,
+              0.017388756016939656,
+              -2.222180487804878
+            ],
+            "max": [
+              0.6595,
+              1.8996,
+              1.2819999999999998
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch39/dimetrodon_grandis_lod1.glb",
+          "vertices": 7733,
+          "triangles": 11609,
+          "joints": 31,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 1112188,
+          "bounds_m": {
+            "min": [
+              -0.6590466418135558,
+              0.017388756016939656,
+              -2.222180487804878
+            ],
+            "max": [
+              0.6595,
+              1.8996,
+              1.2819999999999998
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch39/dimetrodon_grandis_lod2.glb",
+          "vertices": 3793,
+          "triangles": 4894,
+          "joints": 31,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 747924,
+          "bounds_m": {
+            "min": [
+              -0.6568262379212493,
+              0.018833190185397322,
+              -2.222105760752893
+            ],
+            "max": [
+              0.6595,
+              1.8996,
+              1.2819999999999998
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inostrancevia_alexandri",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch39/inostrancevia_alexandri.glb",
+          "vertices": 15707,
+          "triangles": 26400,
+          "joints": 31,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 1864380,
+          "bounds_m": {
+            "min": [
+              -0.40019542635695954,
+              0.02541168738082513,
+              -1.4367914876745727
+            ],
+            "max": [
+              0.40019542635695954,
+              1.3874559626842544,
+              1.2032
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch39/inostrancevia_alexandri_lod1.glb",
+          "vertices": 6871,
+          "triangles": 10464,
+          "joints": 31,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 1036372,
+          "bounds_m": {
+            "min": [
+              -0.40019542635695954,
+              0.02541168738082513,
+              -1.4367914876745727
+            ],
+            "max": [
+              0.40019542635695954,
+              1.3892,
+              1.2032
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch39/inostrancevia_alexandri_lod2.glb",
+          "vertices": 3248,
+          "triangles": 4274,
+          "joints": 31,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover",
+            "takeoff",
+            "flight",
+            "glide",
+            "land",
+            "bank_left",
+            "bank_right"
+          ],
+          "bytes": 701244,
+          "bounds_m": {
+            "min": [
+              -0.39746268345555824,
+              0.02665496990956826,
+              -1.4366613262396888
+            ],
+            "max": [
+              0.39746268345555824,
+              1.3717890012766136,
+              1.2032
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
