@@ -1,6 +1,7 @@
 extends CharacterBody3D
 ## Experimental physics adapter for a catalog-defined individual. No combat damage,
 ## population release, fake food or persistent save mutations.
+const Hydro=preload("res://frontier/water_geography.gd")
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Groups=preload("res://wildlife/ecosystem/group_logic.gd")
 const Population=preload("res://wildlife/ecosystem/population_director.gd")
@@ -93,7 +94,7 @@ func _medium_ok(p: Vector3) -> bool:
 	if motion_medium=="land":
 		return floor_y>host.SEA+0.18 and not host.water_at(Vector3(p.x,host.SEA-0.04,p.z))
 	if motion_medium=="swim":
-		return host.water_at(p) and floor_y<p.y-half_height-0.12 and p.y+half_height<host.SEA+0.05
+		return Hydro.water_type(p.x,p.z)==str(definition.get("water_type",Hydro.water_type(home.x,home.z))) and host.water_at(p) and floor_y<p.y-half_height-0.12 and p.y+half_height<host.SEA+0.05
 	return p.y-floor_y>half_height+1.0
 
 func _edge(a: Vector3,b: Vector3) -> bool:

@@ -46,7 +46,7 @@ func _initialize()->void:
 		for shape: Array in Land.SHAPES:
 			if state.baseline(int(shape[0]),int(shape[1]),"overworld")<=Land.SEA:failures.append("missing island")
 		for p: Vector2i in [Vector2i(14000,0),Vector2i(0,-14000),Vector2i(18318,18318)]:
-			if state.baseline(p.x,p.y,"overworld")!=Land.DEEP:failures.append("open ocean")
+			if state.baseline(p.x,p.y,"overworld")>Land.DEEP:failures.append("open ocean")
 		for p: Vector2i in [Vector2i(130,70),Vector2i(1120,-1320),Vector2i(4000,4000)]:
 			if Overview.sample(p.x,p.y,seed_id,"overworld",{}, {})!=Geology.column_surface(p,state.baseline(p.x,p.y,"overworld"),{},state.caves()):failures.append("overview mismatch")
 		print("WORLD_GEOGRAPHY ",JSON.stringify({"seed":seed_id,"starter_dry_m2":dry,"highland_m2":mountain,"peak_m":peak,"inner_wet_samples":inner_wet,"ocean_fraction":fraction}))

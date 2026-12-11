@@ -1,6 +1,7 @@
 extends RefCounted
 ## Shared excavation bounds and column reconstruction; no scene dependencies.
-const MIN_Y:=-7
+const MIN_Y:=-128
+const LEGACY_BOTTOM:=-7
 const LEGACY_TOP:=17
 const MAX_Y:=512
 const MAX_BRUSH_CENTER:=508

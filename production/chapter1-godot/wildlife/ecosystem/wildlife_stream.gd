@@ -1,5 +1,6 @@
 extends Node3D
 ## Default bounded wildlife deployment in the overworld; legacy QA pilot remains opt-in.
+const Hydro=preload("res://frontier/water_geography.gd")
 const Regions=preload("res://frontier/island_regions.gd")
 const Deployment=preload("res://wildlife/ecosystem/world_deployment.gd")
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
@@ -176,7 +177,7 @@ func _spawn(key:Vector2i,site:Dictionary)->bool:
 	var definition:Dictionary=core.definitions[id].duplicate(true)
 	var medium:String="air" if definition.encounter_medium=="air" else ("swim" if site.wet else "land")
 	# Real model dimensions retained. Refuse impossible placements, not entire species.
-	var radius:=maxf(.06,minf(box.size.x,box.size.z)*.35)
+	var radius:=clampf(minf(box.size.x,box.size.z)*.35,.035,8.0)
 	var half_height:=maxf(radius,box.size.y*.5)
 	if medium=="swim":
 		var depth:float=host.SEA-origin.y
@@ -185,7 +186,22 @@ func _spawn(key:Vector2i,site:Dictionary)->bool:
 			remove_child(visual)
 			visual.queue_free()
 			return false
-		origin.y=host.SEA-half_height-.30-box.get_center().y
+		var water_type:=Hydro.water_type(origin.x,origin.z)
+		definition["water_type"]=water_type
+		var room:=depth-half_height*2.0-.65
+		var center_depth:=half_height+.30+minf(3.0,maxf(0.0,room*.22))
+		origin.y=host.SEA-center_depth-box.get_center().y
+		# The entire horizontal footprint must have enough water, not only its center.
+		var swim_fit:=true
+		var footprint:=clampf(maxf(box.size.x,box.size.z)*.45,.10,35.0)
+		for d:Vector2 in [Vector2(1,0),Vector2(-1,0),Vector2(0,1),Vector2(0,-1)]:
+			var at:=Vector2(origin.x,origin.z)+d*footprint
+			if Hydro.water_type(at.x,at.y)!=water_type or host.SEA-host.ground(at.x,at.y)<center_depth+half_height+.15:swim_fit=false
+		if not swim_fit:
+			blocked_depth+=1
+			remove_child(visual)
+			visual.queue_free()
+			return false
 	elif medium=="air":origin.y+=maxf(3.5,half_height+2.0)-box.position.y
 	else:
 		var clear:=true

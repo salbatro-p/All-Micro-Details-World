@@ -4727,5 +4727,74 @@
         "merged": false
       }
     ]
+  },
+  "water_geography": {
+    "lake_count": 6,
+    "basins": [
+      {
+        "island": 4,
+        "center_m": [
+          896,
+          2016
+        ],
+        "wet_radius_m": 62,
+        "blend_radius_m": 145,
+        "max_depth_m": 8
+      },
+      {
+        "island": 4,
+        "center_m": [
+          -416,
+          5856
+        ],
+        "wet_radius_m": 57,
+        "blend_radius_m": 140,
+        "max_depth_m": 7
+      },
+      {
+        "island": 9,
+        "center_m": [
+          3264,
+          -3168
+        ],
+        "wet_radius_m": 64,
+        "blend_radius_m": 145,
+        "max_depth_m": 8
+      },
+      {
+        "island": 9,
+        "center_m": [
+          5152,
+          -1408
+        ],
+        "wet_radius_m": 54,
+        "blend_radius_m": 135,
+        "max_depth_m": 6
+      },
+      {
+        "island": 13,
+        "center_m": [
+          5344,
+          2352
+        ],
+        "wet_radius_m": 70,
+        "blend_radius_m": 150,
+        "max_depth_m": 9
+      },
+      {
+        "island": 13,
+        "center_m": [
+          3328,
+          8464
+        ],
+        "wet_radius_m": 62,
+        "blend_radius_m": 140,
+        "max_depth_m": 8
+      }
+    ],
+    "offshore_floor_m": -120,
+    "shore_shelf_m": -5.5,
+    "native_validation": "NOT_RUN",
+    "note": "Island coastline polygons and gross target areas unchanged; freshwater surface subtracts approximately 0.072 km2 from dry land."
   }
 }

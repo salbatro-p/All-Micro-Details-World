@@ -1,5 +1,6 @@
 extends RefCounted
 ## Canonical deterministic geography, without a repeating ocean/land grid.
+const Hydro=preload("res://frontier/water_geography.gd")
 const Starter=preload("res://frontier/starter_island.gd")
 const SEA:=.15
 const DEEP:=-5.5
@@ -165,14 +166,29 @@ static func legacy(x: float,z: float,seed_id: int,world: String)->float:
 	land+=1.25*sin(float(x+z)*.081+phase)
 	return maxf(land-3.6,Starter.starter(float(x),float(z)))
 
+# Conservative distance to the bounding box of each landform. This keeps
+# shallow water in narrow coves; only unquestionably offshore cells deepen.
+static func offshore_distance(x:float,z:float)->float:
+	var nearest:=maxf(0.0,Vector2(x,z).length()-650.0)
+	for box:Array in COAST_BOUNDS:
+		var dx:=maxf(0.0,maxf(float(box[0])-x,x-float(box[2])))
+		var dz:=maxf(0.0,maxf(float(box[1])-z,z-float(box[3])))
+		nearest=minf(nearest,sqrt(dx*dx+dz*dz))
+		if nearest<=90.0:return nearest
+	return nearest
+
 static func height(x: int,z: int,seed_id: int,world: String)->float:
 	if world!="overworld":return legacy(x,z,seed_id,world)
 	var r2:=float(x)*float(x)+float(z)*float(z)
 	if r2<=4096.0:return legacy(x,z,seed_id,world)
-	if absi(x)>WORLD_LIMIT or absi(z)>WORLD_LIMIT:return DEEP
+	if absi(x)>WORLD_LIMIT or absi(z)>WORLD_LIMIT:return Hydro.ABYSS
 	var h:=DEEP
 	for id: int in range(SHAPES.size()):
 		h=maxf(h,island_height(x,z,seed_id,id))
+	if h>SEA:return Hydro.lake_height(float(x),float(z),h)
+	if h<=DEEP and r2>640000.0:
+		var distance:=offshore_distance(x,z)
+		if distance>90.0:return Hydro.ocean_floor(distance,.5+.5*noise(x,z,seed_id+3921,440.0))
 	return h
 
 static func valley_axis(z:float)->float:

@@ -33,7 +33,7 @@ static func prepare_cases() -> void:
 ## Large edited worlds avoid a full dictionary scan for every loaded chunk.
 const MAX_SPARSE_SCAN:=4096
 
-static func mesh_samples(state: RefCounted,start: Vector2i,width: int,bottom: int=MIN_Y,top: int=MAX_Y) -> Dictionary:
+static func mesh_samples(state: RefCounted,start: Vector2i,width: int,bottom: int=Vertical.LEGACY_BOTTOM,top: int=MAX_Y) -> Dictionary:
 	var world: String=state.occupied
 	var side:=width+1
 	var layers:=top-bottom+1
@@ -118,8 +118,8 @@ static func slab_ranges(state:RefCounted,start:Vector2i,width:int)->Array[Vector
 			local_edits.append(int(part[1]))
 	var ranges:Array[Vector2i]=[]
 	var natural_caves:Array[Dictionary]=state.cave_bands(start,width)
-	if natural_caves.is_empty() and hi<MAX_Y and local_edits.all(func(y:int)->bool:return y<=MAX_Y):
-		ranges.append(Vector2i(MIN_Y,MAX_Y))
+	if natural_caves.is_empty() and lo>=Vertical.LEGACY_BOTTOM and hi<MAX_Y and local_edits.all(func(y:int)->bool:return y>=Vertical.LEGACY_BOTTOM and y<=MAX_Y):
+		ranges.append(Vector2i(Vertical.LEGACY_BOTTOM,MAX_Y))
 		return ranges
 	# Include every slab intersecting the sloped surface, plus edited cells on both
 	# sides of slab boundaries. Interior solid slabs without edits are not sampled.

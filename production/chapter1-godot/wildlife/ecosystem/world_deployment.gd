@@ -1,6 +1,7 @@
 extends RefCounted
 ## Owner-authorized Chapter I candidate deployment, independent of scientific/AAA review.
 const PATH="res://wildlife/ecosystem/world_deployment.json"
+const Hydro=preload("res://frontier/water_geography.gd")
 const Land=preload("res://frontier/world_landforms.gd")
 const Regions=preload("res://frontier/island_regions.gd")
 const Roster=preload("res://wildlife/ecosystem/flight_roster.gd")
@@ -36,32 +37,34 @@ static func closest_island(x:float,z:float)->int:
 	return id
 
 # Candidate pools may include species that fail physical site checks.
-# No freshwater body is certified by the current ocean system.
+# Contained basins are independent habitat zones at the shared water datum.
 func candidates(seed_id:int,cell:Vector2i,wet:bool,height:float)->Array[String]:
 	var x:float=(float(cell.x)+.5)*16.0
 	var z:float=(float(cell.y)+.5)*16.0
-	var island:=closest_island(x,z) if wet else Regions.island_at(x,z,seed_id)
+	var lake:=Hydro.lake_at(x,z) if wet else []
+	var water_type:=Hydro.water_type(x,z) if wet else "none"
+	var island:=int(lake[0]) if water_type=="fresh" and not lake.is_empty() else (closest_island(x,z) if wet else Regions.island_at(x,z,seed_id))
 	if island<0:return []
 	var hash_value:=posmod(hash("world-fauna:%d:%d:%d"%[seed_id,cell.x,cell.y]),1000000)
 	if hash_value%100<28:return []
-	var paleo:=island in PALEO_ISLANDS and posmod(floori(float(hash_value)/100.0),100)<58
+	var paleo:=water_type!="fresh" and island in PALEO_ISLANDS and posmod(floori(float(hash_value)/100.0),100)<58
 	var label:="paleo" if paleo else "living"
 	var result:Array[String]=[]
 	var habitat:Array=ZONES[island]
 	if not wet:
 		if height>110.0:habitat=["mountain","tundra","polar"]
-		elif height<3.0:habitat=["coast","grassland","wetland","river"]
+		elif height<3.0:habitat=["coast","grassland","wetland","river"] if Hydro.near_freshwater(x,z) else ["coast","grassland"]
 		else:
 			habitat=habitat.duplicate()
 			# River/wetland animals require actual lowland terrain; avoid mountaintops.
-			if height>18.0:
+			if not Hydro.near_freshwater(x,z):
 				habitat.erase("river")
 				habitat.erase("wetland")
 	for medium:String in (["water"] if wet else ["land","air"]):
 		for id:String in pools.get("%d:%s:%s"%[island,medium,label],[]):
 			var row:Dictionary=entries[id]
 			if wet:
-				if row.water_type!="marine":continue
+				if row.water_type!=water_type:continue
 			elif not paleo:
 				var match_found:=false
 				for h in row.habitats:
