@@ -58,6 +58,11 @@ jobs:
           assert len(reports) == 8 and len(rows) == len(ids) == summary["passed"] == 256
           PY
           exit "$status"
+      - name: Actual Chapter I wildlife smoke
+        if: success() || failure()
+        run: |
+          set -o pipefail
+          Godot_v4.7.2-stable_linux.x86_64 --headless --path . --script res://wildlife/ecosystem/qa/chapter_wildlife_smoke.gd -- --qa-fresh --p05-catalog-stream 2>&1 | tee qa-reports/chapter-wildlife.log
       - name: Preserve evidence
         if: always()
         uses: actions/upload-artifact@v4

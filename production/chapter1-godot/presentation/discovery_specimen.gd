@@ -76,7 +76,7 @@ func build()->void:
 	var studio_sky:=Sky.new()
 	studio_sky.sky_material=sky_mat
 	lighting.sky=studio_sky
-	lighting.reflected_light_source=Environment.REFLECTED_SOURCE_SKY
+	# Keep the engine default reflection source; unsupported enum broke native import.
 	lighting.tonemap_mode=Environment.TONE_MAPPER_FILMIC
 	env.environment=lighting
 	stage.add_child(env)

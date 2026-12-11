@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/wildlife-geography-gate.yml'
       - 'production/chapter1-godot/wildlife/ecosystem/qa/world_site_gate.gd'
+      - 'production/chapter1-godot/presentation/discovery_specimen.gd'
 permissions:
   contents: read
 jobs:

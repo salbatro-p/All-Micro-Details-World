@@ -138,15 +138,15 @@ func _site(cell: Vector2i,player: CharacterBody3D) -> Dictionary:
 		var q:=PhysicsRayQueryParameters3D.create(p+Vector3.UP*4.0,p-Vector3.UP*.5,1)
 		var hit:=get_world_3d().direct_space_state.intersect_ray(q)
 		if hit.is_empty() or absf(float(hit.position.y)-p.y)>.25:return {}
+	var max_grade:=0.0
+	if not wet:
+		for v:Vector3 in [Vector3.RIGHT,Vector3.LEFT,Vector3.FORWARD,Vector3.BACK]:
+			max_grade=maxf(max_grade,absf(host.ground(p.x+v.x,p.z+v.z)-p.y))
 	var valid:Array[String]=[]
 	for id:String in choices:
 		if not Roster.allows(id) or not core.definitions.has(id):continue
 		var d:Dictionary=core.definitions[id]
-		if not wet:
-			var suitable:=true
-			for v:Vector3 in [Vector3.RIGHT,Vector3.LEFT,Vector3.FORWARD,Vector3.BACK]:
-				if absf(host.ground(p.x+v.x,p.z+v.z)-p.y)>float(d.max_slope):suitable=false
-			if not suitable:continue
+		if not wet and max_grade>float(d.max_slope):continue
 		valid.append(id)
 		# Keep the whole valid pool. Actual loading remains one attempt per scan.
 	if valid.is_empty():return {}
@@ -253,8 +253,12 @@ func _scan(player: CharacterBody3D) -> void:
 			total_captures+=1
 			_remove(key)
 		elif body.failed:
+			var next_attempt:=int(entries[key].get("attempt",0))+1
 			_remove(key,false)
 			retry[key]=elapsed+30.0
+			attempt_cursor.erase(key)
+			attempt_cursor[key]=next_attempt
+			while attempt_cursor.size()>MAX_RECORDS:attempt_cursor.erase(attempt_cursor.keys()[0])
 		elif body.global_position.distance_to(player.global_position)>DESPAWN_DISTANCE or not host.chunks.has(cell_at(body.global_position)):
 			_remove(key)
 	for key in retry.keys():
@@ -278,7 +282,9 @@ func _scan(player: CharacterBody3D) -> void:
 			attempt_cursor.erase(key)
 			attempt_cursor[key]=attempt+1
 			while attempt_cursor.size()>MAX_RECORDS:attempt_cursor.erase(attempt_cursor.keys()[0])
-		else:attempt_cursor.erase(key)
+		else:
+			entries[key]["attempt"]=attempt
+			attempt_cursor.erase(key)
 		return
 
 func _neighbors() -> void:
