@@ -9888,9 +9888,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "brachiosaurus_altithorax"
+        "profile": "brachiosaurus_altithorax",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax.glb"
       }
     },
     {
@@ -9926,9 +9927,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "diplodocus_carnegii"
+        "profile": "diplodocus_carnegii",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii.glb"
       }
     },
     {
@@ -9964,9 +9966,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "apatosaurus_ajax"
+        "profile": "apatosaurus_ajax",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax.glb"
       }
     },
     {
@@ -10002,9 +10005,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "giraffatitan_brancai"
+        "profile": "giraffatitan_brancai",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai.glb"
       }
     },
     {
@@ -10039,9 +10043,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "argentinosaurus_huinculensis"
+        "profile": "argentinosaurus_huinculensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis.glb"
       }
     },
     {
@@ -10076,9 +10081,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "patagotitan_mayorum"
+        "profile": "patagotitan_mayorum",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum.glb"
       }
     },
     {

@@ -1,0 +1,607 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "brachiosaurus_altithorax",
+      "path": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax.glb",
+          "triangles": 25980
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax_lod1.glb",
+          "triangles": 9522
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax_lod2.glb",
+          "triangles": 3664
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "giraffatitan_brancai",
+      "path": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai.glb",
+          "triangles": 25980
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai_lod1.glb",
+          "triangles": 9522
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai_lod2.glb",
+          "triangles": 3664
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "diplodocus_carnegii",
+      "path": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii.glb",
+          "triangles": 25452
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii_lod1.glb",
+          "triangles": 9340
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii_lod2.glb",
+          "triangles": 3600
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "apatosaurus_ajax",
+      "path": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax.glb",
+          "triangles": 25452
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax_lod1.glb",
+          "triangles": 9340
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax_lod2.glb",
+          "triangles": 3600
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "argentinosaurus_huinculensis",
+      "path": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis.glb",
+          "triangles": 24396
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis_lod1.glb",
+          "triangles": 8976
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis_lod2.glb",
+          "triangles": 3472
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "patagotitan_mayorum",
+      "path": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum.glb",
+          "triangles": 24396
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum_lod1.glb",
+          "triangles": 8976
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum_lod2.glb",
+          "triangles": 3472
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "brachiosaurus_altithorax",
+      "levels": [
+        {
+          "filename": "brachiosaurus_altithorax.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax.glb",
+          "vertices": 15143,
+          "triangles": 25980,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1661568,
+          "sha": "608ec007ffd2e3ac14d93cdb788dc50d3a46465f"
+        },
+        {
+          "filename": "brachiosaurus_altithorax_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax_lod1.glb",
+          "vertices": 6110,
+          "triangles": 9522,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 813096,
+          "sha": "2b7110b00f1c17a05d8ad1552f09a2c53fa2987e"
+        },
+        {
+          "filename": "brachiosaurus_altithorax_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/brachiosaurus_altithorax_lod2.glb",
+          "vertices": 2718,
+          "triangles": 3664,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 498572,
+          "sha": "a4193aaea3e8ece203f4c4adf3878efb6eb70093"
+        }
+      ]
+    },
+    {
+      "id": "giraffatitan_brancai",
+      "levels": [
+        {
+          "filename": "giraffatitan_brancai.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai.glb",
+          "vertices": 15143,
+          "triangles": 25980,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1661584,
+          "sha": "59d180828dfd7a5fd7fbbb2142705469b64063d8"
+        },
+        {
+          "filename": "giraffatitan_brancai_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai_lod1.glb",
+          "vertices": 6110,
+          "triangles": 9522,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 813108,
+          "sha": "1af4cbbb727f2a31c55c94c186e1de03ce145c48"
+        },
+        {
+          "filename": "giraffatitan_brancai_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/giraffatitan_brancai_lod2.glb",
+          "vertices": 2718,
+          "triangles": 3664,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 498588,
+          "sha": "f2fe56535415afa34df0b2e5171edce70ee35e6a"
+        }
+      ]
+    },
+    {
+      "id": "diplodocus_carnegii",
+      "levels": [
+        {
+          "filename": "diplodocus_carnegii.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii.glb",
+          "vertices": 14821,
+          "triangles": 25452,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1632068,
+          "sha": "78999477060dd614a6990f55074939817ea60a3f"
+        },
+        {
+          "filename": "diplodocus_carnegii_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii_lod1.glb",
+          "vertices": 5984,
+          "triangles": 9340,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 801856,
+          "sha": "54d6bf29829b9c9f67368bb6211e11b18382051d"
+        },
+        {
+          "filename": "diplodocus_carnegii_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/diplodocus_carnegii_lod2.glb",
+          "vertices": 2664,
+          "triangles": 3600,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 493932,
+          "sha": "7511f80fbd4d6ebf06b8f91ea1fc881e28dc0366"
+        }
+      ]
+    },
+    {
+      "id": "apatosaurus_ajax",
+      "levels": [
+        {
+          "filename": "apatosaurus_ajax.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax.glb",
+          "vertices": 14821,
+          "triangles": 25452,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1632048,
+          "sha": "e15ac517ec81dba30e9400b705180f96b4c0a838"
+        },
+        {
+          "filename": "apatosaurus_ajax_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax_lod1.glb",
+          "vertices": 5984,
+          "triangles": 9340,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 801840,
+          "sha": "3466fde26cdfb1a1c019c4ff5ea910f616170f4e"
+        },
+        {
+          "filename": "apatosaurus_ajax_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/apatosaurus_ajax_lod2.glb",
+          "vertices": 2664,
+          "triangles": 3600,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 493916,
+          "sha": "e0559b08c450b21ad147bb5f886f89686e83eb5b"
+        }
+      ]
+    },
+    {
+      "id": "argentinosaurus_huinculensis",
+      "levels": [
+        {
+          "filename": "argentinosaurus_huinculensis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis.glb",
+          "vertices": 14177,
+          "triangles": 24396,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1572980,
+          "sha": "68d6c606d77b62783c6947dbcec46a65b0034b95"
+        },
+        {
+          "filename": "argentinosaurus_huinculensis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis_lod1.glb",
+          "vertices": 5732,
+          "triangles": 8976,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 779300,
+          "sha": "93f823a7358df1830df50ba092a951355b732c54"
+        },
+        {
+          "filename": "argentinosaurus_huinculensis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/argentinosaurus_huinculensis_lod2.glb",
+          "vertices": 2556,
+          "triangles": 3472,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 484552,
+          "sha": "768ae12b59bc05713ce7880bbbb1ac36545d54c7"
+        }
+      ]
+    },
+    {
+      "id": "patagotitan_mayorum",
+      "levels": [
+        {
+          "filename": "patagotitan_mayorum.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum.glb",
+          "vertices": 14177,
+          "triangles": 24396,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1573128,
+          "sha": "29b7aa6251785ea3f7209b393057f7f85bca547c"
+        },
+        {
+          "filename": "patagotitan_mayorum_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum_lod1.glb",
+          "vertices": 5732,
+          "triangles": 8976,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 779448,
+          "sha": "6bcd4a1b5b93baff117a3e27ab2bd08a82b4cfb8"
+        },
+        {
+          "filename": "patagotitan_mayorum_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch34/patagotitan_mayorum_lod2.glb",
+          "vertices": 2556,
+          "triangles": 3472,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 484696,
+          "sha": "4f0fa9f151e7711a4b2e130896f877d22f59a1c6"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "static_checks": "passed",
+    "godot_native": "NOT_RUN",
+    "visual_review": "NOT_RUN",
+    "narrative_approval": "NOT_GRANTED"
+  }
+}
