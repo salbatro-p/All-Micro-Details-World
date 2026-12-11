@@ -19,6 +19,38 @@
             "feed"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "octopus_vulgaris_lod1.glb",
+          "sha": "7cedee272439bf816231e596c08db42c1bdfa449",
+          "bytes": 703996,
+          "vertices": 7318,
+          "triangles": 11600,
+          "joints": 43,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "octopus_vulgaris_lod2.glb",
+          "sha": "5f2b01e74ebc645e8d1317b08f94c5b792069431",
+          "bytes": 405520,
+          "vertices": 1727,
+          "triangles": 2858,
+          "joints": 43,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -31,6 +63,38 @@
           "bytes": 2384220,
           "vertices": 37230,
           "triangles": 63136,
+          "joints": 57,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "architeuthis_dux_lod1.glb",
+          "sha": "2bb9a1cf827a8b125120369992029f8b145715ce",
+          "bytes": 877592,
+          "vertices": 9532,
+          "triangles": 15200,
+          "joints": 57,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "architeuthis_dux_lod2.glb",
+          "sha": "619a9a2d94dce5497c4549a339967cf33545484b",
+          "bytes": 490140,
+          "vertices": 2283,
+          "triangles": 3786,
           "joints": 57,
           "clips": [
             "idle",
@@ -61,6 +125,38 @@
             "feed"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "sepia_officinalis_lod1.glb",
+          "sha": "a6681527908fc9352d032a1a801bc164fbb55d25",
+          "bytes": 877664,
+          "vertices": 9532,
+          "triangles": 15200,
+          "joints": 57,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "sepia_officinalis_lod2.glb",
+          "sha": "30fd464a8cc59fb0b5de5abf8c62046a5fffbdfc",
+          "bytes": 490224,
+          "vertices": 2283,
+          "triangles": 3786,
+          "joints": 57,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -73,6 +169,38 @@
           "bytes": 1263992,
           "vertices": 15046,
           "triangles": 27328,
+          "joints": 75,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "nautilus_pompilius_lod1.glb",
+          "sha": "75d36c65f1ace301ad4b4bd28b98e27abb245ba6",
+          "bytes": 787388,
+          "vertices": 6430,
+          "triangles": 11088,
+          "joints": 75,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "nautilus_pompilius_lod2.glb",
+          "sha": "71f59e5c48c76644f414303a8855dc780f417159",
+          "bytes": 648632,
+          "vertices": 3906,
+          "triangles": 6472,
           "joints": 75,
           "clips": [
             "idle",
@@ -105,6 +233,42 @@
             "defend"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "homarus_americanus_lod1.glb",
+          "sha": "76459035335d2d0ff7b1c5dce534ad2703326875",
+          "bytes": 817944,
+          "vertices": 7816,
+          "triangles": 12970,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "homarus_americanus_lod2.glb",
+          "sha": "bf7ecc2ae7c6871370e5224f19540798d62e485f",
+          "bytes": 644212,
+          "vertices": 4653,
+          "triangles": 7212,
+          "joints": 49,
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -117,6 +281,42 @@
           "bytes": 954392,
           "vertices": 11638,
           "triangles": 20312,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "carcinus_maenas_lod1.glb",
+          "sha": "e65968c502395246a7a4983070a3dc0cccf6c4d3",
+          "bytes": 594916,
+          "vertices": 5108,
+          "triangles": 8288,
+          "joints": 35,
+          "clips": [
+            "idle",
+            "walk",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "defend"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "carcinus_maenas_lod2.glb",
+          "sha": "a54542470eea2d55225dd0c9020457228daf246b",
+          "bytes": 501948,
+          "vertices": 3414,
+          "triangles": 5216,
           "joints": 35,
           "clips": [
             "idle",

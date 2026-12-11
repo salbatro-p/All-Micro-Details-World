@@ -8,3 +8,5 @@ Batch17: six additional three-level GLB candidates committed. Native test now ta
 Batch18: eight additional three-level GLB candidates committed. Native regression test now targets 22 candidates across batches15/17/18. Playable 170/271 skinned candidates, 101 procedural. Native run pending.
 
 Batch19: three additional three-level candidates. Native regression targets 25 candidates. Playable 173/271 skinned, 98 procedural. Native run pending.
+
+Batch20: six additional three-level candidates. Native regression targets 31 candidates. Playable 179/271 skinned, 92 procedural. Native run pending.
