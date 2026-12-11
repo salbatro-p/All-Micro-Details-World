@@ -9457,9 +9457,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "spinosaurus_aegyptiacus"
+        "profile": "spinosaurus_aegyptiacus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus.glb"
       }
     },
     {
@@ -9536,9 +9537,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "giganotosaurus_carolinii"
+        "profile": "giganotosaurus_carolinii",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii.glb"
       }
     },
     {
@@ -9615,9 +9617,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "baryonyx_walkeri"
+        "profile": "baryonyx_walkeri",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri.glb"
       }
     },
     {

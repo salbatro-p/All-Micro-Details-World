@@ -1,0 +1,310 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "spinosaurus_aegyptiacus",
+      "path": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus.glb",
+          "triangles": 19040
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus_lod1.glb",
+          "triangles": 8992
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus_lod2.glb",
+          "triangles": 5424
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "baryonyx_walkeri",
+      "path": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri.glb",
+          "triangles": 19040
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri_lod1.glb",
+          "triangles": 8992
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri_lod2.glb",
+          "triangles": 5424
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "giganotosaurus_carolinii",
+      "path": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii.glb",
+          "triangles": 17352
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii_lod1.glb",
+          "triangles": 8200
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii_lod2.glb",
+          "triangles": 5080
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "spinosaurus_aegyptiacus",
+      "levels": [
+        {
+          "filename": "spinosaurus_aegyptiacus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus.glb",
+          "vertices": 11639,
+          "triangles": 19040,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1256616,
+          "sha": "7e04f04ccdd0346f0f46f92940ed728dad665a5d"
+        },
+        {
+          "filename": "spinosaurus_aegyptiacus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus_lod1.glb",
+          "vertices": 6157,
+          "triangles": 8992,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 740892,
+          "sha": "ad1f20ae1bae2a41aeeab38bc8cc41809ff3906c"
+        },
+        {
+          "filename": "spinosaurus_aegyptiacus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch32/spinosaurus_aegyptiacus_lod2.glb",
+          "vertices": 4115,
+          "triangles": 5424,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 551048,
+          "sha": "996b36ddb3e08eb5108380686a7157958090d2c1"
+        }
+      ]
+    },
+    {
+      "id": "baryonyx_walkeri",
+      "levels": [
+        {
+          "filename": "baryonyx_walkeri.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri.glb",
+          "vertices": 11639,
+          "triangles": 19040,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1256664,
+          "sha": "07533c1d2ef04ef62a117a42cfa16a9392341ad3"
+        },
+        {
+          "filename": "baryonyx_walkeri_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri_lod1.glb",
+          "vertices": 6157,
+          "triangles": 8992,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 740928,
+          "sha": "a30e35e4b7812b3816129a19c6f043cc74b054dd"
+        },
+        {
+          "filename": "baryonyx_walkeri_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch32/baryonyx_walkeri_lod2.glb",
+          "vertices": 4115,
+          "triangles": 5424,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 551096,
+          "sha": "5076ad4cedfa9f7b8447155333e259375981a232"
+        }
+      ]
+    },
+    {
+      "id": "giganotosaurus_carolinii",
+      "levels": [
+        {
+          "filename": "giganotosaurus_carolinii.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii.glb",
+          "vertices": 10626,
+          "triangles": 17352,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1163344,
+          "sha": "46029c91f3dd490ba7c635b6ca94e8c4ef373413"
+        },
+        {
+          "filename": "giganotosaurus_carolinii_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii_lod1.glb",
+          "vertices": 5614,
+          "triangles": 8200,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 692332,
+          "sha": "854addc227b032aaa81970922e7ce59cdd5e9fd9"
+        },
+        {
+          "filename": "giganotosaurus_carolinii_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch32/giganotosaurus_carolinii_lod2.glb",
+          "vertices": 3816,
+          "triangles": 5080,
+          "joints": 36,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 525436,
+          "sha": "290783ae8265590b6c1bdc67a869db6348481e15"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "static_checks": "passed",
+    "godot_native": "NOT_RUN",
+    "visual_review": "NOT_RUN",
+    "narrative_approval": "NOT_GRANTED"
+  }
+}
