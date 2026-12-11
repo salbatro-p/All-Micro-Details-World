@@ -22,5 +22,8 @@ func _initialize() -> void:
 	check(Population.capture_allowed("chase",.8,.8,.5,true,true),"eligible contact")
 	check(Population.cell_at(Vector3(-.1,0,-.1))==Vector2i(-1,-1),"negative cell")
 	check(Population.MAX_INDIVIDUALS==4,"bounded population")
+	var memory:=Core.fresh()
+	memory.state="recover"
+	check(Core.step(fox,memory,{},0.1)=="recover","recovery cannot immediately resume hunting")
 	print("P05 predation rule failures: ",fail)
 	quit(1 if fail else 0)

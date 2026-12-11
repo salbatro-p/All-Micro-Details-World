@@ -96,7 +96,11 @@ func _edge(a: Vector3,b: Vector3) -> bool:
 	start.origin.y=maxf(a.y,b.y)+lift
 	var end:=b
 	end.y=start.origin.y
-	return not test_move(start,end-start.origin,null,0.025,true)
+	var collision:=KinematicCollision3D.new()
+	if not test_move(start,end-start.origin,collision,0.025,true): return true
+	# A chase may approach the selected prey, but not other solids. The actual
+	# movement remains collision-resolved, and capture still requires contact.
+	return memory.get("state","")=="chase" and is_instance_valid(hunt_target) and collision.get_collider()==hunt_target and _clear_line(a,hunt_target.global_position)
 
 func _open_initial() -> bool:
 	for ring in range(3):
@@ -251,6 +255,7 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 	if not heading.is_zero_approx(): rotation.y=lerp_angle(rotation.y,atan2(-heading.x,-heading.z),minf(1.0,dt*8.0))
 	var speed:=float(definition.run_mps if memory.state in ["flee","chase"] else definition.walk_mps)
 	if memory.state=="stalk": speed*=0.65
+	if memory.state=="chase" and not is_instance_valid(hunt_target): desired=Vector3.ZERO
 	var target:=desired*speed
 	velocity.x=move_toward(velocity.x,target.x,dt*8.0)
 	velocity.z=move_toward(velocity.z,target.z,dt*8.0)

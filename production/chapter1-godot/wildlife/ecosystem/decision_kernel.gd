@@ -60,6 +60,7 @@ static func step(d: Dictionary, memory: Dictionary, env: Dictionary, dt: float) 
 		elif threat*float(d.fear)>=0.3 or d.family in ["herbivore","bird","aquatic"]:
 			next = "flee" if escape and float(memory.stamina)>0.12 else "watch"
 		else: next = "watch"
+	elif previous=="recover" and float(memory.state_seconds)<2.0: next = "recover"
 	elif float(memory.stamina)<0.2: next = "recover"
 	elif float(memory.thirst)>=0.55 and env.get("water_available",false): next = "drink"
 	elif d.family=="predator" and float(memory.hunger)>0.65 and prey_visible and (not prey_is_player or env.get("player_vulnerable",false)):
