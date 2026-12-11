@@ -8888,9 +8888,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "thylacinus_cynocephalus"
+        "profile": "thylacinus_cynocephalus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus.glb"
       }
     },
     {
@@ -8963,9 +8964,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "procoptodon_goliah"
+        "profile": "procoptodon_goliah",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah.glb"
       }
     },
     {
@@ -9000,9 +9002,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "thylacoleo_carnifex"
+        "profile": "thylacoleo_carnifex",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex.glb"
       }
     },
     {

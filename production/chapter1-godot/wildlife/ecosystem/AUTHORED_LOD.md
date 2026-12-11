@@ -24,3 +24,5 @@ Batch25: four extinct megaherbivore review candidates, 12 authored LOD files; 20
 Batch26: eight extinct terrestrial megafauna candidates, 24 authored LOD files; 210/256 revised production target, 46 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 62 candidates; native run pending.
 
 Batch27: four extinct terrestrial mammal candidates; 12 authored LOD files. 214/256 revised production target, 42 extinct nonmarine candidates pending, 15 marine deferred. Native regression targets 66 candidates; native run pending.
+
+Batch28: three extinct terrestrial marsupial candidates; 9 authored LOD files. 217/256 revised production target, 39 nonmarine candidates pending, 15 marine deferred. Native regression targets 69 candidates; native run pending. Procoptodon has dedicated biped geometry and rig, alternating in-place gait candidates (no confirmed hopping reconstruction).

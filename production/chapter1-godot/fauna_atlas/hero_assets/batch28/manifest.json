@@ -1,0 +1,304 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "thylacinus_cynocephalus",
+      "path": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus.glb",
+          "triangles": 21240
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus_lod1.glb",
+          "triangles": 8128
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus_lod2.glb",
+          "triangles": 4072
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "thylacoleo_carnifex",
+      "path": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex.glb",
+          "triangles": 22428
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex_lod1.glb",
+          "triangles": 8524
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex_lod2.glb",
+          "triangles": 4240
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "procoptodon_goliah",
+      "path": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah.glb",
+          "triangles": 12816
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah_lod1.glb",
+          "triangles": 4556
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah_lod2.glb",
+          "triangles": 1884
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "thylacinus_cynocephalus",
+      "levels": [
+        {
+          "filename": "thylacinus_cynocephalus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus.glb",
+          "vertices": 12931,
+          "triangles": 21240,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1344228,
+          "sha": "b68dc4037f2d07cd3f00f5ceeae7078390363d70"
+        },
+        {
+          "filename": "thylacinus_cynocephalus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus_lod1.glb",
+          "vertices": 5576,
+          "triangles": 8128,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 656952,
+          "sha": "b7084f10d8c7da670b116a0aa01ea088ac584518"
+        },
+        {
+          "filename": "thylacinus_cynocephalus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacinus_cynocephalus_lod2.glb",
+          "vertices": 3116,
+          "triangles": 4072,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 431152,
+          "sha": "f1bc7442fbbe5a7530ef21bf321d33c4f0b63cec"
+        }
+      ]
+    },
+    {
+      "id": "thylacoleo_carnifex",
+      "levels": [
+        {
+          "filename": "thylacoleo_carnifex.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex.glb",
+          "vertices": 13672,
+          "triangles": 22428,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1411776,
+          "sha": "d873efe602d3865f019946d986cdeef5184514a1"
+        },
+        {
+          "filename": "thylacoleo_carnifex_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex_lod1.glb",
+          "vertices": 5864,
+          "triangles": 8524,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 682376,
+          "sha": "f4b941ee220dec2fe4ff3253c78f3f3315df39b6"
+        },
+        {
+          "filename": "thylacoleo_carnifex_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch28/thylacoleo_carnifex_lod2.glb",
+          "vertices": 3260,
+          "triangles": 4240,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 443480,
+          "sha": "a75d810967df7a2547df655a3e5c23cde7a0075d"
+        }
+      ]
+    },
+    {
+      "id": "procoptodon_goliah",
+      "levels": [
+        {
+          "filename": "procoptodon_goliah.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah.glb",
+          "vertices": 7615,
+          "triangles": 12816,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 854720,
+          "sha": "f89e86aebccc8e2e57b381fe21a1715ac50233c9"
+        },
+        {
+          "filename": "procoptodon_goliah_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah_lod1.glb",
+          "vertices": 3044,
+          "triangles": 4556,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 426508,
+          "sha": "aeb51dd79932cc24d520ac631520dcffd8fb2ac7"
+        },
+        {
+          "filename": "procoptodon_goliah_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch28/procoptodon_goliah_lod2.glb",
+          "vertices": 1464,
+          "triangles": 1884,
+          "joints": 29,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 280684,
+          "sha": "57c483a987d961fc140bfcf9cb113ce988987017"
+        }
+      ]
+    }
+  ]
+}
