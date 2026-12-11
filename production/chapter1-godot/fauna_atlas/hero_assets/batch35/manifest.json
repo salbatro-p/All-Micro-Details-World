@@ -1,0 +1,131 @@
+{
+  "status": "unverified_parametric_candidate",
+  "static_validation": "passed",
+  "native_godot": "NOT_RUN",
+  "assets": [
+    {
+      "id": "stegosaurus_stenops",
+      "path": "res://fauna_atlas/hero_assets/batch35/stegosaurus_stenops.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch35/stegosaurus_stenops.glb",
+          "triangles": 32476,
+          "vertices": 19585,
+          "joints": 37,
+          "bytes": 1995592
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch35/stegosaurus_stenops_lod1.glb",
+          "triangles": 11856,
+          "vertices": 8247,
+          "joints": 37,
+          "bytes": 931376
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch35/stegosaurus_stenops_lod2.glb",
+          "triangles": 3900,
+          "vertices": 3621,
+          "joints": 37,
+          "bytes": 502828
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "kentrosaurus_aethiopicus",
+      "path": "res://fauna_atlas/hero_assets/batch35/kentrosaurus_aethiopicus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch35/kentrosaurus_aethiopicus.glb",
+          "triangles": 34576,
+          "vertices": 20485,
+          "joints": 37,
+          "bytes": 2085560
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch35/kentrosaurus_aethiopicus_lod1.glb",
+          "triangles": 12484,
+          "vertices": 8331,
+          "joints": 37,
+          "bytes": 944928
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch35/kentrosaurus_aethiopicus_lod2.glb",
+          "triangles": 4080,
+          "vertices": 3441,
+          "joints": 37,
+          "bytes": 491996
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "ankylosaurus_magniventris",
+      "path": "res://fauna_atlas/hero_assets/batch35/ankylosaurus_magniventris.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch35/ankylosaurus_magniventris.glb",
+          "triangles": 49504,
+          "vertices": 30526,
+          "joints": 37,
+          "bytes": 2987748
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch35/ankylosaurus_magniventris_lod1.glb",
+          "triangles": 15940,
+          "vertices": 10713,
+          "joints": 37,
+          "bytes": 1158284
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch35/ankylosaurus_magniventris_lod2.glb",
+          "triangles": 4572,
+          "vertices": 3603,
+          "joints": 37,
+          "bytes": 509664
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "euoplocephalus_tutus",
+      "path": "res://fauna_atlas/hero_assets/batch35/euoplocephalus_tutus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch35/euoplocephalus_tutus.glb",
+          "triangles": 49504,
+          "vertices": 30526,
+          "joints": 37,
+          "bytes": 2987660
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch35/euoplocephalus_tutus_lod1.glb",
+          "triangles": 15940,
+          "vertices": 10713,
+          "joints": 37,
+          "bytes": 1158216
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch35/euoplocephalus_tutus_lod2.glb",
+          "triangles": 4572,
+          "vertices": 3603,
+          "joints": 37,
+          "bytes": 509572
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ]
+}

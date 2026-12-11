@@ -10121,9 +10121,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "stegosaurus_stenops"
+        "profile": "stegosaurus_stenops",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch35/stegosaurus_stenops.glb"
       }
     },
     {
@@ -10160,9 +10161,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "ankylosaurus_magniventris"
+        "profile": "ankylosaurus_magniventris",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch35/ankylosaurus_magniventris.glb"
       }
     },
     {
@@ -10199,9 +10201,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "euoplocephalus_tutus"
+        "profile": "euoplocephalus_tutus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch35/euoplocephalus_tutus.glb"
       }
     },
     {
@@ -10236,9 +10239,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "kentrosaurus_aethiopicus"
+        "profile": "kentrosaurus_aethiopicus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch35/kentrosaurus_aethiopicus.glb"
       }
     },
     {
