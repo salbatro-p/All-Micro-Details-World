@@ -19,6 +19,38 @@
             "feed"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "hippocampus_hippocampus_lod1.glb",
+          "sha": "15e0079394afdde7fa6e04956b7b1b9542e4ddf8",
+          "bytes": 423760,
+          "vertices": 4027,
+          "triangles": 7100,
+          "joints": 18,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "hippocampus_hippocampus_lod2.glb",
+          "sha": "6b6b4f24bebb50502e7d31c09fccf960124ff989",
+          "bytes": 276112,
+          "vertices": 1349,
+          "triangles": 2144,
+          "joints": 18,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -41,6 +73,40 @@
             "bite"
           ],
           "texture_size": 128
+        },
+        {
+          "filename": "otodus_megalodon_lod1.glb",
+          "sha": "d11e70ee02baefbd71dd317586c8a0b6587e66b8",
+          "bytes": 451624,
+          "vertices": 4732,
+          "triangles": 8110,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "otodus_megalodon_lod2.glb",
+          "sha": "ab4b8772a9673efa2556eb51a9f7d789e7e06354",
+          "bytes": 282428,
+          "vertices": 1651,
+          "triangles": 2512,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
         }
       ]
     },
@@ -53,6 +119,40 @@
           "bytes": 842576,
           "vertices": 11779,
           "triangles": 21568,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "dunkleosteus_terrelli_lod1.glb",
+          "sha": "dacabf344009a52cc8c9fc45ac0630ed5a9011bd",
+          "bytes": 420800,
+          "vertices": 4159,
+          "triangles": 7152,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
+        },
+        {
+          "filename": "dunkleosteus_terrelli_lod2.glb",
+          "sha": "32ec1e07e89d320da058600bb44529e45d05179a",
+          "bytes": 271116,
+          "vertices": 1435,
+          "triangles": 2192,
           "joints": 14,
           "clips": [
             "idle",

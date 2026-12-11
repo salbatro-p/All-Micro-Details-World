@@ -6,3 +6,5 @@ Catalog static snapshot: 291 archive entries, 271 playable; 166 archive skinned 
 Batch17: six additional three-level GLB candidates committed. Native test now targets 14 candidates across batches15/17. Updated playable skinned count 162/271; procedural 109. No native test run in this change.
 
 Batch18: eight additional three-level GLB candidates committed. Native regression test now targets 22 candidates across batches15/17/18. Playable 170/271 skinned candidates, 101 procedural. Native run pending.
+
+Batch19: three additional three-level candidates. Native regression targets 25 candidates. Playable 173/271 skinned, 98 procedural. Native run pending.
