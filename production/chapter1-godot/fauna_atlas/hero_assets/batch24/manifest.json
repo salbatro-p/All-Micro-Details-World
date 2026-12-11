@@ -1,0 +1,403 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "smilodon_fatalis",
+      "path": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis.glb",
+          "triangles": 29544
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis_lod1.glb",
+          "triangles": 10408
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis_lod2.glb",
+          "triangles": 4838
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "smilodon_populator",
+      "path": "res://fauna_atlas/hero_assets/batch24/smilodon_populator.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_populator.glb",
+          "triangles": 29544
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_populator_lod1.glb",
+          "triangles": 10408
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_populator_lod2.glb",
+          "triangles": 4838
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "panthera_atrox",
+      "path": "res://fauna_atlas/hero_assets/batch24/panthera_atrox.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/panthera_atrox.glb",
+          "triangles": 31104
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/panthera_atrox_lod1.glb",
+          "triangles": 11080
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/panthera_atrox_lod2.glb",
+          "triangles": 5212
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "aenocyon_dirus",
+      "path": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus.glb",
+          "triangles": 41904
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus_lod1.glb",
+          "triangles": 14860
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus_lod2.glb",
+          "triangles": 6412
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "smilodon_fatalis",
+      "levels": [
+        {
+          "filename": "smilodon_fatalis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis.glb",
+          "vertices": 17427,
+          "triangles": 29544,
+          "joints": 29,
+          "bytes": 1762524,
+          "sha": "25541e62c567c9c276e5bf822339ee617ecb10da",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "smilodon_fatalis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis_lod1.glb",
+          "vertices": 6739,
+          "triangles": 10408,
+          "joints": 29,
+          "bytes": 763016,
+          "sha": "4795b48b1bed35294b99d56f3d68c41451b5859e",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "smilodon_fatalis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis_lod2.glb",
+          "vertices": 3509,
+          "triangles": 4838,
+          "joints": 29,
+          "bytes": 463592,
+          "sha": "61eb170903e81b6ebc0b06e776f950e2504e8e1e",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smilodon_populator",
+      "levels": [
+        {
+          "filename": "smilodon_populator.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_populator.glb",
+          "vertices": 17427,
+          "triangles": 29544,
+          "joints": 29,
+          "bytes": 1762592,
+          "sha": "3923b141c3deaef564a4abf9031f5493573d8787",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "smilodon_populator_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_populator_lod1.glb",
+          "vertices": 6739,
+          "triangles": 10408,
+          "joints": 29,
+          "bytes": 763084,
+          "sha": "a4990acb57dfe7a83b0907d922b5f0babf91990c",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "smilodon_populator_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/smilodon_populator_lod2.glb",
+          "vertices": 3509,
+          "triangles": 4838,
+          "joints": 29,
+          "bytes": 463660,
+          "sha": "842ee087a5b0e02aeacc1441d0939680bfcf46e7",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "panthera_atrox",
+      "levels": [
+        {
+          "filename": "panthera_atrox.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/panthera_atrox.glb",
+          "vertices": 18293,
+          "triangles": 31104,
+          "joints": 32,
+          "bytes": 1859680,
+          "sha": "8450cd2a806b50357fd6205c3524eb7fdde2e0e6",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "panthera_atrox_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/panthera_atrox_lod1.glb",
+          "vertices": 7135,
+          "triangles": 11080,
+          "joints": 32,
+          "bytes": 815640,
+          "sha": "13ebdf785aaf7b136c559a122a950ab49806d7b6",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "panthera_atrox_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/panthera_atrox_lod2.glb",
+          "vertices": 3740,
+          "triangles": 5212,
+          "joints": 32,
+          "bytes": 500760,
+          "sha": "6a53be2cf7565c2588730b34a6e165dc11dde3b7",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aenocyon_dirus",
+      "levels": [
+        {
+          "filename": "aenocyon_dirus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus.glb",
+          "vertices": 24668,
+          "triangles": 41904,
+          "joints": 32,
+          "bytes": 2448132,
+          "sha": "12319a42d351e264b37a412dc411ce3b37cf2642",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "aenocyon_dirus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus_lod1.glb",
+          "vertices": 9610,
+          "triangles": 14860,
+          "joints": 32,
+          "bytes": 1039048,
+          "sha": "22e0b6b66f71fd73021f02df146763bfbc0cdc76",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        },
+        {
+          "filename": "aenocyon_dirus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus_lod2.glb",
+          "vertices": 4685,
+          "triangles": 6412,
+          "joints": 32,
+          "bytes": 583048,
+          "sha": "eb7965be480b80b4119310ce2f04434343c8e707",
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ]
+        }
+      ]
+    }
+  ]
+}

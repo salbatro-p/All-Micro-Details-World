@@ -8157,9 +8157,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "smilodon_fatalis"
+        "profile": "smilodon_fatalis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch24/smilodon_fatalis.glb"
       }
     },
     {
@@ -8194,9 +8195,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "smilodon_populator"
+        "profile": "smilodon_populator",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch24/smilodon_populator.glb"
       }
     },
     {
@@ -8231,9 +8233,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "panthera_atrox"
+        "profile": "panthera_atrox",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch24/panthera_atrox.glb"
       }
     },
     {
@@ -8268,9 +8271,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "aenocyon_dirus"
+        "profile": "aenocyon_dirus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch24/aenocyon_dirus.glb"
       }
     },
     {
