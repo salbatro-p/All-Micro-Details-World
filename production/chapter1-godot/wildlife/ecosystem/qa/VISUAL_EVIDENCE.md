@@ -1,0 +1,3 @@
+# Native visual evidence gate
+
+Two 480×360 original Godot studio screenshots per deployed species (512 target). Imported production hero selection, consistent background and lighting, bounds-derived camera, idle and medium-specific motion pose, no model rescaling. Captures checked for nonempty image and minimal foreground coverage, not anatomical accuracy or visual quality. No automatic art approval. Software-rendered GitHub Linux Xvfb run does not measure GPU performance or show actual in-world wildlife. Raw images and per-species manifest are GitHub Actions artifacts. Independent job leaves existing native/geography runs unchanged. Execution pending at commit.

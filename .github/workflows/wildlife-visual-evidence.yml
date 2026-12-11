@@ -1,0 +1,51 @@
+name: Wildlife native visual evidence
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/wildlife-visual-evidence.yml'
+      - 'production/chapter1-godot/wildlife/ecosystem/qa/visual_evidence.gd'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: production/chapter1-godot
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+      - name: Install pinned Godot and virtual display
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 2 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip' -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.7.2-stable_linux.x86_64"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb libgl1-mesa-dri
+      - name: Import
+        run: |
+          set -o pipefail
+          mkdir -p qa-reports/visual
+          Godot_v4.7.2-stable_linux.x86_64 --headless --editor --path . --import --quit 2>&1 | tee qa-reports/import.log
+          if grep -E "SCRIPT ERROR: (Parse Error|Compile Error)|Failed to load script" qa-reports/import.log; then exit 1; fi
+      - name: Native renders
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -o pipefail
+          xvfb-run -a Godot_v4.7.2-stable_linux.x86_64 --path . --rendering-method gl_compatibility --resolution 640x480 --script res://wildlife/ecosystem/qa/visual_evidence.gd 2>&1 | tee qa-reports/visual.log
+      - name: Preserve native images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wildlife-native-visual-evidence
+          path: production/chapter1-godot/qa-reports/
+          retention-days: 14
