@@ -9732,9 +9732,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/creature.gd",
-        "profile": "triceratops_horridus"
+        "profile": "triceratops_horridus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus.glb"
       }
     },
     {
@@ -9770,9 +9771,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "styracosaurus_albertensis"
+        "profile": "styracosaurus_albertensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis.glb"
       }
     },
     {
@@ -9808,9 +9810,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "protoceratops_andrewsi"
+        "profile": "protoceratops_andrewsi",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi.glb"
       }
     },
     {
@@ -9846,9 +9849,10 @@
         "requires_narrative_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pachyrhinosaurus_canadensis"
+        "profile": "pachyrhinosaurus_canadensis",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis.glb"
       }
     },
     {

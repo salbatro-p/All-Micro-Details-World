@@ -1,0 +1,409 @@
+{
+  "status": "unverified_parametric_candidate",
+  "assets": [
+    {
+      "id": "triceratops_horridus",
+      "path": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus.glb",
+          "triangles": 41352
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus_lod1.glb",
+          "triangles": 15144
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus_lod2.glb",
+          "triangles": 5704
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "styracosaurus_albertensis",
+      "path": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis.glb",
+          "triangles": 39672
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis_lod1.glb",
+          "triangles": 14496
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis_lod2.glb",
+          "triangles": 5416
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "protoceratops_andrewsi",
+      "path": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi.glb",
+          "triangles": 37152
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi_lod1.glb",
+          "triangles": 13524
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi_lod2.glb",
+          "triangles": 4984
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "id": "pachyrhinosaurus_canadensis",
+      "path": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis.glb",
+      "lods": [
+        {
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis.glb",
+          "triangles": 41408
+        },
+        {
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis_lod1.glb",
+          "triangles": 15108
+        },
+        {
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis_lod2.glb",
+          "triangles": 5638
+        }
+      ],
+      "status": "NOT_VERIFIED"
+    }
+  ],
+  "species": [
+    {
+      "id": "triceratops_horridus",
+      "levels": [
+        {
+          "filename": "triceratops_horridus.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus.glb",
+          "vertices": 24055,
+          "triangles": 41352,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 2386720,
+          "sha": "56d8c1fd0d8e6884ff5acca1dbb3df5356685173"
+        },
+        {
+          "filename": "triceratops_horridus_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus_lod1.glb",
+          "vertices": 9686,
+          "triangles": 15144,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1037280,
+          "sha": "f98576fb733615d113e63785f5a87f3db81b3d5e"
+        },
+        {
+          "filename": "triceratops_horridus_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/triceratops_horridus_lod2.glb",
+          "vertices": 4181,
+          "triangles": 5704,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 527632,
+          "sha": "3a280e721b833b172de1d7660429bde71af6f2cc"
+        }
+      ]
+    },
+    {
+      "id": "styracosaurus_albertensis",
+      "levels": [
+        {
+          "filename": "styracosaurus_albertensis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis.glb",
+          "vertices": 23065,
+          "triangles": 39672,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 2295512,
+          "sha": "ec0cde293505eabbaeb72a2f6e1681e156edf636"
+        },
+        {
+          "filename": "styracosaurus_albertensis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis_lod1.glb",
+          "vertices": 9266,
+          "triangles": 14496,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 999496,
+          "sha": "0d5c19e9c58c4f9ed8c0acddae6a023cc71360aa"
+        },
+        {
+          "filename": "styracosaurus_albertensis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/styracosaurus_albertensis_lod2.glb",
+          "vertices": 3971,
+          "triangles": 5416,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 509288,
+          "sha": "6530c390fbbd7004bddce56a8b70999c75d7594c"
+        }
+      ]
+    },
+    {
+      "id": "protoceratops_andrewsi",
+      "levels": [
+        {
+          "filename": "protoceratops_andrewsi.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi.glb",
+          "vertices": 21580,
+          "triangles": 37152,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 2158380,
+          "sha": "d02b19adb0c029a02f3cf40cad01d91190f0c7ea"
+        },
+        {
+          "filename": "protoceratops_andrewsi_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi_lod1.glb",
+          "vertices": 8636,
+          "triangles": 13524,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 942504,
+          "sha": "3f44c17c8cc5368f754ebc0a131d3ef4b4dca94e"
+        },
+        {
+          "filename": "protoceratops_andrewsi_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/protoceratops_andrewsi_lod2.glb",
+          "vertices": 3656,
+          "triangles": 4984,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 481456,
+          "sha": "018b26a092837f0e55addb1e86606c9e512605d9"
+        }
+      ]
+    },
+    {
+      "id": "pachyrhinosaurus_canadensis",
+      "levels": [
+        {
+          "filename": "pachyrhinosaurus_canadensis.glb",
+          "level": 0,
+          "path": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis.glb",
+          "vertices": 24100,
+          "triangles": 41408,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 2390708,
+          "sha": "0fec15ac3abb550f8fdc4ae052b142f70bf6dd94"
+        },
+        {
+          "filename": "pachyrhinosaurus_canadensis_lod1.glb",
+          "level": 1,
+          "path": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis_lod1.glb",
+          "vertices": 9676,
+          "triangles": 15108,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 1036208,
+          "sha": "ac8bcb3b4dc0fdc166017733c81844e9df5a188a"
+        },
+        {
+          "filename": "pachyrhinosaurus_canadensis_lod2.glb",
+          "level": 2,
+          "path": "res://fauna_atlas/hero_assets/batch33/pachyrhinosaurus_canadensis_lod2.glb",
+          "vertices": 4146,
+          "triangles": 5638,
+          "joints": 30,
+          "clips": [
+            "idle",
+            "walk",
+            "run",
+            "flee",
+            "alert",
+            "feed",
+            "defend",
+            "bite",
+            "drink",
+            "warn",
+            "charge",
+            "recover"
+          ],
+          "bytes": 524400,
+          "sha": "7121ec10d98873d6184806921556178d1bdd3a91"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "static_checks": "passed",
+    "godot_native": "NOT_RUN",
+    "visual_review": "NOT_RUN",
+    "narrative_approval": "NOT_GRANTED"
+  }
+}
