@@ -1120,7 +1120,7 @@ func show_shell(page: String) -> void:
 func fill_fauna_encounter() -> void:
 	if not is_instance_valid(fauna_encounter) or inside_shelter: return
 	var info:=Label.new()
-	info.text="Experimental field encounters · %d species\nProvisional art; extinct species are fictional previews. Observation only."%fauna_encounter.ids.size()
+	info.text="Experimental field encounters · %d species\nProvisional art; five P05 species have experimental physical movement. Other species remain observation previews."%fauna_encounter.ids.size()
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	shell.body.add_child(info)
 	var search:=LineEdit.new()
@@ -2156,7 +2156,7 @@ func _physics_process(delta: float) -> void:
 	task_elapsed += delta
 	for animal in fauna:
 		animal.advance(delta,player,quiet,sprinting,feet_speed)
-	if is_instance_valid(fauna_encounter): fauna_encounter.tick(delta,player)
+	if is_instance_valid(fauna_encounter): fauna_encounter.tick(delta,player,quiet,feet_speed)
 	if is_instance_valid(flora_field): flora_field.tick(delta,self)
 	if begin_exhaustion():
 		return

@@ -5,6 +5,11 @@ const AtlasData=preload("res://fauna_atlas/atlas.gd")
 const Procedural=preload("res://fauna_atlas/extended_creature.gd")
 const Bounds=preload("res://fauna_atlas/creature_bounds.gd")
 const Finish=preload("res://fauna_atlas/finish/finish.gd")
+const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
+const Live=preload("res://wildlife/ecosystem/live_encounter.gd")
+var ecosystem=Core.new()
+var live: CharacterBody3D
+var current_clip: StringName=&""
 const WATER_KINDS=["cetacean","shark","sirenian","ray","fish","seahorse","eel","cephalopod","jelly","star","urchin","coral","sponge","marine_reptile"]
 const FLYING_KINDS=["bird","bat","pterosaur","butterfly"]
 const STATIONARY_KINDS=["coral","sponge","shell","urchin","star"]
@@ -58,6 +63,11 @@ func _find_player(node: Node) -> AnimationPlayer:
 		if found!=null: return found
 	return null
 func clear() -> void:
+	if is_instance_valid(live):
+		remove_child(live)
+		live.queue_free()
+	live=null
+	current_clip=&""
 	if is_instance_valid(actor):
 		remove_child(actor)
 		actor.queue_free()
@@ -111,7 +121,9 @@ func _play(candidates: Array[String]) -> void:
 	for wanted: String in candidates:
 		for clip: StringName in animator.get_animation_list():
 			if str(clip).to_lower()==wanted:
-				Finish.play(animator,clip,active_id)
+				if current_clip!=clip or not animator.is_playing():
+					Finish.play(animator,clip,active_id)
+					current_clip=clip
 				return
 func encounter(game: Node3D,id: String) -> bool:
 	clear()
@@ -134,7 +146,16 @@ func encounter(game: Node3D,id: String) -> bool:
 		clear()
 		status="Asset has no measurable mesh: "+id
 		return false
-	var placement:=_site(game.player.global_position,box)
+	# Prefer a real wet site for the amphibious pilot; land is an explicit fallback.
+	var live_medium:=medium
+	var placement: Dictionary={}
+	if id=="lutra_lutra":
+		medium="water"
+		placement=_site(game.player.global_position,box)
+		if placement.get("ok",false): live_medium="swim"
+		else: medium="land"
+	if placement.is_empty() or not placement.get("ok",false): placement=_site(game.player.global_position,box)
+	if live_medium=="water": live_medium="swim"
 	if not placement.get("ok",false):
 		clear()
 		status="No suitable nearby %s site. Move to %s and retry."%[medium,"deeper coastal water" if medium=="water" else "open dry ground"]
@@ -161,13 +182,28 @@ func encounter(game: Node3D,id: String) -> bool:
 	marker.global_position=anchor+Vector3.UP*(maxf(box.end.y,.3)+.4)
 	visual_offset=marker.global_position-anchor
 	status="Encounter: "+label_for(id)+" ("+source+"). Observation only."
+	if ecosystem.definitions.has(id) and source=="skinned candidate":
+		live=Live.new()
+		add_child(live)
+		live.configure(game,ecosystem.definitions[id],anchor,box,live_medium)
+		status="P05 live candidate: "+label_for(id)+" · "+live_medium+" · no combat or release approval."
 	return true
-func tick(dt: float,player: Node3D) -> void:
+func tick(dt: float,player: CharacterBody3D,quiet: bool=false,feet_speed: float=0.0) -> void:
 	if not is_instance_valid(actor): return
 	if not is_instance_valid(player) or player.global_position.distance_to(anchor)>maxf(60.0,size_hint*2.0):
 		clear()
 		return
 	clock+=dt
+	if is_instance_valid(live):
+		live.tick(dt,player,quiet,feet_speed)
+		if live.failed:
+			clear()
+			status="Live candidate stopped: no safe traversable site."
+			return
+		actor.global_position=live.visual_position()
+		actor.rotation.y=live.rotation.y
+		_play(live.clip_candidates())
+		marker.text=label_for(active_id)+"\nP05 candidate · "+str(live.memory.state)+("\nObserved in this encounter" if live.observed else "")
 	if actor.has_method("animate") and source=="procedural candidate":
 		actor.animate(dt,mode)
 	# No artificial forward translation: in-place clips are not navigation.

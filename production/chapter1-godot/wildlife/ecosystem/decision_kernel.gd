@@ -55,7 +55,8 @@ static func step(d: Dictionary, memory: Dictionary, env: Dictionary, dt: float) 
 	var next := "explore"
 	if detected and threat >= 0.45:
 		if d.family=="defensive" and (provoked or (not escape and distance<4.0)) and float(memory.stamina)>0.15:
-			next = "defend" if previous=="watch" and float(memory.state_seconds)>=1.2 else "watch"
+			next = "defend" if (previous=="watch" and float(memory.state_seconds)>=1.2) or (previous=="defend" and float(memory.state_seconds)<0.85) else ("recover" if previous=="defend" else "watch")
+			if previous=="recover" and float(memory.state_seconds)<2.0: next="recover"
 		elif threat*float(d.fear)>=0.3 or d.family in ["herbivore","bird","aquatic"]:
 			next = "flee" if escape and float(memory.stamina)>0.12 else "watch"
 		else: next = "watch"
