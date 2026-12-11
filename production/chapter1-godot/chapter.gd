@@ -64,6 +64,8 @@ const Animal = preload("res://wildlife/woodland_animal.gd")
 const TrackLog = preload("res://wildlife/track_ledger.gd")
 const FaunaEncounter = preload("res://fauna_atlas/field_encounter.gd")
 var fauna_encounter: Node3D
+const WildlifeStream=preload("res://wildlife/ecosystem/wildlife_stream.gd")
+var wildlife_stream: Node3D
 const FloraField=preload("res://flora/field_patches.gd")
 var flora_field: Node3D
 const Works = preload("res://settlement/works_ledger.gd")
@@ -381,6 +383,7 @@ func block(parent: Node3D, at: Vector3, size: Vector3, color: Color) -> MeshInst
 func start_intro() -> void:
 	flora_field=null
 	fauna_encounter=null
+	wildlife_stream=null
 	fieldcraft.clear_effects()
 	hud.clear_gather_receipt()
 	garden=null
@@ -453,6 +456,7 @@ func intro_interact() -> void:
 func load_world() -> void:
 	flora_field=null
 	fauna_encounter=null
+	wildlife_stream=null
 	hud.clear_gather_receipt()
 	stone_relay=null
 	terrain_epoch+=1
@@ -580,6 +584,10 @@ func load_world() -> void:
 	fauna_encounter=FaunaEncounter.new()
 	fauna_encounter.name="ExperimentalFaunaEncounters"
 	scene_world.add_child(fauna_encounter)
+	if state.occupied=="overworld" and "--p05-ecosystem" in OS.get_cmdline_user_args():
+		wildlife_stream=WildlifeStream.new()
+		wildlife_stream.name="P05EcosystemPilot"
+		scene_world.add_child(wildlife_stream)
 	flora_field=FloraField.new()
 	flora_field.name="BotanicalFieldPatches"
 	scene_world.add_child(flora_field)
@@ -1120,7 +1128,7 @@ func show_shell(page: String) -> void:
 func fill_fauna_encounter() -> void:
 	if not is_instance_valid(fauna_encounter) or inside_shelter: return
 	var info:=Label.new()
-	info.text="Experimental field encounters · %d species\nProvisional art; five P05 species have experimental physical movement. Other species remain observation previews."%fauna_encounter.ids.size()
+	info.text="Experimental field encounters · %d species\nProvisional art; six P05 species have experimental physical movement. Other species remain observation previews."%fauna_encounter.ids.size()
 	info.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	shell.body.add_child(info)
 	var search:=LineEdit.new()
@@ -1148,6 +1156,7 @@ func fill_fauna_encounter() -> void:
 	rebuild.call("")
 	var notice:=Label.new()
 	notice.text=fauna_encounter.status
+	if is_instance_valid(wildlife_stream): notice.text+="\nP05 streaming pilot: "+str(wildlife_stream.metrics())
 	if not fauna_encounter.session_observations.is_empty():
 		for observed_id in fauna_encounter.session_observations:
 			var evidence: Dictionary=fauna_encounter.session_observations[observed_id]
@@ -2161,6 +2170,10 @@ func _physics_process(delta: float) -> void:
 	for animal in fauna:
 		animal.advance(delta,player,quiet,sprinting,feet_speed)
 	if is_instance_valid(fauna_encounter): fauna_encounter.tick(delta,player,quiet,feet_speed)
+	if is_instance_valid(wildlife_stream):
+		if is_instance_valid(fauna_encounter) and not fauna_encounter.active_id.is_empty():
+			if not wildlife_stream.entries.is_empty(): wildlife_stream.suspend()
+		else: wildlife_stream.tick(self,delta,player,quiet,feet_speed)
 	if is_instance_valid(flora_field): flora_field.tick(delta,self)
 	if begin_exhaustion():
 		return

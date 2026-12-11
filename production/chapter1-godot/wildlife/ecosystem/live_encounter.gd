@@ -4,6 +4,10 @@ extends CharacterBody3D
 const Core=preload("res://wildlife/ecosystem/decision_kernel.gd")
 const Groups=preload("res://wildlife/ecosystem/group_logic.gd")
 const Population=preload("res://wildlife/ecosystem/population_director.gd")
+const Cues=preload("res://wildlife/ecosystem/review_cues.gd")
+var cue_player: AudioStreamPlayer3D
+var cue_left:=0.0
+var streaming:=false
 var wildlife_neighbors: Array[CharacterBody3D]=[]
 var hunt_target: CharacterBody3D
 var captured:=false
@@ -60,6 +64,12 @@ func configure(game: Node3D,d: Dictionary,visual_origin: Vector3,box: AABB,kind:
 	if kind=="land": global_position.y=float(host.ground(global_position.x,global_position.z))+half_height+0.08
 	home=global_position
 	track_at=home
+	if DisplayServer.get_name()!="headless":
+		cue_player=AudioStreamPlayer3D.new()
+		cue_player.stream=Cues.cue(str(d.family))
+		cue_player.max_distance=18.0
+		cue_player.unit_size=3.0
+		add_child(cue_player)
 
 func visual_position() -> Vector3:
 	return global_position-Basis(Vector3.UP,rotation.y)*center_offset
@@ -77,6 +87,7 @@ func _surface(p: Vector3) -> Vector3:
 
 func _medium_ok(p: Vector3) -> bool:
 	if Vector2(p.x-home.x,p.z-home.z).length()>20.0: return false
+	if streaming and not host.chunks.has(Vector2i(floori(p.x/16.0),floori(p.z/16.0))): return false
 	var floor_y: float=host.ground(p.x,p.z)
 	if motion_medium=="land":
 		return floor_y>host.SEA+0.18 and not host.water_at(Vector3(p.x,host.SEA-0.04,p.z))
@@ -192,6 +203,7 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 		failed=not initialized
 		if failed: return
 	elapsed+=dt
+	cue_left=maxf(0.0,cue_left-dt)
 	resource_left-=dt
 	if resource_left<=0.0:
 		resource_left=2.0
@@ -229,7 +241,13 @@ func tick(dt: float,player: CharacterBody3D,quiet: bool,feet_speed: float) -> vo
 		if is_instance_valid(hunt_target):
 			env.prey_visible=true
 			env.prey_in_range=global_position.distance_to(hunt_target.global_position)<9.0
+		var previous: String=memory.state
 		var state:=Core.step(definition,memory,env,period)
+		if previous!=state and state in ["watch","defend","flee","chase"] and cue_left<=0.0 and distance<18.0:
+			cue_left=5.0
+			if is_instance_valid(cue_player) and not host.soundscape.muted and float(host.prefs.values.volume)>.01:
+				cue_player.volume_db=-14.0+linear_to_db(maxf(.01,float(host.prefs.values.volume)))
+				cue_player.play()
 		var goal:=home+Vector3(sin(elapsed*0.17),0,cos(elapsed*0.13))*6.0
 		if state=="explore": goal+=Groups.social_offset(global_position,peer_positions)
 		match state:
