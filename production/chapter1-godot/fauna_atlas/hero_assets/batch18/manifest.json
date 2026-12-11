@@ -1,0 +1,90 @@
+{
+  "status": "unverified_parametric_candidate",
+  "species": [
+    {
+      "id": "oncorhynchus_mykiss",
+      "levels": [
+        {
+          "filename": "oncorhynchus_mykiss.glb",
+          "sha": "8ff9f79820ff22e7956f8c6ea011f7bc5280c079",
+          "bytes": 697776,
+          "vertices": 9262,
+          "triangles": 17072,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "thunnus_thynnus",
+      "levels": [
+        {
+          "filename": "thunnus_thynnus.glb",
+          "sha": "33d95f602b00e5d2e5469517396668e161338632",
+          "bytes": 1016100,
+          "vertices": 15058,
+          "triangles": 27632,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "gadus_morhua",
+      "levels": [
+        {
+          "filename": "gadus_morhua.glb",
+          "sha": "1d627ae5b31e52eb44c4b73dab28d2c009577773",
+          "bytes": 777300,
+          "vertices": 10711,
+          "triangles": 19712,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed"
+          ],
+          "texture_size": 128
+        }
+      ]
+    },
+    {
+      "id": "pygocentrus_nattereri",
+      "levels": [
+        {
+          "filename": "pygocentrus_nattereri.glb",
+          "sha": "b471a940f2da8adea3558398c92a9edc9d3054fc",
+          "bytes": 725320,
+          "vertices": 9637,
+          "triangles": 17744,
+          "joints": 14,
+          "clips": [
+            "idle",
+            "swim",
+            "flee",
+            "alert",
+            "feed",
+            "bite"
+          ],
+          "texture_size": 128
+        }
+      ]
+    }
+  ]
+}

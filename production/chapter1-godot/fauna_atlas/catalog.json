@@ -6502,9 +6502,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "oncorhynchus_mykiss"
+        "profile": "oncorhynchus_mykiss",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/oncorhynchus_mykiss.glb"
       }
     },
     {
@@ -6538,9 +6539,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "thunnus_thynnus"
+        "profile": "thunnus_thynnus",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/thunnus_thynnus.glb"
       }
     },
     {
@@ -6574,9 +6576,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "gadus_morhua"
+        "profile": "gadus_morhua",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/gadus_morhua.glb"
       }
     },
     {
@@ -6682,9 +6685,10 @@
         "requires_ecology_approval": true
       },
       "art": {
-        "status": "procedural_review_candidate",
+        "status": "skinned_asset_candidate",
         "asset": "res://fauna_atlas/extended_creature.gd",
-        "profile": "pygocentrus_nattereri"
+        "profile": "pygocentrus_nattereri",
+        "hero_asset": "res://fauna_atlas/hero_assets/batch18/pygocentrus_nattereri.glb"
       }
     },
     {

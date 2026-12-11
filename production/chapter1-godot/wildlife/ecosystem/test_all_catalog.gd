@@ -41,7 +41,7 @@ func _initialize() -> void:
 		var state:=Core.step(d,m,{},.1)
 		check(state in Core.STATES,"valid initial decision "+id)
 	check(extinct==78 and living==213,"living/extinct counts")
-	check(skinned==172 and procedural==119,"source art coverage")
+	check(skinned==176 and procedural==115,"source art coverage")
 	print("P05 coverage: ",modes," auto candidate pool=",pool," failures=",failures)
 	field.free()
 	quit(1 if failures else 0)
